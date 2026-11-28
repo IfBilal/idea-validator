@@ -567,6 +567,13 @@ spec:
   - to:
     - podSelector:
         matchLabels:
+          app: llm-local
+    ports:
+    - protocol: TCP
+      port: 8080
+  - to:
+    - podSelector:
+        matchLabels:
           app: tools
     ports:
     - protocol: TCP
@@ -854,6 +861,28 @@ spec:
       port: 6333
     - protocol: TCP
       port: 6334
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: np-llm-local
+  namespace: idea-validator
+spec:
+  podSelector:
+    matchLabels:
+      app: llm-local
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: scorer
+    ports:
+    - protocol: TCP
+      port: 8080
   egress: []
 ---
 apiVersion: networking.k8s.io/v1
