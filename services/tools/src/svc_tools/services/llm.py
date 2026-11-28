@@ -35,6 +35,7 @@ RETRY_STATUSES = frozenset({500, 502, 503, 504})
 # when several scorers run at once); a longer one is the caller's call and is passed on at once.
 RATE_WAIT_MAX_S = 20
 MAX_RATE_WAITS = 3
+REPLY_TOKENS_LOW_EFFORT = 400  # typical reply of a reasoning model asked for low effort
 PACE_WINDOW_S = 60.0
 PACE_MAX_WAIT_S = 240.0  # a call that would wait longer is refused as rate limited
 MAX_REPLY_BYTES = 2_000_000
@@ -201,8 +202,11 @@ class LlmService:
         headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
         pacer = self._pacer(req.model, alias)
         reservation = None
-        if pacer:  # ~3 bytes per token plus the output cap; replaced by the real usage afterwards
-            reservation = await pacer.acquire(est_in // 3 + req.max_tokens)
+        if pacer:
+            # English is ~4 bytes per token; with reasoning_effort set the reply stays far below the
+            # cap, so reserve a typical reply, not the cap. The real usage replaces it afterwards.
+            reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
+            reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
         started = self._clock()
         raw = await self._send_with_retries(checked, headers, body, alias)
         latency_ms = int((self._clock() - started) * 1000)
