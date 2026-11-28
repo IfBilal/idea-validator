@@ -943,7 +943,7 @@ class ValidateNodes:
         self, state: ValidateState, card: dict[str, Any], status: RunStatus
     ) -> Update:
         if card.get("verdict") is not None:
-            await self.ctx.emitter.emit("verdict", card=card)
+            await self.ctx.emitter.emit("verdict", **card)
         if status is RunStatus.SUCCEEDED:
             await self.ctx.emitter.emit("run_completed", status="succeeded")
         elif status is RunStatus.BUDGET_STOPPED:

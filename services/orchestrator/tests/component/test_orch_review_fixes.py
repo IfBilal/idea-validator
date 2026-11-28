@@ -130,7 +130,8 @@ async def test_after_a_successful_recompute_the_recomputed_verdict_is_final() ->
     assert state.card["partial"] is False
     assert h.event_types().count("verdict") == 1
     event = next(e for e in h.publisher.events if e.type == "verdict")
-    assert event.payload["card"]["verdict"] == "PIVOT"
+    assert event.payload["verdict"] == "PIVOT"  # the payload is the card itself (docs 05)
+    assert "card" not in event.payload
 
 
 # ---- 2. the effort is never invented ----
