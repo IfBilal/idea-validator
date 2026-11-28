@@ -382,7 +382,7 @@ async def test_the_run_in_the_body_reaches_the_judge_when_no_run_header_is_sent(
         "http://kb.test", timeout_s=1, max_retries=0, backoff_s=0,
         transport=httpx.MockTransport(kb_handler),
     )  # fmt: skip
-    app = build_app(make_settings(), kb=kb, judge=Spy())  # type: ignore[arg-type]
+    app = build_app(make_settings(), kb=kb, judge=Spy())
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         r = await c.post("/check", json=CLAIMS_BODY, headers=AUTH)
     assert r.status_code == 200

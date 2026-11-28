@@ -1,4 +1,4 @@
-"""Build the scoring prompt from ``prompts/scorer@v1.md`` and the rubric anchors.
+"""Build the scoring prompt from ``prompts/scorer@v2.md`` and the rubric anchors.
 
 Evidence is untrusted text copied from the internet. It is HTML-escaped (so it cannot close or
 open a delimiter) and wrapped in ``<evidence id=...>`` tags (docs/harness/09 §1, CLAUDE.md rule 5).
@@ -15,7 +15,7 @@ import yaml
 from common.errors import NotFound, ValidationFailed
 from common.schemas import DIMENSIONS, ScoreRequest
 
-PROMPT_FILE = "scorer@v1.md"
+PROMPT_FILE = "scorer@v2.md"
 PROFILE_DIMENSIONS = frozenset({"feasibility", "learning"})
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 

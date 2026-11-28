@@ -38,7 +38,7 @@ async def test_registry_lists_every_version_with_hashes(tmp_path: Path) -> None:
         (ROOT / "prompts" / "scorer@v1.md").read_bytes()
     )
     assert len(scorer["sha256"]) == 64
-    assert body["active"]["prompts"]["scorer"] == "scorer@v1"
+    assert body["active"]["prompts"]["scorer"] == "scorer@v2"
     assert body["active"]["rubrics"]["risk"] == "risk@v1"
     assert body["versions"] == {
         "engine": "m11@v1",
@@ -46,8 +46,8 @@ async def test_registry_lists_every_version_with_hashes(tmp_path: Path) -> None:
         "thresholds": "t1",
         "rubric_set": "r1",
         "budgets": "b2",
-        "prompts": "p1",
-        "llm": "l3",
+        "prompts": "p2",
+        "llm": "l5",
     }
     assert {m["alias"] for m in body["models"]} >= {"hosted-default"}
     assert all(len(m["sha256"]) == 64 and "api_key" not in str(m) for m in body["models"])
