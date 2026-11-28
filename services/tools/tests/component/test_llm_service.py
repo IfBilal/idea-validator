@@ -165,6 +165,23 @@ async def test_the_provider_receives_the_key_a_pinned_path_and_an_openai_body() 
     }
 
 
+async def test_a_configured_reasoning_effort_is_sent_and_otherwise_omitted() -> None:
+    low = parse_llm_config(
+        {
+            "aliases": {
+                "fast": {**CONFIG.aliases["hosted-default"].model_dump(), "reasoning_effort": "low"}
+            }
+        },
+        ALLOW,
+    )
+    poster = FakePoster(reply())
+    await build(poster, config=low).complete(request(model="fast"))
+    assert poster.calls[0]["body"]["reasoning_effort"] == "low"
+    plain = FakePoster(reply())
+    await build(plain).complete(request())
+    assert "reasoning_effort" not in plain.calls[0]["body"]
+
+
 async def test_text_format_sends_no_response_format() -> None:
     poster = FakePoster(reply("hello"))
     await build(poster).complete(request(response_format="text"))

@@ -48,3 +48,12 @@ async def test_a_wait_beyond_the_maximum_is_refused_as_rate_limited(
     await pacer.acquire(7900)
     with pytest.raises(RateLimited):
         await pacer.acquire(7900)
+
+
+async def test_settling_a_reservation_frees_the_unused_tokens() -> None:
+    clock = Clock()
+    pacer = TokenPacer(8000, clock.sleep, clock)
+    first = await pacer.acquire(6000)  # prompt estimate plus the output cap
+    TokenPacer.settle(first, 2500)  # the provider reported far less
+    await pacer.acquire(5000)  # 2,500 + 5,000 fits: no wait
+    assert clock.sleeps == []
