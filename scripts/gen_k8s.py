@@ -69,8 +69,8 @@ SERVICES: dict[str, dict[str, Any]] = {
         "extra_env": {
             # paced calls to the free hosted tier can queue for minutes (see M5 TokenPacer)
             "LLM_TIMEOUT_S": "180",
-            # gpt-oss-120b's free daily cap (200k tokens) ran out; the 20b alias has its own
-            "MODEL_NAME": "hosted-cheap",
+            # each free Groq model has its own daily token cap; both gpt-oss ones ran out in testing
+            "MODEL_NAME": "hosted-qwen",
             # local-first only after a GGUF has been copied in (scripts/load_local_model.sh) and the
             # CPU can decode it in time; on the 12-core laptop it could not, so hosted stays first
             "LOCAL_LLM_URL": "",

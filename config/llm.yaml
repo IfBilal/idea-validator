@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l4"
+version: "l5"
 aliases:
   hosted-default:
     provider: groq
@@ -26,3 +26,13 @@ aliases:
     price_out_per_mtok: 0.30
     tokens_per_minute: 7500
     reasoning_effort: low
+  # Groq free tier: each model has its own daily token cap (gpt-oss ones are 200k/day and both ran out
+  # during testing); this one has its own and answers JSON mode. Prices are estimates (free tier: 0 spent).
+  hosted-qwen:
+    provider: groq
+    base_url: https://api.groq.com/openai/v1
+    model: qwen/qwen3.8-27b
+    api_key_env: GROQ_API_KEY
+    price_in_per_mtok: 0.30
+    price_out_per_mtok: 0.60
+    tokens_per_minute: 7500
