@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
+from common.context import run_id_var
 from common.schemas import ClaimCheckRequest, ClaimCheckResponse
 from common.service import require_internal_token
 
@@ -49,12 +50,18 @@ def make_router(settings: Settings) -> APIRouter:
 
     @router.post("/check", response_model=ClaimCheckResponse)
     async def check(body: ClaimCheckRequest, service: Checker) -> ClaimCheckResponse:
+        # the caller sends the run in the body; the LLM judge attributes its M5 budget to the run
+        # context, and without it the judge stays lexical (every analytic claim "unsupported")
+        if run_id_var.get() is None:
+            run_id_var.set(body.run_id)
         return await service.check(body)
 
     @router.post("/objections/filter", response_model=ObjectionFilterResponse)
     async def filter_objections(
         body: ObjectionFilterRequest, service: Objections
     ) -> ObjectionFilterResponse:
+        if run_id_var.get() is None:
+            run_id_var.set(body.run_id)
         return await service.filter(body)
 
     @router.post("/rail/input", response_model=RailResponse)

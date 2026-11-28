@@ -365,3 +365,25 @@ async def test_chunked_bodies_over_the_limit_are_refused_too() -> None:
     async with make_client() as client:
         r = await client.post("/check", content=chunks(), headers=AUTH)
     assert r.status_code == 413
+
+
+async def test_the_run_in_the_body_reaches_the_judge_when_no_run_header_is_sent() -> None:
+    from common.context import run_id_var
+    from svc_critic.services.entailment import JudgeVerdict
+
+    seen: list[str | None] = []
+
+    class Spy:
+        async def judge(self, claim: str, evidence: object) -> JudgeVerdict:
+            seen.append(run_id_var.get())
+            return JudgeVerdict(False, None, "spy")
+
+    kb = KnowledgeBaseClient(
+        "http://kb.test", timeout_s=1, max_retries=0, backoff_s=0,
+        transport=httpx.MockTransport(kb_handler),
+    )  # fmt: skip
+    app = build_app(make_settings(), kb=kb, judge=Spy())  # type: ignore[arg-type]
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        r = await c.post("/check", json=CLAIMS_BODY, headers=AUTH)
+    assert r.status_code == 200
+    assert seen and set(seen) == {"run_1"}
