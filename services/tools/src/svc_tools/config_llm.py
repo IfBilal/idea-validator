@@ -23,6 +23,8 @@ class Alias(BaseModel):
     price_in_per_mtok: float = Field(ge=0, le=1000)
     price_out_per_mtok: float = Field(ge=0, le=1000)
     timeout_s: float = Field(default=30.0, gt=0, le=120)
+    # the provider's token-per-minute cap (free tiers have one); calls are paced to fit under it
+    tokens_per_minute: int | None = Field(default=None, ge=1000)
 
 
 class LlmConfig(BaseModel):
