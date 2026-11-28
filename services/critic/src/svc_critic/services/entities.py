@@ -56,6 +56,14 @@ _ACRONYMS = _words(
     cpu ram os pr saas sdk ide csv xml http https ok faq qa ci cd vs
     """
 )
+# languages and frameworks a student lists as skills: the profile names them, not the evidence, and
+# they are not products or competitors (a claim about the student's stack must not be rejected)
+_ACRONYMS = _ACRONYMS | _words(
+    """
+    python javascript typescript react node nodejs java rust kotlin php ruby docker kubernetes linux
+    git vue angular django flask fastapi postgres postgresql mysql sqlite
+    """
+)
 _GENERIC_AFTER_CUE = _COMMON | _words(
     """
     existing similar alternative alternatives incumbent incumbents rival rivals current popular

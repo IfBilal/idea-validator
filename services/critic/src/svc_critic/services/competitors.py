@@ -59,13 +59,29 @@ def _normalise(name: str) -> str:
     return " ".join(name.lower().split())
 
 
+_TITLE_SEPARATORS = re.compile(r"\s+[\u2013\u2014|-]\s+|:\s+|\s*\(")
+
+
+def _aliases(card_name: str) -> list[str]:
+    """How a card is called in prose: GitHub "owner/repo" is "repo"; a Hacker News title
+    "Blur - hide secrets in screenshots" is "Blur". The whole name always counts too."""
+    names = [card_name]
+    if "/" in card_name:
+        names.append(card_name.rsplit("/", 1)[1])
+    head = _TITLE_SEPARATORS.split(card_name, maxsplit=1)[0].strip()
+    if head and head != card_name:
+        names.append(head)
+    return names
+
+
 def matches_any(name: str, kb_names: Iterable[str]) -> bool:
-    """True when ``name`` equals (or is within fuzzy ratio 0.9 of) some KB card name."""
+    """True when ``name`` equals (or is within fuzzy ratio 0.9 of) some KB card name or alias."""
     wanted = _normalise(name)
-    for candidate in kb_names:
-        other = _normalise(candidate)
-        if wanted == other or SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
-            return True
+    for card in kb_names:
+        for candidate in _aliases(card):
+            other = _normalise(candidate)
+            if wanted == other or SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
+                return True
     return False
 
 

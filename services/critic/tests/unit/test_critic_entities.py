@@ -218,3 +218,14 @@ def test_the_vocabulary_file_is_exactly_what_the_build_script_makes_from_the_sna
     names = frozenset(w.lower() for r in rows for w in re.findall(r"[A-Za-z]{3,}", r["name"]))
     shipped = (resources.files("svc_critic") / "data" / "common_words.txt").read_text().split()
     assert shipped == module.build(texts, names)
+
+
+def test_the_students_own_stack_is_not_an_unsupported_product_name() -> None:
+    assert (
+        find_unsupported_entities(
+            "A new domain for the student's Python and React stack.",
+            ["Secret scanning is a CI task."],
+            [],
+        )
+        == []
+    )

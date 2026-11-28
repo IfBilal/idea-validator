@@ -79,7 +79,12 @@ SERVICES: dict[str, dict[str, Any]] = {
         },
     },
     "verdict": {"module": "m11", "replicas": 2, "secrets": []},
-    "critic": {"module": "m12", "replicas": 1, "secrets": []},
+    "critic": {
+        "module": "m12",
+        "replicas": 1,
+        "secrets": [],
+        "extra_env": {"LLM_JUDGE_MODEL": "hosted-qwen"},  # a model that still has free-tier quota
+    },
     "agentops": {
         "module": "m13",
         "replicas": 1,

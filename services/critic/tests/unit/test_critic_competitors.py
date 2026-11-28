@@ -79,3 +79,16 @@ def test_competitor_check_applies_to_cues_or_competition_dimensions(
     text: str, dimension: str | None, expected: bool
 ) -> None:
     assert bool(names_competitors(text, dimension)) is expected
+
+
+def test_a_github_owner_repo_card_is_known_by_its_repo_name() -> None:
+    assert matches_any("Keyshade", ["keyshade-xyz/keyshade"])
+    assert not matches_any("Passbolt", ["keyshade-xyz/keyshade"])
+
+
+def test_a_titled_card_is_known_by_the_name_before_the_separator() -> None:
+    assert matches_any("Blur", ["Blur \u2013 hide secrets in screenshots"])
+    assert matches_any("Pgseal", ["Pgseal: schema drift guard"])
+    assert not matches_any(
+        "Secrets", ["Blur \u2013 hide secrets in screenshots"]
+    )  # a middle word is not a name

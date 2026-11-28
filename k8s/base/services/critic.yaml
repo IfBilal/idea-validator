@@ -50,6 +50,8 @@ spec:
           value: http://kb:8000
         - name: TOOLS_URL
           value: http://tools:8000
+        - name: LLM_JUDGE_MODEL
+          value: hosted-qwen
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:
