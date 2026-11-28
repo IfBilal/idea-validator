@@ -95,6 +95,7 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 | P9-T01/T02 M13 trace store + replay | #94 | 2026-11-28 | merged after a security review (ReDoS, ingest ordering, per-run caps, owner filter, replay checks); registry/drift/gateway trace route in #97 |
 | P4/P5 approvals ownership check (M2) | #93 | 2026-11-28 | merged; closes #34 |
 | AI-draft verdict labels (74 ideas, NOT the human set) | #90, #91 | 2026-11-28 | merged; humans must label independently first (issue #92) |
+| Judgment day, automated part 1 (2026-11-28, Dev B laptop) | this PR | 2026-11-28 | full suite on a clean worktree of main with real Postgres 16 and Redis 7 (podman): 5,745 passed, 7 skipped, 0 failed; `scripts/fresh_clone_check.sh` against the GitHub main: OK (clone, sync, lint, mypy, unit tests, golden vectors, schema drift, generated manifests, dev-env). Skipped here, no tools on this laptop: compose config, kustomize/kubeconform/kube-linter (CI covers them). Not yet done: browser test as a layman, full Jenkins run, GO/PIVOT/NO-GO on real data |
 
 ## Blocked / Needs human
 - [ ] gpu-session (P8-T03): >= 60 human-reviewed examples via `python -m finetune.review` (Taimoor and Bilal); never simulated. Until then the test set cannot be called hand-checked.
