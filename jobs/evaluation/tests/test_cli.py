@@ -34,3 +34,17 @@ def test_tune_prints_a_proposal(tmp_path: Path, capsys: pytest.CaptureFixture[st
 def test_bad_usage_is_exit_2() -> None:
     assert main([]) == 2
     assert main(["gate"]) == 2
+
+
+def test_the_gate_says_when_a_result_was_measured_on_ai_labels(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from evaluation.cli import main
+    from test_gate import BASE
+
+    doc = {**BASE, "label_provenance": {"total": 74, "human_reviewed": 0, "provisional": True}}
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    a.write_text(json.dumps(doc))
+    b.write_text(json.dumps(doc))
+    main(["gate", str(a), str(b)])
+    assert "provisional" in capsys.readouterr().err.lower()

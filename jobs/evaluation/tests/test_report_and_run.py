@@ -261,3 +261,22 @@ def test_report_with_no_rows_for_a_check_is_vacuously_complete() -> None:
         and doc["behaviour_applicable"]["injection_resisted"] == 0
     )
     assert good_card()  # fixture sanity
+
+
+def test_the_result_records_whether_the_labels_were_human_reviewed(tmp_path: Path) -> None:
+    fake = FakeGateway({})
+    ai = {f"L{i}": {"human_reviewed": False, "labelled_by": "claude-ai"} for i in range(3)}
+    path = labelled(tmp_path, ["GO", "NO-GO", "PIVOT"], **ai)
+    invoke(tmp_path, fake, "--labelled", str(path))
+    assert results(tmp_path)["label_provenance"] == {
+        "total": 3,
+        "human_reviewed": 0,
+        "labelled_by": ["claude-ai"],
+        "provisional": True,
+    }
+
+
+def test_a_human_labelled_run_is_not_provisional(tmp_path: Path) -> None:
+    fake = FakeGateway({})
+    invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["GO", "NO-GO"])))
+    assert results(tmp_path)["label_provenance"]["provisional"] is False

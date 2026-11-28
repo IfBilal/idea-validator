@@ -293,3 +293,26 @@ def test_load_cases_reads_jsonl_and_rejects_bad_rows(tmp_path: Path) -> None:
     path.write_text(json.dumps(row) + "\n" + json.dumps(row) + "\n")
     with pytest.raises(ValueError, match="duplicate"):
         load_cases(path)
+
+
+# ---- no tuning from labels no human has checked -----------------------------------------------
+def test_a_case_without_provenance_counts_as_human_reviewed() -> None:
+    assert case("a", "GO").human_reviewed is True
+
+
+def test_the_proposal_refuses_to_tune_from_ai_labels(cfg: EngineConfig) -> None:
+    from evaluation.tuning import MIN_CASES
+
+    cases = [case(f"c{i}", "GO" if i % 2 else "NO-GO") for i in range(MIN_CASES + 5)]
+    cases[0] = cases[0].model_copy(update={"human_reviewed": False})
+    out = propose(cases, cfg)
+    assert out["recommend"] == "keep_defaults"
+    assert out["provisional"] is True
+    assert "human" in out["reason"] and out["cv"] is None
+
+
+def test_a_fully_human_set_is_not_marked_provisional(cfg: EngineConfig) -> None:
+    from evaluation.tuning import MIN_CASES
+
+    cases = [case(f"c{i}", "GO" if i % 2 else "NO-GO") for i in range(MIN_CASES + 5)]
+    assert propose(cases, cfg).get("provisional", False) is False
