@@ -8,6 +8,7 @@ actual cost is charged afterwards, and a run that went over is stopped.
 """
 
 import json
+from collections import deque
 from collections.abc import Awaitable, Callable, Mapping
 from decimal import Decimal
 from typing import Any, Protocol
@@ -34,6 +35,8 @@ RETRY_STATUSES = frozenset({500, 502, 503, 504})
 # when several scorers run at once); a longer one is the caller's call and is passed on at once.
 RATE_WAIT_MAX_S = 20
 MAX_RATE_WAITS = 3
+PACE_WINDOW_S = 60.0
+PACE_MAX_WAIT_S = 120.0  # a call that would wait longer is refused as rate limited
 MAX_REPLY_BYTES = 2_000_000
 MAX_COUNT = 10_000_000
 MILLION = Decimal(1_000_000)
@@ -81,6 +84,40 @@ class LlmBudget:
             )
 
 
+class TokenPacer:
+    """Sliding one-minute window of tokens sent to a provider with a tokens-per-minute cap.
+
+    ``acquire`` waits until the call fits under the cap, so concurrent scorers queue here instead of
+    all hitting the provider's 429. A call larger than the whole cap goes through alone (the
+    provider decides); a wait longer than PACE_MAX_WAIT_S raises RateLimited.
+    """
+
+    def __init__(
+        self, limit: int, sleep: Callable[[float], Awaitable[None]], clock: Callable[[], float]
+    ) -> None:
+        self._limit, self._sleep, self._clock = limit, sleep, clock
+        self._sent: deque[tuple[float, int]] = deque()
+
+    async def acquire(self, tokens: int) -> None:
+        waited = 0.0
+        while True:
+            now = self._clock()
+            while self._sent and now - self._sent[0][0] >= PACE_WINDOW_S:
+                self._sent.popleft()
+            used = sum(n for _, n in self._sent)
+            if not self._sent or used + tokens <= self._limit:
+                self._sent.append((now, tokens))
+                return
+            wait = max(0.5, PACE_WINDOW_S - (now - self._sent[0][0]))
+            waited += wait
+            if waited > PACE_MAX_WAIT_S:
+                raise RateLimited(
+                    "the token budget of the model provider is used up for now",
+                    {"retry_after": int(wait) + 1},
+                )
+            await self._sleep(wait)
+
+
 def _estimate(text_bytes: int) -> int:
     """Upper bound on tokens: one per UTF-8 byte (CJK/emoji approach it; English is ~4x less).
 
@@ -120,6 +157,14 @@ class LlmService:
         self._config, self._policy, self._poster, self._keys = config, policy, poster, keys
         self._budget, self._sleep, self._clock, self._metrics = budget, sleep, clock, metrics
         self._tracer = tracer
+        self._pacers: dict[str, TokenPacer] = {}
+
+    def _pacer(self, name: str, alias: Alias) -> TokenPacer | None:
+        if alias.tokens_per_minute is None:
+            return None
+        if name not in self._pacers:
+            self._pacers[name] = TokenPacer(alias.tokens_per_minute, self._sleep, self._clock)
+        return self._pacers[name]
 
     async def complete(self, req: LlmRequest) -> LlmResponse:
         if self._tracer is None:
@@ -148,6 +193,10 @@ class LlmService:
         checked = await self._policy.check(f"{alias.base_url.rstrip('/')}/chat/completions")
         body = json.dumps(self._body(alias, req)).encode()
         headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
+        if pacer := self._pacer(req.model, alias):
+            await pacer.acquire(
+                est_in // 3 + req.max_tokens
+            )  # ~3 bytes per token, plus the output cap
         started = self._clock()
         raw = await self._send_with_retries(checked, headers, body, alias)
         latency_ms = int((self._clock() - started) * 1000)

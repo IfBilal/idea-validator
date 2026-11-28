@@ -27,7 +27,7 @@ import httpx
 
 from evaluation import progress
 from evaluation.gateway import Gateway, GatewayError, Sleep
-from evaluation.labelled import LabelledSetError, load_labelled
+from evaluation.labelled import LabelledSetError, load_labelled, provenance
 from evaluation.report import build_results
 from evaluation.runner import RunConfig, Session, run_all, sign_in, slot_email
 
@@ -199,6 +199,7 @@ async def _execute(
         "duration_s": round((finished - started).total_seconds(), 1),
         "labelled_file": args.labelled.name,
         "labelled_sha256": header["labelled_sha256"],
+        "label_provenance": provenance(items),
         "image_tag": header["image_tag"],
         "limit": args.limit,
         "concurrency": cfg.concurrency,

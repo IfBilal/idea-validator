@@ -86,3 +86,47 @@ def test_ids_are_restricted_to_a_safe_alphabet(tmp_path: Path, bad_id: str) -> N
 
 def test_ids_at_the_length_boundary_load(tmp_path: Path) -> None:
     assert load_labelled(write(tmp_path, item(id="a" * 64)))[0].id == "a" * 64
+
+
+# ---- provenance: an AI-labelled set must never pass for a human one ---------------------------
+def test_a_row_without_provenance_counts_as_human_reviewed(tmp_path: Path) -> None:
+    (one,) = load_labelled(write(tmp_path, item()))
+    assert one.human_reviewed is True and one.labelled_by is None
+
+
+def test_provenance_fields_are_read(tmp_path: Path) -> None:
+    (one,) = load_labelled(write(tmp_path, item(labelled_by="claude-ai", human_reviewed=False)))
+    assert one.human_reviewed is False and one.labelled_by == "claude-ai"
+
+
+@pytest.mark.parametrize("bad", ["yes", 1, None, []])
+def test_human_reviewed_must_be_a_boolean(tmp_path: Path, bad: Any) -> None:
+    with pytest.raises(LabelledSetError, match="human_reviewed"):
+        load_labelled(write(tmp_path, item(human_reviewed=bad)))
+
+
+def test_the_summary_counts_reviewed_rows_and_marks_a_mixed_set_provisional(tmp_path: Path) -> None:
+    from evaluation.labelled import provenance
+
+    items = load_labelled(
+        write(
+            tmp_path,
+            item(id="A"),
+            item(id="B", human_reviewed=False, labelled_by="claude-ai"),
+            item(id="C", human_reviewed=False, labelled_by="claude-ai"),
+        )
+    )
+    assert provenance(items) == {
+        "total": 3,
+        "human_reviewed": 1,
+        "labelled_by": ["claude-ai"],
+        "provisional": True,
+    }
+
+
+def test_an_all_human_set_is_not_provisional(tmp_path: Path) -> None:
+    from evaluation.labelled import provenance
+
+    items = load_labelled(write(tmp_path, item(id="A"), item(id="B")))
+    assert provenance(items)["provisional"] is False
+    assert provenance(items)["labelled_by"] == []
