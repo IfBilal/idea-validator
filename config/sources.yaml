@@ -50,10 +50,10 @@ sources:
     rate_limit_per_min: 25          # search API: 30/min authenticated
     cache_ttl_s: 43200
     schedule: "30 */12 * * *"
-    topics: [saas, devtools, productivity, education, edtech, ai, llm, fintech, healthtech, developer-tools, nocode, automation, analytics, chrome-extension, self-hosted]
+    topics: [saas, devtools, productivity, education, edtech, ai, llm, fintech, healthtech, developer-tools, nocode, automation, analytics, chrome-extension, self-hosted, e-commerce, accessibility, mental-health, agriculture, personal-finance, language-learning, note-taking, project-management, crm, open-source-alternative, mobile-app, nonprofit, scheduling]
     min_stars: 50
     pages_per_topic: 2
-    max_requests_per_run: 40
+    max_requests_per_run: 80
     max_items_per_run: 3000
   lobsters:
     enabled: false                  # robots.txt disallows all crawlers and says ai-train=no (checked 2026-11-27); M5 refuses it
@@ -72,9 +72,9 @@ sources:
     rate_limit_per_min: 20          # 300 requests/day/IP without a key: a run uses a handful
     cache_ttl_s: 43200
     schedule: "0 4 * * *"
-    sites: [stackoverflow, softwareengineering]
-    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution"]
-    max_requests_per_run: 12
+    sites: [stackoverflow, softwareengineering, academia, workplace, ux]
+    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution", "is there an app", "frustrating workflow"]
+    max_requests_per_run: 30
     max_items_per_run: 400
   reddit:
     enabled: false                  # needs REDDIT_CLIENT_ID/SECRET and approval; see docs/data-sources.md
