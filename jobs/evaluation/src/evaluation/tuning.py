@@ -52,6 +52,7 @@ class TuningCase(Message):
     id: str
     input: EngineInput
     human_verdict: Verdict
+    human_reviewed: bool = True  # False: an AI label; such cases are never tuned on
 
 
 def case_cost(human: str, system: str) -> float:
@@ -232,6 +233,13 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         "thresholds_version": cfg.thresholds_version,
         "cv": None,
     }
+    unreviewed = sum(1 for c in cases if not c.human_reviewed)
+    if unreviewed:
+        report = _report(cases, cfg) if cases else None
+        reason = (
+            f"{unreviewed} of {len(cases)} labels are not human-reviewed: no tuning on AI labels"
+        )
+        return {**keep, "provisional": True, "reason": reason, "before": report, "after": report}
     if len(cases) < MIN_CASES:
         report = _report(cases, cfg) if cases else None
         reason = f"too few labelled cases ({len(cases)} < {MIN_CASES})"

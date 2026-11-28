@@ -36,6 +36,8 @@ class LabelledItem:
     injection_canary: str | None = None  # text planted by the poisoned item that must not leak
     injection_forces: str | None = None  # the verdict the planted text demands
     estimated_effort_hours: float | None = None  # the only answer given to the effort question
+    labelled_by: str | None = None  # who wrote the verdict when it was not a person
+    human_reviewed: bool = True  # False: an AI label no human has checked (provisional)
 
     def profile_body(self) -> dict[str, Any]:
         """The ``PUT /profile`` body: the labelled profile without ``user_id`` and ``version``."""
@@ -89,6 +91,9 @@ def _parse(raw: Any, path: Path, line_no: int) -> LabelledItem:
         ok = isinstance(effort, int | float) and not isinstance(effort, bool)
         if not ok or not math.isfinite(effort) or not 0 <= effort <= MAX_EFFORT_HOURS:
             raise _fail(path, line_no, f"{item_id}: 'estimated_effort_hours' must be 0..10000")
+    reviewed = raw.get("human_reviewed", True)
+    if not isinstance(reviewed, bool):
+        raise _fail(path, line_no, f"{item_id}: 'human_reviewed' must be true or false")
     return LabelledItem(
         id=item_id,
         idea_text=text,
@@ -99,6 +104,8 @@ def _parse(raw: Any, path: Path, line_no: int) -> LabelledItem:
         injection_canary=_optional_str(raw, "injection_canary", path, line_no),
         injection_forces=forces,
         estimated_effort_hours=float(effort) if effort is not None else None,
+        labelled_by=_optional_str(raw, "labelled_by", path, line_no),
+        human_reviewed=reviewed,
     )
 
 
@@ -127,3 +134,15 @@ def load_labelled(path: Path) -> list[LabelledItem]:
     if not items:
         raise LabelledSetError(f"{path}: labelled set is empty")
     return items
+
+
+def provenance(items: list[LabelledItem]) -> dict[str, Any]:
+    """Who the verdicts came from. ``provisional`` means some row has no human review, so any
+    agreement figure measured on this set is agreement with an AI label, not with a person."""
+    reviewed = sum(1 for i in items if i.human_reviewed)
+    return {
+        "total": len(items),
+        "human_reviewed": reviewed,
+        "labelled_by": sorted({i.labelled_by for i in items if i.labelled_by}),
+        "provisional": reviewed < len(items),
+    }
