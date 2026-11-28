@@ -55,7 +55,12 @@ SERVICES: dict[str, dict[str, Any]] = {
         },
     },
     "analyst": {"module": "m7", "replicas": 1, "secrets": []},
-    "ideation": {"module": "m8", "replicas": 1, "secrets": []},
+    "ideation": {
+        "module": "m8",
+        "replicas": 1,
+        "secrets": [],
+        "extra_env": {"LLM_MODEL": "hosted-qwen"},  # the gpt-oss free daily caps ran out in testing
+    },
     "validators": {
         "module": "m9",
         "replicas": 2,
