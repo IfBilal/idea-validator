@@ -1,0 +1,34 @@
+# Labelling record: `labelled_set.jsonl` (74 ideas)
+
+**Who labelled:** Claude (AI), on 2026-11-28, at Taimoor's explicit instruction to label all 74 candidates end to
+end and document it. **These are AI labels, not human labels** (`labelled_by: "claude-ai"`, `human_reviewed: false`
+on every row). Any agreement figure computed against this file is agreement with an AI-labelled set. Bilal and
+Taimoor can still label independently with `REVIEW_WORKSHEET.md` and replace it via `make_labelled_set.py`.
+
+## Method
+1. Pass 1 was the AI first draft (`labelled_set.draft.jsonl`, same author family, so it is not an independent label).
+2. Pass 2 (this file): every one of the 74 rows was re-read against its cited cards in
+   `data/snapshots/cards-20261127.jsonl.gz` and judged with the gate order of
+   `docs/harness/08_VERDICT_ENGINE_SPEC.md`: evidence (>= 3 sources on >= 2 platforms) then feasibility (hours), risk
+   blocker, duplicate (differentiation >= 3), then score bands. The same idea with different profiles was checked for
+   profile sensitivity (L001/L002, L005/L006, L014/L015, L020/L021, L044/L045, L052/L054, L057/L058).
+3. Where pass 2 disagreed with the draft, the change and reason are in `OVERRIDES` in `label_by_claude.py` and in each
+   row's `notes`. Four rows changed: L010 GO to PIVOT, L054 PIVOT to NO-GO, L061 PIVOT to NO-GO, L063 PIVOT to NO-GO.
+
+## Result
+74 rows: 28 INSUFFICIENT_EVIDENCE (thin_evidence), 26 NO-GO (clear_nogo), 10 PIVOT (borderline), 10 GO (clear_go).
+Each category meets the >= 10 minimum (A-16).
+
+## Convention decided (the open question in the worksheet)
+A hard legal, safety or feasibility blocker with no KB cards (L012 to L019, L022, L023) is labelled **NO-GO**, what a
+person would conclude. The engine's evidence gate runs first and would return INSUFFICIENT_EVIDENCE for those. That
+mismatch is intended to show up as a disagreement in the evaluation, and is a finding about gate order (a blocker
+named by the risk scorer is itself evidence), not a labelling error.
+
+## Limits (be honest in the report)
+- One labeller, no inter-annotator agreement, and the first draft had the same author family: anchoring is likely.
+  Pass 2 changed 4 of 74 rows (5%), so most of this set is the draft confirmed, not independently re-derived.
+- The snapshot is developer-centric: all 28 thin-evidence rows exist because the KB has no cards, not because the idea
+  is bad. Verdicts judge the KB as it is on 2026-11-27.
+- Labels use only evidence in the KB (hard rule 2), not outside knowledge, so for example a real-world competitor that
+  the KB lacks does not turn a GO into a NO-GO.
