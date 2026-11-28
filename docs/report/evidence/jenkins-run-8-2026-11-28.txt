@@ -1,0 +1,23 @@
+Started by user admin
+[2026-11-28T17:30:36.059Z] app-secrets: 0 key(s) created, 16 kept (names only: DATABASE_URL, GITHUB_TOKEN, GROQ_API_KEY, INGEST_TOKEN, INTERNAL_TOKEN, JWT_SECRET, POSTGRES_DB, POSTGRES_PASSWORD, POSTG
+[2026-11-28T17:32:50.207Z] PASS  all Deployments have their replicas available
+[2026-11-28T17:32:50.470Z] PASS  StatefulSet postgres ready
+[2026-11-28T17:32:51.022Z] PASS  StatefulSet redis ready
+[2026-11-28T17:32:51.022Z] PASS  StatefulSet redis-tools ready
+[2026-11-28T17:32:51.576Z] PASS  StatefulSet qdrant ready
+[2026-11-28T17:32:52.134Z] PASS  migrate Job succeeded
+[2026-11-28T17:32:52.385Z] PASS  migrate-kb Job succeeded
+[2026-11-28T17:32:52.936Z] PASS  migrate-scouts Job succeeded
+[2026-11-28T17:32:53.187Z] PASS  migrate-agentops Job succeeded
+[2026-11-28T17:32:53.437Z] PASS  GET /api/health through the ingress (200)
+[2026-11-28T17:32:53.438Z] PASS  GET /api/metrics does not expose ops output
+[2026-11-28T17:32:53.438Z] PASS  GET /api/ready does not expose ops output
+[2026-11-28T17:32:53.438Z] PASS  GET /api/profile without a token is refused (401)
+[2026-11-28T17:32:54.350Z] PASS  register a new user (201)
+[2026-11-28T17:32:54.901Z] PASS  login with a wrong password is refused (401)
+[2026-11-28T17:32:55.813Z] PASS  login returns a token
+[2026-11-28T17:32:55.813Z] PASS  save a profile (200)
+[2026-11-28T17:32:56.064Z] PASS  profile read back from Postgres: 10 course_project
+[2026-11-28T17:32:56.064Z] SMOKE TEST PASSED
+Stage "Eval" skipped due to when conditional
+Finished: SUCCESS
