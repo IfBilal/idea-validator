@@ -62,7 +62,16 @@ SERVICES: dict[str, dict[str, Any]] = {
         "secrets": [],
         "extra_env": {"SCORER_TIMEOUT_S": "240"},
     },
-    "scorer": {"module": "m10", "replicas": 1, "secrets": [], "extra_env": {"LLM_TIMEOUT_S": "90"}},
+    "scorer": {
+        "module": "m10",
+        "replicas": 1,
+        "secrets": [],
+        "extra_env": {
+            "LLM_TIMEOUT_S": "90",
+            "LOCAL_MODEL_NAME": "llama-3.2-3b-instruct-q4",
+            "LOCAL_TIMEOUT_S": "180",
+        },
+    },
     "verdict": {"module": "m11", "replicas": 2, "secrets": []},
     "critic": {"module": "m12", "replicas": 1, "secrets": []},
     "agentops": {
@@ -101,13 +110,13 @@ CALLS: dict[str, list[str]] = {
     "analyst": ["kb"],
     "ideation": ["tools", "kb", "analyst"],
     "validators": ["scorer", "kb", "tools"],
-    "scorer": ["tools"],
+    "scorer": ["tools", "llm-local"],
     "verdict": [],
     "critic": ["kb", "tools"],
     "agentops": ["postgres"],
 }
 # environment variable a caller reads for a callee's address (default: <CALLEE>_URL)
-URL_ENV = {("scorer", "tools"): "LLM_URL"}
+URL_ENV = {("scorer", "tools"): "LLM_URL", ("scorer", "llm-local"): "LOCAL_LLM_URL"}
 DATA = {
     "postgres": {"image": "postgres:16.10-alpine", "port": 5432, "storage": "2Gi"},
     "redis": {
@@ -123,6 +132,9 @@ DATA = {
         "password": "TOOLS_REDIS_PASSWORD",
     },
     "qdrant": {"image": "qdrant/qdrant:v1.15.5", "port": 6333, "storage": "2Gi"},
+    # llama.cpp server for the local scorer model. The GGUF is copied into the PVC once with
+    # `kubectl cp` (scripts/load_local_model.sh); image: docker tag/push of ghcr.io/ggml-org/llama.cpp:server to the registry: the pod has no internet. Pod waits for it.
+    "llm-local": {"image": "localhost:5001/llm-local:server", "port": 8080, "storage": "4Gi"},
 }
 # one-shot Jobs: image comes from a service, they call only what is listed (no trace edge)
 JOBS: dict[str, dict[str, Any]] = {
@@ -277,6 +289,8 @@ def _port(name: str) -> list[int]:
 def _url(callee: str) -> str:
     if callee == "qdrant":
         return "http://qdrant:6333"
+    if callee == "llm-local":
+        return "http://llm-local:8080"
     if callee == "postgres":
         return ""  # reached through DATABASE_URL (a Secret: it carries the password)
     return f"http://{callee}:{PORT}"
@@ -589,6 +603,33 @@ def _statefulset(name: str) -> str:
         }
         extra_volumes = []
         memory = "256Mi"
+    elif name == "llm-local":
+        user = 1000
+        container = {
+            "command": ["sh", "-c"],
+            "args": [
+                "until [ -f /models/model.gguf ]; do sleep 5; done; "
+                "exec /app/llama-server -m /models/model.gguf --host 0.0.0.0 --port 8080 "
+                "-c 4096 -t 4 --no-webui"
+            ],
+            "startupProbe": {  # liveness waits until the model has been copied in and has loaded
+                "httpGet": {"path": "/health", "port": 8080},
+                "periodSeconds": 10,
+                "failureThreshold": 360,
+            },
+            "readinessProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 5},
+            "livenessProbe": {
+                "httpGet": {"path": "/health", "port": 8080},
+                "periodSeconds": 20,
+                "failureThreshold": 6,
+            },
+            "volumeMounts": [
+                {"name": "data", "mountPath": "/models"},
+                {"name": "tmp", "mountPath": TMP_MOUNT},
+            ],
+        }
+        extra_volumes = [{"name": "tmp", "emptyDir": {}}]
+        memory = "4Gi"
     else:  # qdrant
         user = 1000
         container = {
@@ -612,7 +653,7 @@ def _statefulset(name: str) -> str:
         "ports": [{"name": "data", "containerPort": d["port"]}],
         "resources": {
             "requests": {"cpu": "50m", "memory": "128Mi"},
-            "limits": {"cpu": "500m", "memory": memory},
+            "limits": {"cpu": "4" if name == "llm-local" else "500m", "memory": memory},
         },
         "securityContext": common_sc,
         **container,
