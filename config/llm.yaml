@@ -15,6 +15,7 @@ aliases:
     api_key_env: GROQ_API_KEY
     price_in_per_mtok: 0.15
     price_out_per_mtok: 0.60
+    tokens_per_minute: 7500  # Groq free tier is 8,000; calls are paced to fit
   hosted-cheap:
     provider: groq
     base_url: https://api.groq.com/openai/v1
@@ -22,3 +23,4 @@ aliases:
     api_key_env: GROQ_API_KEY
     price_in_per_mtok: 0.075
     price_out_per_mtok: 0.30
+    tokens_per_minute: 7500
