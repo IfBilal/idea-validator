@@ -67,7 +67,13 @@ SERVICES: dict[str, dict[str, Any]] = {
         "replicas": 1,
         "secrets": [],
         "extra_env": {
-            "LLM_TIMEOUT_S": "90",
+            # paced calls to the free hosted tier can queue for minutes (see M5 TokenPacer)
+            "LLM_TIMEOUT_S": "180",
+            # gpt-oss-120b's free daily cap (200k tokens) ran out; the 20b alias has its own
+            "MODEL_NAME": "hosted-cheap",
+            # local-first only after a GGUF has been copied in (scripts/load_local_model.sh) and the
+            # CPU can decode it in time; on the 12-core laptop it could not, so hosted stays first
+            "LOCAL_LLM_URL": "",
             "LOCAL_MODEL_NAME": "llama-3.2-3b-instruct-q4",
             "LOCAL_TIMEOUT_S": "180",
         },
@@ -318,7 +324,11 @@ def _env(name: str) -> list[dict[str, Any]]:
             continue
         var = URL_ENV.get((name, callee), f"{callee.upper()}_URL")
         env.append({"name": var, "value": _url(callee)})
-    env += [{"name": k, "value": v} for k, v in SERVICES[name].get("extra_env", {}).items()]
+    extra = SERVICES[name].get("extra_env", {})
+    env = [
+        e for e in env if e["name"] not in extra
+    ]  # an explicit setting overrides the derived one
+    env += [{"name": k, "value": v} for k, v in extra.items()]
     if pvc := SERVICES[name].get("pvc"):
         env.append({"name": "TRACE_DIR", "value": pvc["mount"]})
     for key in ["INTERNAL_TOKEN", *SERVICES[name]["secrets"]]:

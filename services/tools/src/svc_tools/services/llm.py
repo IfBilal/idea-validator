@@ -96,9 +96,9 @@ class TokenPacer:
         self, limit: int, sleep: Callable[[float], Awaitable[None]], clock: Callable[[], float]
     ) -> None:
         self._limit, self._sleep, self._clock = limit, sleep, clock
-        self._sent: deque[tuple[float, int]] = deque()
+        self._sent: deque[list[float]] = deque()  # [time, tokens]
 
-    async def acquire(self, tokens: int) -> None:
+    async def acquire(self, tokens: int) -> list[float]:
         waited = 0.0
         while True:
             now = self._clock()
@@ -106,8 +106,9 @@ class TokenPacer:
                 self._sent.popleft()
             used = sum(n for _, n in self._sent)
             if not self._sent or used + tokens <= self._limit:
-                self._sent.append((now, tokens))
-                return
+                entry = [now, float(tokens)]
+                self._sent.append(entry)
+                return entry
             wait = max(0.5, PACE_WINDOW_S - (now - self._sent[0][0]))
             waited += wait
             if waited > PACE_MAX_WAIT_S:
@@ -116,6 +117,11 @@ class TokenPacer:
                     {"retry_after": int(wait) + 1},
                 )
             await self._sleep(wait)
+
+    @staticmethod
+    def settle(entry: list[float], actual_tokens: int) -> None:
+        """Replace the reservation (prompt estimate + output cap) with the reported usage."""
+        entry[1] = float(actual_tokens)
 
 
 def _estimate(text_bytes: int) -> int:
@@ -193,10 +199,10 @@ class LlmService:
         checked = await self._policy.check(f"{alias.base_url.rstrip('/')}/chat/completions")
         body = json.dumps(self._body(alias, req)).encode()
         headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
-        if pacer := self._pacer(req.model, alias):
-            await pacer.acquire(
-                est_in // 3 + req.max_tokens
-            )  # ~3 bytes per token, plus the output cap
+        pacer = self._pacer(req.model, alias)
+        reservation = None
+        if pacer:  # ~3 bytes per token plus the output cap; replaced by the real usage afterwards
+            reservation = await pacer.acquire(est_in // 3 + req.max_tokens)
         started = self._clock()
         raw = await self._send_with_retries(checked, headers, body, alias)
         latency_ms = int((self._clock() - started) * 1000)
@@ -205,6 +211,8 @@ class LlmService:
         tokens_in = _count(usage.get("prompt_tokens"), est_in)
         tokens_out = _count(usage.get("completion_tokens"), _estimate(len(content.encode())))
         cost = _cost(alias, tokens_in, tokens_out)
+        if reservation is not None:
+            TokenPacer.settle(reservation, tokens_in + tokens_out)
         log.info(
             "llm_call", alias=req.model, agent=req.agent, run_id=req.run_id,
             tokens_in=tokens_in, tokens_out=tokens_out, cost_usd=float(cost), latency_ms=latency_ms,

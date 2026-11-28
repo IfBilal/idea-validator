@@ -46,12 +46,14 @@ spec:
           value: INFO
         - name: AGENTOPS_URL
           value: http://agentops:8000
-        - name: LOCAL_LLM_URL
-          value: http://llm-local:8080
         - name: LLM_URL
           value: http://tools:8000
         - name: LLM_TIMEOUT_S
-          value: '90'
+          value: '180'
+        - name: MODEL_NAME
+          value: hosted-cheap
+        - name: LOCAL_LLM_URL
+          value: ''
         - name: LOCAL_MODEL_NAME
           value: llama-3.2-3b-instruct-q4
         - name: LOCAL_TIMEOUT_S
