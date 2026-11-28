@@ -229,3 +229,7 @@ def test_the_students_own_stack_is_not_an_unsupported_product_name() -> None:
         )
         == []
     )
+
+
+def test_an_evidence_block_label_is_not_a_name() -> None:
+    assert find_unsupported_entities("The leaks recur (E1, E4).", ["Leaked keys recur."], []) == []

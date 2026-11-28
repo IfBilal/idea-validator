@@ -27,6 +27,13 @@ _EDGE_WORDS = frozenset(
 )
 # data sources, not competitors (GitHub is deliberately absent: it is also a real product)
 _IGNORED_PHRASES = frozenset({"hacker news", "product hunt", "y combinator", "yc", "reddit", "hn"})
+# generic technical acronyms are not competitors ("a secret-scanning API", "a CI check")
+_GENERIC_ACRONYMS = frozenset(
+    {
+        *("api", "apis", "ui", "ux", "ai", "ml", "ci", "cd", "cli", "sdk", "ide", "os", "pdf"),
+        *("saas", "sql", "css", "html", "json", "url", "http", "https", "csv", "xml"),
+    }
+)
 
 
 def _trim(words: list[str]) -> list[str]:
@@ -48,7 +55,7 @@ def extract_names(text: str) -> list[str]:
         if at_sentence_start and len(match.group(0).split(" ")) == 1:
             continue
         phrase = " ".join(words)
-        if phrase.lower() in _IGNORED_PHRASES or len(phrase) < 2:
+        if phrase.lower() in _IGNORED_PHRASES | _GENERIC_ACRONYMS or len(phrase) < 2:
             continue
         if phrase not in found:
             found.append(phrase)

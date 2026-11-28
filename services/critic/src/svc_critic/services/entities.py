@@ -127,6 +127,7 @@ def _ordinary(word: str) -> bool:
     return low in _COMMON or low in _ACRONYMS or plural_acronym
 
 
+_EVIDENCE_LABEL = re.compile(r"E\d{1,2}")
 _SENTENCE_START = re.compile(r"(?:^|[.!?:;\n]\s*|\s[-*#]\s+)$")
 
 
@@ -157,6 +158,8 @@ def extract_entities(text: str) -> list[str]:
                 kept  # "Habit Tracker" stays whole: a phrase of ordinary words is a product name
             )
         phrase = " ".join(words)
+        if _EVIDENCE_LABEL.fullmatch(phrase):
+            continue  # "E1": the label of an evidence block in the scorer prompt, not a name
         if words and len(phrase) >= 2:
             found.append((match.start(), phrase))
     found.extend((m.start(), m.group(0)) for m in _MIXED_CASE.finditer(text))

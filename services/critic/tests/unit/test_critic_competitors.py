@@ -92,3 +92,9 @@ def test_a_titled_card_is_known_by_the_name_before_the_separator() -> None:
     assert not matches_any(
         "Secrets", ["Blur \u2013 hide secrets in screenshots"]
     )  # a middle word is not a name
+
+
+def test_a_generic_acronym_is_not_a_competitor_name() -> None:
+    assert extract_names("Existing tools like Keyshade offer an API and a CI check.") == [
+        "Keyshade"
+    ]
