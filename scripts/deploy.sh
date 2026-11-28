@@ -35,7 +35,7 @@ log "secrets"
 ./scripts/create_secrets.sh
 
 log "render overlay at tag $TAG"
-sed "s#newTag: dev#newTag: ${TAG}#" k8s/overlays/dev/kustomization.yaml >"$work/kustomization.yaml"
+sed "s#newTag: dev#newTag: \"${TAG}\"#" k8s/overlays/dev/kustomization.yaml >"$work/kustomization.yaml"
 kubectl kustomize --load-restrictor=LoadRestrictionsNone "$work" >"$work/all.yaml"
 
 log "apply (a finished migrate Job is immutable: replace it)"

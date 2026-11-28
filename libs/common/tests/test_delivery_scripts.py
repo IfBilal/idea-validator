@@ -577,3 +577,9 @@ def test_the_guard_creates_the_kube_directory_of_a_fresh_home(tmp_path: Path) ->
     script = f'source "{GUARD}"; use_project_cluster && echo ok'
     done = _run(["bash", "-c", script], env)
     assert done.returncode == 0 and "ok" in done.stdout, done.stderr
+
+
+def test_deploy_quotes_the_image_tag_so_an_all_digit_git_sha_stays_a_string() -> None:
+    # `git rev-parse --short` can be all digits (7395553); unquoted, kustomize reads it as a number
+    text = (ROOT / "scripts" / "deploy.sh").read_text()
+    assert 'newTag: \\"${TAG}\\"' in text
