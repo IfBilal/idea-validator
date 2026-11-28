@@ -96,10 +96,11 @@ def test_no_secret_values_and_no_latest_tags_are_committed() -> None:
 
 def test_datastores_are_pinned_stateful_and_persistent() -> None:
     sets = {o["metadata"]["name"]: o for o in _all_objects() if o["kind"] == "StatefulSet"}
-    assert set(sets) == {"postgres", "redis", "redis-tools", "qdrant"}
+    assert set(sets) == {"postgres", "redis", "redis-tools", "qdrant", "llm-local"}
     for name, s in sets.items():
         image = s["spec"]["template"]["spec"]["containers"][0]["image"]
-        assert image.count(":") == 1 and not image.endswith((":latest", ":16", ":7")), name
+        tag = image.rsplit(":", 1)[1]  # the registry host may carry a port (localhost:5001/...)
+        assert tag not in ("latest", "16", "7"), name
         assert s["spec"]["volumeClaimTemplates"], f"{name} needs a PVC"
 
 

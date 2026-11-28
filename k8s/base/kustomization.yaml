@@ -10,6 +10,7 @@ resources:
 - data/redis.yaml
 - data/redis-tools.yaml
 - data/qdrant.yaml
+- data/llm-local.yaml
 - services/gateway.yaml
 - services/profile.yaml
 - services/orchestrator.yaml
