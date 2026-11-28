@@ -36,7 +36,7 @@ RETRY_STATUSES = frozenset({500, 502, 503, 504})
 RATE_WAIT_MAX_S = 20
 MAX_RATE_WAITS = 3
 PACE_WINDOW_S = 60.0
-PACE_MAX_WAIT_S = 120.0  # a call that would wait longer is refused as rate limited
+PACE_MAX_WAIT_S = 240.0  # a call that would wait longer is refused as rate limited
 MAX_REPLY_BYTES = 2_000_000
 MAX_COUNT = 10_000_000
 MILLION = Decimal(1_000_000)
@@ -233,6 +233,8 @@ class LlmService:
             "max_tokens": req.max_tokens,
             "temperature": req.temperature,
         }
+        if alias.reasoning_effort:
+            body["reasoning_effort"] = alias.reasoning_effort
         if req.response_format == "json":
             body["response_format"] = {"type": "json_object"}
         return body

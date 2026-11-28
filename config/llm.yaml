@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l3"
+version: "l4"
 aliases:
   hosted-default:
     provider: groq
@@ -16,6 +16,7 @@ aliases:
     price_in_per_mtok: 0.15
     price_out_per_mtok: 0.60
     tokens_per_minute: 7500  # Groq free tier is 8,000; calls are paced to fit
+    reasoning_effort: low
   hosted-cheap:
     provider: groq
     base_url: https://api.groq.com/openai/v1
@@ -24,3 +25,4 @@ aliases:
     price_in_per_mtok: 0.075
     price_out_per_mtok: 0.30
     tokens_per_minute: 7500
+    reasoning_effort: low

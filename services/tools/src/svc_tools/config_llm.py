@@ -3,7 +3,7 @@
 import re
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -25,6 +25,8 @@ class Alias(BaseModel):
     timeout_s: float = Field(default=30.0, gt=0, le=120)
     # the provider's token-per-minute cap (free tiers have one); calls are paced to fit under it
     tokens_per_minute: int | None = Field(default=None, ge=1000)
+    # reasoning models spend most of max_tokens thinking; 'low' keeps a score call short and cheap
+    reasoning_effort: Literal["low", "medium", "high"] | None = None
 
 
 class LlmConfig(BaseModel):
