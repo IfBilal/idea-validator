@@ -16,7 +16,7 @@ for the pipeline itself. Add nothing to git. If you rotate the cluster, run `scr
 
 ## 3. Green run (screenshots 6 and 7)
 1. Merge or commit to the built branch; SCM polling picks it up within 2 minutes, or press **Build Now** on `idea-validator`.
-2. Stages: Checkout, Build, Push, Deploy, Smoke (Eval only on the nightly timer). Screenshot the stage view (6) and the console
+2. Stages: Checkout, Build, Push, Deploy, Smoke (Eval only on the nightly timer and only when the job has `EVAL_NIGHTLY=true`: it costs about 15k LLM tokens per labelled item, more than a free-tier day). Screenshot the stage view (6) and the console
    tail showing `all images are in localhost:5001 at <tag>` and the smoke test passing (7).
 
 ## 4. Failing run with rollback (screenshots 9 and 10)
