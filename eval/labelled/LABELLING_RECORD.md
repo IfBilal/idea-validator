@@ -36,3 +36,20 @@ named by the risk scorer is itself evidence), not a labelling error.
   is bad. Verdicts judge the KB as it is on 2026-11-27.
 - Labels use only evidence in the KB (hard rule 2), not outside knowledge, so for example a real-world competitor that
   the KB lacks does not turn a GO into a NO-GO.
+
+## Agreement with Bilal's human labels (2026-11-29, `compare_labels.py`)
+74 shared items, rows are Bilal (human), columns are the Claude AI labels (GO, PIVOT, NO-GO, INSUFFICIENT_EVIDENCE):
+
+| Bilal \ Claude | GO | PIVOT | NO-GO | INSUFF. |
+|---|---|---|---|---|
+| GO | 4 | 3 | 0 | 3 |
+| PIVOT | 3 | 3 | 3 | 7 |
+| NO-GO | 2 | 4 | 23 | 7 |
+| INSUFFICIENT_EVIDENCE | 1 | 0 | 0 | 11 |
+
+Observed agreement 0.554 (41 of 74), Cohen's kappa 0.381 (fair). Against the unrevised AI draft it is also 0.554
+(kappa 0.391), so the second AI pass did not move toward the human labels. The biggest gap (14 of 33 disagreements)
+is Bilal answering PIVOT or NO-GO where the AI answered INSUFFICIENT_EVIDENCE: the AI followed the engine's gate
+order (no evidence in the KB means no verdict), the human judged the idea on its merits. That is the convention
+question of REVIEW_WORKSHEET.md, answered by Bilal as NO-GO when a blocker is real. A third label (Taimoor's) is
+still needed before the disagreements can be resolved. These numbers are agreement with a person, not accuracy.
