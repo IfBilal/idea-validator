@@ -6,3 +6,5 @@ author names are not stored on purpose (privacy), so attribution is by link. Sou
 Hacker News: titles and text of public posts through the public API; the card URL is the project the post links to.
 GitHub: public repository metadata through the official REST API; a card name is owner/repo.
 Reddit and Product Hunt: nothing is stored. Lobsters: not collected (robots.txt).
+
+Residual PII fix (2026-11-29): a personal home path in card_4924cff9 (/Users/<name>/...) was masked to /Users/<user>/ and its content_hash recomputed. The GitHub organisation link in card_955c1d5d is the author's own public project link in a public post and is kept. The card ids and the retrieval labels are unchanged.

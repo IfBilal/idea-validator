@@ -1,35 +1,35 @@
 {
-  "note": "first labelled run on snapshot cards-20261127 (1,387 cards, 24 queries); change only in a reviewed PR with a reason",
+  "note": "re-baselined 2026-11-29 on snapshot cards-20261127 after 3 unpooled queries were added (27 queries) and one card's home path was masked; change only in a reviewed PR with a reason",
   "snapshot": "cards-20261127.jsonl.gz",
-  "queries": 24,
+  "queries": 27,
   "hybrid_rerank": {
-    "recall@5": 0.5993,
-    "mrr@10": 0.8181
+    "recall@5": 0.6058,
+    "mrr@10": 0.8374
   },
   "modes": {
     "vector": {
-      "recall@5": 0.4686,
-      "recall@10": 0.5992,
-      "mrr@10": 0.7326,
-      "ndcg@10": 0.6034
+      "recall@5": 0.472,
+      "recall@10": 0.5882,
+      "mrr@10": 0.6975,
+      "ndcg@10": 0.5824
     },
     "keyword": {
-      "recall@5": 0.4079,
-      "recall@10": 0.5054,
-      "mrr@10": 0.6692,
-      "ndcg@10": 0.4902
+      "recall@5": 0.4058,
+      "recall@10": 0.5109,
+      "mrr@10": 0.6689,
+      "ndcg@10": 0.4996
     },
     "hybrid": {
-      "recall@5": 0.5468,
-      "recall@10": 0.7463,
-      "mrr@10": 0.7955,
-      "ndcg@10": 0.6944
+      "recall@5": 0.5293,
+      "recall@10": 0.719,
+      "mrr@10": 0.7812,
+      "ndcg@10": 0.6757
     },
     "hybrid+rerank": {
-      "recall@5": 0.5993,
-      "recall@10": 0.7659,
-      "mrr@10": 0.8181,
-      "ndcg@10": 0.6956
+      "recall@5": 0.6058,
+      "recall@10": 0.7304,
+      "mrr@10": 0.8374,
+      "ndcg@10": 0.6953
     }
   }
 }

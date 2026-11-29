@@ -33,3 +33,13 @@ queries:
   - { id: q22, query: "open source help desk and customer support ticketing", filters: {sources: [github]}, relevant: { card_882ebb2b: 2, card_abf8f55f: 1, card_e8298ea5: 1 } }
   - { id: q23, query: "generate documentation from code with AI", filters: {}, relevant: { card_5500f14d: 2, card_7e136c0a: 1, card_b3114d40: 1, card_2e09e22d: 1 } }
   - { id: q24, query: "CRM to follow up customers and clients", filters: {}, relevant: { card_85c767a8: 2, card_350ed609: 2, card_abf8f55f: 2, card_563562ef: 1 } }
+  # Hand-written and unpooled (#89): labelled by a keyword search of the snapshot, not from any mode's output.
+  - { id: q25, query: "podcast player app", filters: {}, relevant: { card_2c294bf1: 2, card_217f9d9b: 2, card_246a09ff: 1 }, unpooled: true }
+  - { id: q26, query: "screenshot annotation tool", filters: {}, relevant: { card_02770e66: 2, card_486f2dc3: 2 }, unpooled: true }
+  - { id: q27, query: "self-hosted password manager", filters: {}, relevant: { card_0352d004: 2 }, unpooled: true }
+# Ideas the snapshot cannot answer (corpus gaps, docs/data-sources.md): no card contains every pattern. A search that
+# returns "relevant" cards for these is returning noise. Checked by test_unanswerable_queries_really_have_no_card.
+unanswerable:
+  - { id: u01, query: "blockchain voting system for university elections", patterns: ["blockchain", "voting"] }
+  - { id: u02, query: "tax filing assistant for freelancers", patterns: ["tax", "freelanc"] }
+  - { id: u03, query: "drone delivery of insulin to rural clinics", patterns: ["drone", "insulin"] }
