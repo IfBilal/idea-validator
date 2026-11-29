@@ -355,6 +355,9 @@ spec:
           app: ideation
     - podSelector:
         matchLabels:
+          app: ingest-raw
+    - podSelector:
+        matchLabels:
           app: orchestrator
     - podSelector:
         matchLabels:
@@ -739,6 +742,9 @@ spec:
     - podSelector:
         matchLabels:
           app: agentops-retention
+    - podSelector:
+        matchLabels:
+          app: ingest-raw
     - podSelector:
         matchLabels:
           app: kb
@@ -1219,6 +1225,35 @@ spec:
     ports:
     - protocol: TCP
       port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: np-ingest-raw
+  namespace: idea-validator
+spec:
+  podSelector:
+    matchLabels:
+      app: ingest-raw
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress: []
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: kb
+    ports:
+    - protocol: TCP
+      port: 8000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: postgres
+    ports:
+    - protocol: TCP
+      port: 5432
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
