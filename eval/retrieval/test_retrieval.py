@@ -116,3 +116,23 @@ def test_no_single_mode_regresses_against_its_own_baseline(result: dict[str, obj
         got = result["modes"][mode]  # type: ignore[index]
         assert got["recall@10"] >= expected["recall@10"] - TOLERANCE, (mode, got, expected)
         assert got["mrr@10"] >= expected["mrr@10"] - TOLERANCE, (mode, got, expected)
+
+
+def test_a_shuffled_ranker_falls_below_the_baseline(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutation self-test: the gate must be able to fail. A ranker returning random cards scores far
+    under the baseline, so a test that always passed would show here. No models needed."""
+    import random
+
+    from eval.retrieval import runner
+
+    ids = sorted(c["id"] for c in load_cards(newest_snapshot()))
+    rng = random.Random(7)  # noqa: S311 (a test shuffle, not a secret)
+
+    async def shuffled(index: object, q: object, mode: str, k: int) -> list[str]:
+        return rng.sample(ids, k)
+
+    monkeypatch.setattr(runner, "ranked_cards", shuffled)
+    got = asyncio.run(runner.evaluate(None, load_queries()["queries"]))["modes"]["hybrid+rerank"]
+    baseline = json.loads(BASELINE.read_text())["hybrid_rerank"]
+    assert got["recall@5"] < baseline["recall@5"] - TOLERANCE
+    assert got["mrr@10"] < baseline["mrr@10"] - TOLERANCE
