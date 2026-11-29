@@ -7,14 +7,14 @@
 | Field | Value |
 |---|---|
 | Current phase | **All planned services, the UI (shell, auth, run panel, verdict card, challenge/what-if, discover, history/versions/compare, trace viewer), ingestion, scouts, eval runner, trace store, registry and drift are built and merged. A real validate on the kind cluster now reaches a stored card; it is INSUFFICIENT_EVIDENCE because most dimensions abstain (free provider tier limits and claims the checker cannot support). Still unproven: a Jenkins Build-Deploy-Smoke-Eval run, a GO/PIVOT/NO-GO verdict on real data, human labels, fine-tuning.** |
-| Current task | Dev A: second full Jenkins run (running), layman browser test with Playwright and screenshots, rubric and marks table, fine-tune Phase B (needs the GPU session). Dev B: verdict tuning once the human labels exist. Humans: verdict labels and retrieval-label spot-check (#92, #89), API keys (#92) |
-| Not built yet / unproven | human-labelled verdict set (0 of 74 drafts reviewed), a non-abstaining verdict on real evidence, a green Jenkins run, UI Playwright E2E, fine-tune on the real snapshot, screenshots, final report numbers |
+| Current task | Dev A: second full Jenkins run (running), layman browser test with Playwright and screenshots, rubric and marks table, fine-tune Phase B (needs the GPU session). Dev B (2026-11-29): done in review or merged: M12 rule-2 fixes (#127 branch), retry fan-out (#135), tuning cases from real cards + `make tune` (#137), rubric v2 worked examples (#139), single-labeller labelled set (#140), report filled from the repo (#141); next: the before/after tuning run (blocked on LLM budget and the second label column), then apply the tuned values with a new weights version, ADR and the after-run, and move the live rubric pin to v2. Humans: verdict labels and retrieval-label spot-check (#92, #89), API keys (#92) |
+| Not built yet / unproven | second human label column (Taimoor), the tuning run itself (needs LLM budget, see Blocked), a non-abstaining verdict on real evidence, a green Jenkins run, UI Playwright E2E, fine-tune on the real snapshot, screenshots, final report numbers |
 | Last green main commit | merge of #115 (2026-11-28) |
 | Last Jenkins deploy | none yet: run 1 found two defects (UI image needed BuildKit, fresh Jenkins home had no ~/.kube), both fixed in #115; run 2 in progress |
 | Cards in KB | 1,387 / 1,500 (sources 3 / 3: Hacker News 497, GitHub 500, Stack Exchange 390; Lobsters is off, its robots.txt forbids crawlers) |
 | Retrieval baseline (Recall@5 / MRR) | 0.599 / 0.818 (hybrid+rerank, 24 AI-assisted labelled queries; a human spot-check is pending) |
 | Fine-tune examples (total / hand-checked) | 0 / 0 (pipeline ready, waits for the KB snapshot) |
-| Labelled verdict set | candidates only (docs/labelled-candidates); 0 hand-labelled |
+| Labelled verdict set | 74 candidates; Bilal's 74 human labels are in the worksheet (10 GO, 16 PIVOT, 36 NO-GO, 12 thin evidence) and `labelled_set.jsonl` is built from them (single labeller, #140); Taimoor's independent column is still empty; the AI set is `labelled_set.ai.jsonl` (comparison only) |
 
 ## Team
 | Role | Name | Roll no. | GitHub | Owns |
@@ -102,7 +102,9 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 - [ ] gpu-session (P8-T03): >= 60 human-reviewed examples via `python -m finetune.review` (Taimoor and Bilal); never simulated. Until then the test set cannot be called hand-checked.
 - [x] GitHub repo + branch protection (done 2026-11-26; add required status checks once CI works)
 - [x] Dev A: fix `.github/workflows/pr-checks.yml` (fails with a workflow-file error; `mypy services libs jobs` line must become `uv run mypy`) (P0-T07)
-- [ ] LLM provider API key → local `.env` (never commit)
+- [x] LLM provider API key → local `.env` (never commit) (Groq key set 2026-11-28)
+- [ ] **LLM budget for the tuning run (paid resource): one real verdict costs about 15k tokens and the free tier allows about 200k tokens per model per day, so 74 items (about 1.1M tokens) do not fit in a day; needs a paid key or a multi-day run on a subset. Without it the before/after matrices cannot be produced.** (P10-T02/T04)
+- [ ] Taimoor: fill the `taimoor` column of `eval/labelled/REVIEW_WORKSHEET.md` independently (no peeking at the `bilal` column), then rerun `make_labelled_set.py` without `--single` (#92)
 - [ ] GitHub token; Reddit app credentials; Product Hunt developer token (request on Day 1)
 - [x] (done 2026-11-27, verified: 3-node kind + Calico + ingress + metrics-server; `make k8s-verify` proves NetworkPolicy enforcement; persist the sysctl in /etc/sysctl.d/99-kind.conf to survive a reboot) **kind needs `sudo sysctl -w fs.inotify.max_user_instances=512`** on Taimoor's laptop (currently 128; kubelet/nodes fail to boot while minikube + civicpulse also run). Persist in /etc/sysctl.d/99-kind.conf, then re-run `make k8s-up` (P1-T04 not yet verified end to end)
 - [ ] Decide which laptop hosts kind + Jenkins (≥ 16 GB RAM)
