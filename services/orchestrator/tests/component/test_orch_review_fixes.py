@@ -440,7 +440,7 @@ def contains_key(value: Any, key: str) -> bool:
 
 def is_storage(service: str, route: str) -> bool:
     return service == "profile" and route.startswith(
-        ("PUT /internal/cache/verdict/", "PUT /internal/runs/")
+        ("PUT /internal/cache/verdict/", "PUT /internal/runs/", "POST /internal/verdicts")
     )
 
 

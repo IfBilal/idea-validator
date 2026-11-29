@@ -22,8 +22,11 @@ class VerdictService:
             repo = IdeaRepository(session)
             if await repo.owned(body.idea_id, body.user_id) is None:
                 raise NotFound("idea not found", {"idea_id": str(body.idea_id)})
-            if await repo.version(body.idea_id, body.version) is None:
+            version_row = await repo.version(body.idea_id, body.version)
+            if version_row is None:
                 raise NotFound("idea version not found", {"version": body.version})
+            if body.card is not None and version_row.card is None:
+                version_row.card = body.card  # the first stored card of a version is kept
             row = VerdictRow(
                 idea_id=body.idea_id,
                 version=body.version,

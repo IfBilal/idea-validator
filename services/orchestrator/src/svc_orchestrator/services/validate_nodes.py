@@ -897,14 +897,45 @@ class ValidateNodes:
         extra: Update = {}
         if state.whatif is not None and settled and status is RunStatus.SUCCEEDED:
             await self._save_version(state, card)  # no card is shown unless it is stored
+        saved = None
+        if state.whatif is None and settled and status is RunStatus.SUCCEEDED:
+            saved = await self._store_verdict(state, card)
+        if saved is not None:
+            card["notes"].append(saved)
+            extra["notes"] = [saved]
         if status is RunStatus.SUCCEEDED and not state.degraded and not state.overrides:
             if (reason := _key_mismatch(card, state)) is not None and settled:
                 note = f"verdict not cached: {reason}"
                 card["notes"].append(note)
-                extra["notes"] = [note]
+                extra["notes"] = [*extra.get("notes", []), note]
             else:
                 await self._store_in_cache(state, card)
         return {**await self._finish(state, card, status), **extra}
+
+    async def _store_verdict(self, state: ValidateState, card: dict[str, Any]) -> str | None:
+        """Save a first validation in M2 (verdict rows plus the whole card on the idea version).
+
+        Returns a note when it could not be saved: the verdict is still real and is shown, but
+        History, Compare, Challenge and what-if will not find it, and the user is told so.
+        """
+        version = (state.profile or {}).get("version")
+        if state.verdict is None or not isinstance(version, int):
+            return None
+
+        # Not a metered step: the card node cannot raise a budget stop (the verdict is already
+        # decided and must be shown), and a failed save is told to the user in a note.
+        try:
+            await self.ctx.clients.profile.store_verdict(
+                user_id=state.user_id,
+                idea_id=state.idea_id,
+                version=state.idea_version,
+                profile_version=version,
+                verdict=state.verdict,
+                card=card,
+            )
+        except DomainError as exc:
+            return f"verdict not saved to your history ({_why(exc)})"
+        return None
 
     async def _save_version(self, state: ValidateState, card: dict[str, Any]) -> None:
         """What-if: write text, note and card as the next version in ONE idempotent M2 call."""
