@@ -4,3 +4,9 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
+
+/** A confidence in [0, 1]: at most three decimals, exactly as received otherwise. Three, not two:
+ * 0.495 must not read 0.50 (an INSUFFICIENT card below 0.5, see tests/verdictcard.test.tsx). */
+export function fmtConfidence(value: number): string {
+  return String(Number(value.toFixed(3)));
+}

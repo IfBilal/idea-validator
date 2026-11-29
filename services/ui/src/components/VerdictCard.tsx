@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { fmtConfidence } from "@/lib/utils";
 import {
   DIMENSIONS,
   DIMENSION_LABEL,
@@ -159,7 +160,7 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
                   </>
                 )}
                 {s?.confidence !== null && s?.confidence !== undefined && (
-                  <span className="text-xs text-[var(--muted)]">confidence {String(s.confidence)}</span>
+                  <span className="text-xs text-[var(--muted)]">confidence {fmtConfidence(s.confidence)}</span>
                 )}
                 {weight !== undefined && <span className="text-xs text-[var(--muted)]">weight {String(weight)}</span>}
                 {s?.adjusted_by_challenge ? (
@@ -232,7 +233,7 @@ export function VerdictCard({
           )}
           {card.confidence !== null && (
             <span>
-              Confidence <strong>{String(card.confidence)}</strong>
+              Confidence <strong>{fmtConfidence(card.confidence)}</strong>
             </span>
           )}
           {card.version !== undefined && <span className="text-sm text-[var(--muted)]">v{card.version}</span>}
