@@ -27,7 +27,7 @@ a stated target is missed or unmeasured), OPEN (not done). Detail per requiremen
 | 15 | AgenticOps: traces, budgets, registry, drift | PARTIAL | trace page shows the whole run (scorer qwen calls, critic judge call); registry lock enforced in CI | drift report and cost dashboard not shown with a screenshot; no real drift data |
 | 16 | Security: SSRF, ReDoS, secrets, egress only via M5, injection | DONE | several adversarial review rounds merged; rails on input and claims; keys only in git-ignored .env | Groq and Kaggle keys were pasted in chat and must be rotated |
 | 17 | Screenshots (22) | PARTIAL | 14 of 22 numbered files on main (1 to 12, 14, 18, 21 and a retrieval screenshot) plus 25 and 3 extras; 13, 17 and 22 are in open PRs #196 and #192 | open: 15 and 16 (Challenge, What-if), 19 dashboard, 20 drift report |
-| 18 | Final report (REPORT.md) | PARTIAL | draft with sections 1 to 8 written; retrieval, tuning (proxy) and fine-tune tables filled | 11 `[MEASURE]` lines left (agreement/false-GO of the real system, drift, dashboard, behaviour checks); no PDF yet |
+| 18 | Final report (REPORT.md) | PARTIAL | draft with sections 1 to 8 written; retrieval, tuning (proxy) and fine-tune tables filled | 18 lines still hold a `[MEASURE]` marker (agreement/false-GO of the real system, drift, dashboard, behaviour checks); no PDF yet |
 | 19 | Process: PRs reviewed, merge commits, ai-usage log | PARTIAL | every change via PR with CI; ai-usage-log kept | Bilal has not reviewed my last six PRs (#123, #127, #129, #130, #131, #132); I do not self-approve |
 
 ## How far along (honest)
