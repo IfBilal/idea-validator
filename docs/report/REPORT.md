@@ -99,12 +99,12 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 | Mode | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
-| dense | 0.469 | 0.599 | 0.733 | 0.603 |
-| BM25 | 0.408 | 0.505 | 0.669 | 0.490 |
-| hybrid | 0.547 | 0.746 | 0.796 | 0.694 |
-| hybrid + rerank | 0.598 | 0.738 | 0.859 | 0.704 |
+| dense | 0.472 | 0.588 | 0.698 | 0.582 |
+| BM25 | 0.406 | 0.511 | 0.669 | 0.500 |
+| hybrid | 0.529 | 0.719 | 0.781 | 0.676 |
+| hybrid + rerank | 0.606 | 0.730 | 0.837 | 0.695 |
 
-Measured on 24 hand-written queries against snapshot `cards-20261127` (`eval/results/retrieval-2026-11-28.json`, `make test-retrieval`). Honest limit: the 24 relevance labels were pooled with AI assistance and have not had a full human spot-check, so these numbers are indicative; hybrid beats either single mode on every metric, and the reranker lifts MRR and Recall@5 while Recall@10 stays flat. `[screenshot 21]`
+Measured on 27 hand-written queries (24 pooled plus 3 unpooled; 3 more are unanswerable and checked separately) against snapshot `cards-20261127` (`eval/results/retrieval-2026-11-29.json`, `make test-retrieval`). Honest limit: the relevance labels were pooled with AI assistance and reviewed only by an AI (`eval/retrieval/LABEL_REVIEW.md` lists the weak labels), with no human spot-check, so these numbers are indicative; hybrid beats either single mode on every metric, and the reranker lifts MRR and Recall@5 while Recall@10 stays flat. `[screenshot 21]`
 
 ## 5. Fine-tuning
 
