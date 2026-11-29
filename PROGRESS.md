@@ -42,6 +42,8 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 | 11 Hardening & evidence | ✅ | ✅ | ✅ |
 | 12 Report & submission | 🟡 | 🟡 | 🟡 |
 
+- 2026-11-29: judgment-day audits (5 reports in `docs/audits/2026-11-29/`) and a full handover in `docs/HANDOFF_2026-11-29.md`: read it first; it ranks the remaining work (Discover has no data, tuning needs the GPU laptop, security and doc fixes).
+
 ## Gate log
 | Phase | Testing | Security | Date | Commit | Notes / evidence |
 |---|---|---|---|---|---|
