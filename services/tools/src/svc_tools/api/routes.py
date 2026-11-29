@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
+from common.errors import ValidationFailed
 from common.schemas import FetchRequest, FetchResponse
 from common.service import require_internal_token
 
@@ -42,5 +43,15 @@ def make_router(settings: Settings) -> APIRouter:
         body: LlmRequest, service: Annotated[LlmService, Depends(llm_service)]
     ) -> LlmResponse:
         return await service.complete(body)
+
+    @router.get("/llm/spend/{run_id}")
+    async def llm_spend(
+        run_id: str, service: Annotated[LlmService, Depends(llm_service)]
+    ) -> dict[str, float | int]:
+        """What the model calls of one run have cost so far: tokens and USD (the budget meter)."""
+        if not 1 <= len(run_id) <= 64 or not run_id.replace("_", "").replace("-", "").isalnum():
+            raise ValidationFailed("run_id must be 1 to 64 letters, digits, _ or -")
+        tokens, cost = service.spend(run_id)
+        return {"tokens": tokens, "cost_usd": float(cost)}
 
     return router

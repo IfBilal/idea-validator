@@ -21,12 +21,15 @@ from common.errors import (
     UpstreamTimeout,
 )
 from common.http import RETRY_STATUS
+from common.logging import get_logger
 from common.tracing import MAX_PAYLOAD_CHARS, Tracer
 
 from ..clients.base import retries_var
 from ..repositories.events import RunEmitter
 from .cache_keys import canonical_hash, memo_key
 from .run_config import RunConfig
+
+log = get_logger("orchestrator.steps")
 
 TIMEOUT_GRACE_S = 1.0
 AGENT = "orchestrator"
@@ -94,13 +97,39 @@ class StepRunner:
         tracer: Tracer,
         emitter: RunEmitter,
         owner: str = PROCESS_ID,
+        llm_spend: Callable[[], Awaitable[Spend]] | None = None,
     ) -> None:
         self._owner = owner
+        self._llm_spend = llm_spend
+        self._mirrored: Spend | None = None  # M5 spend already written into the ledger
         self._run_id = run_id
         self._config = config
         self._ledger = ledger
         self._tracer = tracer
         self._emitter = emitter
+
+    async def _mirror_llm_spend(self) -> None:
+        """Copy what the run's model calls cost (M5 counts it) into the ledger, so the budget meter,
+        the run's spend and the budget stop see it. Accounting never fails a step."""
+        if self._llm_spend is None:
+            return
+        try:
+            total = await self._llm_spend()
+            if (
+                self._mirrored is None
+            ):  # a restarted process starts from what the ledger already holds
+                held = await self._ledger.spent()
+                self._mirrored = Spend(tokens=held.tokens, cost_usd=held.cost_usd)
+            tokens = max(0, total.tokens - self._mirrored.tokens)
+            cost = max(0.0, total.cost_usd - self._mirrored.cost_usd)
+            if tokens or cost:
+                await self._ledger.record(Spend(tokens=tokens, cost_usd=cost))
+                self._mirrored = Spend(
+                    tokens=self._mirrored.tokens + tokens,
+                    cost_usd=self._mirrored.cost_usd + cost,
+                )
+        except Exception as exc:  # a missing meter must not stop a verdict
+            log.warning("llm_spend_mirror_failed", run_id=self._run_id, error=type(exc).__name__)
 
     def total_timeout(self, timeout_s: float) -> float:
         """Per-attempt timeout times all attempts, plus a grace for back-off sleeps."""
@@ -185,6 +214,7 @@ class StepRunner:
             )  # a cancelled step keeps its claim, a failed one not
             raise
         finally:
+            await self._mirror_llm_spend()
             latency_ms = int((time.perf_counter() - started) * 1000)
             spent = await self._ledger.spent()  # the step itself was charged by reserve() above
             limits = await self._ledger.limits()

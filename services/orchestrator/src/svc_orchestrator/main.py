@@ -30,7 +30,7 @@ RUN_KINDS = ("validate", "discover", "challenge", "whatif")
 
 
 def service_urls(settings: Settings) -> dict[str, str]:
-    return {
+    urls = {
         "profile": settings.profile_url,
         "kb": settings.kb_url,
         "analyst": settings.analyst_url,
@@ -40,6 +40,9 @@ def service_urls(settings: Settings) -> dict[str, str]:
         "critic": settings.critic_url,
         "ideation": settings.ideation_url,
     }
+    if settings.tools_url:
+        urls["tools"] = settings.tools_url
+    return urls
 
 
 def build_app(settings: Settings, *, service: RunService | None = None) -> FastAPI:

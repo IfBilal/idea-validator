@@ -35,6 +35,9 @@ class FakeLlm:
             latency_ms=42, provider="groq", model="llama",
         )  # fmt: skip
 
+    def spend(self, run_id: str) -> tuple[int, Decimal]:
+        return (15, Decimal("0.000012")) if run_id == "run_1" else (0, Decimal(0))
+
 
 @pytest.fixture
 def fake() -> FakeLlm:
@@ -101,3 +104,14 @@ def test_prompts_are_not_in_the_metrics_or_error_bodies(client: TestClient, fake
     assert r.status_code == 500 and "very secret plan" not in r.text
     assert "very secret plan" not in client.get("/metrics").text
     json.dumps(r.json())
+
+
+def test_the_spend_of_a_run_is_readable_for_the_budget_meter(client: TestClient) -> None:
+    r = client.get("/llm/spend/run_1", headers=H)
+    assert r.status_code == 200 and r.json() == {"tokens": 15, "cost_usd": 0.000012}
+    assert client.get("/llm/spend/run_unknown", headers=H).json()["tokens"] == 0
+
+
+def test_the_spend_endpoint_needs_the_internal_token_and_a_sane_run_id(client: TestClient) -> None:
+    assert client.get("/llm/spend/run_1").status_code in (401, 403)
+    assert client.get("/llm/spend/bad id!", headers=H).status_code == 422

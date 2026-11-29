@@ -74,6 +74,10 @@ class LlmBudget:
                 {"max_tokens": self._max_tokens, "max_cost_usd": float(self._max_cost)},
             )
 
+    def used(self, run_id: str) -> tuple[int, Decimal]:
+        """Tokens and cost charged to the run so far (the orchestrator mirrors them)."""
+        return self._used.get(run_id, (0, Decimal(0)))
+
     def charge(self, run_id: str, tokens: int, cost: Decimal) -> None:
         used_tokens, used_cost = self._used.get(run_id, (0, Decimal(0)))
         total_tokens, total_cost = used_tokens + tokens, used_cost + cost
@@ -172,6 +176,9 @@ class LlmService:
         if name not in self._pacers:
             self._pacers[name] = TokenPacer(alias.tokens_per_minute, self._sleep, self._clock)
         return self._pacers[name]
+
+    def spend(self, run_id: str) -> tuple[int, Decimal]:
+        return self._budget.used(run_id)
 
     async def complete(self, req: LlmRequest) -> LlmResponse:
         if self._tracer is None:

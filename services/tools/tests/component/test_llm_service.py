@@ -512,3 +512,12 @@ async def test_a_refused_or_failed_call_is_traced_with_its_error() -> None:
     with pytest.raises(BudgetExceeded):
         await service.complete(request(max_tokens=4096))
     assert sink[0].kind == "llm_call" and sink[0].error is not None
+
+
+async def test_the_spend_of_a_run_is_what_its_calls_were_charged() -> None:
+    svc = build(FakePoster(reply(usage={"prompt_tokens": 1000, "completion_tokens": 500})))
+    assert svc.spend("run_1") == (0, Decimal(0))
+    await svc.complete(request())
+    tokens, cost = svc.spend("run_1")
+    assert tokens == 1500 and cost == Decimal("0.00125")
+    assert svc.spend("run_other") == (0, Decimal(0))
