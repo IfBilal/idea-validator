@@ -1,6 +1,7 @@
 # words that are also well-known products: never treated as ordinary English at a sentence start
 airtable
 amazon
+ansible
 apple
 arc
 asana
@@ -23,6 +24,7 @@ copilot
 craft
 cursor
 discord
+docker
 dropbox
 edge
 evernote
@@ -37,14 +39,17 @@ ghost
 github
 gitlab
 gmail
+grafana
 habit
 heroku
 hubspot
 intercom
+jenkins
 jira
 keeper
 klarna
 kraken
+kubernetes
 later
 linear
 loop
@@ -63,6 +68,8 @@ oracle
 paypal
 plaid
 pocket
+postman
+prometheus
 railway
 reflect
 remember
@@ -79,6 +86,7 @@ slack
 spark
 square
 stripe
+terraform
 things
 threads
 todoist

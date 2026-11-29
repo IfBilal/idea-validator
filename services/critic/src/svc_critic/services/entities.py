@@ -25,6 +25,15 @@ _CUE_NAME = re.compile(
     rf"|competitors? (?:like|such as|include|are))\s+({_WORD})",
     re.IGNORECASE,
 )
+# A lower-case product name after a verb that picks or compares products ("prefer notion",
+# "use trello", "the leader is asana", "competes with docker"). Only words of data/brand_words.txt
+# (known products) count: any other lower-case word after "use" or "prefer" ("simple", "cases") is
+# ordinary English, and without a dictionary a broader rule would reject true claims.
+_LOWER_CUE_NAME = re.compile(
+    r"\b(?:prefers?|preferred|uses?|using|switch(?:ed|es)? to|compet(?:es|ing) with"
+    r"|leaders? (?:is|are)|(?:better|worse|cheaper|faster) than)\s+([a-z][a-z0-9&'-]{2,})\b",
+    re.IGNORECASE,
+)
 
 
 def _words(block: str) -> frozenset[str]:
@@ -179,6 +188,11 @@ def extract_entities(text: str, dimension: str | None = None) -> list[str]:
     for match in _CUE_NAME.finditer(text):
         word = match.group(1)
         if word.lower() not in _GENERIC_AFTER_CUE:
+            found.append((match.start(1), word))
+    for match in _LOWER_CUE_NAME.finditer(text):
+        word = match.group(1)
+        low = word.lower()
+        if low in _brand_words() and not (stack_ok and low in _STACK):
             found.append((match.start(1), word))
     seen: set[str] = set()
     ordered: list[str] = []

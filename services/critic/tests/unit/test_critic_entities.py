@@ -305,3 +305,44 @@ def test_a_name_cannot_ride_on_a_similar_card_name(text: str, card: str) -> None
 )
 def test_the_real_aliases_of_a_card_still_count(text: str, card: str) -> None:
     assert find_unsupported_entities(text, ["x"], [card]) == []
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "Users prefer notion over spreadsheets.",
+        "They use trello instead.",
+        "The leader is asana.",
+        "It competes with docker.",
+        "Switch to notion for notes.",
+    ],
+)
+def test_a_lowercase_product_name_after_a_picking_verb_needs_evidence(claim: str) -> None:
+    # judgment-day audit M1: the capital-letter heuristic let these through
+    assert find_unsupported_entities(claim, ["Teams track tasks."], []) != []
+
+
+@pytest.mark.parametrize(
+    "claim",
+    ["Users prefer simple tools.", "Many use cases exist.", "It competes with existing tools."],
+)
+def test_ordinary_words_after_those_verbs_are_not_names(claim: str) -> None:
+    assert find_unsupported_entities(claim, ["x"], []) == []
+
+
+def test_a_lowercase_product_named_by_the_evidence_is_supported() -> None:
+    assert (
+        find_unsupported_entities("Users prefer trello.", ["Many teams prefer trello boards."], [])
+        == []
+    )
+
+
+@pytest.mark.parametrize("dimension", ["feasibility", "learning"])
+def test_a_stack_tool_named_in_a_profile_claim_is_not_a_competitor(dimension: str) -> None:
+    # regression guard for the lowercase-name rule: the student's own stack is not a product claim
+    assert find_unsupported_entities("The student already uses docker.", ["x"], [], dimension) == []
+
+
+def test_the_same_stack_tool_in_a_market_claim_still_needs_evidence() -> None:
+    claim = "Users prefer docker over spreadsheets."
+    assert find_unsupported_entities(claim, ["x"], [], "demand_pain") != []
