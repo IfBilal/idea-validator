@@ -21,7 +21,7 @@ from .budget import RequestBudget, current_budget
 from .entailment import REASON_NO_SUPPORT, EntailmentJudge, JudgeVerdict, content_words
 
 REASON_UNAVAILABLE = "judge unavailable"
-PROMPT_FILE = "critic@v1.md"
+PROMPT_FILE = "critic@v2.md"  # the version config/prompts.yaml marks active
 MIN_QUOTE_CHARS = (
     15  # a one-word "quote" proves nothing; a paraphrase may share no word with its quote
 )
