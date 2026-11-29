@@ -59,7 +59,14 @@ SERVICES: dict[str, dict[str, Any]] = {
             "limits": {"cpu": "4", "memory": "2Gi"},
         },
     },
-    "analyst": {"module": "m7", "replicas": 1, "secrets": []},
+    "analyst": {
+        "module": "m7",
+        "replicas": 1,
+        "secrets": [],
+        # ADR-014: the free sources give complaint/request cards from ONE platform (Stack Exchange), so the
+        # spec's "at least 2 platforms" finds 0 gaps (measured 2026-11-29: 0 with 2, 15 with 1 on the snapshot)
+        "extra_env": {"GAP_MIN_PLATFORMS": "1"},
+    },
     "ideation": {
         "module": "m8",
         "replicas": 1,
