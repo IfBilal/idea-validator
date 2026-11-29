@@ -1,0 +1,112 @@
+# Rubric file (Guide §10). One versioned file per dimension, anchor for every score 0..5,
+# at least one worked example per level. A change => new version file + new evaluation run (M13-04).
+dimension: learning
+version: 2
+id: "learning@v2"
+scale: 0-5      # higher is better for the student; half points allowed between anchors
+description: "Teaches skills the student wants and shows well on a CV."
+anchors:
+  5: "Teaches several skills in the student's interests that are in demand, in a rising niche; strong demo for a CV."
+  4: "Teaches at least two wanted skills; good portfolio piece."
+  3: "Teaches one wanted skill or reuses known skills in a new domain."
+  2: "Mostly repeats skills the student already has; average CV value."
+  1: "Little new learning; weak CV signal."
+  0: "No learning value and nothing to show."
+features: [skill_novelty, cv_signal, skill_overlap]
+feature_prior:  # deterministic prior from computed features (0..5); blended with model judgment (alpha in config/verdict.yaml)
+  - { when: "skill_novelty >= 3 and cv_signal >= 0.7", score: 5 }
+  - { when: "skill_novelty >= 2", score: 4 }
+  - { when: "skill_novelty >= 1", score: 3 }
+  - { when: "cv_signal >= 0.5", score: 2 }
+  - { when: "cv_signal > 0", score: 1 }
+  - { when: "true", score: 0 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain (score null, confidence 0)."
+output_schema: score, confidence, evidence_ids, reason
+examples:
+- level: 5
+  input:
+    idea: A tool that records a real client session against an MCP server and replays it as regression tests in CI.
+    profile: 10h/wk x 12wk x 2 (240h), portfolio, laptop, skills python, react, sql, interests agents, devtools
+    evidence:
+    - id: card_6dd39e80#c0
+      quote: fail CI on what it finds, export OpenTelemetry spans
+    - id: card_ec89498f#c0
+      quote: A curated list of developer tools, SDKs, libraries, and testing utilities for Model Context Protocol (MCP) server development.
+    - id: card_9386c044#c0
+      quote: 'Strict MCP schemas rejected 10/10 bad calls; loose schemas: 0/10'
+  expected:
+    score: 5
+    evidence_ids:
+    - card_6dd39e80#c0
+    - card_ec89498f#c0
+    - card_9386c044#c0
+    reason: Teaches MCP, protocol proxying, CI regression testing and tracing in the student's interests; the niche is rising (2025-2026 cards).
+- level: 4
+  input:
+    idea: A pytest plugin that mutates a student's code and shows which tests would not notice the change, explained in plain language.
+    profile: 10h/wk x 12wk x 2 (240h), portfolio, laptop, skills python, react, sql, interests agents, devtools
+    evidence:
+    - id: card_b9edc06d#c0
+      quote: As AI coding has become more common, mutation testing has become more important.
+    - id: card_d80fe9e0#c0
+      quote: Checkwash – flag Git diffs that weaken your tests (offline, no LLM)
+  expected:
+    score: 4
+    evidence_ids:
+    - card_b9edc06d#c0
+    - card_d80fe9e0#c0
+    reason: Teaches mutation testing and pytest plugin development; a good portfolio piece.
+- level: 3
+  input:
+    idea: A JSON explorer for students that shows the shape of an API response and generates the matching Python and TypeScript types.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python, react, interests tools
+    evidence:
+    - id: card_4c342074#c0
+      quote: Reylo – Import .sql files into TypeScript with full type inference
+  expected:
+    score: 3
+    evidence_ids:
+    - card_4c342074#c0
+    reason: Teaches one wanted skill (generating TypeScript types) on familiar JSON and web skills.
+- level: 2
+  input:
+    idea: A weekly focus-hours tracker for students that logs study sessions and shows a simple trend against a self-set goal.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python, react, interests tools
+    evidence:
+    - id: card_4d0fa39f#c0
+      quote: React 19 + TypeScript, built with Vite, service worker for offline use.
+  expected:
+    score: 2
+    evidence_ids:
+    - card_4d0fa39f#c0
+    reason: Repeats React skills the student already has; average CV value.
+- level: 1
+  input:
+    idea: A simple and beautiful Pomodoro timer for the macOS menu bar.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python, react, interests tools
+    evidence:
+    - id: card_0dd933ef#c0
+      quote: World's neatest Pomodoro timer for macOS menu bar
+    - id: card_2d1c3ee6#c0
+      quote: Simple and visually-pleasing Pomodoro timer
+  expected:
+    score: 1
+    evidence_ids:
+    - card_0dd933ef#c0
+    - card_2d1c3ee6#c0
+    reason: 'Little new learning and a weak CV signal: the project copies a well-known type of app.'
+- level: 0
+  input:
+    idea: A free open-source screen recorder with annotations and no usage limits.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python, react, interests tools
+    evidence:
+    - id: card_486f2dc3#c0
+      quote: ShareX is a free and open-source application that enables users to capture or record any area of their screen
+    - id: card_3dfe3e0a#c0
+      quote: An open-source screen recorder built with web technology
+  expected:
+    score: 0
+    evidence_ids:
+    - card_486f2dc3#c0
+    - card_3dfe3e0a#c0
+    reason: Rebuilds tools that already exist with skills the student has; no new skill and nothing distinct to show.

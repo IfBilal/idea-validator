@@ -1,0 +1,121 @@
+# Rubric file (Guide §10). One versioned file per dimension, anchor for every score 0..5,
+# at least one worked example per level. A change => new version file + new evaluation run (M13-04).
+dimension: demand_pain
+version: 2
+id: "demand_pain@v2"
+scale: 0-5      # higher is better for the student; half points allowed between anchors
+description: "How strongly and how widely real people show the problem this idea solves."
+anchors:
+  5: "Five or more independent sources on 2+ platforms show the same recurring problem, with growth in the last 6 months."
+  4: "Four or more independent sources on 2+ platforms show the problem clearly; stable or growing."
+  3: "Two or three sources show the problem, no clear growth."
+  2: "Two weak or old mentions, or one strong recent mention."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count, trend_growth, recency_share]
+feature_prior:  # deterministic prior from computed features (0..5); blended with model judgment (alpha in config/verdict.yaml)
+  - { when: "n_sources >= 5 and n_platforms >= 2 and trend_growth > 0.1", score: 5 }
+  - { when: "n_sources >= 4 and n_platforms >= 2", score: 4 }
+  - { when: "n_sources >= 2", score: 3 }
+  - { when: "n_sources == 1 and recency_share >= 0.5", score: 2 }
+  - { when: "n_sources == 1", score: 1 }
+  - { when: "true", score: 0 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain (score null, confidence 0)."
+output_schema: score, confidence, evidence_ids, reason
+examples:
+- level: 5
+  input:
+    idea: An interactive terminal sandbox that hands a student a broken repository (a merge conflict, a detached HEAD, a bad rebase) and guides them to fix it step by step.
+    evidence:
+    - id: card_fe08b462#c0
+      quote: Now I'm in a state I don't quite understand.
+    - id: card_52880cfa#c0
+      quote: My problem is that it ends up with merge conflicts, and these conflicts are not easy to resolve.
+    - id: card_9caa83e9#c0
+      quote: I always end up with the latest source code for the project.
+    - id: card_649b66c7#c0
+      quote: Simplify your Git workflow with visual feedback, keyboard-driven controls, and a streamlined experience.
+    - id: card_0ac8b566#c0
+      quote: Mergeon – A native desktop Git client written in Rust with GPUI
+  expected:
+    score: 5
+    evidence_ids:
+    - card_fe08b462#c0
+    - card_52880cfa#c0
+    - card_9caa83e9#c0
+    - card_649b66c7#c0
+    - card_0ac8b566#c0
+    reason: Five independent sources on three platforms (Stack Exchange, GitHub, Hacker News) describe the same Git recovery problem; the 2025 and 2026 cards show recent growth.
+- level: 4
+  input:
+    idea: A simple desktop app that wraps git with Save and Sync buttons so writers and documentation teams can collaborate without learning commands.
+    evidence:
+    - id: card_9df6d33b#c0
+      quote: they just don't find it worthwhile to wrap their heads around the twisted concepts of version control
+    - id: card_aae03ec3#c0
+      quote: Our documentation team of about ten people recently moved from SVN to Git.
+    - id: card_ac83ae68#c0
+      quote: TurnIntoCMS – clients edit sites you code, each publish is a Git commit
+    - id: card_649b66c7#c0
+      quote: Simplify your Git workflow with visual feedback, keyboard-driven controls, and a streamlined experience.
+  expected:
+    score: 4
+    evidence_ids:
+    - card_9df6d33b#c0
+    - card_aae03ec3#c0
+    - card_ac83ae68#c0
+    - card_649b66c7#c0
+    reason: Four sources on three platforms show non-programmers struggling with Git; stable, with no clear 6-month growth, so not a 5.
+- level: 3
+  input:
+    idea: A command-line tool that creates a separate SSH key per host and writes the matching config entry, for developers who juggle several servers and accounts.
+    evidence:
+    - id: card_05a0e0a9#c0
+      quote: managing connections this way feels cumbersome, especially when switching between different keys for different servers.
+    - id: card_d8ab3284#c0
+      quote: I need to automate ssh-keygen -t rsa with out a password
+    - id: card_6cb0b674#c0
+      quote: I want to automate generate a pair of ssh key using shell script on Centos7
+  expected:
+    score: 3
+    evidence_ids:
+    - card_05a0e0a9#c0
+    - card_d8ab3284#c0
+    - card_6cb0b674#c0
+    reason: Three Stack Exchange questions (2010-2017) show the problem; one platform and no recent growth.
+- level: 2
+  input:
+    idea: A small browser widget that lets testers of a student web app capture an annotated screenshot with console errors and file it as a GitHub issue.
+    evidence:
+    - id: card_336a48dc#c0
+      quote: lets you select an area of your browser window to create a screenshot that is submitted with your feedback about a bug
+    - id: card_e48ecc15#c0
+      quote: I found several feedback tools, but I mainly created this one for my own websites.
+  expected:
+    score: 2
+    evidence_ids:
+    - card_336a48dc#c0
+    - card_e48ecc15#c0
+    reason: 'Two weak mentions: one old (2011) Stack Exchange question and one builder note on Hacker News.'
+- level: 1
+  input:
+    idea: A command-line linter that reads SQL migration files and warns about unsafe changes (dropping a column, adding NOT NULL without a default) for small teams without a database administrator.
+    evidence:
+    - id: card_7beb5ebe#c0
+      quote: My question is about creating the deltas themselves, preferably automatically.
+  expected:
+    score: 1
+    evidence_ids:
+    - card_7beb5ebe#c0
+    reason: A single old (2008) question touches schema changes, but not unsafe-migration warnings.
+- level: 0
+  input:
+    idea: A bot that posts a short student-friendly checklist on every pull request in a course team repository and tracks which items were ticked.
+    evidence:
+    - id: card_d80fe9e0#c0
+      quote: Checkwash – flag Git diffs that weaken your tests (offline, no LLM)
+  expected:
+    score: 0
+    evidence_ids:
+    - card_d80fe9e0#c0
+    reason: The nearest card is a product title, not a description of the problem; no card shows students missing a pull-request checklist.
