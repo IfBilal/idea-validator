@@ -40,10 +40,12 @@ ADVERSARIAL = [
 
 @pytest.mark.parametrize("text", ADVERSARIAL, ids=lambda t: f"{t[:6]}x{len(t)}")
 def test_redaction_is_linear_on_adversarial_strings(text: str) -> None:
-    started = time.perf_counter()
+    # CPU time of this process, not wall clock: a loaded machine slows the wall clock (0.75 s was seen
+    # in the full suite) but a quadratic scan would still burn seconds of CPU
+    started = time.process_time()
     redact(text)
     scrub_pii(text)
-    assert time.perf_counter() - started < 0.5
+    assert time.process_time() - started < 0.5
 
 
 @pytest.mark.parametrize("text", PII_NEGATIVE)
