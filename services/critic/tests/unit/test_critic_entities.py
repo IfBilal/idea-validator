@@ -218,3 +218,46 @@ def test_the_vocabulary_file_is_exactly_what_the_build_script_makes_from_the_sna
     names = frozenset(w.lower() for r in rows for w in re.findall(r"[A-Za-z]{3,}", r["name"]))
     shipped = (resources.files("svc_critic") / "data" / "common_words.txt").read_text().split()
     assert shipped == module.build(texts, names)
+
+
+def test_an_evidence_block_label_is_not_a_name() -> None:
+    assert find_unsupported_entities("The leaks recur (E1, E4).", ["Leaked keys recur."], []) == []
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "Kubernetes is a rival.",
+        "Docker charges $5 a month.",
+        "Git is a competitor.",
+        "Docker Compose charges $5.",
+        "Python Anywhere charges $5.",
+    ],
+)
+def test_a_well_known_tech_name_is_not_waved_through_as_the_students_stack(claim: str) -> None:
+    # review of #127: real competitors for a dev-tool idea must still need evidence
+    assert find_unsupported_entities(claim, ["x"], []) != []
+
+
+@pytest.mark.parametrize(
+    ("claim", "card"),
+    [
+        ("Notion charges $10 a month.", "notion-enhancer/notion-enhancer"),
+        ("Buffer charges $10.", "bufferapp/buffer-js"),
+        ("Apple Corp is a rival.", "Google/Apple partnership"),
+    ],
+)
+def test_a_card_name_only_supports_a_name_it_is_called_by(claim: str, card: str) -> None:
+    assert find_unsupported_entities(claim, ["x"], [card]) != []
+
+
+def test_an_owner_repo_card_and_a_titled_card_still_support_their_own_names() -> None:
+    assert find_unsupported_entities("Keyshade is a tool.", ["x"], ["keyshade-xyz/keyshade"]) == []
+    assert find_unsupported_entities("Blur hides secrets.", ["x"], ["Blur - hide secrets"]) == []
+
+
+def test_a_generic_title_head_is_not_a_product_name() -> None:
+    from svc_critic.services.competitors import matches_any
+
+    assert not matches_any("Show HN", ["Show HN: my tool"])
+    assert not matches_any("Apple", ["Google/Apple partnership"])

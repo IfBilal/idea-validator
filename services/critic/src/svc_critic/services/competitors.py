@@ -27,6 +27,13 @@ _EDGE_WORDS = frozenset(
 )
 # data sources, not competitors (GitHub is deliberately absent: it is also a real product)
 _IGNORED_PHRASES = frozenset({"hacker news", "product hunt", "y combinator", "yc", "reddit", "hn"})
+# generic technical acronyms are not competitors ("a secret-scanning API", "a CI check")
+_GENERIC_ACRONYMS = frozenset(
+    {
+        *("api", "apis", "ui", "ux", "ai", "ml", "ci", "cd", "cli", "sdk", "ide", "os", "pdf"),
+        *("saas", "sql", "css", "html", "json", "url", "http", "https", "csv", "xml"),
+    }
+)
 
 
 def _trim(words: list[str]) -> list[str]:
@@ -48,7 +55,7 @@ def extract_names(text: str) -> list[str]:
         if at_sentence_start and len(match.group(0).split(" ")) == 1:
             continue
         phrase = " ".join(words)
-        if phrase.lower() in _IGNORED_PHRASES or len(phrase) < 2:
+        if phrase.lower() in _IGNORED_PHRASES | _GENERIC_ACRONYMS or len(phrase) < 2:
             continue
         if phrase not in found:
             found.append(phrase)
@@ -59,13 +66,37 @@ def _normalise(name: str) -> str:
     return " ".join(name.lower().split())
 
 
+_TITLE_SEPARATORS = re.compile(r"\s+[\u2013\u2014|-]\s+|:\s+|\s*\(")
+
+
+_GENERIC_HEADS = frozenset({"show hn", "ask hn", "tell hn", "launch hn"})
+_MIN_ALIAS_FUZZY = 6  # a shorter alias must match exactly: "Buffer" must not fuzzy-match "Buffed"
+
+
+def _aliases(card_name: str) -> list[str]:
+    """How a card is called in prose: GitHub "owner/repo" (exactly one slash, no spaces) is "repo";
+    a Hacker News title "Blur - hide secrets in screenshots" is "Blur" unless the head is generic
+    ("Show HN"). The whole name always counts."""
+    names = [card_name]
+    if card_name.count("/") == 1 and " " not in card_name:
+        names.append(card_name.split("/", 1)[1])
+    head = _TITLE_SEPARATORS.split(card_name, maxsplit=1)[0].strip()
+    if head and head != card_name and head.lower() not in _GENERIC_HEADS:
+        names.append(head)
+    return names
+
+
 def matches_any(name: str, kb_names: Iterable[str]) -> bool:
-    """True when ``name`` equals (or is within fuzzy ratio 0.9 of) some KB card name."""
+    """True when ``name`` equals (or is within fuzzy ratio 0.9 of) some KB card name or alias."""
     wanted = _normalise(name)
-    for candidate in kb_names:
-        other = _normalise(candidate)
-        if wanted == other or SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
-            return True
+    for card in kb_names:
+        for position, candidate in enumerate(_aliases(card)):
+            other = _normalise(candidate)
+            if wanted == other:
+                return True
+            fuzzy_ok = position == 0 or min(len(wanted), len(other)) >= _MIN_ALIAS_FUZZY
+            if fuzzy_ok and SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
+                return True
     return False
 
 
