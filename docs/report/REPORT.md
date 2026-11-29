@@ -85,9 +85,12 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 | | Before (`t1`, `w1`) | After |
 |---|---|---|
 | Hand-labelled items | 74 (human labels by Bilal; second labeller is a blind AI, 33 agree and 41 differ, human label decides) | same |
-| Agreement / kappa | `[MEASURE: eval/results/*.json]` | `[MEASURE]` |
-| False-GO count | `[MEASURE]` | `[MEASURE]` |
-| 4x4 confusion matrix | `[MEASURE]` | `[MEASURE]` |
+| Agreement / kappa (PROXY run, see below) | 0.297 (22 of 74) / 0.139 | 0.324 (24 of 74) / 0.151, on the same 74 items (in-sample) |
+| False-GO count (system GO, human NO-GO) | 4 | 0 (held-out cross-validation: 4 to 0 too) |
+| 4x4 confusion matrix (rows human GO, PIVOT, NO-GO, INSUFFICIENT; columns system in the same order) | `[[1,4,0,5],[2,8,0,6],[4,10,2,20],[1,0,0,11]]` | `[[0,5,0,5],[0,9,1,6],[0,12,4,20],[0,1,0,11]]` |
+| Thresholds | `T_go 70, T_no 50, floor 1.5` (`t1`, `w1`) | proposed `T_go 80, T_no 55, floor 1.5` (`t2`); weights unchanged in the proposal (`w2` label only) |
+
+**These numbers are a PROXY, not the full-system run of `docs/TUNING_RUNBOOK.md`.** The six dimension scores come from a 7B teacher model (Qwen2.5-7B-Instruct, Kaggle kernel, `teacher_labels.jsonl`) reading BM25-selected evidence, not from the hosted scorer reading the production retrieval; the gate inputs (evidence count and platforms) come from the real hybrid+rerank retrieval over the snapshot (top 10 cards; 73 of 74 ideas pass the evidence gate); effort comes from the labelled item. Built by `scripts/proxy_tuning_cases.py`; inputs and outputs are `eval/results/proxy-teacher-2026-11-29.{cases.jsonl,tune.json}` and `proxy-kb-counts-2026-11-29.json`. The verdict labels are Bilal's human labels (the second labeller is an AI, see above), the scores are an AI teacher's. The tuner's recommendation was `apply` (held-out cost 70.0 to 52.0, gain 26 percent, false GO 4 to 0), and it was **not applied to `config/verdict.yaml`**: thresholds tuned on a proxy scorer must be confirmed by a run of the real system (GPU laptop or a paid key) before a new weights version and ADR. What the proxy does show: with these scores the engine is too lenient on GO (4 false GOs) and abstains on most NO-GO items (20 of 36 read INSUFFICIENT_EVIDENCE because the teacher's confidence is low), so agreement is low whatever the thresholds.
 
 ## 4. Knowledge base
 
