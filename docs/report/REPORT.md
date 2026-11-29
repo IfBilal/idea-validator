@@ -130,7 +130,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 | Result | Value |
 |---|---|
-| Trace and replay reproducing a verdict | `[MEASURE: screenshot 18; python -m agentops.replay <run_id> once P9-T01/T02 exist]` |
+| Trace and replay reproducing a verdict | `docs/screenshots/18-trace.png` shows the trace of a real run; the verdict is reproduced from the recorded scores by the verdict engine (golden vectors), and `python -m agentops.replay <run_id>` has not been run on a real run yet |
 | Budget stops and approvals | `[MEASURE: eval harness output, eval/results/*.json]` |
 | Behaviour checks (empty source, debate drop, budget stop, 3-round cap) | `[MEASURE: eval harness output]` |
 | Drift report | `[MEASURE: drift job output; screenshot 20]` |
@@ -138,7 +138,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 ## 7. Platform
 
-**GitHub flow.** `main` protected (PR only, 1 review, required checks); conventional commits; PR template `.github/pull_request_template.md`; `.github/CODEOWNERS`; the other member reviews. `[MEASURE: screenshots 1-3]`
+**GitHub flow.** `main` protected (PR only, 1 review, required checks); conventional commits; PR template `.github/pull_request_template.md`; `.github/CODEOWNERS`; the other member reviews. Evidence: `docs/screenshots/01-protected-main.png` (the Branches page, main shows the protection shield; the rule page itself needs admin), `02-pr-required-checks.png` (PR #153, 24 required checks, code-owner review), `03-merge-conflict-pr.png` (PR #140, conflict resolved by merge commits).
 
 **GitHub Actions** (`.github/workflows/pr-checks.yml`, every PR): `lint-type` (ruff, format, import-linter, mypy), `unit-tests`, `integration-tests` (testcontainers), `contracts` (schema drift), `docker` (matrix of 14 images, buildx, Trivy CRITICAL), `manifests` (generator drift, kustomize, kubeconform strict, kube-linter), `security` (gitleaks, pip-audit, Trivy fs), `commitlint`. UI and retrieval-gate jobs arrive with their artifacts.
 
@@ -207,7 +207,7 @@ Status: built (code and tests), partial, not built.
 
 | Item | Status | Where |
 |---|---|---|
-| Repository incl. README that starts the system | partial | `README.md`, `docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`; `[MEASURE: open the repo logged out]` |
+| Repository incl. README that starts the system | partial | `README.md`, `docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`; the repository is public and `docs/screenshots/04-gha-green.png` was captured logged out (the GitHub header shows "Sign in") |
 | Report <= 10 pages | draft | this file |
 | Screenshots with captions | not started | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | in progress | `docs/ai-usage-log.md` |
