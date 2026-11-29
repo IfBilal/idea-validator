@@ -1,13 +1,18 @@
 # Card snapshots
 
 `cards-YYYYMMDD.jsonl.gz` is the restorable card corpus (`python -m ingestion snapshot` / `restore`, `make seed`), with a
-manifest holding counts per source and the sha256. Only public card fields are stored (no author names, e-mails masked).
+manifest holding counts per source and the sha256. Only public card fields are stored: no author-name field and e-mail addresses masked (a GitHub card name is `owner/repo`, so it
+contains the repository owner's login by construction).
 
 Licences and terms, per source (see `docs/data-sources.md`):
-- Hacker News: public Algolia/Firebase API; titles and text of public posts, kept with their source URL.
+- Hacker News: public Algolia/Firebase API; titles and text of public posts. A "Show HN" card links the **project** URL the
+  post points to, not the HN item (in cards-20261127: 155 cards point at github.com, 12 at news.ycombinator.com, the rest at
+  project sites), so the link is the project's, and the HN origin is the card's `source`, not its URL.
 - GitHub: public repository metadata through the official REST API (name, description, topics, stars).
-- Stack Exchange: content is CC BY-SA 4.0. Every card keeps its question URL, which is the attribution; the snapshot is
-  distributed under the same licence for those rows.
+- Stack Exchange: content is CC BY-SA, and **the version depends on the post date**: 2.5 before 2011-04-08, 3.0 from 2011-04-08
+  to 2018-05-01, 4.0 from 2018-05-02. In cards-20261127 that is 134 cards under 2.5, 233 under 3.0 and 23 under 4.0. Every card
+  keeps its question URL, which is the attribution link; the author name is intentionally not stored, so the credit is the
+  link, not a name (see `NOTICE`). The snapshot rows of this source stay under the licence of their post date.
 - Lobsters is not in the corpus: its robots.txt disallows crawlers (`User-agent: *  Disallow: /`) and says
   `ai-train=no`, so M5 refuses it and the connector is off.
 - Nothing from Reddit is stored; Reddit-derived data must never be used for training anyway.

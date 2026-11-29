@@ -1,0 +1,8 @@
+Third-party content in the card snapshots (data/snapshots/*.jsonl.gz)
+
+Stack Exchange: questions and answers are licensed CC BY-SA 2.5 (posts before 2011-04-08), CC BY-SA 3.0 (2011-04-08 to
+2018-05-01) or CC BY-SA 4.0 (from 2018-05-02), by post date. Each card keeps its question URL as the attribution link;
+author names are not stored on purpose (privacy), so attribution is by link. Source: https://stackexchange.com/legal.
+Hacker News: titles and text of public posts through the public API; the card URL is the project the post links to.
+GitHub: public repository metadata through the official REST API; a card name is owner/repo.
+Reddit and Product Hunt: nothing is stored. Lobsters: not collected (robots.txt).
