@@ -338,6 +338,19 @@ def voi_request(verdict_request: dict[str, Any], spec: UnknownSpec) -> dict[str,
     }
 
 
+_FIELD_PHRASES = {
+    "estimated_effort_hours": "your build time (in hours)",
+    "hours_per_week": "your hours per week",
+    "weeks_available": "your weeks available",
+    "team_size": "your team size",
+}
+
+
+def _phrase(field: str) -> str:
+    """A field in words a person reads; unknown fields fall back to the name without underscores."""
+    return _FIELD_PHRASES.get(field, field.replace("_", " "))
+
+
 def question_payload(
     spec: UnknownSpec, *, low: tuple[str, float], high: tuple[str, float]
 ) -> dict[str, Any]:
@@ -349,7 +362,7 @@ def question_payload(
         "text": spec.question or f"What is the value of {spec.field}?",
         "range": list(FIELD_RANGES[spec.field]),  # what the user may answer, not the VOI probe
         "why_it_matters": (
-            f"The verdict is {low[0]} if {spec.field} is {low[1]:g} "
+            f"The verdict is {low[0]} if {_phrase(spec.field)} is {low[1]:g} "
             f"but {high[0]} if it is {high[1]:g}."
         ),
     }

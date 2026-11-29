@@ -6,6 +6,7 @@ round or override a verdict: the verdict in the card is exactly what M11 returne
 """
 
 import asyncio
+import re
 from collections.abc import Awaitable
 from typing import Any
 
@@ -29,6 +30,14 @@ Update = dict[str, Any]
 MAX_EVIDENCE = 30
 SCOUT_SOURCES = ("hackernews", "github", "reddit")
 SCOUT_ACTION = "deep_search"
+
+
+_URL = re.compile(r"https?://[^\s)]+")
+
+
+def _why(exc: DomainError) -> str:
+    """Error text for a user-facing note: internal addresses stay in the trace, not here."""
+    return _URL.sub("an internal service", exc.message)
 
 
 def _norm(text: str) -> str:
@@ -190,7 +199,7 @@ class ValidateNodes:
         except BudgetExceeded:
             raise
         except DomainError as exc:  # the cache is an optimisation: a miss is always safe
-            return {"notes": [f"verdict cache unavailable: {exc.message}"]}
+            return {"notes": [f"verdict cache unavailable: {_why(exc)}"]}
         card = out.value
         if not _valid_cached_card(card) or _key_mismatch(card, state) is not None:
             return {"memo": out.memo_update}
@@ -313,7 +322,7 @@ class ValidateNodes:
             raise
         except DomainError as exc:  # spending money needs consent: ask when the guard is down
             needs, memo = True, {}
-            notes.append(f"approval check unavailable ({exc.message}); asking the user")
+            notes.append(f"approval check unavailable ({_why(exc)}); asking the user")
         self.ctx.runner.decision(
             "deep_search_needs_approval",
             {"estimated_cost_usd": estimate, "spent_usd": spent.cost_usd},
@@ -432,7 +441,7 @@ class ValidateNodes:
             return {
                 "features": {},
                 "degraded": True,
-                "notes": [f"features unavailable ({exc.message}); scoring without them"],
+                "notes": [f"features unavailable ({_why(exc)}); scoring without them"],
             }
         return {"features": out.value, "memo": out.memo_update}
 
@@ -470,14 +479,12 @@ class ValidateNodes:
             raise
         except DomainError as exc:  # after retries (and M10's own fallback): abstain, never invent
             scores = builders.abstain_all(
-                state.rubric_versions, f"scorers unavailable: {exc.message}"
+                state.rubric_versions, f"scorers unavailable: {_why(exc)}"
             )
             return {
                 "scores": [s.model_dump(mode="json") for s in scores],
                 "degraded": True,
-                "notes": [
-                    f"scorers failed after retries ({exc.message}); every dimension abstained"
-                ],
+                "notes": [f"scorers failed after retries ({_why(exc)}); every dimension abstained"],
             }
         scores = builders.parse_scores(out.value["scores"], allowed, state.rubric_versions)
         extra = out.value["extra"]
@@ -542,7 +549,7 @@ class ValidateNodes:
                 raise
             except DomainError as exc:  # no VOI means no question; /verdict decides if M11 is down
                 vetted.append(spec.field)
-                notes.append(f"could not check whether {spec.field} matters ({exc.message})")
+                notes.append(f"could not check whether {spec.field} matters ({_why(exc)})")
                 continue
             memo.update(out.memo_update)
             if out.value["verdict_changes"]:
@@ -747,7 +754,7 @@ class ValidateNodes:
             DomainError
         ) as exc:  # the skeptic is extra scrutiny: failing it must not lose a verdict
             update["degraded"] = True
-            update["notes"].append(f"skeptic step failed ({exc.message}); no objections applied")
+            update["notes"].append(f"skeptic step failed ({_why(exc)}); no objections applied")
             return
         accepted = [o for o in raised.value if o["objection_id"] in set(kept.value)]
         if accepted:
@@ -816,7 +823,7 @@ class ValidateNodes:
                 raise
             except DomainError as exc:  # suggestions are a bonus: the verdict stands without them
                 degraded = True
-                notes.append(f"could not suggest a change for {cand['dimension']} ({exc.message})")
+                notes.append(f"could not suggest a change for {cand['dimension']} ({_why(exc)})")
                 continue
             memo.update(out.memo_update)
             if out.value:
