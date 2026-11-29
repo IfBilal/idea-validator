@@ -191,7 +191,8 @@ def extract_entities(text: str, dimension: str | None = None) -> list[str]:
             found.append((match.start(1), word))
     for match in _LOWER_CUE_NAME.finditer(text):
         word = match.group(1)
-        if word.lower() in _brand_words():
+        low = word.lower()
+        if low in _brand_words() and not (stack_ok and low in _STACK):
             found.append((match.start(1), word))
     seen: set[str] = set()
     ordered: list[str] = []

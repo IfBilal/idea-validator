@@ -335,3 +335,14 @@ def test_a_lowercase_product_named_by_the_evidence_is_supported() -> None:
         find_unsupported_entities("Users prefer trello.", ["Many teams prefer trello boards."], [])
         == []
     )
+
+
+@pytest.mark.parametrize("dimension", ["feasibility", "learning"])
+def test_a_stack_tool_named_in_a_profile_claim_is_not_a_competitor(dimension: str) -> None:
+    # regression guard for the lowercase-name rule: the student's own stack is not a product claim
+    assert find_unsupported_entities("The student already uses docker.", ["x"], [], dimension) == []
+
+
+def test_the_same_stack_tool_in_a_market_claim_still_needs_evidence() -> None:
+    claim = "Users prefer docker over spreadsheets."
+    assert find_unsupported_entities(claim, ["x"], [], "demand_pain") != []
