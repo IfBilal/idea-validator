@@ -74,7 +74,8 @@ class PromptBuilder:
             {"dimension": rubric.dimension, "rubric_id": rubric.rubric_id, "anchors": anchors},
         )
         blocks = "\n".join(
-            f'<evidence id="{e.evidence_id}">{html.escape(e.quote, quote=False)}</evidence>'
+            f'<evidence id="{html.escape(e.evidence_id)}">'
+            f"{html.escape(e.quote, quote=False)}</evidence>"
             for e in request.evidence
         )
         profile_block = ""

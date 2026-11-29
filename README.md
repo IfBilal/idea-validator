@@ -61,7 +61,7 @@ make up        # creates missing POSTGRES_* / DATABASE_URL / REDIS_URL in .env, 
 make migrate   # Alembic migrations on that Postgres
 make down      # stop it (volumes are kept; `docker compose down -v` deletes the data)
 ```
-If a host port is taken, set `POSTGRES_PORT`, `REDIS_PORT` or `QDRANT_PORT` in `.env`. Tests use testcontainers (Docker) or
+The ports are bound to 127.0.0.1 only (no authentication on Redis or Qdrant, so they must not face the network). If a host port is taken, set `POSTGRES_PORT`, `REDIS_PORT` or `QDRANT_PORT` in `.env`. Tests use testcontainers (Docker) or
 `TEST_DATABASE_URL` / `TEST_REDIS_URL`, so they do not need this stack. Cluster scripts pin their own kubeconfig
 (`~/.kube/idea-validator.kubeconfig`) and refuse any other context.
 

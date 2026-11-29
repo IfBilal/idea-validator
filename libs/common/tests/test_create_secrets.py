@@ -146,7 +146,10 @@ def test_the_compose_file_is_pinned_healthy_and_holds_no_secret() -> None:
         assert ":" in image and not image.endswith(":latest") and "PIN" not in image, name
         assert "healthcheck" in svc, f"{name} needs a healthcheck so `make up` can wait for it"
         for port in svc["ports"]:
-            assert str(port).startswith("${"), f"{name} host port must be overridable: {port}"
+            # bound to loopback only (Redis and Qdrant have no authentication) and still overridable
+            assert str(port).startswith("127.0.0.1:${"), (
+                f"{name} port must be loopback + overridable: {port}"
+            )
     code = "\n".join(
         ln
         for ln in (ROOT / "docker-compose.yml").read_text().splitlines()
