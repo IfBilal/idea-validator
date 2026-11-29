@@ -1,0 +1,33 @@
+Started by an SCM change
+Checking out git file:///repo into /var/jenkins_home/workspace/idea-validator@script/556aa1f3baa3aabe96a75fa4a4853e57ea4019c35b65bd49238e89b2dab70b96 to read Jenkinsfile
+Checking out Revision 710b909211ab89370cedf2dfd444d5ba531149a8 (refs/remotes/origin/tmp/cluster2)
+Commit message: "Merge origin/main into tmp/cluster2 (everything is on main now)"
+Checking out Revision 710b909211ab89370cedf2dfd444d5ba531149a8 (refs/remotes/origin/tmp/cluster2)
+Commit message: "Merge origin/main into tmp/cluster2 (everything is on main now)"
+[2026-11-29T08:55:10.980Z] Checking out Revision 710b909211ab89370cedf2dfd444d5ba531149a8 (refs/remotes/origin/tmp/cluster2)
+[2026-11-29T08:55:11.052Z] Commit message: "Merge origin/main into tmp/cluster2 (everything is on main now)"
+[2026-11-29T09:02:54.250Z] app-secrets: 0 key(s) created, 18 kept (names only: DATABASE_URL, EVAL_PASSWORD, EVAL_USER, GITHUB_TOKEN, GROQ_API_KEY, INGEST_TOKEN, INTERNAL_TOKEN, JWT_SECRET, POSTGRES_DB
+[2026-11-29T09:03:57.757Z] Waiting for deployment "agentops" rollout to finish: 0 of 1 updated replicas are available...
+[2026-11-29T09:03:59.621Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-11-29T09:04:02.852Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-11-29T09:04:06.350Z] PASS  all Deployments have their replicas available
+[2026-11-29T09:04:06.601Z] PASS  StatefulSet postgres ready
+[2026-11-29T09:04:06.852Z] PASS  StatefulSet redis ready
+[2026-11-29T09:04:06.852Z] PASS  StatefulSet redis-tools ready
+[2026-11-29T09:04:07.104Z] PASS  StatefulSet qdrant ready
+[2026-11-29T09:04:07.655Z] PASS  migrate Job succeeded
+[2026-11-29T09:04:07.905Z] PASS  migrate-kb Job succeeded
+[2026-11-29T09:04:08.156Z] PASS  migrate-scouts Job succeeded
+[2026-11-29T09:04:08.707Z] PASS  migrate-agentops Job succeeded
+[2026-11-29T09:04:08.707Z] PASS  GET /api/health through the ingress (200)
+[2026-11-29T09:04:08.707Z] PASS  GET /api/metrics does not expose ops output
+[2026-11-29T09:04:08.707Z] PASS  GET /api/ready does not expose ops output
+[2026-11-29T09:04:08.707Z] PASS  GET /api/profile without a token is refused (401)
+[2026-11-29T09:04:09.619Z] PASS  register a new user (201)
+[2026-11-29T09:04:10.531Z] PASS  login with a wrong password is refused (401)
+[2026-11-29T09:04:11.443Z] PASS  login returns a token
+[2026-11-29T09:04:11.443Z] PASS  save a profile (200)
+[2026-11-29T09:04:11.694Z] PASS  profile read back from Postgres: 10 course_project
+[2026-11-29T09:04:11.694Z] SMOKE TEST PASSED
+Stage "Eval" skipped due to when conditional
+Finished: SUCCESS

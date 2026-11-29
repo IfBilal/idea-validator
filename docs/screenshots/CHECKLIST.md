@@ -6,8 +6,8 @@
 | 3 | The merge-conflict pull request (conflict + resolution) | 03-merge-conflict-pr.png | P1 | ☐ |
 | 4 | Green GitHub Actions run | 04-gha-green.png | P1+ | ☐ |
 | 5 | Failing GitHub Actions run | 05-gha-failing.png | P11 | ☐ |
-| 6 | Green Jenkins run | 06-jenkins-green.png | P1+ | ☐ |
-| 7 | Failing Jenkins run | 07-jenkins-failing.png | P11 | ☐ |
+| 6 | Green Jenkins run | 06-jenkins-green.png | P1+ | ☑ 2026-11-29 (build summary from the console, see note) |
+| 7 | Failing Jenkins run | 07-jenkins-failing.png | P11 | ☑ 2026-11-29 (run 7, build summary from the console, see note) |
 | 8 | All pods running (`kubectl get pods -n idea-validator`) | 08-pods-running.png | P11 (final) | ☑ 2026-11-29 |
 | 9 | A rollout (`kubectl rollout status` + history) | 09-rollout.png | P11 | ☑ 2026-11-29 (a bad image: ErrImagePull, rollout times out, old pod keeps serving) |
 | 10 | A rollback (`kubectl rollout undo`) | 10-rollback.png | P11 | ☑ 2026-11-29 |
@@ -31,3 +31,8 @@ screenshot is of that window only (gnome-screenshot, taken from inside the windo
 else on the desktop is in the image. 09 and 10 are a real bad release (`ui` set to a tag that does not exist) and the
 `kubectl rollout undo` that fixed it; the old pod served throughout. 25 is 16 load workers for 130 s through the ingress: CPU
 rose to 177% of the 70% target and the gateway went from 1 to 3 replicas (a 4th was starting).
+
+Screenshots 6 and 7: this Jenkins has no pipeline stage-view plugin, so there is no stage grid to capture. They show a build
+summary produced from the real console log through the Jenkins API (stage markers, smoke result, error, rollback line), in a
+terminal window: run 23 (green, on a tree identical to main) and run 7 (failed at Deploy on an all-digit image tag, fixed in #123).
+A capture of the Jenkins web page itself, signed in, is still open if the report wants it.
