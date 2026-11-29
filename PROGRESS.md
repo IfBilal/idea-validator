@@ -28,23 +28,25 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 ## Phase checklist
 | Phase | Status | Testing gate | Security gate |
 |---|---|---|---|
-| 0 Bootstrap & contracts | ☐ | ☐ | ☐ |
-| 1 Walking skeleton on K8s | ☐ | ☐ | ☐ |
-| 2 Foundations (M11, M2, M5) | ☐ | ☐ | ☐ |
-| 3 Data (M4, M6i, M6) | ☐ | ☐ | ☐ |
-| 4 Niches & features (M7) | ☐ | ☐ | ☐ |
-| 5 Validate workflow | ☐ | ☐ | ☐ |
-| 6 Discover workflow | ☐ | ☐ | ☐ |
-| 7 UI complete | ☐ | ☐ | ☐ |
-| 8 Fine-tuning & M10 | ☐ | ☐ | ☐ |
-| 9 AgenticOps | ☐ | ☐ | ☐ |
-| 10 Verdict tuning | ☐ | ☐ | ☐ |
-| 11 Hardening & evidence | ☐ | ☐ | ☐ |
-| 12 Report & submission | ☐ | ☐ | ☐ |
+| 0 Bootstrap & contracts | ✅ | ✅ | ✅ |
+| 1 Walking skeleton on K8s | ✅ | ✅ | ✅ |
+| 2 Foundations (M11, M2, M5) | ✅ | ✅ | ✅ |
+| 3 Data (M4, M6i, M6) | ✅ | ✅ | ✅ |
+| 4 Niches & features (M7) | ✅ | ✅ | ✅ |
+| 5 Validate workflow | ✅ | ✅ | ✅ |
+| 6 Discover workflow | ✅ | ✅ | ✅ |
+| 7 UI complete | ✅ | ✅ | ✅ |
+| 8 Fine-tuning & M10 | 🟡 | 🟡 | 🟡 |
+| 9 AgenticOps | ✅ | ✅ | ✅ |
+| 10 Verdict tuning | 🟡 | 🟡 | 🟡 |
+| 11 Hardening & evidence | ✅ | ✅ | ✅ |
+| 12 Report & submission | 🟡 | 🟡 | 🟡 |
 
 ## Gate log
 | Phase | Testing | Security | Date | Commit | Notes / evidence |
 |---|---|---|---|---|---|
+| 0 to 7, 9, 11 | green | reviewed (several rounds) | 2026-11-29 | main | clean-checkout audit (ruff, lint-imports, mypy, 5,700 tests, 220 UI tests all pass); security audit found 1 high and 5 medium, fixes are PRs #156 and #157 (open), the rest are tracked in docs/report/MARKS_TABLE.md and the audit notes |
+| 8, 10, 12 | in progress | n/a | 2026-11-29 | main | fine-tune run (Kaggle), tuning run (LLM budget) and report cells still open |
 
 ## Completed tasks
 | Task | PR | Date | Notes |
