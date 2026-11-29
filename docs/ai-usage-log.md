@@ -51,3 +51,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-29 | Claude Code | PROGRESS: pointer to docs/TUNING_RUNBOOK.md and the owner of the cluster evaluation run | Reviewed by Bilal | Docs only |
 | 2026-11-29 | Claude Code | REPORT retrieval table refreshed from eval/results/retrieval-2026-11-29.json (27 queries) | Reviewed by Bilal | Numbers copied from the committed result |
 | 2026-11-29 | Claude Code | UI fmtConfidence never rounds across the 0.5 abstention line or up to 1 (boundary tests first) | Reviewed by Bilal | Display only |
+| 2026-11-29 | Claude Code | ADR-013: the proxy tuning proposal is recorded, not applied | Reviewed by Bilal | The decision and reasons are Bilal's to confirm |
