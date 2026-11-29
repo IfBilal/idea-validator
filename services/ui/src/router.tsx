@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { clearSession, getToken, safeRedirect, useIsAuthenticated } from "@/lib/auth";
 import { LoginPage, RegisterPage } from "@/routes/auth";
+import { DiscoverPage } from "@/routes/discover";
 import { ProfilePage } from "@/routes/profile";
 import { ValidatePage } from "@/routes/validate";
 
@@ -153,7 +154,7 @@ export const routeTree = rootRoute.addChildren([
   }),
   protectedRoute("/profile", ProfilePage),
   protectedRoute("/validate", ValidatePage),
-  protectedRoute("/discover", () => <Placeholder title="Discover ideas" />),
+  protectedRoute("/discover", DiscoverPage),
   protectedRoute("/ideas", () => <Placeholder title="My ideas" />),
 ]);
 export function makeRouter(history?: RouterHistory) {

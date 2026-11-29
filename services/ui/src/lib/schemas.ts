@@ -42,3 +42,6 @@ export const ValidateAccepted = z.object({
 });
 
 export const Accepted = z.object({}).passthrough();
+
+export const DiscoverAccepted = z.object({ run_id: z.string() }).passthrough();
+export const IdeaVersion = z.object({ card: z.unknown().nullable().optional() }).passthrough();

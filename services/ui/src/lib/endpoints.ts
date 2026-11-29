@@ -36,3 +36,12 @@ const RunDetail = z.object({ result: z.unknown().optional() }).passthrough();
 /** The run's stored result: a verdict card, or a partial card when no verdict could be given. */
 export const getRunResult = async (runId: string): Promise<unknown> =>
   (await apiFetch(`/runs/${encodeURIComponent(runId)}`, RunDetail)).result;
+
+import { DiscoverAccepted, IdeaVersion } from "./schemas";
+
+export const startDiscover = (body: { niche: string | null; count: number; deep_search: boolean }, key: string) =>
+  apiFetch("/discover", DiscoverAccepted, { method: "POST", json: body, headers: { "Idempotency-Key": key } });
+
+/** The stored verdict card of one idea version (null until it has been validated). */
+export const getIdeaCard = async (ideaId: string, version: number): Promise<unknown> =>
+  (await apiFetch(`/ideas/${encodeURIComponent(ideaId)}/versions/${version}`, IdeaVersion)).card ?? null;
