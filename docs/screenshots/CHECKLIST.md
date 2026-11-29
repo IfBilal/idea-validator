@@ -8,10 +8,10 @@
 | 5 | Failing GitHub Actions run | 05-gha-failing.png | P11 | ☐ |
 | 6 | Green Jenkins run | 06-jenkins-green.png | P1+ | ☐ |
 | 7 | Failing Jenkins run | 07-jenkins-failing.png | P11 | ☐ |
-| 8 | All pods running (`kubectl get pods -n idea-validator`) | 08-pods-running.png | P11 (final) | ☐ |
-| 9 | A rollout (`kubectl rollout status` + history) | 09-rollout.png | P11 | ☐ |
-| 10 | A rollback (`kubectl rollout undo`) | 10-rollback.png | P11 | ☐ |
-| 11 | NetworkPolicy test (non-M5 fails, M5 succeeds) | 11-netpol-test.png | P1/P11 | ☐ |
+| 8 | All pods running (`kubectl get pods -n idea-validator`) | 08-pods-running.png | P11 (final) | ☑ 2026-11-29 |
+| 9 | A rollout (`kubectl rollout status` + history) | 09-rollout.png | P11 | ☑ 2026-11-29 (a bad image: ErrImagePull, rollout times out, old pod keeps serving) |
+| 10 | A rollback (`kubectl rollout undo`) | 10-rollback.png | P11 | ☑ 2026-11-29 |
+| 11 | NetworkPolicy test (non-M5 fails, M5 succeeds) | 11-netpol-test.png | P1/P11 | ☑ 2026-11-29 |
 | 12 | UI: profile | 12-ui-profile.png | P7 | ☑ 2026-11-29 |
 | 13 | UI: Discover results | 13-ui-discover.png | P7 | ☐ |
 | 14 | UI: verdict card | 14-ui-verdict-card.png | P7 | ☑ 2026-11-29 |
@@ -23,5 +23,11 @@
 | 20 | A drift report | 20-drift-report.png | P9 | ☐ |
 | 21 | The retrieval result | 21-retrieval-result.png | P3 | ☐ |
 | 22 | The fine-tuning comparison | 22-finetune-comparison.png | P8 | ☐ |
-Extra (nice for report): approval dialog, live run panel (done: extra-live-run-panel.png, extra-clarifying-question.png, extra-validate-form.png), HPA scaling, Grafana cost panel.
+Extra (nice for report): approval dialog, live run panel (done: extra-live-run-panel.png, extra-clarifying-question.png, extra-validate-form.png), HPA scaling (done: 25-hpa-scaling.png), Grafana cost panel.
 Blur any token/secret before committing.
+
+How 08, 09, 10, 11 and 25 were taken (2026-11-29): each command ran in its own terminal window on the kind cluster and the
+screenshot is of that window only (gnome-screenshot, taken from inside the window right after the command ended), so nothing
+else on the desktop is in the image. 09 and 10 are a real bad release (`ui` set to a tag that does not exist) and the
+`kubectl rollout undo` that fixed it; the old pod served throughout. 25 is 16 load workers for 130 s through the ingress: CPU
+rose to 177% of the 70% target and the gateway went from 1 to 3 replicas (a 4th was starting).

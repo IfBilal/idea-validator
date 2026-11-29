@@ -28,5 +28,5 @@ Save PNGs in `docs/screenshots/` with the file name given. Blur tokens, secrets 
 | 22 | 22-finetune-comparison.png | Comparison output `eval/results/finetune_comparison.json` | base vs fine-tuned vs hosted table | |
 | 23 (extra) | 23-approval-dialog.png | UI, trigger a deep search over budget | Cost stated, waits for approve/decline | |
 | 24 (extra) | 24-live-run-panel.png | UI, watch a run | Running agent, tool calls, spend live | |
-| 25 (extra) | 25-hpa-scaling.png | `kubectl get hpa -n idea-validator -w` during the load script (P11-T02) | Replicas rising under load | |
+| 25 (extra) | 25-hpa-scaling.png | `kubectl get hpa -n idea-validator -w` during the load script (P11-T02) | Replicas rising under load | ☑ 2026-11-29 |
 | 26 (extra) | 26-grafana-cost.png | Grafana cost panel | Cost per verdict over time | |
