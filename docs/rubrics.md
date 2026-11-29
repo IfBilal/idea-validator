@@ -1,4 +1,4 @@
-# Rubrics
+# Rubrics (the files live in rubrics/)
 
 One file per dimension and version: `<dimension>@v<N>.yaml`. Files are append-only: a change is a new
 version file, registered in `registry.lock.json` (`scripts/check_registry.py` fails CI otherwise), and the

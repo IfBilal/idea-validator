@@ -1,3 +1,4 @@
+import { agentLabel, toolLabel } from "@/lib/runLabels";
 import type { RunPhase, RunState, Spend } from "@/lib/runState";
 import type { StreamStatus } from "@/lib/sse";
 
@@ -59,7 +60,7 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
       </header>
       {state.currentAgent && (
         <p>
-          Now: <strong>{state.currentAgent}</strong>
+          Now: <strong>{agentLabel(state.currentAgent)}</strong>
           {state.round ? ` (round ${state.round})` : ""}
         </p>
       )}
@@ -70,7 +71,7 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
             <li key={s.stepId} className="flex gap-2">
               <span aria-hidden>{s.status === "done" ? "✔" : "…"}</span>
               <span>
-                {s.agent}
+                {agentLabel(s.agent)}
                 <span className="sr-only">{s.status === "done" ? " finished" : " in progress"}</span>
               </span>
             </li>
@@ -83,7 +84,7 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
           <ul aria-label="Tool calls" className="max-h-48 space-y-1 overflow-auto text-xs">
             {state.toolCalls.slice(-20).map((c) => (
               <li key={c.seq} className="flex flex-wrap gap-2">
-                <code>{c.tool}</code>
+                <span title={c.tool}>{toolLabel(c.tool)}</span>
                 <span className="text-[var(--muted)]">{c.summary}</span>
                 {c.latencyMs !== undefined && <span>{c.latencyMs} ms</span>}
                 {c.cacheHit && <span className="rounded border border-[var(--border)] px-1">cache</span>}

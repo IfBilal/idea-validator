@@ -160,3 +160,20 @@ async def test_analyst_malformed_payload_is_an_upstream_error() -> None:
 
 def kb_with(payload: object) -> KnowledgeBaseClient:
     return KnowledgeBaseClient(make_service_client(lambda _r: httpx.Response(200, json=payload)))
+
+
+# ---- retries live in one layer: M5 retries the provider, so M8 must not retry M5 on top ----------
+def test_m8_does_not_retry_m5_but_still_retries_the_read_only_services() -> None:
+    from svc_ideation.config import Settings
+    from svc_ideation.runtime import Runtime
+
+    settings = Settings(
+        max_retries=2,
+        tools_url="http://tools:8000",
+        kb_url="http://kb:8000",
+        analyst_url="http://analyst:8000",
+    )
+    rt = Runtime(settings)
+    assert rt._tools is not None and rt._tools._max_retries == 0
+    assert rt._kb is not None and rt._kb._max_retries == 2
+    assert rt._analyst is not None and rt._analyst._max_retries == 2
