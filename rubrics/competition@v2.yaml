@@ -1,0 +1,121 @@
+# Rubric file (Guide §10). One versioned file per dimension, anchor for every score 0..5,
+# at least one worked example per level. A change => new version file + new evaluation run (M13-04).
+dimension: competition
+version: 2
+id: "competition@v2"
+scale: 0-5      # higher is better for the student; half points allowed between anchors
+description: "Room to enter: few or weak direct competitors (higher is better for the student)."
+anchors:
+  5: "No direct competitor in the KB for this user and core features; niche rising."
+  4: "One or two small/early competitors (unfunded, few stars/votes); niche not saturated."
+  3: "Several competitors but none dominant; clear room in a segment."
+  2: "Many competitors or one well-funded leader; niche flat."
+  1: "Crowded: many well-funded/launched competitors; niche saturated."
+  0: "Dominated by large incumbents with the same core features for the same user."
+features: [n_competitors, competitor_strength, niche_saturation]
+feature_prior:  # deterministic prior from computed features (0..5); blended with model judgment (alpha in config/verdict.yaml)
+  - { when: "n_competitors == 0 and niche_saturation == 0", score: 5 }
+  - { when: "n_competitors <= 2 and competitor_strength < 0.4", score: 4 }
+  - { when: "n_competitors <= 5 and niche_saturation < 1", score: 3 }
+  - { when: "n_competitors <= 10", score: 2 }
+  - { when: "niche_saturation == 1", score: 1 }
+  - { when: "true", score: 0 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain (score null, confidence 0)."
+output_schema: score, confidence, evidence_ids, reason
+examples:
+- level: 5
+  input:
+    idea: A tool that logs each team member's hours from git activity and editor focus time and produces the contribution table for a course project.
+    evidence:
+    - id: card_4d0fa39f#c0
+      quote: It is a website that lets you track your focus hours daily while setting target hour goals
+  expected:
+    score: 5
+    evidence_ids:
+    - card_4d0fa39f#c0
+    reason: The nearest card is a manual focus timer; no card derives hours from git activity or builds a contribution table, so there is no direct competitor.
+- level: 4
+  input:
+    idea: A tool that records a real client session against an MCP server and replays it as regression tests in CI.
+    evidence:
+    - id: card_6dd39e80#c0
+      quote: A transparent proxy between your AI client and MCP server. Watch every call live in your terminal
+    - id: card_90b7e9ec#c0
+      quote: MCP Karaoke – free mock cloud MCP servers for testing and demos
+    - id: card_ec89498f#c0
+      quote: A curated list of developer tools, SDKs, libraries, and testing utilities for Model Context Protocol (MCP) server development.
+  expected:
+    score: 4
+    evidence_ids:
+    - card_6dd39e80#c0
+    - card_90b7e9ec#c0
+    - card_ec89498f#c0
+    reason: Two small, early tools (a live-viewing proxy and mock servers); neither replays sessions as regression tests; MCP tooling is growing.
+- level: 3
+  input:
+    idea: An open-source invoice generator for freelancers with templates, multiple currencies and PDF export, storing everything locally.
+    evidence:
+    - id: card_42206beb#c0
+      quote: Subscription Management and Billing System
+    - id: card_b041c20c#c0
+      quote: 'Simple invoicing service (REST API): from JSON to PDF'
+    - id: card_abf8f55f#c0
+      quote: free, open-source (MIT) CRM with sales, support tickets and invoicing in one app
+  expected:
+    score: 3
+    evidence_ids:
+    - card_42206beb#c0
+    - card_b041c20c#c0
+    - card_abf8f55f#c0
+    reason: Several tools touch invoicing but none is dominant, and none is a local-first template generator for freelancers.
+- level: 2
+  input:
+    idea: A simple and beautiful Pomodoro timer for the macOS menu bar.
+    evidence:
+    - id: card_0dd933ef#c0
+      quote: World's neatest Pomodoro timer for macOS menu bar
+    - id: card_084bdb82#c0
+      quote: Stay Focused. Take a Break.
+    - id: card_2d1c3ee6#c0
+      quote: Simple and visually-pleasing Pomodoro timer
+  expected:
+    score: 2
+    evidence_ids:
+    - card_0dd933ef#c0
+    - card_084bdb82#c0
+    - card_2d1c3ee6#c0
+    reason: Many Pomodoro timers exist and one is the same macOS menu-bar product; the niche is flat (2018-2019 projects).
+- level: 1
+  input:
+    idea: An open business management platform with CRM, HR, project management and invoicing for small companies.
+    evidence:
+    - id: card_563562ef#c0
+      quote: Open Business Management Platform (ERP/CRM/HRM/ATS/PM)
+    - id: card_abf8f55f#c0
+      quote: free, open-source (MIT) CRM with sales, support tickets and invoicing in one app
+    - id: card_e8298ea5#c0
+      quote: Open Source property management SaaS that allows users to manage tickets, resident contacts, properties, payment tracking, create invoices
+  expected:
+    score: 1
+    evidence_ids:
+    - card_563562ef#c0
+    - card_abf8f55f#c0
+    - card_e8298ea5#c0
+    reason: 'Crowded: several launched platforms already combine CRM, HR, projects and invoicing.'
+- level: 0
+  input:
+    idea: An open-source Next.js SaaS starter kit with login, billing and team workspaces.
+    evidence:
+    - id: card_09c1c760#c0
+      quote: The Auth0 SaaS Starter Kit is a full-stack Next.js + Radix UI application designed to help you get started building B2B SaaS with Auth0.
+    - id: card_2167c5b2#c0
+      quote: A complete starter kit that you can use to build and deploy a Next.js SaaS app powered by Paddle Billing.
+    - id: card_37802d78#c0
+      quote: Enterprise SaaS Starter Kit - Kickstart your enterprise app development with the Next.js SaaS boilerplate
+  expected:
+    score: 0
+    evidence_ids:
+    - card_09c1c760#c0
+    - card_2167c5b2#c0
+    - card_37802d78#c0
+    reason: Vendor-backed kits (Auth0, Paddle) already ship login, billing and team features for the same user.

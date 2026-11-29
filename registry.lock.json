@@ -20,10 +20,16 @@
     "prompt:scorer@v1": "e377937f69b22eedd8db7719026f6577717964e636ca9fcc2188802ba0b8c17c",
     "prompt:skeptic@v1": "ee1cf9ffdd6464a74752b03aa3aeaa05f4a3b3ea3c76274c58fe13666195636a",
     "rubric:competition@v1": "9c6fbd7d770df5926334c250e2dbf58579f06d7dae2f62e2a48aef3b4e96e859",
+    "rubric:competition@v2": "45d8f4bf7654e06683aa7ac45f0a17e301ff328f5df44af3f7a462b88a108ad3",
     "rubric:demand_pain@v1": "0c5585f837737ea02e354f28b906264ab40a95d55200a0afc7c312fdd6afcf2a",
+    "rubric:demand_pain@v2": "4c41325069bbb07a40acf4a20bb6a9c677898c66c57a8b653f7f8da1c1869789",
     "rubric:differentiation@v1": "c54a49db768d14342b10f4f5b01e98409d1394b7102c7cd8d5a95571986c4c43",
+    "rubric:differentiation@v2": "740eee3319b0c3a37e6e0bab4f94907d3915f90ae443d18852f54d661aeb8508",
     "rubric:feasibility@v1": "b902ad8c0a646070d1fa984b7a6f905b6d49fab9848b25c6ab37ec3ac19b68d8",
+    "rubric:feasibility@v2": "c320d60d4cda1a705ffa69c734afe51826670d9f41d500fd23c1278b8ba278e9",
     "rubric:learning@v1": "8c0406d38027dc4566d2af590ea631aaa70688b22f6be94c683c9bb14090f45a",
-    "rubric:risk@v1": "0d9f62d3d4663886428ba8107e4c4ce7b38e5234dc8c87e6a18d3c51f0e1979f"
+    "rubric:learning@v2": "d904bc23730565dc2da7e19a21e51823fe256c338ac829d0d4df2a61e84ffcea",
+    "rubric:risk@v1": "0d9f62d3d4663886428ba8107e4c4ce7b38e5234dc8c87e6a18d3c51f0e1979f",
+    "rubric:risk@v2": "5cbe61398dcdcbd04ba49703368e9a78b0940b65a5b414df8b0347f5a8b79ad4"
   }
 }

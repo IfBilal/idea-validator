@@ -120,9 +120,9 @@ def test_missing_file_is_a_rubric_error(tmp_path: Path) -> None:
 
 
 def test_unpinned_version_is_not_loaded() -> None:
-    # Only the exact pinned version is read; v2 does not exist in the repo.
+    # Only the exact pinned version is read; v99 does not exist in the repo.
     with pytest.raises(RubricError):
-        load_rubric(RUBRICS, "risk", 2)
+        load_rubric(RUBRICS, "risk", 99)
 
 
 def test_every_dimension_must_be_pinned() -> None:
