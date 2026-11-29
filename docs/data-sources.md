@@ -92,7 +92,7 @@ schema and `source` field, so adding Reddit or Product Hunt later changes nothin
 - Scraping HTML is **not** a fallback for a denied API. If a source is unavailable we drop it and say so in the report.
 
 ## Attribution and licences (record per source before submission)
-Stack Exchange content is CC BY-SA and the API expects attribution (link back to the question, keep the author credit rule in
+Stack Exchange content is CC BY-SA (version by post date: 2.5 before 2011-04-08, 3.0 until 2018-05-01, 4.0 after; see data/snapshots/NOTICE) and the API expects attribution (link back to the question, keep the author credit rule in
 mind: we store no usernames, so store the question link and the licence name). Reddit and Product Hunt content is governed by
 their API terms. Hacker News and GitHub data are public; we store titles/descriptions/urls only. Cards carry `source` and
 `url` so every claim in a verdict links back to the original page.

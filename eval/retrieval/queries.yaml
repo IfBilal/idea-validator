@@ -5,6 +5,7 @@
 # site generator, feedback board) were replaced by queries the corpus can answer; the gaps are listed in docs/data-sources.md.
 # Metrics: Recall@5, Recall@10, MRR@10, nDCG@10 for modes vector | keyword | hybrid | hybrid+rerank.
 version: 1
+reviewed_by: []   # human names, added only after that person spot-checked the labels (#89, #92); empty means AI-only
 labelled_by: ["dev-a-claude-session"]   # AI-assisted first pass on snapshot cards-20261127; a human reviews it in the PR (Bilal)
 queries:
   - { id: q01, query: "slow export of notes to markdown", filters: {}, relevant: { card_dd92e50a: 1, card_2b6c6b51: 1, card_9242af03: 1, card_43d2fbf2: 1, card_417f6b70: 1, card_dd49ace6: 1, card_2dba49c5: 1 } }

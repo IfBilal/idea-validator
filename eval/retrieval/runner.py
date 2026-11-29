@@ -8,6 +8,7 @@ what M6 serves, without Postgres or a cluster. ``python -m eval.retrieval.runner
 import asyncio
 import gzip
 import json
+import os
 import sys
 from collections.abc import Mapping, Sequence
 from datetime import date
@@ -135,7 +136,7 @@ async def _pool(
 
 async def main(argv: Sequence[str]) -> None:
     cards = load_cards(newest_snapshot())
-    index = await build_index(cards, FastEmbedModels())
+    index = await build_index(cards, FastEmbedModels(os.environ.get("FASTEMBED_CACHE_PATH")))
     data = load_queries()
     if "--pool" in argv:
         todo = [q for q in data["queries"] if not q.get("relevant")]

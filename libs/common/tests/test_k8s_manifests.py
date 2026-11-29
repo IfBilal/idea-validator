@@ -307,3 +307,12 @@ def test_the_migrate_job_runs_alembic_from_the_profile_image_and_may_only_reach_
         for r in rule["from"]
     }
     assert "migrate" in pg_in
+
+
+def test_cronjobs_of_sources_that_are_off_are_created_suspended() -> None:
+    """Lobsters (robots.txt forbids crawlers) and the credential-gated sources must not run by accident."""
+    jobs = {o["metadata"]["name"]: o for o in _all_objects() if o["kind"] == "CronJob"}
+    for name in ("scout-lobsters", "scout-reddit", "scout-producthunt"):
+        assert jobs[name]["spec"]["suspend"] is True, name
+    for name in ("scout-hackernews", "scout-github", "scout-stackexchange"):
+        assert not jobs[name]["spec"].get("suspend"), name
