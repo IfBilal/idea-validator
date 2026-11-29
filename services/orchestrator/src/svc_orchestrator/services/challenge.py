@@ -276,7 +276,7 @@ class ChallengeNodes:
             result["error"] = state.error
         if status is RunStatus.SUCCEEDED:
             if state.saved and not state.already_removed and state.new_card is not None:
-                await self.ctx.emitter.emit("verdict", card=state.new_card)
+                await self.ctx.emitter.emit("verdict", **state.new_card)
             await self.ctx.emitter.emit("run_completed", status="succeeded")
         elif status is RunStatus.BUDGET_STOPPED:
             await self.ctx.emitter.emit("budget_stopped", reason=state.stop_reason)
