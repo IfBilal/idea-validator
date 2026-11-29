@@ -64,7 +64,9 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m8",
         "replicas": 1,
         "secrets": [],
-        "extra_env": {"LLM_MODEL": "hosted-qwen"},  # the gpt-oss free daily caps ran out in testing
+        # not hosted-qwen: its 1,000 output tokens/min cap answers 429 to the 2,000-token ideation calls
+        # (probed 2026-11-29: qwen max_tokens 2000 -> 429, see config/llm.yaml)
+        "extra_env": {"LLM_MODEL": "hosted-default"},
     },
     "validators": {
         "module": "m9",
