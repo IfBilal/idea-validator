@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, EmailStr, Field
 
+from common.injection import find_injections
 from common.schemas.base import Message
 from common.schemas.types import Compute, Goal
 
@@ -28,6 +29,8 @@ def _stripped_tag(value: str) -> str:
     cleaned = _no_control_chars(value).strip()
     if not cleaned:
         raise ValueError("must not be blank")
+    if find_injections(cleaned):  # profile tags are put into the scorer prompt
+        raise ValueError("this text is not allowed")
     return cleaned
 
 
