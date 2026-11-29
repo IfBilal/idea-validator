@@ -10,7 +10,7 @@ services:
       POSTGRES_USER: "${POSTGRES_USER:?run make dev-env}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?run make dev-env}"
       POSTGRES_DB: "${POSTGRES_DB:?run make dev-env}"
-    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -19,11 +19,11 @@ services:
       retries: 12
   redis:
     image: redis:7.4.6-alpine
-    ports: ["${REDIS_PORT:-6379}:6379"]
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 5s, retries: 12 }
   qdrant:
     image: qdrant/qdrant:v1.15.5
-    ports: ["${QDRANT_PORT:-6333}:6333"]
+    ports: ["127.0.0.1:${QDRANT_PORT:-6333}:6333"]
     volumes: [qdrant:/qdrant/storage]
     # the image has no curl or wget: a TCP connect from bash proves the API port is listening
     healthcheck:
