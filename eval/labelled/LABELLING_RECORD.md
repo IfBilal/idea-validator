@@ -53,3 +53,30 @@ is Bilal answering PIVOT or NO-GO where the AI answered INSUFFICIENT_EVIDENCE: t
 order (no evidence in the KB means no verdict), the human judged the idea on its merits. That is the convention
 question of REVIEW_WORKSHEET.md, answered by Bilal as NO-GO when a blocker is real. A third label (Taimoor's) is
 still needed before the disagreements can be resolved. These numbers are agreement with a person, not accuracy.
+
+## Blind second AI labeller (2026-11-29, at Taimoor's instruction instead of a second human)
+Taimoor asked that the second label column be done by the AI and documented as such. To make it independent, a fresh
+Claude subagent (Sonnet 5.5, medium effort) labelled all 74 items seeing only the idea, the student profile, the
+knowledge-base cards and the verdict rules (`/tmp/blind/RULES.md`, same gate order as spec 08 and Bilal's convention that
+a real blocker is NO-GO). It never saw Bilal's column, the earlier AI labels or the worksheet, and the hints in
+`candidates.jsonl` were stripped from its input. Its labels are in `labelled_set.ai_blind.jsonl`
+(`labelled_by: claude-subagent-blind`, `human_reviewed: false`). **This is a second AI labeller, not a second human:**
+the project must not call the set "double human labelled".
+
+Result against Bilal (rows) with the blind labeller (columns GO, PIVOT, NO-GO, INSUFF.):
+
+| Bilal \ blind AI | GO | PIVOT | NO-GO | INSUFF. |
+|---|---|---|---|---|
+| GO | 1 | 1 | 0 | 8 |
+| PIVOT | 0 | 2 | 0 | 14 |
+| NO-GO | 0 | 1 | 18 | 17 |
+| INSUFFICIENT_EVIDENCE | 0 | 0 | 0 | 12 |
+
+Agreement 0.446 (33 of 74), Cohen's kappa 0.268. The blind labeller against my earlier second pass: agreement 0.662,
+kappa 0.476. The blind labeller gave INSUFFICIENT_EVIDENCE to 51 items (Bilal 12, my pass 28): it applied the
+evidence gate strictly (fewer than 3 relevant cards on 2 sources) while Bilal judged ideas on their merits. Both AI
+labellers disagree with the human in the same direction, which says the human-versus-AI gap is a convention gap (merit
+versus gate), not noise. It also matters for the engine: a live run retrieves about 15 sources on 3 platforms even for
+a loosely related idea, so the engine's evidence gate is looser than the blind labeller's reading, and neither AI set
+predicts the engine's gate. The final set stays Bilal's human labels (`labelled_set.jsonl`); the AI sets are for
+comparison only, and the evaluation job refuses to tune on them (#122).
