@@ -14,6 +14,7 @@ from .ideation import IdeationClient
 from .kb import KbClient
 from .profile import ProfileClient
 from .scouts import ScoutsClient
+from .spend import SpendClient
 from .validators import ValidatorsClient
 from .verdict import VerdictClient
 
@@ -31,6 +32,7 @@ class Clients:
     critic: CriticClient
     ideation: IdeationClient
     _http: tuple[ServiceClient, ...]
+    spend: SpendClient | None = None  # M5's per-run model spend, when its address is known
 
     async def aclose(self) -> None:
         for http in self._http:
@@ -71,4 +73,5 @@ def build_clients(
         critic=CriticClient(make("critic", max(t.critic, t.approval))),
         ideation=IdeationClient(make("ideation", t.llm)),
         _http=tuple(created),
+        spend=SpendClient(make("tools", t.cache)) if "tools" in urls else None,
     )

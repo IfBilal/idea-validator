@@ -307,3 +307,20 @@ async def test_put_run_sends_the_record() -> None:
     assert rec.requests[0].method == "PUT"
     assert rec.requests[0].url.path == "/internal/runs/run_1"
     assert rec.last_json == {"state": "running"}
+
+
+async def test_the_spend_client_reads_the_runs_model_cost_from_m5() -> None:
+    import httpx
+
+    from common.http import ServiceClient
+    from svc_orchestrator.clients.spend import SpendClient
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/llm/spend/run_1"
+        return httpx.Response(200, json={"tokens": 42, "cost_usd": 0.01})
+
+    http = ServiceClient(
+        "http://tools", timeout_s=1, max_retries=0, transport=httpx.MockTransport(handler)
+    )
+    spend = await SpendClient(http).total("run_1")
+    assert (spend.tokens, spend.cost_usd) == (42, 0.01)

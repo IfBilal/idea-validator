@@ -28,6 +28,7 @@ class Settings(ServiceSettings):
     analyst_url: str = "http://analyst:8000"
     scouts_url: str = "http://scouts:8000"
     validators_url: str = "http://validators:8000"
+    tools_url: str | None = None  # M5, only to read what a run's model calls cost (budget meter)
     verdict_url: str = "http://verdict:8000"
     critic_url: str = "http://critic:8000"
     ideation_url: str = "http://ideation:8000"

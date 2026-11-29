@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 
-from common.budget import BudgetLedger
+from common.budget import BudgetLedger, Spend
 from common.tracing import Tracer
 
 from ..clients.factory import Clients
@@ -26,6 +26,12 @@ class RunContext:
     owner: str = PROCESS_ID  # who claims steps in the ledger: one id per replica
 
     def __post_init__(self) -> None:
+        meter = self.clients.spend
+
+        async def llm_spend() -> Spend:
+            assert meter is not None
+            return await meter.total(self.run_id)
+
         self.runner = StepRunner(
             run_id=self.run_id,
             config=self.config,
@@ -33,4 +39,5 @@ class RunContext:
             tracer=self.tracer,
             emitter=self.emitter,
             owner=self.owner,
+            llm_spend=llm_spend if meter is not None else None,
         )
