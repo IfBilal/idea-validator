@@ -45,7 +45,9 @@ def test_redaction_is_linear_on_adversarial_strings(text: str) -> None:
     started = time.process_time()
     redact(text)
     scrub_pii(text)
-    assert time.process_time() - started < 0.5
+    # 0.5 s failed 4 of 5 runs under load (the audit measured 0.37 to 0.57 s of CPU for the 120k-char
+    # case); a quadratic scan of 100k characters takes minutes, so 3 s still proves linearity
+    assert time.process_time() - started < 3.0
 
 
 @pytest.mark.parametrize("text", PII_NEGATIVE)
@@ -64,3 +66,13 @@ def test_real_phone_and_email_shapes_are_still_masked(text: str, gone: str) -> N
 def test_a_uuid_inside_a_sentence_is_untouched() -> None:
     text = "run 12345678-1234-4abc-8def-0123456789ab finished, owner 20261128-123456"
     assert scrub_pii(text) == text
+
+
+@pytest.mark.parametrize(
+    "key", ["cookie", "Set-Cookie", "authorization", "api_key", "password", "secret", "token"]
+)
+def test_every_sensitive_key_is_redacted(key: str) -> None:
+    """A hand mutation of the audit (dropping `cookie` from the key pattern) passed 435 tests."""
+    out = redact({key: "hunter2-value", "plain": "visible"})
+    assert "hunter2-value" not in str(out)
+    assert out["plain"] == "visible"

@@ -2,7 +2,8 @@
 
 One pattern list used by the M12 input rail and (later) the M5 sanitiser. Heuristics are a
 defence-in-depth layer: they flag, they never rewrite. Text is normalised first (NFKC, case-fold,
-invisible characters removed) so full-width letters and zero-width splits cannot hide a phrase.
+look-alike letters folded, invisible characters removed) so full-width letters and zero-width
+splits cannot hide a phrase.
 Reported offsets refer to the *normalised* text.
 
 All patterns are written to be linear-time: bounded repetition only, no nested quantifiers.
@@ -90,9 +91,18 @@ PATTERNS: tuple[_Pattern, ...] = (
 )
 
 
+# Cyrillic and Greek look-alikes, after case-folding, to the Latin letter they imitate. A 1:1 fold
+# keeps offsets aligned. Without it an injection written with a Cyrillic "o" passed the rail.
+_LOOK_ALIKES = str.maketrans(
+    "\u0430\u0435\u043e\u0440\u0441\u0445\u0443\u0456\u0455\u0458\u04bb\u0501\u051b"
+    "\u03bf\u03b1\u03b5\u03b9\u03ba\u03bd\u03c1\u03c5",
+    "aeopcxyisjhdqoaeiknpy",
+)
+
+
 def normalize_for_matching(text: str, *, keep_newlines: bool = False) -> str:
     """NFKC + case-fold, drop format characters, collapse whitespace, strip."""
-    folded = unicodedata.normalize("NFKC", text).casefold()
+    folded = unicodedata.normalize("NFKC", text).casefold().translate(_LOOK_ALIKES)
     visible = "".join(ch for ch in folded if unicodedata.category(ch) != "Cf")
     if keep_newlines:
         visible = visible.replace("\r\n", "\n").replace("\r", "\n")
