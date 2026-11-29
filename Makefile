@@ -56,6 +56,8 @@ eval-results: ## copy the newest evaluation Job result (its last log line) to ev
 	./scripts/eval_results.sh
 eval-gate: ## compare the newest eval/results/<ts>.json with baseline.json, no cluster run
 	./scripts/check_eval.sh
+tune: ## threshold/weight proposal from the newest eval/results/<ts>.cases.jsonl (offline, pure M11; refuses AI labels)
+	uv run python -m evaluation.cli tune "$$(ls -t eval/results/*.cases.jsonl | head -n 1)"
 replay: ## replay a stored run through the pure M11 engine: make replay RUN=run_90 (TRACE_DIR=dir for local files, else kubectl exec into agentops)
 	@case "$$RUN" in ""|*[!A-Za-z0-9_-]*) echo "usage: make replay RUN=<run_id> (letters, digits, _ and - only)" >&2; exit 2;; esac; \
 	if [ "$${#RUN}" -gt 64 ]; then echo "run id longer than 64 characters" >&2; exit 2; fi; \

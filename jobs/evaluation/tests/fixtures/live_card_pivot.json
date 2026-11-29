@@ -1,0 +1,221 @@
+{
+ "verdict": "PIVOT",
+ "stability": "STABLE",
+ "score": 53.0,
+ "confidence": 0.58,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "weights": {
+  "demand_pain": 10.0,
+  "competition": 10.0,
+  "differentiation": 15.0,
+  "feasibility": 35.0,
+  "risk": 10.0,
+  "learning": 20.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "weakest_dimension": "feasibility",
+ "what_would_make_go": [
+  {
+   "change": null,
+   "dimension": "feasibility",
+   "from": 2.0,
+   "to": 4.5,
+   "new_score": 70.5,
+   "new_verdict": "GO",
+   "stable": false,
+   "delta": 2.5
+  }
+ ],
+ "sensitivity": {
+  "runs": 14,
+  "flipped": 0,
+  "flips": [],
+  "note": null
+ },
+ "reasons": [
+  "score 53.00 between T_no and T_go; weakest dimension: feasibility"
+ ],
+ "versions": {
+  "engine": "m11@v1",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": 3.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_7c4031b6#c0",
+    "card_aa52c6c7#c0"
+   ],
+   "features": {
+    "n_sources": 15,
+    "n_platforms": 3,
+    "complaint_count": 9,
+    "trend_growth": 0.0,
+    "recency_share": 0.3125,
+    "feature_prior": 4.0,
+    "model_score": 2.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps (card_7c4031b6#c0). keyshade-xyz/keyshade Realtime secret and configuration management tool cli configuration-management devsecops fullstack good-first-issue hacktoberfest javascript nestjs nextjs reactjs saas secret-management secrets-manager security turborepo typescript (card_aa52c6c7#c0). [model 2.0, prior 4.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "demand_pain@v1"
+  },
+  {
+   "dimension": "competition",
+   "score": 3.5,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_aa52c6c7#c0",
+    "card_7c4031b6#c0"
+   ],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.4194,
+    "feature_prior": 4.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Keyshade is a realtime secret and configuration management tool (card_aa52c6c7#c0). Best practice for storing and protecting private API keys in applications involves integrating third party libraries (card_7c4031b6#c0). [model 3.0, prior 4.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "competition@v1"
+  },
+  {
+   "dimension": "differentiation",
+   "score": 3.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_aa52c6c7#c0",
+    "card_7c4031b6#c0"
+   ],
+   "features": {
+    "max_similarity": 0.131,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 9,
+    "feature_prior": 3.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Keyshade is a realtime secret and configuration management tool (card_aa52c6c7#c0). Best practice for storing and protecting private API keys in applications involves integrating third party libraries (card_7c4031b6#c0). [model 3.0, prior 3.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "differentiation@v1"
+  },
+  {
+   "dimension": "feasibility",
+   "score": 2.0,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_aa52c6c7#c0",
+    "card_7c4031b6#c0"
+   ],
+   "features": {
+    "available_hours": 200,
+    "estimated_effort_hours": 200.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true,
+    "feature_prior": 2.0,
+    "model_score": 2.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Keyshade is a realtime secret and configuration management tool (card_aa52c6c7#c0). Best practice for storing and protecting private API keys in applications involves integrating third party libraries (card_7c4031b6#c0). [model 2.0, prior 2.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "feasibility@v1"
+  },
+  {
+   "dimension": "risk",
+   "score": 4.5,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_7c4031b6#c0",
+    "card_aa52c6c7#c0"
+   ],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false,
+    "feature_prior": 5.0,
+    "model_score": 4.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps (card_7c4031b6#c0). keyshade-xyz/keyshade is a Realtime secret and configuration management tool (card_aa52c6c7#c0). [model 4.0, prior 5.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "risk@v1"
+  },
+  {
+   "dimension": "learning",
+   "score": 2.0,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_aa52c6c7#c0",
+    "card_540c5430#c0"
+   ],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5,
+    "feature_prior": 1.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Keyshade is a realtime secret and configuration management tool (card_aa52c6c7#c0). The evidence also asks for a simple explanation of Continuous Integration and its components (card_540c5430#c0). [model 3.0, prior 1.0, alpha 0.6]",
+   "model": "hosted-qwen",
+   "rubric_version": "learning@v1"
+  }
+ ],
+ "claims": [
+  {
+   "dimension": "demand_pain",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "keyshade-xyz/keyshade Realtime secret and configuration management tool cli configuration-management devsecops fullstack good-first-issue hacktoberfest javascript nestjs nextjs reactjs saas secret-man"
+  },
+  {
+   "dimension": "competition",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps."
+  },
+  {
+   "dimension": "differentiation",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps."
+  },
+  {
+   "dimension": "feasibility",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps."
+  },
+  {
+   "dimension": "risk",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Best practice for storing and protecting private API keys in applications Most app developers will integrate some third party libraries into their apps."
+  },
+  {
+   "dimension": "learning",
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Realtime secret and configuration management tool"
+  }
+ ],
+ "run_id": "run_58af5407551d",
+ "spent": {
+  "cost_usd": 0.0,
+  "tokens": 0,
+  "pages": 0,
+  "steps": 13
+ }
+}
