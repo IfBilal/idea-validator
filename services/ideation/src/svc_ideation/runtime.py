@@ -57,19 +57,23 @@ class Runtime:
         token = settings.internal_token.get_secret_value() if settings.internal_token else None
 
         def client(
-            url: str | None, timeout: float, transport: httpx.AsyncBaseTransport | None
+            url: str | None,
+            timeout: float,
+            transport: httpx.AsyncBaseTransport | None,
+            retries: int = settings.max_retries,
         ) -> ServiceClient | None:
             if not url:
                 return None
             return ServiceClient(
                 url,
                 timeout_s=timeout,
-                max_retries=settings.max_retries,
+                max_retries=retries,
                 internal_token=token,
                 transport=transport,
             )
 
-        self._tools = client(settings.tools_url, settings.llm_timeout_s, transports.llm)
+        # M5 already retries the provider; retrying M5 as well multiplies the provider calls
+        self._tools = client(settings.tools_url, settings.llm_timeout_s, transports.llm, 0)
         self._kb = client(settings.kb_url, settings.kb_timeout_s, transports.kb)
         self._analyst = client(settings.analyst_url, settings.kb_timeout_s, transports.analyst)
         self._agents: Agents | None = None

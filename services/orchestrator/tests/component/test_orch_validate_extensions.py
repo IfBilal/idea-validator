@@ -516,3 +516,25 @@ async def test_card_claims_carry_the_claim_text_evidence_and_dimension() -> None
         assert claim["evidence_ids"] == original["evidence_ids"]
         assert claim["dimension"] == original["dimension"]
         assert claim["supported"] is True and claim["removed"] is False
+
+
+# ---- a provider outage must not be hammered once per weak dimension ---------------------------
+async def test_after_the_first_upstream_failure_the_other_suggestions_are_skipped() -> None:
+    dims = ("competition", "risk", "learning")
+    world = delta_world(*(delta(d, 2.0, 3.0) for d in dims))
+    world.faults[("ideation", "POST /suggest-changes")] = [503] * 30
+    state = await run(Harness(world))
+    # one candidate with its bounded retries (1 + 2), and nothing for the other two
+    assert world.count("ideation", "POST /suggest-changes") == 3
+    assert state.card is not None and state.card["changes"] == []
+    assert state.degraded is True
+    assert any("skipped" in n for n in state.card["notes"])
+
+
+async def test_a_rejected_candidate_does_not_stop_the_other_suggestions() -> None:
+    dims = ("competition", "risk")
+    world = delta_world(*(delta(d, 2.0, 3.0) for d in dims))
+    world.faults[("ideation", "POST /suggest-changes")] = [422]  # a 4xx: this candidate only
+    state = await run(Harness(world))
+    assert world.count("ideation", "POST /suggest-changes") == 2
+    assert state.card is not None and len(state.card["changes"]) == 1

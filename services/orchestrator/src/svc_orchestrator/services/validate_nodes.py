@@ -14,7 +14,16 @@ from langgraph.types import interrupt
 from pydantic import ValidationError
 
 from common.budget import Spend
-from common.errors import BudgetExceeded, Conflict, DomainError, NotFound, UpstreamError
+from common.errors import (
+    BudgetExceeded,
+    Conflict,
+    DomainError,
+    NotFound,
+    RateLimited,
+    Unavailable,
+    UpstreamError,
+    UpstreamTimeout,
+)
 from common.schemas import DimensionScore, EvidenceItem, Verdict
 from svc_orchestrator.models.api import UnknownSpec
 
@@ -23,6 +32,10 @@ from . import builders
 from .cache_keys import verdict_cache_key
 from .guard import Node, guard
 from .run_context import RunContext
+
+# A failed call of one of these kinds means the dependency is down or throttling: asking again for
+# the next candidate only multiplies the load (a 4xx for one candidate is not an outage).
+OUTAGE_ERRORS = (UpstreamError, UpstreamTimeout, RateLimited, Unavailable)
 
 Update = dict[str, Any]
 
@@ -824,6 +837,9 @@ class ValidateNodes:
             except DomainError as exc:  # suggestions are a bonus: the verdict stands without them
                 degraded = True
                 notes.append(f"could not suggest a change for {cand['dimension']} ({_why(exc)})")
+                if isinstance(exc, OUTAGE_ERRORS):  # the service is down: do not try the rest
+                    notes.append("the remaining change suggestions were skipped")
+                    break
                 continue
             memo.update(out.memo_update)
             if out.value:
