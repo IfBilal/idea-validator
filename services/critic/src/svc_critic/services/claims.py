@@ -97,7 +97,9 @@ class ClaimChecker:
         if unknown:
             return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}")
 
-        unnamed = find_unsupported_entities(text, (r.body for r in records), kb_names)
+        unnamed = find_unsupported_entities(
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
+        )
         if unnamed:
             return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}")
 

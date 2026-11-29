@@ -56,9 +56,11 @@ _ACRONYMS = _words(
     cpu ram os pr saas sdk ide csv xml http https ok faq qa ci cd vs
     """
 )
-# languages and frameworks a student lists as skills: the profile names them, not the evidence, and
-# they are not products or competitors (a claim about the student's stack must not be rejected)
-_ACRONYMS = _ACRONYMS | _words(
+# languages and frameworks a student lists as skills: a claim about the student's OWN stack
+# (feasibility, learning) must not be rejected for naming them. They are also real products and
+# competitors (Docker, Kubernetes, Git), so everywhere else they are checked like any other name.
+PROFILE_DIMENSIONS = frozenset({"feasibility", "learning"})
+_STACK = _words(
     """
     python javascript typescript react node nodejs java rust kotlin php ruby docker kubernetes linux
     git vue angular django flask fastapi postgres postgresql mysql sqlite
@@ -121,10 +123,12 @@ def _ordinary_sentence_word(word: str) -> bool:
     return not _stems(word).isdisjoint(_vocabulary())
 
 
-def _ordinary(word: str) -> bool:
+def _ordinary(word: str, stack_ok: bool = False) -> bool:
     low = word.lower()
     plural_acronym = low.endswith("s") and low[:-1] in _ACRONYMS  # APIs, PDFs
-    return low in _COMMON or low in _ACRONYMS or plural_acronym
+    if low in _COMMON or low in _ACRONYMS or plural_acronym:
+        return True
+    return stack_ok and (low in _STACK or (low.endswith("s") and low[:-1] in _STACK))
 
 
 _EVIDENCE_LABEL = re.compile(r"E\d{1,2}")
@@ -135,19 +139,28 @@ def _starts_a_sentence(text: str, index: int) -> bool:
     return _SENTENCE_START.search(text[max(0, index - 8) : index]) is not None  # bounded window
 
 
-def _trim(words: list[str]) -> list[str]:
+def _trim(words: list[str], stack_ok: bool = False) -> list[str]:
+    """Drop ordinary words at the edges. A stack word is only dropped when the whole phrase is
+    ordinary or stack words ("Python and Docker"): "Docker Compose" or "Python Anywhere" stay whole,
+    because the rest of a product name alone ("Anywhere") proves nothing about the product."""
     while words and _ordinary(words[0]):
         words = words[1:]
     while words and _ordinary(words[-1]):
         words = words[:-1]
+    if stack_ok and all(_ordinary(w, True) for w in words):
+        return []
     return words
 
 
-def extract_entities(text: str) -> list[str]:
-    """Likely product or company names in ``text``, de-duplicated, in order of appearance."""
+def extract_entities(text: str, dimension: str | None = None) -> list[str]:
+    """Likely product or company names in ``text``, de-duplicated, in order of appearance.
+
+    ``dimension``: only a claim on a profile dimension may name the student's own stack for free.
+    """
+    stack_ok = dimension in PROFILE_DIMENSIONS
     found: list[tuple[int, str]] = []
     for match in _CAPITALISED.finditer(text):
-        words = _trim(match.group(0).split(" "))
+        words = _trim(match.group(0).split(" "), stack_ok)
         if words and _starts_a_sentence(text, match.start()):
             kept = list(words)
             while len(kept) > 1 and _ordinary_sentence_word(kept[0]):
@@ -182,13 +195,20 @@ def _contains(haystack: str, needle: str) -> bool:
 
 
 def find_unsupported_entities(
-    claim: str, evidence_texts: Iterable[str], card_names: Iterable[str | None]
+    claim: str,
+    evidence_texts: Iterable[str],
+    card_names: Iterable[str | None],
+    dimension: str | None = None,
 ) -> list[str]:
-    """Names in ``claim`` that appear in none of the evidence texts or card names."""
+    """Names in ``claim`` that appear in none of the evidence texts or card names.
+
+    A card name counts only as a whole name or alias (``matches_any``), never as a haystack: a
+    word inside "notion-enhancer/notion-enhancer" does not make "Notion" a KB card.
+    """
     texts = [t for t in evidence_texts if t]
     names = [n for n in card_names if n]
     return [
         e
-        for e in extract_entities(claim)
-        if not (any(_contains(c, e) for c in [*texts, *names]) or matches_any(e, names))
+        for e in extract_entities(claim, dimension)
+        if not (any(_contains(t, e) for t in texts) or matches_any(e, names))
     ]

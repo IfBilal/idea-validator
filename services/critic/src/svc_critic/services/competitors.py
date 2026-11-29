@@ -67,16 +67,20 @@ def _normalise(name: str) -> str:
 
 
 _TITLE_SEPARATORS = re.compile(r"\s+[\u2013\u2014|-]\s+|:\s+|\s*\(")
+# the first words of a Hacker News title are a label, not the name of a product
+_GENERIC_HEADS = frozenset({"show hn", "ask hn", "tell hn", "launch hn", "poll", "ask", "show"})
+MIN_FUZZY_CHARS = 6  # a shorter name must match exactly: "Gos" is not "Go"
+_OWNER_REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
 def _aliases(card_name: str) -> list[str]:
     """How a card is called in prose: GitHub "owner/repo" is "repo"; a Hacker News title
     "Blur - hide secrets in screenshots" is "Blur". The whole name always counts too."""
     names = [card_name]
-    if "/" in card_name:
+    if _OWNER_REPO.match(card_name):  # exactly one "/", no spaces: not "Google/Apple partnership"
         names.append(card_name.rsplit("/", 1)[1])
     head = _TITLE_SEPARATORS.split(card_name, maxsplit=1)[0].strip()
-    if head and head != card_name:
+    if head and head != card_name and head.lower() not in _GENERIC_HEADS:
         names.append(head)
     return names
 
@@ -87,7 +91,11 @@ def matches_any(name: str, kb_names: Iterable[str]) -> bool:
     for card in kb_names:
         for candidate in _aliases(card):
             other = _normalise(candidate)
-            if wanted == other or SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
+            if wanted == other:
+                return True
+            if min(len(wanted), len(other)) < MIN_FUZZY_CHARS:
+                continue
+            if SequenceMatcher(None, wanted, other).ratio() >= FUZZY_THRESHOLD:
                 return True
     return False
 
