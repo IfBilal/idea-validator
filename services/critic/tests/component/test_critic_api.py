@@ -387,3 +387,15 @@ async def test_the_run_in_the_body_reaches_the_judge_when_no_run_header_is_sent(
         r = await c.post("/check", json=CLAIMS_BODY, headers=AUTH)
     assert r.status_code == 200
     assert seen and set(seen) == {"run_1"}
+
+
+async def test_a_run_id_header_that_differs_from_the_body_is_refused() -> None:
+    async with make_client() as client:
+        r = await client.post("/check", json=CLAIMS_BODY, headers={**AUTH, "X-Run-Id": "run_other"})
+    assert r.status_code in (400, 422)
+
+
+async def test_a_matching_run_id_header_is_accepted() -> None:
+    async with make_client() as client:
+        r = await client.post("/check", json=CLAIMS_BODY, headers={**AUTH, "X-Run-Id": "run_1"})
+    assert r.status_code == 200
