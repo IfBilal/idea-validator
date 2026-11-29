@@ -595,3 +595,13 @@ async def test_scraping_behind_a_login_is_the_risk_blocker_token() -> None:
     )
     assert "scraping_logged_in" in out.risk_flags
     assert out.risk_blocker == "scraping_logged_in"
+
+
+def test_the_gap_platform_minimum_defaults_to_the_spec_and_is_configurable() -> None:
+    """docs/harness/10 section 8 says at least 2 platforms; a deployment whose corpus has one source
+    of complaints can lower it, and the choice is visible in the settings, not in a code edit."""
+    from svc_analyst.config import Settings
+    from svc_analyst.main import analyst_config
+
+    assert analyst_config(Settings()).gaps.min_platforms == 2
+    assert analyst_config(Settings(gap_min_platforms=1)).gaps.min_platforms == 1

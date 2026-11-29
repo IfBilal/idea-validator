@@ -48,6 +48,8 @@ spec:
           value: http://agentops:8000
         - name: KB_URL
           value: http://kb:8000
+        - name: GAP_MIN_PLATFORMS
+          value: '1'
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:
