@@ -104,7 +104,7 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 - [x] Dev A: fix `.github/workflows/pr-checks.yml` (fails with a workflow-file error; `mypy services libs jobs` line must become `uv run mypy`) (P0-T07)
 - [x] LLM provider API key → local `.env` (never commit) (Groq key set 2026-11-28)
 - [ ] **LLM budget for the tuning run (paid resource): one real verdict costs about 15k tokens and the free tier allows about 200k tokens per model per day, so 74 items (about 1.1M tokens) do not fit in a day; needs a paid key or a multi-day run on a subset. Without it the before/after matrices cannot be produced.** (P10-T02/T04)
-- [ ] Taimoor: fill the `taimoor` column of `eval/labelled/REVIEW_WORKSHEET.md` independently (no peeking at the `bilal` column), then rerun `make_labelled_set.py` without `--single` (#92)
+- [x] Second label column: filled by a blind AI labeller at Taimoor's instruction (#153); 33 of 74 agree, 41 differ and Bilal's human label decides every difference. The set therefore has one human labeller plus an AI second opinion, not two humans: the report must say so.
 - [ ] GitHub token; Reddit app credentials; Product Hunt developer token (request on Day 1)
 - [x] (done 2026-11-27, verified: 3-node kind + Calico + ingress + metrics-server; `make k8s-verify` proves NetworkPolicy enforcement; persist the sysctl in /etc/sysctl.d/99-kind.conf to survive a reboot) **kind needs `sudo sysctl -w fs.inotify.max_user_instances=512`** on Taimoor's laptop (currently 128; kubelet/nodes fail to boot while minikube + civicpulse also run). Persist in /etc/sysctl.d/99-kind.conf, then re-run `make k8s-up` (P1-T04 not yet verified end to end)
 - [ ] Decide which laptop hosts kind + Jenkins (≥ 16 GB RAM)

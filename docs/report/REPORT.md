@@ -84,7 +84,7 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 | | Before (`t1`, `w1`) | After |
 |---|---|---|
-| Hand-labelled items | 74 (Bilal, one labeller so far; second labeller pending) | same |
+| Hand-labelled items | 74 (human labels by Bilal; second labeller is a blind AI, 33 agree and 41 differ, human label decides) | same |
 | Agreement / kappa | `[MEASURE: eval/results/*.json]` | `[MEASURE]` |
 | False-GO count | `[MEASURE]` | `[MEASURE]` |
 | 4x4 confusion matrix | `[MEASURE]` | `[MEASURE]` |
