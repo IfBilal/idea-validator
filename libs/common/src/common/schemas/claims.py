@@ -12,7 +12,7 @@ class Claim(Message):
 
 
 class ClaimCheckRequest(Message):
-    run_id: str
+    run_id: str = Field(min_length=1, max_length=64, pattern=r"\S")
     claims: list[Claim]
 
 

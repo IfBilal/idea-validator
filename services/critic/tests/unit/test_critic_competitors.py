@@ -79,3 +79,50 @@ def test_competitor_check_applies_to_cues_or_competition_dimensions(
     text: str, dimension: str | None, expected: bool
 ) -> None:
     assert bool(names_competitors(text, dimension)) is expected
+
+
+def test_a_github_owner_repo_card_is_known_by_its_repo_name() -> None:
+    assert matches_any("Keyshade", ["keyshade-xyz/keyshade"])
+    assert not matches_any("Passbolt", ["keyshade-xyz/keyshade"])
+
+
+def test_a_titled_card_is_known_by_the_name_before_the_separator() -> None:
+    assert matches_any("Blur", ["Blur \u2013 hide secrets in screenshots"])
+    assert matches_any("Pgseal", ["Pgseal: schema drift guard"])
+    assert not matches_any(
+        "Secrets", ["Blur \u2013 hide secrets in screenshots"]
+    )  # a middle word is not a name
+
+
+def test_a_generic_acronym_is_not_a_competitor_name() -> None:
+    assert extract_names("Existing tools like Keyshade offer an API and a CI check.") == [
+        "Keyshade"
+    ]
+
+
+# ---- review of PR 127: aliases must not turn generic words into "KB cards" ----------------------
+@pytest.mark.parametrize(
+    "card", ["Show HN: my tool", "Ask HN: what do you use?", "Tell HN: a launch"]
+)
+def test_a_generic_hacker_news_prefix_is_not_an_alias(card: str) -> None:
+    assert not matches_any("Show HN", [card]) or not matches_any("Ask HN", [card])
+    assert not matches_any("Show HN", ["Show HN: my tool"])
+    assert not matches_any("Ask HN", ["Ask HN: what do you use?"])
+    assert not matches_any("Tell HN", ["Tell HN: a launch"])
+
+
+def test_the_slash_alias_applies_only_to_owner_repo_names() -> None:
+    assert matches_any("keyshade", ["keyshade-xyz/keyshade"])
+    assert not matches_any("Apple", ["Google/Apple partnership"])
+    assert not matches_any("Apple", ["Apple/Google and others/more"])
+
+
+@pytest.mark.parametrize(
+    ("name", "card", "ok"), [("Gos", "Go", False), ("Goo", "Go", False), ("Go", "Go", True)]
+)
+def test_short_names_must_match_exactly_not_fuzzily(name: str, card: str, ok: bool) -> None:
+    assert matches_any(name, [card]) is ok
+
+
+def test_longer_names_keep_the_fuzzy_tolerance_for_plurals_and_typos() -> None:
+    assert matches_any("Keyshades", ["keyshade-xyz/keyshade"])

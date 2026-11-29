@@ -218,3 +218,90 @@ def test_the_vocabulary_file_is_exactly_what_the_build_script_makes_from_the_sna
     names = frozenset(w.lower() for r in rows for w in re.findall(r"[A-Za-z]{3,}", r["name"]))
     shipped = (resources.files("svc_critic") / "data" / "common_words.txt").read_text().split()
     assert shipped == module.build(texts, names)
+
+
+def test_the_students_own_stack_is_not_an_unsupported_product_name() -> None:
+    assert (
+        find_unsupported_entities(
+            "A new domain for the student's Python and React stack.",
+            ["Secret scanning is a CI task."],
+            [],
+            dimension="feasibility",
+        )
+        == []
+    )
+
+
+def test_an_evidence_block_label_is_not_a_name() -> None:
+    assert find_unsupported_entities("The leaks recur (E1, E4).", ["Leaked keys recur."], []) == []
+
+
+# ---- review of PR 127: loosening the matching must not open a hole in hard rule 2 ------------------
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Kubernetes is a rival",
+        "Docker charges $5 a month.",
+        "Git is a competitor",
+        "Postgres already does this.",
+        "Docker Compose charges $5.",
+        "Python Anywhere charges $5.",
+        "Flask Admin charges $5.",
+    ],
+)
+@pytest.mark.parametrize("dimension", ["competition", "differentiation", "demand_pain", None])
+def test_a_stack_word_is_still_checked_outside_the_students_own_skills(
+    text: str, dimension: str | None
+) -> None:
+    out = find_unsupported_entities(text, ["a note about nothing"], [], dimension=dimension)
+    assert out, f"{text!r} must be reported"
+
+
+def test_a_stack_word_phrase_is_kept_whole_not_trimmed_to_the_generic_rest() -> None:
+    assert find_unsupported_entities("Docker Compose charges $5.", ["x"], []) == ["Docker Compose"]
+    assert find_unsupported_entities("Python Anywhere charges $5.", ["x"], []) == [
+        "Python Anywhere"
+    ]
+    # a generic leftover in the evidence must not rescue the real product
+    assert find_unsupported_entities("Docker Desktop charges $5.", ["the Desktop app"], []) == [
+        "Docker Desktop"
+    ]
+
+
+@pytest.mark.parametrize("dimension", ["feasibility", "learning"])
+def test_the_students_own_stack_words_are_fine_in_profile_dimension_claims(dimension: str) -> None:
+    text = "You already know Python and Docker, and Postgres is familiar."
+    assert find_unsupported_entities(text, ["x"], [], dimension=dimension) == []
+
+
+@pytest.mark.parametrize("dimension", ["feasibility", "learning"])
+def test_even_in_a_profile_claim_a_phrase_with_a_real_product_word_is_checked(
+    dimension: str,
+) -> None:
+    out = find_unsupported_entities("Python Anywhere charges $5.", ["x"], [], dimension=dimension)
+    assert out == ["Python Anywhere"]
+
+
+@pytest.mark.parametrize(
+    ("text", "card"),
+    [
+        ("Notion charges $10 a month.", "notion-enhancer/notion-enhancer"),
+        ("Buffer charges $10.", "bufferapp/buffer-js"),
+        ("Apple charges $10.", "Google/Apple partnership"),
+    ],
+)
+def test_a_name_cannot_ride_on_a_similar_card_name(text: str, card: str) -> None:
+    assert find_unsupported_entities(text, ["x"], [card]), text
+
+
+@pytest.mark.parametrize(
+    ("text", "card"),
+    [
+        ("Keyshade charges $5.", "keyshade-xyz/keyshade"),
+        ("Blur charges $5.", "Blur - hide secrets in screenshots"),
+        ("Notion Calendar charges $5.", "Notion Calendar"),
+        ("notion-enhancer charges $5.", "notion-enhancer/notion-enhancer"),
+    ],
+)
+def test_the_real_aliases_of_a_card_still_count(text: str, card: str) -> None:
+    assert find_unsupported_entities(text, ["x"], [card]) == []
