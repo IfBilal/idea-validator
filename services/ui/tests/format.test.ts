@@ -13,4 +13,11 @@ describe("fmtConfidence", () => {
     expect(fmtConfidence(0)).toBe("0");
     expect(fmtConfidence(1)).toBe("1");
   });
+  it("never shows 0.5 for a value below 0.5, nor 1 for a value below 1", () => {
+    expect(fmtConfidence(0.4996)).toBe("0.499");
+    expect(fmtConfidence(0.49999)).toBe("0.499");
+    expect(fmtConfidence(0.9996)).toBe("0.999");
+    expect(fmtConfidence(0.5)).toBe("0.5");
+    expect(fmtConfidence(0.5004)).toBe("0.5");
+  });
 });
