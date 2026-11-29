@@ -46,7 +46,7 @@ async def test_registry_lists_every_version_with_hashes(tmp_path: Path) -> None:
         "thresholds": "t1",
         "rubric_set": "r1",
         "budgets": "b2",
-        "prompts": "p2",
+        "prompts": "p3",
         "llm": "l5",
     }
     assert {m["alias"] for m in body["models"]} >= {"hosted-default"}

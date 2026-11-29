@@ -244,3 +244,16 @@ def test_the_committed_lock_matches_the_repository() -> None:
     assert found.problems == []
     assert registry.compare(registry.load_lock(ROOT / registry.LOCK_NAME), found.entries) == []
     assert {"prompt:scorer@v1", "rubric:risk@v1"} <= set(found.entries)
+
+
+def test_every_active_prompt_says_json() -> None:
+    """The LLM calls ask for json_object output and Groq answers 400 unless the messages contain the
+    word JSON. Found live: idea_rewriter@v1 never did, so every What-if died at REWRITE."""
+    import pathlib
+
+    import yaml
+
+    root = pathlib.Path(__file__).resolve().parents[3]
+    active = yaml.safe_load((root / "config" / "prompts.yaml").read_text())["active"]
+    for name, ref in active.items():
+        assert "json" in (root / "prompts" / f"{ref}.md").read_text().lower(), (name, ref)
