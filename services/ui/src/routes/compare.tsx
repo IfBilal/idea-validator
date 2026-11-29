@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Select } from "@/components/ui/form";
 import { errorMessage } from "@/lib/errors";
+import { fmtConfidence } from "@/lib/utils";
 import { listIdeas, listVersions, loadComparison, parseRef, type Side } from "@/lib/history";
 import { DIMENSIONS, DIMENSION_LABEL, GATES, GATE_LABEL } from "@/lib/verdict";
 import { verdictText } from "@/routes/history";
@@ -25,6 +26,7 @@ function Row({ label, a, b }: { label: string; a: Cell; b: Cell }) {
   );
 }
 
+const conf = (v: number | null | undefined): Cell => (v === null || v === undefined ? null : fmtConfidence(v));
 const num = (v: number | null | undefined): Cell => (v === null || v === undefined ? null : String(v));
 
 function CompareTable({ a, b }: { a: Side; b: Side }) {
@@ -45,7 +47,7 @@ function CompareTable({ a, b }: { a: Side; b: Side }) {
       <tbody>
         <Row label="Verdict" a={verdict(a)} b={verdict(b)} />
         <Row label="Overall score" a={num(a.score)} b={num(b.score)} />
-        <Row label="Confidence" a={num(a.confidence)} b={num(b.confidence)} />
+        <Row label="Confidence" a={conf(a.confidence)} b={conf(b.confidence)} />
         {dims.map((d) => (
           <Row key={d} label={(DIMENSION_LABEL as Record<string, string>)[d] ?? d.replace(/_/g, " ")} a={num(a.scores[d])} b={num(b.scores[d])} />
         ))}

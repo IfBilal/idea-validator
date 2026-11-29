@@ -7,6 +7,7 @@ import { Alert, Field, Input } from "@/components/ui/form";
 import { DROP_REASON, parseDiscoverResult, type DiscoverIdea, type DiscoverResult } from "@/lib/discover";
 import { getRunResult, startDiscover } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
+import { fmtConfidence } from "@/lib/utils";
 import { isTerminal, type RunState } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
 
@@ -153,7 +154,7 @@ function IdeaItem({ idea }: { idea: DiscoverIdea }) {
           )}
           {idea.confidence != null && (
             <span>
-              Confidence <strong>{String(idea.confidence)}</strong>
+              Confidence <strong>{fmtConfidence(idea.confidence)}</strong>
             </span>
           )}
         </p>
