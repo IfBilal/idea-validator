@@ -1,0 +1,118 @@
+{
+ "teacher": "Qwen/Qwen2.5-7B-Instruct",
+ "student": "Qwen/Qwen2.5-1.5B-Instruct",
+ "provisional": true,
+ "labels": "teacher-generated (AI)",
+ "train_examples": 946,
+ "eval_heldout": 177,
+ "eval_labelled_ideas": 430,
+ "base_student": {
+  "heldout_ideas": {
+   "n": 177,
+   "valid_json_and_evidence_rate": 0.5763,
+   "mae_vs_teacher": 1.6078,
+   "within_0.5_of_teacher": 0.0621,
+   "exact_score_match": 0.0508
+  },
+  "labelled_ideas": {
+   "n": 430,
+   "valid_json_and_evidence_rate": 0.4698,
+   "mae_vs_teacher": 1.8144,
+   "within_0.5_of_teacher": 0.0581,
+   "exact_score_match": 0.0535
+  }
+ },
+ "train_seconds": 13574,
+ "train_loss_log": [
+  {
+   "loss": 0.3007,
+   "grad_norm": 0.37517309188842773,
+   "learning_rate": 0.00011289992165302035,
+   "epoch": 1.5063291139240507,
+   "step": 45
+  },
+  {
+   "loss": 0.2928,
+   "grad_norm": 0.375760942697525,
+   "learning_rate": 9.4458852508403e-05,
+   "epoch": 1.6751054852320675,
+   "step": 50
+  },
+  {
+   "loss": 0.2782,
+   "grad_norm": 0.3744969964027405,
+   "learning_rate": 7.620648049573815e-05,
+   "epoch": 1.8438818565400843,
+   "step": 55
+  },
+  {
+   "loss": 0.253,
+   "grad_norm": 0.5206149220466614,
+   "learning_rate": 5.876436825260967e-05,
+   "epoch": 2.0,
+   "step": 60
+  },
+  {
+   "loss": 0.2316,
+   "grad_norm": 0.4174564778804779,
+   "learning_rate": 4.272648599194948e-05,
+   "epoch": 2.168776371308017,
+   "step": 65
+  },
+  {
+   "loss": 0.2498,
+   "grad_norm": 0.39903759956359863,
+   "learning_rate": 2.8638984558824777e-05,
+   "epoch": 2.3375527426160336,
+   "step": 70
+  },
+  {
+   "loss": 0.2334,
+   "grad_norm": 0.3888974189758301,
+   "learning_rate": 1.6981596918444953e-05,
+   "epoch": 2.5063291139240507,
+   "step": 75
+  },
+  {
+   "loss": 0.2271,
+   "grad_norm": 0.3494240641593933,
+   "learning_rate": 8.151301425407699e-06,
+   "epoch": 2.6751054852320673,
+   "step": 80
+  },
+  {
+   "loss": 0.2282,
+   "grad_norm": 0.3882027864456177,
+   "learning_rate": 2.4488032019563402e-06,
+   "epoch": 2.8438818565400843,
+   "step": 85
+  },
+  {
+   "loss": 0.2459,
+   "grad_norm": 0.5418190360069275,
+   "learning_rate": 6.829398569770939e-08,
+   "epoch": 3.0,
+   "step": 90
+  }
+ ],
+ "tuned_student": {
+  "heldout_ideas": {
+   "n": 177,
+   "valid_json_and_evidence_rate": 1.0,
+   "mae_vs_teacher": 0.4548,
+   "within_0.5_of_teacher": 0.7797,
+   "exact_score_match": 0.7458
+  },
+  "labelled_ideas": {
+   "n": 430,
+   "valid_json_and_evidence_rate": 1.0,
+   "mae_vs_teacher": 0.6628,
+   "within_0.5_of_teacher": 0.6605,
+   "exact_score_match": 0.6256
+  }
+ },
+ "versions": {
+  "torch": "2.11.0+cu130"
+ },
+ "seconds_total": 15079
+}
