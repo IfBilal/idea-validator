@@ -31,11 +31,14 @@ seed: ## restore the newest data/snapshots/cards-*.jsonl.gz into the kind cluste
 	./scripts/seed.sh $(TAG)
 jenkins: ## start Jenkins in Docker on 127.0.0.1:8085 (needs the kind cluster)
 	scripts/jenkins_up.sh
+# --network host: the docker bridge DNS answers "failed to lookup address information: Try again" in the middle of
+# npm/pip installs on this laptop (Jenkins runs 24, 30 to 33); the host resolver is reliable. Override with DOCKER_BUILD=.
+DOCKER_BUILD ?= docker build --network host -q
 images: ## build and push every module image to the local registry, tagged TAG (default: commit SHA)
-	for s in $(SERVICES); do docker build -q -f services/$$s/Dockerfile -t localhost:5001/$$s:$(TAG) . && docker push -q localhost:5001/$$s:$(TAG); done
-	@if [ -f services/ui/package.json ]; then docker build -q -t localhost:5001/ui:$(TAG) services/ui && docker push -q localhost:5001/ui:$(TAG); fi
-	@if [ -f jobs/ingestion/Dockerfile ]; then docker build -q -f jobs/ingestion/Dockerfile -t localhost:5001/ingestion:$(TAG) . && docker push -q localhost:5001/ingestion:$(TAG); fi
-	@if [ -f jobs/evaluation/Dockerfile ]; then docker build -q -f jobs/evaluation/Dockerfile -t localhost:5001/evaluation:$(TAG) . && docker push -q localhost:5001/evaluation:$(TAG); fi
+	for s in $(SERVICES); do $(DOCKER_BUILD) -f services/$$s/Dockerfile -t localhost:5001/$$s:$(TAG) . && docker push -q localhost:5001/$$s:$(TAG); done
+	@if [ -f services/ui/package.json ]; then $(DOCKER_BUILD) -t localhost:5001/ui:$(TAG) services/ui && docker push -q localhost:5001/ui:$(TAG); fi
+	@if [ -f jobs/ingestion/Dockerfile ]; then $(DOCKER_BUILD) -f jobs/ingestion/Dockerfile -t localhost:5001/ingestion:$(TAG) . && docker push -q localhost:5001/ingestion:$(TAG); fi
+	@if [ -f jobs/evaluation/Dockerfile ]; then $(DOCKER_BUILD) -f jobs/evaluation/Dockerfile -t localhost:5001/evaluation:$(TAG) . && docker push -q localhost:5001/evaluation:$(TAG); fi
 k8s-up: ## kind + calico + registry + ingress + metrics-server (P1)
 	./scripts/k8s_up.sh
 k8s-gen: ## regenerate k8s/ manifests from scripts/gen_k8s.py (a test fails if they drift)
