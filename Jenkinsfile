@@ -32,7 +32,10 @@ pipeline {
       steps { withCredentials([file(credentialsId: 'kubeconfig-kind', variable: 'CI_KUBECONFIG')]) { sh './scripts/smoke_test.sh' } }
     }
     stage('Eval') {
-      when { triggeredBy 'TimerTrigger' }
+      // The nightly evaluation sends all labelled items through Validate: about 15k LLM tokens each,
+      // far more than a free-tier day allows (and it burned the day's quota that live runs need).
+      // Off unless the Jenkins job has EVAL_NIGHTLY=true (a paid key or a smaller set).
+      when { allOf { triggeredBy 'TimerTrigger'; environment name: 'EVAL_NIGHTLY', value: 'true' } }
       steps {
         withCredentials([file(credentialsId: 'kubeconfig-kind', variable: 'CI_KUBECONFIG')]) {
           sh './scripts/run_eval.sh'   // guarded: apply the eval job, then compare with the stored baseline
