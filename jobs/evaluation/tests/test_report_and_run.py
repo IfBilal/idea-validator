@@ -328,3 +328,25 @@ def test_the_cases_file_feeds_the_tuner_directly(tmp_path: Path) -> None:
     invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["PIVOT"])))
     (case,) = load_cases(cases_file(tmp_path))
     assert case.id == "L0" and case.human_verdict == "PIVOT"
+
+
+# ---- on the cluster the cases file is trapped in the pod: the log carries them before the result ----
+def test_the_log_carries_the_cases_before_the_result_marker(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeGateway({"eval L0": {"card": LIVE_CARD}})
+    invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["PIVOT"])))
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert lines[-4] == "-----EVAL-CASES-----" and lines[-2] == "-----EVAL-RESULT-----"
+    cases = json.loads(lines[-3])
+    assert [c["id"] for c in cases] == ["L0"] and cases[0]["human_verdict"] == "PIVOT"
+    assert json.loads(lines[-1])["schema"] == "eval-results@v1"
+
+
+def test_without_any_case_the_log_ends_exactly_as_before(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    invoke(tmp_path, FakeGateway({}), "--labelled", str(labelled(tmp_path, ["GO", "NO-GO"])))
+    out = capsys.readouterr().out
+    assert "-----EVAL-CASES-----" not in out
+    assert out.strip().splitlines()[-2] == "-----EVAL-RESULT-----"

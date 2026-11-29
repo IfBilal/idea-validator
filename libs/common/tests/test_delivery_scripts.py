@@ -357,7 +357,8 @@ def _eval_env(tmp_path: Path, context: str, **stub: str) -> tuple[dict[str, str]
         "kubectl",
         f'echo "$*" >> {log}\n'
         'case "$*" in\n'
-        '*" logs "*) printf "%s\\n%s\\n" "$STUB_MARKER" "$STUB_RESULT" ;;\n'
+        '*" logs "*) [ -z "${STUB_CASES_MARKER:-}" ] || printf "%s\\n%s\\n" "$STUB_CASES_MARKER" "$STUB_CASES"; '
+        'printf "%s\\n%s\\n" "$STUB_MARKER" "$STUB_RESULT" ;;\n'
         '*status.succeeded*) printf "%s" "$STUB_SUCCEEDED" ;;\n'
         '*status.failed*) printf "%s" "$STUB_FAILED" ;;\n'
         '*status.active*) printf "%s" "$STUB_ACTIVE" ;;\n'
@@ -446,6 +447,40 @@ def test_eval_results_writes_one_file_atomically_and_leaves_no_temp(tmp_path: Pa
     files = sorted((tmp_path / "results").iterdir())
     assert [f.name for f in files] == [Path(done.stdout.strip().splitlines()[-1]).name]
     assert json.loads(files[0].read_text())["n_total"] == 3
+
+
+CASES = json.dumps([{"id": "L001", "human_verdict": "GO", "human_reviewed": True}])
+
+
+def test_eval_results_also_saves_the_tuning_cases_the_job_printed_before_the_result(
+    tmp_path: Path,
+) -> None:
+    env, _ = _eval_env(
+        tmp_path, "kind-idea-validator", STUB_CASES_MARKER="-----EVAL-CASES-----", STUB_CASES=CASES
+    )
+    done = _run([str(SCRIPTS / "eval_results.sh")], env)
+    assert done.returncode == 0, done.stderr
+    assert len(list((tmp_path / "results").iterdir())) == 2
+    cases = next((tmp_path / "results").glob("*.cases.jsonl"))
+    assert [json.loads(x)["id"] for x in cases.read_text().splitlines()] == ["L001"]
+    assert cases.stem.removesuffix(".cases") == next((tmp_path / "results").glob("*.json")).stem
+
+
+def test_eval_results_without_cases_writes_only_the_result(tmp_path: Path) -> None:
+    env, _ = _eval_env(tmp_path, "kind-idea-validator")
+    assert _run([str(SCRIPTS / "eval_results.sh")], env).returncode == 0
+    assert not list((tmp_path / "results").glob("*.cases.jsonl"))
+
+
+def test_eval_results_ignores_cases_that_are_not_a_json_array(tmp_path: Path) -> None:
+    env, _ = _eval_env(
+        tmp_path,
+        "kind-idea-validator",
+        STUB_CASES_MARKER="-----EVAL-CASES-----",
+        STUB_CASES="not json",
+    )
+    done = _run([str(SCRIPTS / "eval_results.sh")], env)
+    assert done.returncode == 0 and not list((tmp_path / "results").glob("*.cases.jsonl"))
 
 
 def test_eval_results_never_replaces_an_existing_file(tmp_path: Path) -> None:
