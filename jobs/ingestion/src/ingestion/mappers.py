@@ -43,7 +43,9 @@ _PRODUCT_TITLE = re.compile(
 _REQUEST = re.compile(
     r"\bis there (?:a|an|any)\b|\blooking for\b|\bi wish\b|\bwish (?:there|i)\b"
     r"|\balternatives? to\b|\banyone know\b|\bany (?:tool|app|service)\b|\brecommend(?:ation)?s?\b"
-    r"|\bhow (?:do|can|to) i\b|\bneed an? \b",
+    r"|\bhow (?:do|can|to) i\b|\bneed an? \b"
+    r"|\bwhat (?:do|are) you (?:use|using)\b|\bhow do you (?:handle|manage|deal with|track)\b"
+    r"|\bbest way to\b",
     re.IGNORECASE,
 )
 _COMPLAINT = re.compile(

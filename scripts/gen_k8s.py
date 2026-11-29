@@ -259,6 +259,19 @@ CRONJOBS: dict[str, dict[str, Any]] = {
         "calls": ["agentops", "kb"],
         "secrets": ["INTERNAL_TOKEN"],
     },
+    # M6i ingestion of the scouts' raw_pages into the Knowledge Base (E1 of the 2026-11-29 audit: no job
+    # did this, so the live KB never grew past its seed snapshot and Discover had no complaint data).
+    # Reads Postgres raw_pages, posts cards to M6 /ingest. Runs after the 4 am Stack Exchange scout.
+    "ingest-raw": {
+        "image": "ingestion",
+        "module": "m6",
+        "schedule": "40 4 * * *",
+        "command": ["python", "-m", "ingestion", "run"],
+        "calls": ["kb", "postgres"],
+        "secrets": ["DATABASE_URL", "INTERNAL_TOKEN", "INGEST_TOKEN"],
+        # M6 embeds on the CPU while it stores: a batch of 50 cards outlasts the 30 s default (as in `seed`)
+        "extra_env": {"INGESTION_TIMEOUT_S": "240", "INGESTION_BATCH_SIZE": "20"},
+    },
     # M13 retention: deletes trace files and index rows older than `days` (the PVC is
     # finite). Needs Postgres and the trace PVC only: no INTERNAL_TOKEN, no other service.
     "agentops-retention": {
@@ -838,6 +851,7 @@ def _cronjob(name: str) -> str:
         env.append(
             {"name": key, "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": key}}}
         )
+    env += [{"name": k, "value": v} for k, v in spec.get("extra_env", {}).items()]
     optional = (
         []
         if "calls" in spec
