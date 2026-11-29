@@ -63,7 +63,7 @@ async def test_every_model_call_writes_a_trace_record_with_prompt_version() -> N
     assert [r.kind for r in records] == ["llm_call", "llm_call"]
     assert {r.run_id for r in records} == {"run_7"}
     assert records[0].agent == "idea_rewriter"
-    assert records[0].prompt_version == "idea_rewriter@v1"
+    assert records[0].prompt_version == "idea_rewriter@v2"
     assert records[0].tokens_in == 100
     assert records[0].cost_usd == 0.001
 

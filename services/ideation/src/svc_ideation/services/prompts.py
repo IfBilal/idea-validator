@@ -37,7 +37,12 @@ def _front_matter_field(front: str, key: str, path: Path) -> str:
     return match.group(1)
 
 
-def load_prompt(prompts_dir: Path, name: str, version: int = 1) -> Prompt:
+# the versions config/prompts.yaml marks active (a test pins both); every other prompt is v1
+ACTIVE_VERSIONS = {"idea_rewriter": 2}
+
+
+def load_prompt(prompts_dir: Path, name: str, version: int | None = None) -> Prompt:
+    version = ACTIVE_VERSIONS.get(name, 1) if version is None else version
     path = prompts_dir / f"{name}@v{version}.md"
     try:
         text = path.read_text()

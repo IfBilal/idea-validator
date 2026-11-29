@@ -226,7 +226,7 @@ async def test_rewrite_returns_new_text_and_note() -> None:
     result = await rewriter(llm).rewrite(rewrite_request())
     assert result.new_text == "A study planner for university societies"
     assert result.change_note == "Narrowed"
-    assert result.prompt_version == "idea_rewriter@v1"
+    assert result.prompt_version == "idea_rewriter@v2"
     assert llm.requests[0]["temperature"] == 0.0
     assert "Narrow to societies" in llm.requests[0]["messages"][1]["content"]
 

@@ -26,7 +26,7 @@ def test_real_prompts_load_with_their_front_matter_temperature(
 ) -> None:
     prompt = load_prompt(PROMPTS_DIR, name)
     assert prompt.id == name
-    assert prompt.version == 1
+    assert prompt.version == (2 if name == "idea_rewriter" else 1)
     assert prompt.temperature == temperature
     assert prompt.system
     assert prompt.user
@@ -102,3 +102,17 @@ def test_render_evidence_of_nothing_is_an_explicit_marker() -> None:
 )
 def test_extract_json_object(text: str, expected: dict[str, object] | None) -> None:
     assert extract_json_object(text) == expected
+
+
+def test_the_versions_the_service_loads_are_the_active_ones_in_the_registry() -> None:
+    """Found live: config/prompts.yaml said idea_rewriter@v2 but load_prompt defaulted to v1, so the
+    fixed prompt never ran. The service must load the version the registry marks active."""
+    import yaml
+
+    from svc_ideation.runtime import PROMPT_NAMES
+
+    root = PROMPTS_DIR.parent
+    active = yaml.safe_load((root / "config" / "prompts.yaml").read_text())["active"]
+    for name in PROMPT_NAMES:
+        prompt = load_prompt(PROMPTS_DIR, name)
+        assert active[name] == f"{prompt.id}@v{prompt.version}", (name, active[name])
