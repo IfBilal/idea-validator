@@ -53,3 +53,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-29 | Claude Code | UI fmtConfidence never rounds across the 0.5 abstention line or up to 1 (boundary tests first) | Reviewed by Bilal | Display only |
 | 2026-11-29 | Claude Code | ADR-013: the proxy tuning proposal is recorded, not applied | Reviewed by Bilal | The decision and reasons are Bilal's to confirm |
 | 2026-11-29 | Claude Code | docs/HANDOFF_2026-11-29.md, docs/audits/2026-11-29/*, PROGRESS pointer | Reviewed by Bilal | Docs only; audit reports are AI output, findings re-verified, 3 of 14 were overstated and 1 refuted |
+| 2026-11-29 | Claude Code | ADR-014 marked accepted by Bilal, with the check against the instructor's PDFs | Reviewed by Bilal | The decision is Bilal's; the report must say Discover ideas rest on one platform |
