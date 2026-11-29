@@ -1,6 +1,7 @@
 """HTTP layer only: parse, validate, call a service, map errors. Internal endpoints."""
 
 import asyncio
+import hmac
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -19,10 +20,24 @@ from ..services.query import QueryService
 from ..services.registry import RegistryService
 
 USER_ID = r"^[A-Za-z0-9_.:-]{1,128}$"
+ADMIN_HEADER = "X-Admin-Token"
 
 
 def make_router(settings: Settings) -> APIRouter:
     router = APIRouter(dependencies=[Depends(require_internal_token(settings))])
+
+    def scope(request: Request, user_id: str | None) -> str | None:
+        """Reads are scoped to one user. Reading every user's data needs the separate admin
+        credential: the shared internal token alone is refused (defence in depth, #101)."""
+        if user_id is not None:
+            return user_id
+        expected = settings.admin_token.get_secret_value() if settings.admin_token else None
+        given = request.headers.get(ADMIN_HEADER, "")
+        if expected is not None and hmac.compare_digest(given.encode(), expected.encode()):
+            return None
+        raise ValidationFailed(
+            "user_id is required (reading every user's data needs the admin credential)"
+        )
 
     def ingest_service(request: Request) -> IngestService:
         service: IngestService | None = getattr(request.app.state, "ingest", None)
@@ -82,22 +97,25 @@ def make_router(settings: Settings) -> APIRouter:
 
     @router.get("/runs/{run_id}/trace", response_model=TraceTree | TraceFlat)
     async def get_trace(
+        request: Request,
         run_id: str,
         service: Annotated[QueryService, Depends(query_service)],
         flat: bool = False,
         user_id: Annotated[str | None, Query(pattern=USER_ID, max_length=128)] = None,
     ) -> TraceTree | TraceFlat:
+        owner = scope(request, user_id)
         if flat:
-            return await service.flat(run_id, user_id)
-        return await service.trace(run_id, user_id)
+            return await service.flat(run_id, owner)
+        return await service.trace(run_id, owner)
 
     @router.get("/runs", response_model=RunList)
     async def get_runs(
+        request: Request,
         service: Annotated[QueryService, Depends(query_service)],
         limit: Annotated[int | None, Query()] = None,
         after: Annotated[str | None, Query(max_length=200)] = None,
         user_id: Annotated[str | None, Query(pattern=USER_ID, max_length=128)] = None,
     ) -> RunList:
-        return await service.runs(limit, after, user_id)
+        return await service.runs(limit, after, scope(request, user_id))
 
     return router

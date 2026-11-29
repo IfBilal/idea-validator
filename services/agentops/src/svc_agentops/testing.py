@@ -86,6 +86,7 @@ class MemoryIndex:
 
 
 TOKEN = "t0ken"  # noqa: S105
+ADMIN_TOKEN = "adm1n"  # noqa: S105
 T0 = datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC)
 
 
@@ -117,9 +118,14 @@ class Rig:
     def __init__(self, tmp_path: Path, **settings: Any) -> None:
         self.dir = tmp_path / "traces"
         self.index = MemoryIndex()
-        self.settings = Settings(internal_token=SecretStr(TOKEN), trace_dir=self.dir, **settings)
+        self.settings = Settings(
+            internal_token=SecretStr(TOKEN),
+            admin_token=SecretStr(ADMIN_TOKEN),
+            trace_dir=self.dir,
+            **settings,
+        )
         self.app = build_app(self.settings, index=self.index)
-        self.headers = {"X-Internal-Token": TOKEN}
+        self.headers = {"X-Internal-Token": TOKEN, "X-Admin-Token": ADMIN_TOKEN}
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def client(self) -> httpx.AsyncClient:
