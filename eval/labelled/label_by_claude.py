@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Build labelled_set.jsonl from candidates.jsonl + the AI first pass, after Claude's second, adversarial pass.
+"""Build labelled_set.ai.jsonl from candidates.jsonl + the AI first pass, after Claude's second, adversarial pass.
 
 HONESTY NOTE: these labels were written by Claude (an AI), not by Bilal or Taimoor, at Taimoor's explicit
 instruction ("label them yourself end to end and document that you've done it"). They are therefore
@@ -84,7 +84,7 @@ def main() -> None:
     counts = Counter(r["category"] for r in out)
     short = {k: n for k, n in counts.items() if n < MIN_PER_CATEGORY}
     assert len(out) == len(cands) and not short and len(counts) == 4, (counts, short)
-    (HERE / "labelled_set.jsonl").write_text(
+    (HERE / "labelled_set.ai.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out)
     )
     print(len(out), dict(counts), "overrides:", sorted(OVERRIDES))

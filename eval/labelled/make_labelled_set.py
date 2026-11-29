@@ -1,6 +1,11 @@
 """Turn the completed REVIEW_WORKSHEET.md into eval/labelled/labelled_set.jsonl.
 
 Usage: python eval/labelled/make_labelled_set.py [--worksheet PATH] [--candidates PATH] [--out PATH]
+                                                  [--single bilal|taimoor]
+
+``--single NAME`` builds the set from one human's column only (``resolved_by: single_labeller``), a
+stop-gap while the second human has not labelled yet. The two-labeller run (no flag) is the proper
+one and replaces it.
 
 Refuses (exit 1) on empty or invalid labels, unresolved differences, or fewer than 10 items per
 category. Warns (still runs) when a human's column equals the AI draft on every row.
@@ -53,8 +58,14 @@ def parse_worksheet(text: str) -> list[dict[str, str]]:
 
 
 def build(
-    rows: list[dict[str, str]], candidates: dict[str, dict], warn: list[str]
+    rows: list[dict[str, str]],
+    candidates: dict[str, dict],
+    warn: list[str],
+    single: str | None = None,
 ) -> list[dict[str, object]]:
+    if single is not None and single not in HUMANS:
+        raise WorksheetError(f"unknown labeller {single!r}, expected one of {HUMANS}")
+    humans = (single,) if single else HUMANS
     errors: list[str] = []
     out: list[dict[str, object]] = []
     for r in rows:
@@ -62,14 +73,16 @@ def build(
         if rid not in candidates:
             errors.append(f"{rid}: not in candidates.jsonl")
             continue
-        labels = {h: r.get(h, "") for h in HUMANS}
+        labels = {h: r.get(h, "") for h in humans}
         for h, v in labels.items():
             if v not in VERDICTS:
                 errors.append(f"{rid}: {h} label {v!r} is empty or not one of {VERDICTS}")
         if any(v not in VERDICTS for v in labels.values()):
             continue
         resolved = r.get("resolved", "")
-        if labels["bilal"] == labels["taimoor"]:
+        if single:
+            final, by = labels[single], "single_labeller"
+        elif labels["bilal"] == labels["taimoor"]:
             final, by = labels["bilal"], "agreement"
             if resolved and resolved != final:
                 errors.append(f"{rid}: humans agree on {final} but resolved says {resolved}")
@@ -109,7 +122,7 @@ def build(
         raise WorksheetError(
             f"fewer than {MIN_PER_CATEGORY} items in categories {short}; add candidates first"
         )
-    for h in HUMANS:
+    for h in humans:
         if all(r.get(h) == r.get("ai_draft") for r in rows):
             warn.append(f"{h}'s column equals the AI draft on every row: possible anchoring")
     return out
@@ -120,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--worksheet", type=Path, default=HERE / "REVIEW_WORKSHEET.md")
     ap.add_argument("--candidates", type=Path, default=HERE / "candidates.jsonl")
     ap.add_argument("--out", type=Path, default=HERE / "labelled_set.jsonl")
+    ap.add_argument("--single", choices=HUMANS, default=None, help="build from one human's column")
     args = ap.parse_args(argv)
     candidates = {
         d["id"]: d
@@ -128,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     warn: list[str] = []
     try:
         rows = parse_worksheet(args.worksheet.read_text())
-        out = build(rows, candidates, warn)
+        out = build(rows, candidates, warn, single=args.single)
     except WorksheetError as e:
         print(f"REFUSED:\n{e}", file=sys.stderr)
         return 1

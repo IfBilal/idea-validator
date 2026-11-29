@@ -1,4 +1,8 @@
-# Labelling record: `labelled_set.jsonl` (74 ideas)
+# Labelling record: `labelled_set.ai.jsonl` (74 ideas, AI labels)
+
+> This file documents the **AI-labelled** set, kept as `labelled_set.ai.jsonl`. The set the evaluation and the
+> tuning use is `labelled_set.jsonl`, built from Bilal's human labels (`make_labelled_set.py --single bilal`, then
+> the two-labeller run once Taimoor's column is in). The AI set remains useful as a comparison, never as ground truth.
 
 **Who labelled:** Claude (AI), on 2026-11-28, at Taimoor's explicit instruction to label all 74 candidates end to
 end and document it. **These are AI labels, not human labels** (`labelled_by: "claude-ai"`, `human_reviewed: false`

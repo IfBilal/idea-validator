@@ -25,3 +25,12 @@ Rules:
 4. Resolve differences by discussion, fill `human_verdict`, `category`, `resolved_by` and `notes`, and save the result as
    `labelled_set.jsonl`. Never edit `candidates.jsonl` after labelling starts (add new ideas as new ids).
 5. Keep at least 10 per category in the final set; add candidates if a category ends up short.
+
+## Current state (2026-11-29)
+- `labelled_set.jsonl`: built from **Bilal's** 74 human labels with `make_labelled_set.py --single bilal`
+  (`resolved_by: single_labeller`, one key in `labels`). One labeller, so there is no inter-annotator agreement yet,
+  and Bilal saw no AI draft while labelling. 10 clear GO, 36 clear NO-GO, 16 borderline, 12 thin evidence.
+- When Taimoor's column is filled in `REVIEW_WORKSHEET.md`, run `make_labelled_set.py` without the flag: it needs both
+  columns, records agreement and the resolutions, and replaces this file. Re-run the evaluation and tuning then.
+- `labelled_set.ai.jsonl`: the AI-labelled set (`labelled_by: claude-ai`, `human_reviewed: false`), documented in
+  `LABELLING_RECORD.md`. Comparison only; the evaluation job refuses to tune on it.
