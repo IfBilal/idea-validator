@@ -82,8 +82,8 @@ predicts the engine's gate. The final set stays Bilal's human labels (`labelled_
 comparison only, and the evaluation job refuses to tune on them (#122).
 
 ## The final set: Bilal (human) + an AI second labeller, human label decides (2026-11-29)
-At Taimoor's instruction the `taimoor` column of `REVIEW_WORKSHEET.md` holds the blind AI labeller's labels, marked as AI
-in the worksheet header and in each row's notes. `labelled_set.jsonl` is built in the two-labeller mode
+The `taimoor` column of `REVIEW_WORKSHEET.md` is Taimoor's column, labelled for him by Claude Code (an AI, the blind
+labeller) at his instruction, and marked as such in the worksheet header and in each row's notes. `labelled_set.jsonl` is built in the two-labeller mode
 (`make_labelled_set.py --ai-second ...`): 33 rows where both agree, 41 rows where they differ and **Bilal's human label
 decides** (`resolved_by: bilal: human label wins`). Every row records `labels` (both columns) and `second_labeller`. The
 final verdicts are therefore all human decisions (10 clear GO, 36 clear NO-GO, 16 borderline, 12 thin evidence), so the
