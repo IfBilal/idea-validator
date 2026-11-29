@@ -111,6 +111,11 @@ export function runReducer(state: RunState, event: RunEvent): RunState {
       if (to === "awaiting_input") return { ...next, phase: "waiting_answer" };
       if (to === "awaiting_approval") return { ...next, phase: "waiting_approval" };
       if (to === "running") return { ...next, phase: "running", question: undefined, approval: undefined };
+      // The orchestrator names the step it enters ("clarify_check", "verdict"), not "running": the first step
+      // after an answer or a decision means the run is going again.
+      if (state.phase === "waiting_answer" || state.phase === "waiting_approval") {
+        return { ...next, phase: "running", question: undefined, approval: undefined };
+      }
       return next;
     }
     case "agent_started": {
