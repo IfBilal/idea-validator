@@ -149,3 +149,61 @@ def test_draft_card_ids_exist_in_snapshot() -> None:
         ids = {json.loads(line)["id"] for line in f}
     for d in DRAFT:
         assert set(d["evidence_card_ids"]) <= ids, d["id"]
+
+
+# ---- single-labeller mode: one human has labelled, the second column is still empty -------------
+def run_single(text: str, who: str = "bilal", n: int = 40) -> tuple[list[dict], list[str]]:
+    warn: list[str] = []
+    return m.build(m.parse_worksheet(text), fake_candidates(n), warn, single=who), warn
+
+
+def test_single_mode_needs_only_the_named_column() -> None:
+    labels = [(CYCLE[i % 4], "") for i in range(40)]  # the other human has not labelled at all
+    out, _ = run_single(sheet(labels))
+    assert len(out) == 40
+    first = out[0]
+    assert first["labels"] == {"bilal": "GO"} and first["resolved_by"] == "single_labeller"
+    assert first["human_verdict"] == "GO" and first["category"] == "clear_go"
+
+
+def test_single_mode_ignores_a_disagreeing_second_column() -> None:
+    labels = [(CYCLE[i % 4], "PIVOT") for i in range(40)]
+    out, _ = run_single(sheet(labels))
+    assert [o["human_verdict"] for o in out[:4]] == list(CYCLE)
+
+
+def test_single_mode_still_refuses_an_empty_or_invalid_label() -> None:
+    labels = full_labels()
+    labels[3] = ("", "GO")
+    with pytest.raises(m.WorksheetError, match="L004"):
+        run_single(sheet(labels))
+    labels[3] = ("MAYBE", "GO")
+    with pytest.raises(m.WorksheetError, match="MAYBE"):
+        run_single(sheet(labels))
+
+
+def test_single_mode_keeps_the_category_minimum() -> None:
+    labels = [("GO", "")] * 40
+    with pytest.raises(m.WorksheetError, match="fewer than 10"):
+        run_single(sheet(labels))
+
+
+def test_single_mode_refuses_an_unknown_labeller() -> None:
+    with pytest.raises(m.WorksheetError, match="labeller"):
+        run_single(sheet(full_labels()), who="nobody")
+
+
+def test_the_default_mode_is_unchanged_and_still_needs_both_columns() -> None:
+    labels = [(CYCLE[i % 4], "") for i in range(40)]
+    with pytest.raises(m.WorksheetError, match="taimoor"):
+        run(sheet(labels))
+
+
+def test_main_single_flag_writes_a_set_from_one_human(tmp_path: Path) -> None:
+    ws, cands, out = tmp_path / "w.md", tmp_path / "c.jsonl", tmp_path / "o.jsonl"
+    cands.write_text("".join(json.dumps(c) + "\n" for c in fake_candidates(40).values()))
+    ws.write_text(sheet([(CYCLE[i % 4], "") for i in range(40)]))
+    args = ["--worksheet", str(ws), "--candidates", str(cands), "--out", str(out)]
+    assert m.main(args) == 1 and not out.exists()  # both columns are required by default
+    assert m.main([*args, "--single", "bilal"]) == 0
+    assert len(out.read_text().splitlines()) == 40
