@@ -341,7 +341,7 @@ class RunFlow:
         await self._ideas.get_run(run_id, user_id)  # ownership first: unknown and foreign are 404
         if self._agentops is None:
             raise Unavailable("run traces are not available")
-        return await self._agentops.trace(run_id, flat)
+        return await self._agentops.trace(run_id, flat, user_id)
 
     # ---- the event stream --------------------------------------------------------------------
     async def open_events(

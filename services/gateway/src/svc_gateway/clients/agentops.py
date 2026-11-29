@@ -19,8 +19,9 @@ class AgentOpsClient:
         self._client = client
         self._max_bytes = max_bytes
 
-    async def trace(self, run_id: str, flat: bool) -> dict[str, Any]:
-        params = {"flat": "true"} if flat else None
+    async def trace(self, run_id: str, flat: bool, user_id: str) -> dict[str, Any]:
+        # M13 refuses an unscoped read: always name the owner the gateway already checked through M2
+        params = {"user_id": user_id, **({"flat": "true"} if flat else {})}
 
         async def fetch() -> dict[str, Any]:
             response = await self._client.request("GET", f"/runs/{run_id}/trace", params=params)

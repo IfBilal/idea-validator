@@ -101,7 +101,9 @@ of the manifests yet.
   `ops.run_owners` (first owner wins). `GET /runs?user_id=` lists only that user's runs and
   `GET /runs/{id}/trace?user_id=` answers 404 (same as unknown) for another user's or an unowned run.
   M13 trusts its caller: **the gateway must verify ownership via M2, pass the verified `user_id`, and must
-  never proxy `/runs` or `/traces` to a browser.**
+  never proxy `/runs` or `/traces` to a browser.** Since #101 a read **without** `user_id` is refused (422) unless the
+  request also carries the separate `X-Admin-Token` (setting `ADMIN_TOKEN`, unset by default): the shared internal token
+  alone can no longer read every user's traces, and the gateway always passes the verified `user_id`.
 - **Trusted decisions.** `m11_verdict` and `run_owner` decisions are accepted only from service `orchestrator`
   (others are rejected); replay only reads those. The `m11_verdict` input is kept up to 32 KB (the engine
   input is numbers and ids); everything else stays at 4 KB.

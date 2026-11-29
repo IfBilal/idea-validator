@@ -75,13 +75,15 @@ def test_the_owner_gets_the_trace(env: Env) -> None:
     response = env.client.get(f"/runs/{RUN}/trace", headers=env.headers())
     assert response.status_code == 200
     assert response.json()["run_id"] == RUN and response.json()["totals"]["steps"] == 2
-    assert env.m13.calls == [("GET", f"/runs/{RUN}/trace", {})]
+    assert env.m13.calls == [
+        ("GET", f"/runs/{RUN}/trace", {"user_id": ALICE})
+    ]  # always scoped (#101)
 
 
 def test_flat_is_forwarded_and_only_as_a_boolean(env: Env) -> None:
     own_run(env)
     assert env.client.get(f"/runs/{RUN}/trace?flat=true", headers=env.headers()).status_code == 200
-    assert env.m13.calls[-1][2] == {"flat": "true"}
+    assert env.m13.calls[-1][2] == {"user_id": ALICE, "flat": "true"}
     assert env.client.get(f"/runs/{RUN}/trace?flat=../x", headers=env.headers()).status_code == 422
 
 

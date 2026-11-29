@@ -257,3 +257,29 @@ async def test_ready_reflects_the_database_and_the_directory(rig: Rig, tmp_path:
         assert (await client.get("/ready")).status_code == 200
         rig.index.up = False
         assert (await client.get("/ready")).status_code == 503
+
+
+# ---- #101: reads are scoped to one user; the shared internal token alone cannot read everything
+async def test_a_read_without_user_id_or_the_admin_credential_is_refused(rig: Rig) -> None:
+    async with rig.client() as c:
+        for path in ("/runs", "/runs/run_x/trace"):
+            r = await c.get(path, headers={"X-Admin-Token": ""})
+            assert r.status_code == 422, path
+
+
+async def test_a_wrong_admin_credential_does_not_open_the_unscoped_read(rig: Rig) -> None:
+    async with rig.client() as c:
+        r = await c.get("/runs", headers={"X-Admin-Token": "wrong"})
+    assert r.status_code == 422
+
+
+async def test_a_read_with_user_id_needs_no_admin_credential(rig: Rig) -> None:
+    async with rig.client() as c:
+        r = await c.get("/runs", params={"user_id": "u_owner"}, headers={"X-Admin-Token": ""})
+    assert r.status_code == 200
+
+
+async def test_the_admin_credential_reads_every_users_runs(rig: Rig) -> None:
+    async with rig.client() as c:
+        r = await c.get("/runs")  # the rig sends the admin credential by default
+    assert r.status_code == 200

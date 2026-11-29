@@ -10,6 +10,8 @@ class Settings(ServiceSettings):
 
     service_name: str = "agentops"
     database_url: SecretStr | None = None
+    # a second credential for reading all users' traces; without it a read needs user_id
+    admin_token: SecretStr | None = None
     trace_dir: Path = Path("/var/lib/agentops/traces")
     # prompts/, rubrics/, config/ and registry.lock.json as shipped in the image (GET /registry)
     registry_dir: Path = Path("/app/registry")
