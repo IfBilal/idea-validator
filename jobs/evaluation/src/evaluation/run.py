@@ -36,6 +36,9 @@ from evaluation.runner import RunConfig, Session, run_all, sign_in, slot_email
 PROGRESS = "progress.jsonl"
 BASELINE = "baseline.json"
 SCHEMA = "eval-results@v1"
+CASES_MARKER = (
+    "-----EVAL-CASES-----"  # before the result marker: the tuning cases as one JSON array line
+)
 RESULT_MARKER = "-----EVAL-RESULT-----"  # the line before the result document in the log
 
 
@@ -237,6 +240,9 @@ async def _execute(
         else:
             _say(f"baseline NOT written: {why}")
             code = 2
+    if cases:  # the pod's files are gone with it: `make eval-results` saves these from the log
+        print(CASES_MARKER, flush=True)
+        print(json.dumps(cases, separators=(",", ":")), flush=True)
     print(RESULT_MARKER, flush=True)
     print(json.dumps(results, separators=(",", ":")), flush=True)
     if code == 0 and (results["n"] == 0 or results["error_rate"] > args.max_error_rate):

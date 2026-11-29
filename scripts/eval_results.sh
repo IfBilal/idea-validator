@@ -23,12 +23,20 @@ if [ -n "$active" ] && [ "$active" != 0 ]; then
   exit 1
 fi
 
-logs="$(kubectl -n "$NS" logs job/eval --tail=2)" || {
+logs="$(kubectl -n "$NS" logs job/eval --tail=4)" || {
   echo "no logs for job/eval: run 'make eval' first" >&2
   exit 1
 }
-marker_line="$(printf '%s\n' "$logs" | sed -n 1p)"
-line="$(printf '%s\n' "$logs" | sed -n 2p)"
+CASES_MARKER='-----EVAL-CASES-----'
+tail2="$(printf '%s\n' "$logs" | tail -n 2)"
+marker_line="$(printf '%s\n' "$tail2" | sed -n 1p)"
+line="$(printf '%s\n' "$tail2" | sed -n 2p)"
+# the Job prints its tuning cases (one JSON array line) just before the result marker, when it has any
+cases_line=""
+before="$(printf '%s\n' "$logs" | tail -n 4 | head -n 2)"
+if [ "$(printf '%s\n' "$before" | sed -n 1p)" = "$CASES_MARKER" ]; then
+  cases_line="$(printf '%s\n' "$before" | sed -n 2p)"
+fi
 if [ "$marker_line" != "$MARKER" ]; then
   echo "the log does not end with the result marker (the job may have stopped early):" >&2
   echo "  kubectl -n $NS logs job/eval" >&2
@@ -52,4 +60,17 @@ trap 'rm -f "$tmp"' EXIT
 printf '%s\n' "$line" >"$tmp"
 mv -n "$tmp" "$file"
 [ -e "$file" ] && [ ! -e "$tmp" ] || { echo "could not write $file" >&2; exit 1; }
+if [ -n "$cases_line" ] && printf '%s' "$cases_line" | python3 -c '
+import json, sys
+cases = json.loads(sys.stdin.read())
+assert isinstance(cases, list) and all(isinstance(c, dict) for c in cases)
+' 2>/dev/null; then
+  cases_file="${file%.json}.cases.jsonl"
+  printf '%s' "$cases_line" | python3 -c '
+import json, sys
+for c in json.loads(sys.stdin.read()):
+    print(json.dumps(c))
+' >"$cases_file"
+  echo "$cases_file" >&2
+fi
 echo "$file"
