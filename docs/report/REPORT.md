@@ -164,6 +164,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 - Thresholds and weights are starting values until tuned on a human-labelled set (about 40 items, so tuning is k-fold and conservative; a false GO is the costly error).
 - The sanitiser is heuristic (letter-spacing obfuscation is not caught).
 - M7 clustering quality is unmeasured on real data.
+- **Discover rests on one platform (ADR-014).** The free sources give request and complaint posts from one platform only (Stack Exchange; Reddit is not allowed, GitHub has no issues connector). Our own gap rule asks for complaints from at least 2 sources, which finds 0 gaps on the real snapshot and 15 with a minimum of 1 platform. The code default stays 2; the dev cluster sets `GAP_MIN_PLATFORMS=1`, so Discover works but each gap is evidence from one community, and the card says how many platforms mentioned it. This does not touch the verdict evidence gate (3 independent sources on 2 platforms), which every Validate verdict still has to pass.
 - Next: data path, tuning, UI, M13 stores, resource measurement, Jenkins, screenshots, signed contribution table.
 
 ## Appendix A. Requirement to evidence map
@@ -175,7 +176,7 @@ Status: built (code and tests), partial, not built.
 | ID | Requirement | Status | Where |
 |---|---|---|---|
 | U1 | Sign up, log in, save and edit profile | built (API and UI pages) | `services/gateway/src/svc_gateway/api/routes.py`, `services/profile/tests/integration/test_profile_api.py`, `scripts/smoke_test.sh` |
-| U2 | Discover: ranked ideas with verdict and reason | partial (graph built, no real data) | `services/orchestrator/tests/component/test_orch_discover.py`, `services/ideation/` |
+| U2 | Discover: ranked ideas with verdict and reason | built; runs on real data with one-platform gaps (ADR-014) | `services/orchestrator/tests/component/test_orch_discover.py`, `services/ideation/` |
 | U3 | Watch agents live | built (SSE endpoint and the UI live run panel) | `services/gateway/tests/unit/test_gateway_streaming.py`, `services/gateway/tests/integration/test_redis_events.py` |
 | U4 | Approve or decline deep search | built (API) | `services/critic/tests/unit/test_critic_approval.py`, `config/budgets.yaml` |
 | U5 | Submit idea, answer only useful questions | built (API) | `services/orchestrator/tests/component/test_orch_validate_graph.py` |
