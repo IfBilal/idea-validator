@@ -1,0 +1,106 @@
+# Rubric file (Guide §10). One versioned file per dimension, anchor for every score 0..5,
+# at least one worked example per level. A change => new version file + new evaluation run (M13-04).
+dimension: feasibility
+version: 2
+id: "feasibility@v2"
+scale: 0-5      # higher is better for the student; half points allowed between anchors
+description: "Fits this student's hours, skills and compute with margin."
+anchors:
+  5: "Estimated effort <= 50% of available hours; all required skills present; compute fits."
+  4: "Effort <= 70% of available hours; at most one skill to learn; compute fits."
+  3: "Effort <= 90% of available hours; some skills to learn; compute fits."
+  2: "Effort ~ available hours (no margin) or two+ key skills missing."
+  1: "Effort above available hours or compute does not fit (would fail the gate if confirmed)."
+  0: "Clearly impossible for this student (needs paid compute/data/licences they lack, or 3x the hours)."
+features: [available_hours, estimated_effort_hours, skill_overlap, compute_fit]
+feature_prior:  # deterministic prior from computed features (0..5); blended with model judgment (alpha in config/verdict.yaml)
+  - { when: "estimated_effort_hours <= 0.5*available_hours and skill_overlap >= 0.8 and compute_fit", score: 5 }
+  - { when: "estimated_effort_hours <= 0.7*available_hours and skill_overlap >= 0.6 and compute_fit", score: 4 }
+  - { when: "estimated_effort_hours <= 0.9*available_hours and compute_fit", score: 3 }
+  - { when: "estimated_effort_hours <= available_hours", score: 2 }
+  - { when: "estimated_effort_hours <= 3*available_hours", score: 1 }
+  - { when: "true", score: 0 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain (score null, confidence 0)."
+output_schema: score, confidence, evidence_ids, reason
+examples:
+- level: 5
+  input:
+    idea: A habit tracker where two friends hold each other accountable with weekly check-ins.
+    profile: 10h/wk x 12wk x 2 (240h), portfolio, laptop, skills python, react, sql
+    evidence:
+    - id: card_69c9fbc7#c0
+      quote: A couple of days ago I released Kept, a habit tracker app that I have been using for a month
+    - id: card_4d0fa39f#c0
+      quote: React 19 + TypeScript, built with Vite, service worker for offline use.
+  expected:
+    score: 5
+    evidence_ids:
+    - card_69c9fbc7#c0
+    - card_4d0fa39f#c0
+    reason: Comparable apps were built by one person on the student's stack; planner estimate about 100h of 240h (42%), all skills present, laptop fits.
+- level: 4
+  input:
+    idea: A README generator that scans a student's repository and drafts a portfolio-ready README with setup steps and screenshots placeholders.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python
+    evidence:
+    - id: card_5500f14d#c0
+      quote: README file generator, powered by AI.
+    - id: card_dddf5114#c0
+      quote: Turn your messy repositories into job-ready portfolio pieces.
+  expected:
+    score: 4
+    evidence_ids:
+    - card_5500f14d#c0
+    - card_dddf5114#c0
+    reason: Planner estimate about 26h of 40h (65%); one skill to learn (calling an LLM API); laptop fits.
+- level: 3
+  input:
+    idea: A JSON explorer for students that shows the shape of an API response and generates the matching Python and TypeScript types.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python
+    evidence:
+    - id: card_235de0ea#c0
+      quote: open-source, beautiful JSON explorer for the web that lets you browse, search and navigate your JSON files at speed
+    - id: card_3203da7b#c0
+      quote: Interactive React component for inspecting JSON objects and arrays with expand/collapse.
+  expected:
+    score: 3
+    evidence_ids:
+    - card_235de0ea#c0
+    - card_3203da7b#c0
+    reason: Planner estimate about 34h of 40h (85%); needs a web UI and TypeScript type generation the student has not used; laptop fits.
+- level: 2
+  input:
+    idea: A simple desktop app that wraps git with Save and Sync buttons so writers and documentation teams can collaborate without learning commands.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python
+    evidence:
+    - id: card_0ac8b566#c0
+      quote: Mergeon – A native desktop Git client written in Rust with GPUI
+  expected:
+    score: 2
+    evidence_ids:
+    - card_0ac8b566#c0
+    reason: A comparable desktop client uses Rust and a GUI toolkit; planner estimate about 40h of 40h (no margin) with two key skills missing.
+- level: 1
+  input:
+    idea: A self-hosted AI code reviewer that indexes the repository and posts pull-request walkthroughs and vulnerability notes.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python
+    evidence:
+    - id: card_cb01f999#c0
+      quote: Self-hosted AI code reviewer with indexed PR reviews, walkthroughs, vulnerability scanning
+  expected:
+    score: 1
+    evidence_ids:
+    - card_cb01f999#c0
+    reason: Needs repository indexing plus a model server; planner estimate above 40h and a laptop without a GPU does not fit.
+- level: 0
+  input:
+    idea: A note-taking workspace with the same pages, databases, templates and team features as Notion, for the same users.
+    profile: 5h/wk x 8wk x 1 (40h), course_project, laptop, skills python
+    evidence:
+    - id: card_b6b7019a#c0
+      quote: I started working on this around a year ago
+  expected:
+    score: 0
+    evidence_ids:
+    - card_b6b7019a#c0
+    reason: A comparable workspace took one developer about a year, far beyond three times 40h.

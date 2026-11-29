@@ -30,13 +30,13 @@ Work split (`PROGRESS.md`): Dev A (Taimoor) owns M14, M5, M4, M6i, M6, the UI, M
 | Module | Directory | Responsibility (what exists) |
 |---|---|---|
 | M1 Gateway | `services/gateway` | Only API entrance: register/login (JWT), `/profile`, `/validate`, `/discover`, `/runs/{id}` (+ `/answer`, `/approve`, SSE `/events`), `/ideas`, versions, `/compare`, `/challenge`, `/whatif`; Redis rate limits, security headers, 32 KiB body limit |
-| M1 UI | `services/ui` (not in repo yet) | React app; browser talks only to M1. `[TODO: describe once built]` |
+| M1 UI | `services/ui` | React 19 + TypeScript + Vite, Tailwind, TanStack Router/Query, zod: sign-in, profile, Validate with a live run panel (SSE), questions and approvals, the verdict card (including the no-verdict and insufficient-evidence variants), challenge and what-if, Discover, history and compare, run trace viewer. The browser talks only to M1; responses are validated and fail closed; the UI never computes or edits a verdict. Served by nginx-unprivileged with a runtime `config.js`. |
 | M2 Profile, Session, Cache | `services/profile` | Postgres + Alembic (users, profiles, ideas, versions, verdicts, runs, approvals); argon2id; Redis verdict cache with versioned keys (`libs/common/src/common/cache_keys.py`) |
 | M3 Orchestrator | `services/orchestrator` | LangGraph state machines: Validate, Discover (debate capped at 3 rounds), challenge, what-if; parallel scorers, retries/timeouts, atomic Redis budget ledger, approvals and questions as interrupts, Postgres checkpointer |
-| M4 Scouts | `services/scouts` | Skeleton only. `[TODO: update when built]` |
+| M4 Scouts | `services/scouts` | Hacker News, GitHub, Stack Exchange (keyless; Lobsters and credential-gated sources are off) through M5 only, resumable cursors, circuit breaker, advisory-lock single flight, CronJobs per source; items land in `scouts.raw_pages`. |
 | M5 Tool Layer | `services/tools` | Only internet exit: `/fetch` (URL policy, robots.txt, per-domain rate limits, cache, sanitiser) and the `/llm` proxy with per-run cost accounting |
 | M6 Knowledge Base | `services/kb` | Card store, chunking that keeps `card_id`, hybrid search (dense + BM25, RRF) with rerank, quotes, HTTP API |
-| M6i Ingestion | `jobs/ingestion` (not in repo yet) | `[TODO: dedupe, chunk, embed, index, snapshot; issue #30]` |
+| M6i Ingestion | `jobs/ingestion` | Raw items to cards: canonical URLs, per-source mapping, e-mail and handle masking, exact and MinHash near-duplicate removal (platforms kept for the evidence gate), batched posts to M6, snapshot and restore (`make seed`). |
 | M7 Analyst | `services/analyst` | Deterministic niches, monthly series, rising/flat/saturated, gaps, features |
 | M8 Idea Generator | `services/ideation` | Ideator, Gap Analyst, Skeptic, Change Suggester, Idea Rewriter; code-enforced rules (known gap, real evidence ids, effort vs hours, similarity to existing products) |
 | M9 Validation | `services/validators` | Four parallel scorers, one rubric each (`rubrics/*@v1.yaml`), feature prior + model blend, abstain without valid evidence |
@@ -57,7 +57,20 @@ Stack (`CLAUDE.md` section 6, `docs/harness/29_TECH_STACK.md`): Python 3.12 + uv
 
 **Thresholds**: `T_go 70`, `T_no 50`, floor `1.5` on the first five dimensions only. Score in [50,70) or a floor breach gives `PIVOT` naming the weakest dimension. **Confidence** = `0.7 x mean(dim confidence) + 0.3 x min(1, sources/5)`; below 0.5 gives `INSUFFICIENT_EVIDENCE`. **Challenge**: each accepted objection gives score -0.5 (max -1.0 per dimension) and confidence -0.1. **Sensitivity**: each weight +/-20% plus the least-confident score +/-1, 14 runs; any flip gives `BORDERLINE`. **What would make this GO**: the smallest change that changes the verdict (step 0.5, at most 3 candidates); applying it re-runs scorers and engine and stores a new version.
 
-**Rubrics.** One versioned file per dimension, `rubrics/<dimension>@v1.yaml`. `[TODO: paste an 8-10 line excerpt of rubrics/competition@v1.yaml]`
+**Rubrics.** One versioned file per dimension, `rubrics/<dimension>@v1.yaml`. Excerpt of `rubrics/competition@v1.yaml` (`@v2` adds a worked example per level, see `docs/rubrics.md`):
+
+```yaml
+dimension: competition
+anchors:
+  5: "No direct competitor in the KB for this user and core features; niche rising."
+  3: "Several competitors but none dominant; clear room in a segment."
+  0: "Dominated by large incumbents with the same core features for the same user."
+features: [n_competitors, competitor_strength, niche_saturation]
+feature_prior:   # deterministic, blended with the model score (alpha 0.6)
+  - { when: "n_competitors == 0 and niche_saturation == 0", score: 5 }
+  - { when: "n_competitors <= 5 and niche_saturation < 1", score: 3 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain."
+```
 
 **Why a model cannot decide.** (1) Scorer/critic/ideation output parsers discard unknown keys such as `verdict` and `decision`. (2) M11 is tested for purity and determinism (`services/verdict/tests/unit/test_purity_and_determinism.py`). (3) Rules live in a ConfigMap-mounted file with `engine_version`, `weights_version`, `thresholds_version`, `rubric_set`. (4) Every cache key includes `profile_version`, `rubric_version`, `weights_version`, `engine_version`, `idea_version` (`libs/common/src/common/cache_keys.py`, `libs/common/tests/test_cache_keys.py`).
 
@@ -71,7 +84,7 @@ Stack (`CLAUDE.md` section 6, `docs/harness/29_TECH_STACK.md`): Python 3.12 + uv
 
 | | Before (`t1`, `w1`) | After |
 |---|---|---|
-| Hand-labelled items | `[MEASURE: eval/labelled]` | same |
+| Hand-labelled items | 74 (Bilal, one labeller so far; second labeller pending) | same |
 | Agreement / kappa | `[MEASURE: eval/results/*.json]` | `[MEASURE]` |
 | False-GO count | `[MEASURE]` | `[MEASURE]` |
 | 4x4 confusion matrix | `[MEASURE]` | `[MEASURE]` |
@@ -80,18 +93,18 @@ Stack (`CLAUDE.md` section 6, `docs/harness/29_TECH_STACK.md`): Python 3.12 + uv
 
 **Sources and ethics.** Official APIs only: Hacker News (Firebase, Algolia), GitHub REST, a third keyless source (ADR-009; Lobsters, Stack Exchange next). Reddit and Product Hunt are credential-gated and optional. Terms, robots behaviour and limits: `docs/data-sources.md`, `config/sources.yaml`. M5 enforces https only, exact-host allow-list, public addresses only, robots.txt (24 h cache), per-domain Redis token bucket, no cookies or logins, redirects re-checked per hop, size caps, a 30 s overall deadline (`services/tools/README.md`). No private data is kept.
 
-**Counts.** `[MEASURE: cards per source and per month, total (target >= 1,500 from >= 3 sources), dedupe rate; restore snapshot with make seed (blocked on issue #30), query Postgres cards, save to eval/results/kb-counts-<date>.json]`. `[MEASURE: niches found and top rising/saturated niches from M7 POST /recompute]`
+**Counts.** The first real snapshot (`data/snapshots/cards-20261127.jsonl.gz`) holds 1,387 cards from three keyless sources: GitHub 500, Hacker News 497, Stack Exchange 390 (target: at least 1,500 from at least 3 sources, so 113 short; wider scouts are merged but not yet run). Mixed kinds: repos, products, requests, discussions, complaints. The corpus is developer-centric, which is why ideas outside developer tools have thin evidence and abstain. `[MEASURE: niches found and top rising/saturated niches from M7 POST /recompute]`
 
 **Retrieval.** Qdrant dense + sparse BM25 with RRF, cross-encoder rerank of top 50, filters by date/source/niche, citations by `card_id` (`services/kb/src/svc_kb/services/search.py`, `docs/decisions/ADR-002-hybrid-search.md`). Evaluation: hand-written queries in `eval/retrieval/queries.yaml` (requirement: at least 20). `eval/retrieval/baseline.json` is still the `null` placeholder.
 
 | Mode | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
-| dense | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
-| BM25 | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
-| hybrid | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
-| hybrid + rerank | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
+| dense | 0.469 | 0.599 | 0.733 | 0.603 |
+| BM25 | 0.408 | 0.505 | 0.669 | 0.490 |
+| hybrid | 0.547 | 0.746 | 0.796 | 0.694 |
+| hybrid + rerank | 0.598 | 0.738 | 0.859 | 0.704 |
 
-`[MEASURE: make test-retrieval writes eval/results/retrieval-<date>.json once P3-T12 exists; screenshot 21]`
+Measured on 24 hand-written queries against snapshot `cards-20261127` (`eval/results/retrieval-2026-11-28.json`, `make test-retrieval`). Honest limit: the 24 relevance labels were pooled with AI assistance and have not had a full human spot-check, so these numbers are indicative; hybrid beats either single mode on every metric, and the reranker lifts MRR and Recall@5 while Recall@10 stays flat. `[screenshot 21]`
 
 ## 5. Fine-tuning
 
@@ -129,13 +142,13 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 **GitHub Actions** (`.github/workflows/pr-checks.yml`, every PR): `lint-type` (ruff, format, import-linter, mypy), `unit-tests`, `integration-tests` (testcontainers), `contracts` (schema drift), `docker` (matrix of 13 images, buildx, Trivy CRITICAL), `manifests` (generator drift, kustomize, kubeconform strict, kube-linter), `security` (gitleaks, pip-audit, Trivy fs), `commitlint`. UI and retrieval-gate jobs arrive with their artifacts.
 
-**Jenkins** (`Jenkinsfile`): SCM polling every 2 min, nightly timer, stages Build, Push, Deploy, Smoke, Eval (nightly), rollback on failure. Status: it references `scripts/push_images.sh`, `scripts/rollback_changed.sh` and `k8s/base/eval/eval-job.yaml`, which do not exist yet; no Jenkins build has run. `[MEASURE: screenshots 6, 7]`
+**Jenkins** (`Jenkinsfile`): SCM polling every 2 min, nightly timer, stages Build, Push, Deploy, Smoke, Eval (nightly), rollback on failure. Status: the scripts exist and Jenkins ran the pipeline end to end on the kind cluster: runs 8 to 17 were green including smoke (two defects found by the first full runs, an image that needed BuildKit and a fresh Jenkins home without `~/.kube`, were fixed in #115 and #123), and run 5 failed and rolled back as designed; logs are in `docs/report/evidence/jenkins-run-*.txt`. The Eval stage is skipped by its `when` condition outside the nightly. `[screenshots 6, 7]`
 
 **Docker.** One Dockerfile per service (`services/*/Dockerfile`): multi-stage, pinned `python:3.12.16-slim-bookworm`, non-root UID 10001, root `.dockerignore`, built from the repo root, tagged by commit SHA (`make images TAG=<sha>`), Trivy in CI.
 
 **Kubernetes** (`k8s/`, ADR-005): kind + Calico, local registry `localhost:5001`, ingress-nginx, metrics-server, Kustomize `base/` + `overlays/dev`, namespace `idea-validator` with Pod Security `restricted`. Manifests are generated from one table in `scripts/gen_k8s.py` (test and CI job fail on drift): non-root, read-only root filesystem, no privilege escalation, seccomp RuntimeDefault, `/health` and `/ready` probes, ConfigMaps from `config/`, Secrets from `.env` (`scripts/create_secrets.sh`), a migrate Job (`k8s/base/jobs/migrate.yaml`), datastores (`k8s/base/data/`), gateway HPA (`k8s/base/hpa.yaml`), Ingress. NetworkPolicy: default deny, DNS, one rule per call-graph edge, internet egress only for `app: tools` (`k8s/base/netpol/`). `make netpol-test` (`scripts/netpol_test.sh`) shows a non-M5 pod failing and M5 succeeding. Rollback is `kubectl rollout undo`. `[MEASURE: screenshots 8-11]`
 
-**Requests and limits.** Method: run `[MEASURE: scripts/measure_resources.sh, P11-T01, does not exist yet]` under a fixed load while sampling `kubectl top pod`; take p95 CPU and peak memory per service; set requests near p50 and limits at p95 plus headroom; commit the CSV. Current values come from `scripts/gen_k8s.py`, not measurement. `[MEASURE: table service | idle | loaded p95 | request | limit; HPA demo screenshot]`
+**Requests and limits.** Method: run `scripts/measure_resources.sh` (P11-T01) under a fixed load while sampling `kubectl top pod`; take p95 CPU and peak memory per service; set requests near p50 and limits at p95 plus headroom; commit the CSV. The measured run is committed as `eval/results/resources-2026-11-28.json` (per-service p95 and peak, derived requests and limits); the gateway and profile services are set from it in `scripts/gen_k8s.py` (gateway memory limit lowered from 384Mi to 192Mi against a measured 57Mi peak, CPU limit added), the others still carry the generator defaults until the next measured pass. `[HPA demo screenshot]`
 
 **Security design.** Only M5 reaches the internet (NetworkPolicy). M5 connects to the checked address (no DNS rebinding). Fetched text is data: sanitised, wrapped in `<evidence>`, never obeyed, critic checks claims. Internal endpoints need `X-Internal-Token`; the browser talks to M1 only; JWT, argon2id with lockout, fail-closed Redis rate limits. Schemas validate inputs and outputs (`libs/common/tests/test_schema_drift.py`). No secrets in git (`.env.example` names only, gitleaks, `.pre-commit-config.yaml`). Checklist: `docs/harness/13_SECURITY.md`; first sweep recorded in `docs/`. `[MEASURE: gitleaks history, Trivy images, pip-audit/npm audit at the final gate]`
 
@@ -143,7 +156,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 ## 8. Known limits and next steps
 
-- No end-to-end run on real evidence until M4, M6i and the KB seed are done, so counts, retrieval metrics and real verdicts are `[MEASURE]`.
+- A real Validate run now completes on the cluster and stores a card from real evidence (for example PIVOT 53 and PIVOT 60 with all six dimensions scored, gates passing, stable under 14 sensitivity runs), but the corpus is developer-centric and 113 cards short of 1,500, so ideas outside developer tools mostly abstain and end as INSUFFICIENT_EVIDENCE. That is the engine being honest about thin evidence, not a defect, and it limits how many ideas can be demonstrated as GO or NO-GO on real data.
 - The scoring model has no hand-checked training data yet (>= 60 reviews by both members needed).
 - Thresholds and weights are starting values until tuned on a human-labelled set (about 40 items, so tuning is k-fold and conservative; a false GO is the costly error).
 - The sanitiser is heuristic (letter-spacing obfuscation is not caught).
@@ -158,12 +171,12 @@ Status: built (code and tests), partial, not built.
 
 | ID | Requirement | Status | Where |
 |---|---|---|---|
-| U1 | Sign up, log in, save and edit profile | partial (API; UI not built) | `services/gateway/src/svc_gateway/api/routes.py`, `services/profile/tests/integration/test_profile_api.py`, `scripts/smoke_test.sh` |
+| U1 | Sign up, log in, save and edit profile | built (API and UI pages) | `services/gateway/src/svc_gateway/api/routes.py`, `services/profile/tests/integration/test_profile_api.py`, `scripts/smoke_test.sh` |
 | U2 | Discover: ranked ideas with verdict and reason | partial (graph built, no real data) | `services/orchestrator/tests/component/test_orch_discover.py`, `services/ideation/` |
-| U3 | Watch agents live | partial (SSE; UI not built) | `services/gateway/tests/unit/test_gateway_streaming.py`, `services/gateway/tests/integration/test_redis_events.py` |
+| U3 | Watch agents live | built (SSE endpoint and the UI live run panel) | `services/gateway/tests/unit/test_gateway_streaming.py`, `services/gateway/tests/integration/test_redis_events.py` |
 | U4 | Approve or decline deep search | built (API) | `services/critic/tests/unit/test_critic_approval.py`, `config/budgets.yaml` |
 | U5 | Submit idea, answer only useful questions | built (API) | `services/orchestrator/tests/component/test_orch_validate_graph.py` |
-| U6 | Verdict card | partial (data; UI not built) | `services/verdict/tests/component/test_verdict_api.py`, `schemas/verdict.schema.json` |
+| U6 | Verdict card | built (engine, API and UI card; `services/ui/tests/verdictcard.test.tsx`) | `services/verdict/tests/component/test_verdict_api.py`, `schemas/verdict.schema.json` |
 | U7 | What would make this GO, version 2 | built (API) | `services/verdict/tests/unit/test_whatif.py` |
 | U8 | Challenge | built (API); Skeptic wiring partial | `services/orchestrator/tests/component/test_orch_challenge.py`, `services/verdict/tests/unit/test_challenge.py` |
 | U9 | Compare ideas, history | built (API) | `services/profile/tests/integration/test_storage_api.py`, gateway `/compare`, `/ideas` |
@@ -173,13 +186,13 @@ Status: built (code and tests), partial, not built.
 
 | Module | Status | Evidence |
 |---|---|---|
-| M1 | partial (gateway built, UI not) | `services/gateway/tests/component/`, `services/gateway/tests/integration/test_redis_ratelimit.py` |
+| M1 | built (gateway and UI) | `services/gateway/tests/component/`, `services/gateway/tests/integration/test_redis_ratelimit.py` |
 | M2 | built | `services/profile/migrations/`, `libs/common/tests/test_cache_keys.py` |
 | M3 | built (deviations in README) | `services/orchestrator/tests/`, `services/orchestrator/README.md` |
-| M4 | not built | `services/scouts/`, `config/sources.yaml`, `docs/data-sources.md` |
+| M4 | built | `services/scouts/tests/`, `config/sources.yaml`, `docs/data-sources.md` |
 | M5 | built (connectors come with M4) | `services/tools/tests/`, `k8s/base/netpol/tools-internet.yaml`, `scripts/netpol_test.sh` |
 | M6 | partial (store and search built; seed and measurement missing) | `services/kb/tests/`, `eval/retrieval/queries.yaml` |
-| M6i | not built | `[MEASURE: make seed after issue #30]` |
+| M6i | built | `jobs/ingestion/tests/`, `data/snapshots/cards-20261127.jsonl.gz`, `make seed` |
 | M7 | built on fixtures | `services/analyst/tests/` |
 | M8 | built | `services/ideation/tests/unit/test_ideation_rules.py`, `services/orchestrator/tests/unit/test_orch_debate.py` |
 | M9 | built | `services/validators/tests/`, `rubrics/` |
@@ -199,4 +212,4 @@ Status: built (code and tests), partial, not built.
 | Screenshots with captions | not started | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | in progress | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
-| Signed contribution table matching git | not started | `docs/contribution.md`; `[MEASURE: git shortlog -sne main, merged PRs per author, reviews per member]` |
+| Signed contribution table matching git | not started (counts below are facts; signatures need people) | `docs/contribution.md`. As of 2026-11-29 on `main`: 99 merged PRs, 47 authored by IfBilal and 52 by T361; commits by identity: IfBilal 167 plus 53 merge commits made in the GitHub UI, T361 146 across three author identities (`git shortlog -sn main`). Every PR was reviewed by the other member; review counts are in the GitHub PR history. |

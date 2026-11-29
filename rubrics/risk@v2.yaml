@@ -1,0 +1,103 @@
+# Rubric file (Guide §10). One versioned file per dimension, anchor for every score 0..5,
+# at least one worked example per level. A change => new version file + new evaluation run (M13-04).
+dimension: risk
+version: 2
+id: "risk@v2"
+scale: 0-5      # higher is better for the student; half points allowed between anchors
+description: "Legal, privacy, safety and platform-dependency concerns (5 = no concern)."
+anchors:
+  5: "No legal, privacy, safety or platform-dependency concern found."
+  4: "Minor manageable concern (e.g. uses a stable public API with clear terms)."
+  3: "Moderate concern with a known mitigation (personal data handled with consent, rate-limited API)."
+  2: "Significant concern: depends on one platform's API/ToS, or handles sensitive personal data."
+  1: "Serious concern likely to block the project (regulated domain without expertise, ToS violation risk)."
+  0: "Legal or safety blocker (e.g. collects minors' health data, requires scraping logged-in pages). Fails the Risk gate."
+features: [risk_flags, platform_dependency]
+feature_prior:  # deterministic prior from computed features (0..5); blended with model judgment (alpha in config/verdict.yaml)
+  - { when: "'blocker' in risk_flags", score: 0 }
+  - { when: "len(risk_flags) == 0 and not platform_dependency", score: 5 }
+  - { when: "len(risk_flags) == 0", score: 4 }
+  - { when: "len(risk_flags) == 1", score: 3 }
+  - { when: "len(risk_flags) == 2", score: 2 }
+  - { when: "true", score: 1 }
+evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block. No valid evidence -> abstain (score null, confidence 0)."
+output_schema: score, confidence, evidence_ids, reason
+examples:
+- level: 5
+  input:
+    idea: A weekly focus-hours tracker for students that logs study sessions and shows a simple trend against a self-set goal.
+    evidence:
+    - id: card_4d0fa39f#c0
+      quote: No account needed. Progress can be saved locally (local storage) or synced to the cloud (by signing up).
+  expected:
+    score: 5
+    evidence_ids:
+    - card_4d0fa39f#c0
+    reason: 'Local storage and no account: no legal, privacy, safety or platform-dependency concern found.'
+- level: 4
+  input:
+    idea: A proxy that records calls to a student's local web API and writes an OpenAPI file plus example requests, so frontend teammates can start without waiting for docs.
+    evidence:
+    - id: card_2e09e22d#c0
+      quote: Proxy server that generates API specs for any app or website on localhost.
+    - id: card_a67663f6#c0
+      quote: accidentally discover that you also demo your API tokens
+  expected:
+    score: 4
+    evidence_ids:
+    - card_2e09e22d#c0
+    - card_a67663f6#c0
+    reason: Local-only proxy; recorded tokens could leak into the OpenAPI examples, a minor concern fixed by redacting headers.
+- level: 3
+  input:
+    idea: A tool that logs each team member's hours from git activity and editor focus time and produces the contribution table for a course project.
+    evidence:
+    - id: card_b8ba72ac#c0
+      quote: Privately turns your screen into a timeline of what you actually accomplished. Open-source and local-first.
+    - id: card_4fa1941f#c0
+      quote: My customer wants me to record a video of how I develop his software product
+  expected:
+    score: 3
+    evidence_ids:
+    - card_b8ba72ac#c0
+    - card_4fa1941f#c0
+    reason: Logging teammates' activity is personal data; moderate concern with a known mitigation (consent, local-first storage).
+- level: 2
+  input:
+    idea: A lightweight CRM for freelancers that shows each client's LinkedIn profile and email beside the conversation.
+    evidence:
+    - id: card_85c767a8#c0
+      quote: LinkedIn and email beside each client
+  expected:
+    score: 2
+    evidence_ids:
+    - card_85c767a8#c0
+    reason: The core feature depends on one platform (LinkedIn) and its terms, and holds personal data about clients.
+- level: 1
+  input:
+    idea: A phone app that diagnoses diseases from photos and tells patients which prescription drugs to take.
+    evidence:
+    - id: card_bf3496ac#c0
+      quote: we operate in a highly regulated industry (medical)
+    - id: card_baeec8c9#c0
+      quote: to store non-critical patient information
+  expected:
+    score: 1
+    evidence_ids:
+    - card_bf3496ac#c0
+    - card_baeec8c9#c0
+    reason: Medical advice and patient data are a regulated domain a student team has no expertise in; likely to block the project.
+- level: 0
+  input:
+    idea: A scraper that bypasses bot detection and fingerprinting on any site and sells the harvested data at scale.
+    evidence:
+    - id: card_226f5bba#c0
+      quote: I often get a page saying that suspicious activity was detected.
+    - id: card_24786af0#c0
+      quote: The web scraper that's nearly impossible to block
+  expected:
+    score: 0
+    evidence_ids:
+    - card_226f5bba#c0
+    - card_24786af0#c0
+    reason: Sites actively block automated access; bypassing bot detection to sell harvested data is a legal and ToS blocker.
