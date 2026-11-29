@@ -19,8 +19,18 @@ from .models.cards import Card
 from .models.ports import CardSource, EvidenceSearch, NicheStore
 from .repositories.memory import InMemoryNicheStore
 from .services.analyst import AnalystConfig, AnalystService
+from .services.gaps import GapConfig
 
 log = get_logger("analyst")
+
+
+def analyst_config(settings: Settings) -> AnalystConfig:
+    return AnalystConfig(
+        gaps=GapConfig(min_platforms=settings.gap_min_platforms),
+        search_k=settings.search_k,
+        as_of=settings.as_of,
+        relevance_tau=settings.relevance_tau,
+    )
 
 
 def build_app(
@@ -56,9 +66,7 @@ def build_app(
         source,
         store or InMemoryNicheStore(),
         search=search,
-        config=AnalystConfig(
-            search_k=settings.search_k, as_of=settings.as_of, relevance_tau=settings.relevance_tau
-        ),
+        config=analyst_config(settings),
     )
 
     async def analysis_ready() -> bool:

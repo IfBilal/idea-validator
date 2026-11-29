@@ -27,7 +27,7 @@ Layering: `api -> services -> clients/repositories`; services never import FastA
 | `POST /recompute` | re-read M6, re-cluster, re-detect gaps; returns counts |
 
 Env: `KB_URL` (M6), `KB_TIMEOUT_S`, `KB_MAX_RETRIES`, `KB_PAGE_SIZE`, `INTERNAL_TOKEN`, `RECOMPUTE_ON_START=true`,
-`MAX_BODY_BYTES=65536`, `SEARCH_K=30`, `AS_OF` (ISO date; overrides the KB snapshot date), `RELEVANCE_TAU`, `DEMO_DATA=false` (run on the built-in fixture cards, dev only), `LOG_LEVEL`.
+`MAX_BODY_BYTES=65536`, `SEARCH_K=30`, `AS_OF` (ISO date; overrides the KB snapshot date), `RELEVANCE_TAU`, `GAP_MIN_PLATFORMS=2` (spec; the dev cluster sets 1, ADR-014), `DEMO_DATA=false` (run on the built-in fixture cards, dev only), `LOG_LEVEL`.
 Without `KB_URL` (and without `DEMO_DATA`) the service answers 503 and `/ready` is false.
 
 ## Formulas (see the docstrings in `services/features.py`)
