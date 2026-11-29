@@ -107,6 +107,15 @@ class StoreVerdict(Message):
     version: int = Field(ge=1)
     profile_version: int = Field(ge=1)
     verdict: Verdict
+    # the whole card (claims, evidence, notes); attached to the version when it has none yet
+    card: dict[str, Any] | None = None
+
+    @field_validator("card")
+    @classmethod
+    def _card_size(cls, value: dict[str, Any] | None) -> dict[str, Any] | None:
+        if value is not None and len(json.dumps(value)) > 256 * 1024:
+            raise ValueError("card is larger than 256 KB")
+        return value
 
 
 class VerdictStored(Message):

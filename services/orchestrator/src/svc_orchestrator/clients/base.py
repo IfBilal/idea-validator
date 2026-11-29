@@ -29,6 +29,8 @@ class BaseClient:
     ) -> Any:
         response = await (http or self._http).request(method, path, json=body)
         retries_var.set(retries_var.get() + int(response.extensions.get("retries", 0)))
+        if response.status_code == 204 or not response.content:
+            return None  # "done, nothing to say": M2's PUT /cache answers 204
         try:
             return response.json()
         except ValueError as exc:

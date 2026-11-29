@@ -1047,3 +1047,26 @@ async def test_the_m11_request_and_answer_are_traced_for_replay_without_free_tex
     assert state.verdict is not None
     assert rec.output["verdict"] == state.verdict["verdict"]
     assert rec.output["versions"] == state.verdict["versions"]
+
+
+async def test_a_first_validation_is_saved_to_m2_with_its_whole_card() -> None:
+    """Found on the live cluster: nothing saved the verdict, so History, Challenge and what-if
+    answered "no verdict yet". M2 gets the engine verdict and the card, once."""
+    h = Harness()
+    state = await run(h)
+    assert state.card is not None
+    (stored,) = h.world.stored_verdicts
+    assert stored["idea_id"] == state.idea_id and stored["version"] == state.idea_version
+    assert stored["profile_version"] == h.world.profile["version"]
+    assert stored["verdict"]["verdict"] == state.card["verdict"]
+    assert "claims" in stored["card"] and "evidence" in stored["card"]
+    assert not any("not saved" in n for n in state.card["notes"])
+
+
+async def test_a_failed_save_is_told_in_a_note_and_does_not_fail_the_run() -> None:
+    world = FakeWorld()
+    world.faults[("profile", "POST /internal/verdicts")] = [400]
+    state = await run(Harness(world))
+    assert state.status is RunStatus.SUCCEEDED
+    assert state.card is not None and state.card["verdict"] is not None
+    assert any("not saved to your history" in n for n in state.card["notes"])

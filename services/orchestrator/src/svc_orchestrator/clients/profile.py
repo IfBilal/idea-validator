@@ -74,6 +74,31 @@ class ProfileClient(BaseClient):
         except ValidationError as exc:
             raise self.bad("M2 profile returned an invalid run list") from exc
 
+    async def store_verdict(
+        self,
+        *,
+        user_id: str,
+        idea_id: str,
+        version: int,
+        profile_version: int,
+        verdict: dict[str, Any],
+        card: dict[str, Any],
+    ) -> None:
+        """M2 contract: ``POST /internal/verdicts``: the engine verdict and the whole card.
+
+        M2 attaches the card to the idea version when it has none yet. Without this call a first
+        validation is never saved: History, Compare, Challenge and what-if all find "no verdict
+        yet"."""
+        body = {
+            "user_id": user_id,
+            "idea_id": idea_id,
+            "version": version,
+            "profile_version": profile_version,
+            "verdict": verdict,
+            "card": card,
+        }
+        await self._call("POST", "/internal/verdicts", body)
+
     async def get_idea_version(self, user_id: str, idea_id: str, version: int) -> IdeaVersion:
         """M2 contract: ``GET /internal/ideas/{id}/versions/{v}?user_id=`` -> text, card, note."""
         path = f"/internal/ideas/{idea_id}/versions/{version}?user_id={quote(user_id, safe='')}"

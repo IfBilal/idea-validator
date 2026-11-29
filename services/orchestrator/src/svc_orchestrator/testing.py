@@ -194,6 +194,7 @@ class FakeWorld:
         self.profile: dict[str, Any] = dict(PROFILE)
         self.cache: dict[str, dict[str, Any]] = {}
         self.runs: dict[str, dict[str, Any]] = {}
+        self.stored_verdicts: list[dict[str, Any]] = []  # POST /internal/verdicts bodies
         # (service, "METHOD /path") -> queue of faults served before the real answer:
         # an int is an HTTP status, "timeout" raises a read timeout, "garbage" returns non-JSON
         self.faults: dict[tuple[str, str], list[int | str]] = {}
@@ -267,6 +268,8 @@ class FakeWorld:
         if (service, route) in self.hang:
             raise httpx.ReadTimeout("fake hang", request=request)
         status, payload = self._answer(route, request.url.path, body)
+        if status == 204:  # like the real M2: no body at all
+            return httpx.Response(204)
         return httpx.Response(status, json=payload)
 
     # -- the fake modules --------------------------------------------------------------------
@@ -278,7 +281,10 @@ class FakeWorld:
             return 200, {"hit": key in self.cache, "value": self.cache.get(key)}
         if route.startswith("PUT /internal/cache/verdict/"):
             self.cache[path.removeprefix("/internal/cache/verdict/")] = body["value"]
-            return 200, {"ok": True}
+            return 204, None  # M2: 204 No Content
+        if route == "POST /internal/verdicts":
+            self.stored_verdicts.append(body)
+            return 201, {"verdict_id": f"v{len(self.stored_verdicts)}"}
         if route.startswith("PUT /internal/runs/"):
             run_id = path.removeprefix("/internal/runs/")
             self.runs[run_id] = {**body, "run_id": run_id}

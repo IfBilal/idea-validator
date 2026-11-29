@@ -324,3 +324,33 @@ async def test_the_spend_client_reads_the_runs_model_cost_from_m5() -> None:
     )
     spend = await SpendClient(http).total("run_1")
     assert (spend.tokens, spend.cost_usd) == (42, 0.01)
+
+
+async def test_a_204_with_no_body_is_a_success_not_a_bad_reply() -> None:
+    """M2 answers PUT /internal/cache/verdict/{key} with 204 and no body (found on the live cluster)."""
+    rec = Recorder(lambda r: httpx.Response(204))
+    client = ProfileClient(http(lambda r: reply({})), http(rec))
+    await client.put_cached_verdict("k", {"a": 1}, 86400)
+    assert rec.requests[0].method == "PUT"
+
+
+async def test_store_verdict_posts_the_verdict_and_the_whole_card() -> None:
+    rec = Recorder(lambda r: reply({"verdict_id": "v1"}, 201))
+    await ProfileClient(http(rec), http(lambda r: reply({}))).store_verdict(
+        user_id="u",
+        idea_id="i",
+        version=1,
+        profile_version=3,
+        verdict={"verdict": "GO"},
+        card={"verdict": "GO", "claims": []},
+    )
+    assert rec.requests[0].method == "POST"
+    assert rec.requests[0].url.path == "/internal/verdicts"
+    assert rec.last_json == {
+        "user_id": "u",
+        "idea_id": "i",
+        "version": 1,
+        "profile_version": 3,
+        "verdict": {"verdict": "GO"},
+        "card": {"verdict": "GO", "claims": []},
+    }

@@ -241,6 +241,30 @@ def test_the_latest_verdict_of_a_version_wins(client: TestClient) -> None:
     assert (detail["verdict"], detail["score"]) == ("GO", 72.0)
 
 
+def test_storing_a_verdict_with_a_card_attaches_the_card_to_a_version_that_has_none(
+    client: TestClient,
+) -> None:
+    """A first validation is never saved otherwise: Challenge and what-if need the whole card."""
+    uid = user(client)
+    iid = idea(client, uid)
+    card = {**verdict_payload(iid), "claims": [{"claim_id": "c1"}], "evidence": {}}
+    body = {
+        "user_id": uid,
+        "idea_id": iid,
+        "version": 1,
+        "profile_version": 1,
+        "verdict": verdict_payload(iid),
+        "card": card,
+    }
+    assert client.post("/internal/verdicts", json=body, headers=H).status_code == 201
+    detail = client.get(f"/internal/ideas/{iid}/versions/1?user_id={uid}", headers=H).json()
+    assert detail["card"]["claims"] == [{"claim_id": "c1"}]
+    other = {**body, "card": {**card, "claims": [{"claim_id": "c2"}]}}
+    assert client.post("/internal/verdicts", json=other, headers=H).status_code == 201
+    detail = client.get(f"/internal/ideas/{iid}/versions/1?user_id={uid}", headers=H).json()
+    assert detail["card"]["claims"] == [{"claim_id": "c1"}]  # the first stored card is kept
+
+
 # ---- compare
 def test_compare_returns_one_row_per_idea_with_scores(client: TestClient) -> None:
     uid = user(client)
