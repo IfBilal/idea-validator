@@ -47,6 +47,9 @@ images:
 - name: idea-validator/ui
   newName: localhost:5001/ui
   newTag: dev
+- name: idea-validator/ingestion
+  newName: localhost:5001/ingestion
+  newTag: dev
 replicas:
 - name: gateway
   count: 1
