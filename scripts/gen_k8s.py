@@ -107,7 +107,7 @@ SERVICES: dict[str, dict[str, Any]] = {
     "agentops": {
         "module": "m13",
         "replicas": 1,
-        "secrets": ["DATABASE_URL"],
+        "secrets": ["DATABASE_URL", "ADMIN_TOKEN"],  # ADMIN_TOKEN: the all-users trace read (#101)
         # full trace records as JSONL on a PVC (docs/harness/12 section 1); one writer pod, so the
         # ReadWriteOnce volume is handed over with Recreate instead of a surge pod
         # 1Gi: records are capped at 16 KB and runs at 8 MiB / 5000 records, a typical run is
@@ -264,7 +264,7 @@ CRONJOBS: dict[str, dict[str, Any]] = {
         "schedule": "20 5 * * *",
         "command": ["python", "-m", "agentops.drift", "--post"],
         "calls": ["agentops", "kb"],
-        "secrets": ["INTERNAL_TOKEN"],
+        "secrets": ["INTERNAL_TOKEN", "ADMIN_TOKEN"],  # it reads every user's runs
     },
     # M6i ingestion of the scouts' raw_pages into the Knowledge Base (E1 of the 2026-11-29 audit: no job
     # did this, so the live KB never grew past its seed snapshot and Discover had no complaint data).
