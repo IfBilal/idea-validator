@@ -44,6 +44,7 @@ def test_every_query_is_labelled_against_cards_that_exist() -> None:
 def test_the_label_file_says_whether_a_human_reviewed_it() -> None:
     data = load_queries()
     assert isinstance(data["reviewed_by"], list)
+    assert data["ai_reviewed_by"], "the AI review is recorded (LABEL_REVIEW.md) even with no human"
     ai_only = not data["reviewed_by"]
     # AI-only labels make recall a lower-bound proxy biased toward the system: the numbers say so
     assert ai_only or all(isinstance(n, str) and n for n in data["reviewed_by"])
