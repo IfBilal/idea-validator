@@ -28,6 +28,7 @@ class Prompt:
     temperature: float
     system: str
     user: str
+    output_schema: str = ""  # the front matter's shape of the reply, appended to the system message
 
 
 def _front_matter_field(front: str, key: str, path: Path) -> str:
@@ -65,7 +66,13 @@ def load_prompt(prompts_dir: Path, name: str, version: int | None = None) -> Pro
         temperature=temperature,
         system=system_part.split("## SYSTEM", 1)[1].strip(),
         user=user_part.strip(),
+        output_schema=_optional_field(front, "output_schema"),
     )
+
+
+def _optional_field(front: str, key: str) -> str:
+    match = re.search(rf"^{key}:\s*(.+?)\s*$", front, re.MULTILINE)
+    return match.group(1) if match else ""
 
 
 def _fill(template: str, values: Mapping[str, str], where: str) -> str:
@@ -80,8 +87,13 @@ def _fill(template: str, values: Mapping[str, str], where: str) -> str:
 
 
 def render_messages(prompt: Prompt, values: Mapping[str, str]) -> list[dict[str, str]]:
+    system = _fill(prompt.system, values, f"{prompt.id} system")
+    if (
+        prompt.output_schema
+    ):  # appended after the fill: the shape holds braces that are not placeholders
+        system += f"\n\nReply with JSON only, in this shape: {prompt.output_schema}"
     return [
-        {"role": "system", "content": _fill(prompt.system, values, f"{prompt.id} system")},
+        {"role": "system", "content": system},
         {"role": "user", "content": _fill(prompt.user, values, f"{prompt.id} user")},
     ]
 
