@@ -41,6 +41,23 @@ def test_every_query_is_labelled_against_cards_that_exist() -> None:
         )
 
 
+def test_unanswerable_queries_really_have_no_card() -> None:
+    """The corpus gap is checked, not assumed: no single card matches every pattern of an
+    unanswerable query. If one does, the query is answerable and must move to `queries`."""
+    import re
+
+    cards = load_cards(newest_snapshot())
+    unanswerable = load_queries()["unanswerable"]
+    assert len(unanswerable) >= 3
+    for u in unanswerable:
+        hits = [
+            c["id"]
+            for c in cards
+            if all(re.search(p, c["name"] + " " + c["text"], re.I) for p in u["patterns"])
+        ]
+        assert not hits, (u["id"], hits)
+
+
 def test_the_label_file_says_whether_a_human_reviewed_it() -> None:
     data = load_queries()
     assert isinstance(data["reviewed_by"], list)

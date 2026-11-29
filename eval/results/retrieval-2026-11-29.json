@@ -1,0 +1,30 @@
+{
+  "queries": 27,
+  "modes": {
+    "vector": {
+      "recall@5": 0.472,
+      "recall@10": 0.5882,
+      "mrr@10": 0.6975,
+      "ndcg@10": 0.5824
+    },
+    "keyword": {
+      "recall@5": 0.4058,
+      "recall@10": 0.5109,
+      "mrr@10": 0.6689,
+      "ndcg@10": 0.4996
+    },
+    "hybrid": {
+      "recall@5": 0.5293,
+      "recall@10": 0.719,
+      "mrr@10": 0.7812,
+      "ndcg@10": 0.6757
+    },
+    "hybrid+rerank": {
+      "recall@5": 0.6058,
+      "recall@10": 0.7304,
+      "mrr@10": 0.8374,
+      "ndcg@10": 0.6953
+    }
+  },
+  "snapshot": "cards-20261127.jsonl.gz"
+}
