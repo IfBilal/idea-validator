@@ -280,3 +280,51 @@ def test_a_human_labelled_run_is_not_provisional(tmp_path: Path) -> None:
     fake = FakeGateway({})
     invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["GO", "NO-GO"])))
     assert results(tmp_path)["label_provenance"]["provisional"] is False
+
+
+# ---- tuning cases: a real card becomes a case; a card that cannot be rebuilt is simply not one ----
+LIVE_CARD = json.loads((Path(__file__).parent / "fixtures/live_card_pivot.json").read_text())
+
+
+def cases_file(tmp_path: Path) -> Path:
+    files = sorted((tmp_path / "out").glob("2026*.cases.jsonl"))
+    assert files, "no cases file was written"
+    return files[-1]
+
+
+def test_a_run_writes_a_tuning_case_for_every_card_the_engine_can_reproduce(tmp_path: Path) -> None:
+    fake = FakeGateway({"eval L0": {"card": LIVE_CARD}, "eval L1": {"card": LIVE_CARD}})
+    path = labelled(
+        tmp_path, ["PIVOT", "GO"], L1={"human_reviewed": False, "labelled_by": "claude-ai"}
+    )
+    assert invoke(tmp_path, fake, "--labelled", str(path)) == 0
+    lines = [json.loads(x) for x in cases_file(tmp_path).read_text().splitlines()]
+    assert [c["id"] for c in lines] == ["L0", "L1"]
+    assert [c["human_verdict"] for c in lines] == ["PIVOT", "GO"]
+    assert [c["human_reviewed"] for c in lines] == [True, False]
+    assert set(lines[0]["input"]) == {"profile", "scores", "gate_inputs"}
+
+
+def test_the_results_document_stays_small_and_does_not_embed_the_cases(tmp_path: Path) -> None:
+    fake = FakeGateway({"eval L0": {"card": LIVE_CARD}})
+    invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["PIVOT"])))
+    assert '"_case"' not in json.dumps(results(tmp_path))
+
+
+def test_a_card_that_cannot_be_rebuilt_gives_no_case_and_does_not_fail_the_run(
+    tmp_path: Path,
+) -> None:
+    fake = FakeGateway({})  # the fake's default cards carry no per-dimension features
+    code = invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["GO", "NO-GO"])))
+    assert code == 0
+    files = sorted((tmp_path / "out").glob("2026*.cases.jsonl"))
+    assert not files or files[-1].read_text().strip() == ""
+
+
+def test_the_cases_file_feeds_the_tuner_directly(tmp_path: Path) -> None:
+    from evaluation.tuning import load_cases
+
+    fake = FakeGateway({"eval L0": {"card": LIVE_CARD}})
+    invoke(tmp_path, fake, "--labelled", str(labelled(tmp_path, ["PIVOT"])))
+    (case,) = load_cases(cases_file(tmp_path))
+    assert case.id == "L0" and case.human_verdict == "PIVOT"

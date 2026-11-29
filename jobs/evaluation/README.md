@@ -8,7 +8,8 @@ through the gateway, never inferred, defaulted or adjusted.
 |---|---|
 | `evaluation.run` | the **runner**: labelled set -> real Validate flow -> `eval/results/<UTC timestamp>.json` |
 | `evaluation.cli gate BASELINE CURRENT` | the nightly gate (`scripts/check_eval.sh`) |
-| `evaluation.cli tune CASES` | threshold proposal (offline, uses the pure M11 engine) |
+| `evaluation.cli tune CASES` | threshold proposal (offline, uses the pure M11 engine); `make tune` runs it on the newest cases file |
+| `evaluation.cases` | rebuilds each item's M11 input from its verdict card; a case is kept only if the real engine reproduces the card's verdict |
 | `metrics`, `gate`, `tuning` | agreement / kappa / confusion matrix / false GO; gate rules; tuning |
 
 ## Running it
@@ -126,3 +127,14 @@ make eval               # scripts/run_eval.sh: apply Job, wait, save eval/result
 make eval-results       # re-fetch the newest Job result (its last log line) into eval/results/
 make eval-gate          # compare the newest eval/results/<ts>.json with baseline.json, no cluster
 ```
+
+## From a run to a tuning proposal
+
+Each run also writes `eval/results/<stamp>.cases.jsonl` beside `<stamp>.json`: one tuning case per item whose
+verdict card could be rebuilt into an M11 input **and** reproduced by the real engine with the current
+`config/verdict.yaml` (the count is `tuning_cases` in the result; cards that do not reproduce are left out, never
+guessed). `make tune` reads the newest cases file and prints a proposal (thresholds, weights, 5-fold CV, false-GO
+weighted cost). Provenance is enforced: every case carries `human_reviewed`, the result carries `label_provenance`,
+and `propose()` refuses to tune (`recommend: keep_defaults`, `provisional: true`) while any case is not
+human-reviewed. Applying a proposal is a reviewed change to `config/verdict.yaml` with a new `weights_version`
+(the registry check forces the bump), followed by a second run for the after-matrix.
