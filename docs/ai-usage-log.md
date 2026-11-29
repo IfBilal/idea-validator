@@ -49,3 +49,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-29 | Claude Code | The Job now prints its tuning cases before the result marker, eval_results.sh saves <ts>.cases.jsonl (5 tests), docs/TUNING_RUNBOOK.md | Reviewed by Bilal | Found that cases were trapped in the pod; check the runbook's Option B base URL against the ingress |
 | 2026-11-29 | Claude Code | PROGRESS and REPORT wording for the final labelled set (second labeller is an AI) | Reviewed by Bilal | The set has one human labeller; do not describe it as two humans |
 | 2026-11-29 | Claude Code | PROGRESS: pointer to docs/TUNING_RUNBOOK.md and the owner of the cluster evaluation run | Reviewed by Bilal | Docs only |
+| 2026-11-29 | Claude Code | REPORT retrieval table refreshed from eval/results/retrieval-2026-11-29.json (27 queries) | Reviewed by Bilal | Numbers copied from the committed result |
