@@ -57,7 +57,7 @@ still needed before the disagreements can be resolved. These numbers are agreeme
 ## Blind second AI labeller (2026-11-29, at Taimoor's instruction instead of a second human)
 Taimoor asked that the second label column be done by the AI and documented as such. To make it independent, a fresh
 Claude subagent (Sonnet 5.5, medium effort) labelled all 74 items seeing only the idea, the student profile, the
-knowledge-base cards and the verdict rules (`/tmp/blind/RULES.md`, same gate order as spec 08 and Bilal's convention that
+knowledge-base cards and the verdict rules (`eval/labelled/BLIND_LABELLER_RULES.md`, same gate order as spec 08 and Bilal's convention that
 a real blocker is NO-GO). It never saw Bilal's column, the earlier AI labels or the worksheet, and the hints in
 `candidates.jsonl` were stripped from its input. Its labels are in `labelled_set.ai_blind.jsonl`
 (`labelled_by: claude-subagent-blind`, `human_reviewed: false`). **This is a second AI labeller, not a second human:**

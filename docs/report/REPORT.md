@@ -18,14 +18,14 @@ The rule everything is built around: **the language model never outputs or adjus
 | Score = blend of computed-feature prior and model judgment (alpha 0.6, rounded to 0.5) | Description 5.1 asks for features plus judgment | `docs/decisions/ADR-006-score-blend.md`, `config/verdict.yaml` |
 | M2 is a separate service from the M1 gateway | Layered backend as in Assignment 1 | `services/profile/`, `services/gateway/` |
 | Third source is keyless; Reddit and Product Hunt optional | Approval/token cannot be scheduled; scraping or logging in is forbidden | `docs/decisions/ADR-009-third-keyless-data-source.md`, `docs/data-sources.md` |
-| Fine-tuning runs locally on an 8 GB GPU with transformers + PEFT + bitsandbytes, not Unsloth on Colab | Same QLoRA method and hyperparameters; no data upload | `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
+| Fine-tuning uses transformers + PEFT (QLoRA on a local 8 GB GPU for the Phase A smoke run; the real run is a free Kaggle GPU kernel, `idea-validator-finetune`), not Unsloth on Colab | Same QLoRA method and hyperparameters; no data upload | `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
 | M7 clusters by deterministic agglomeration on TF-IDF, not HDBSCAN on embeddings (first slice) | No real cards yet; deterministic; to be revisited | `docs/decisions/ADR-011-analyst-clustering.md` |
 
 Work split (`PROGRESS.md`): Dev A (Taimoor) owns M14, M5, M4, M6i, M6, the UI, M10t, M10 serving and M13 operations. Dev B (Bilal) owns M11, M2, the M1 gateway, M3, M9, M8, M7, M12 and M13 evaluation.
 
 ## 2. Modules and architecture
 
-`[TODO: replace the Figure 1 copy in docs/harness with our own diagram: 13 deployed services, 4 datastores, NetworkPolicy edges from scripts/gen_k8s.py, telemetry edges to M13.]`
+`[TODO: replace the Figure 1 copy in docs/harness with our own diagram: 14 deployed services (13 modules plus the UI), 4 datastores, NetworkPolicy edges from scripts/gen_k8s.py, telemetry edges to M13.]`
 
 | Module | Directory | Responsibility (what exists) |
 |---|---|---|
@@ -80,22 +80,22 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 **Worked example** (the description's portfolio example, reproduced as golden vectors): scores 3.5/2.0/3.0/4.0/3.5/4.5, weights 15/15/15/25/10/20, all gates pass. Weighted score 70.5, no floor breach, so `GO`. Feasibility weight -20% gives about 69.9, so the card reads `GO, BORDERLINE`. `[MEASURE: add one real idea run through the live system (POST /validate, then GET /ideas/{id}/versions/{n}); paste verdict, gates, six scores with evidence ids, confidence, stability; screenshot 14]`
 
-**Tuning, before and after.** Tooling exists: `jobs/evaluation/src/evaluation/metrics.py` (agreement, kappa, confusion matrix, false-GO), `tuning.py` (bounded grid over thresholds and weights with k-fold; never edits `config/verdict.yaml`), `gate.py` (regression gate). The labelled set has candidates only (`eval/labelled/candidates.jsonl`), no human labels yet.
+**Tuning, before and after.** Tooling exists: `jobs/evaluation/src/evaluation/metrics.py` (agreement, kappa, confusion matrix, false-GO), `tuning.py` (bounded grid over thresholds and weights with k-fold; never edits `config/verdict.yaml`), `gate.py` (regression gate). The labelled set (`eval/labelled/labelled_set.jsonl`) has 74 items: Bilal's human labels decide every verdict (10 clear GO, 36 clear NO-GO, 16 borderline, 12 thin evidence); the second column is Taimoor's, labelled for him by Claude Code (an AI, blind) at his instruction, so this is a human-plus-AI set, not two humans (`eval/labelled/LABELLING_RECORD.md`).
 
 | | Before (`t1`, `w1`) | After |
 |---|---|---|
-| Hand-labelled items | 74 (Bilal, one labeller so far; second labeller pending) | same |
+| Hand-labelled items | 74 (human labels by Bilal; second labeller is a blind AI, 33 agree and 41 differ, human label decides) | same |
 | Agreement / kappa | `[MEASURE: eval/results/*.json]` | `[MEASURE]` |
 | False-GO count | `[MEASURE]` | `[MEASURE]` |
 | 4x4 confusion matrix | `[MEASURE]` | `[MEASURE]` |
 
 ## 4. Knowledge base
 
-**Sources and ethics.** Official APIs only: Hacker News (Firebase, Algolia), GitHub REST, a third keyless source (ADR-009; Lobsters, Stack Exchange next). Reddit and Product Hunt are credential-gated and optional. Terms, robots behaviour and limits: `docs/data-sources.md`, `config/sources.yaml`. M5 enforces https only, exact-host allow-list, public addresses only, robots.txt (24 h cache), per-domain Redis token bucket, no cookies or logins, redirects re-checked per hop, size caps, a 30 s overall deadline (`services/tools/README.md`). No private data is kept.
+**Sources and ethics.** Official APIs only: Hacker News (Firebase, Algolia), GitHub REST, Stack Exchange as the third keyless source (390 cards; ADR-009); Lobsters is off because its robots.txt forbids crawlers. Reddit and Product Hunt are credential-gated and optional. Terms, robots behaviour and limits: `docs/data-sources.md`, `config/sources.yaml`. M5 enforces https only, exact-host allow-list, public addresses only, robots.txt (24 h cache), per-domain Redis token bucket, no cookies or logins, redirects re-checked per hop, size caps, a 30 s overall deadline (`services/tools/README.md`). No private data is kept.
 
 **Counts.** The first real snapshot (`data/snapshots/cards-20261127.jsonl.gz`) holds 1,387 cards from three keyless sources: GitHub 500, Hacker News 497, Stack Exchange 390 (target: at least 1,500 from at least 3 sources, so 113 short; wider scouts are merged but not yet run). Mixed kinds: repos, products, requests, discussions, complaints. The corpus is developer-centric, which is why ideas outside developer tools have thin evidence and abstain. `[MEASURE: niches found and top rising/saturated niches from M7 POST /recompute]`
 
-**Retrieval.** Qdrant dense + sparse BM25 with RRF, cross-encoder rerank of top 50, filters by date/source/niche, citations by `card_id` (`services/kb/src/svc_kb/services/search.py`, `docs/decisions/ADR-002-hybrid-search.md`). Evaluation: hand-written queries in `eval/retrieval/queries.yaml` (requirement: at least 20). `eval/retrieval/baseline.json` is still the `null` placeholder.
+**Retrieval.** Qdrant dense + sparse BM25 with RRF, cross-encoder rerank of top 50, filters by date/source/niche, citations by `card_id` (`services/kb/src/svc_kb/services/search.py`, `docs/decisions/ADR-002-hybrid-search.md`). Evaluation: hand-written queries in `eval/retrieval/queries.yaml` (requirement: at least 20). `eval/retrieval/baseline.json` holds the first labelled run (24 queries: hybrid+rerank Recall@5 0.599, MRR@10 0.818); the latest run (`eval/results/retrieval-2026-11-28.json`) gives 0.598 and 0.859 because M6 now reranks only 12 chunks of 600 characters to fit the CPU: Recall@10 fell from 0.766 to 0.738 while MRR@10 rose, and the gate stays within 0.02 on Recall@5 and MRR@10.
 
 | Mode | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
@@ -140,9 +140,9 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 **GitHub flow.** `main` protected (PR only, 1 review, required checks); conventional commits; PR template `.github/pull_request_template.md`; `.github/CODEOWNERS`; the other member reviews. `[MEASURE: screenshots 1-3]`
 
-**GitHub Actions** (`.github/workflows/pr-checks.yml`, every PR): `lint-type` (ruff, format, import-linter, mypy), `unit-tests`, `integration-tests` (testcontainers), `contracts` (schema drift), `docker` (matrix of 13 images, buildx, Trivy CRITICAL), `manifests` (generator drift, kustomize, kubeconform strict, kube-linter), `security` (gitleaks, pip-audit, Trivy fs), `commitlint`. UI and retrieval-gate jobs arrive with their artifacts.
+**GitHub Actions** (`.github/workflows/pr-checks.yml`, every PR): `lint-type` (ruff, format, import-linter, mypy), `unit-tests`, `integration-tests` (testcontainers), `contracts` (schema drift), `docker` (matrix of 14 images, buildx, Trivy CRITICAL), `manifests` (generator drift, kustomize, kubeconform strict, kube-linter), `security` (gitleaks, pip-audit, Trivy fs), `commitlint`. UI and retrieval-gate jobs arrive with their artifacts.
 
-**Jenkins** (`Jenkinsfile`): SCM polling every 2 min, nightly timer, stages Build, Push, Deploy, Smoke, Eval (nightly), rollback on failure. Status: the scripts exist and Jenkins ran the pipeline end to end on the kind cluster: runs 8 to 17 were green including smoke (two defects found by the first full runs, an image that needed BuildKit and a fresh Jenkins home without `~/.kube`, were fixed in #115 and #123), and run 5 failed and rolled back as designed; logs are in `docs/report/evidence/jenkins-run-*.txt`. The Eval stage is skipped by its `when` condition outside the nightly. `[screenshots 6, 7]`
+**Jenkins** (`Jenkinsfile`): SCM polling every 2 min, nightly timer, stages Build, Push, Deploy, Smoke, Eval (nightly), rollback on failure. Status: the scripts exist and Jenkins ran the pipeline end to end on the kind cluster: runs 8 to 23 were green including smoke (run 23 on a tree identical to `main`; evidence files for runs 8, 16 and 23) (two defects found by the first full runs, an image that needed BuildKit and a fresh Jenkins home without `~/.kube`, were fixed in #115 and #123), and run 5 failed and rolled back as designed; logs are in `docs/report/evidence/jenkins-run-*.txt`. The Eval stage is skipped by its `when` condition outside the nightly. `[screenshots 6, 7]`
 
 **Docker.** One Dockerfile per service (`services/*/Dockerfile`): multi-stage, pinned `python:3.12.16-slim-bookworm`, non-root UID 10001, root `.dockerignore`, built from the repo root, tagged by commit SHA (`make images TAG=<sha>`), Trivy in CI.
 
@@ -152,7 +152,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 **Security design.** Only M5 reaches the internet (NetworkPolicy). M5 connects to the checked address (no DNS rebinding). Fetched text is data: sanitised, wrapped in `<evidence>`, never obeyed, critic checks claims. Internal endpoints need `X-Internal-Token`; the browser talks to M1 only; JWT, argon2id with lockout, fail-closed Redis rate limits. Schemas validate inputs and outputs (`libs/common/tests/test_schema_drift.py`). No secrets in git (`.env.example` names only, gitleaks, `.pre-commit-config.yaml`). Checklist: `docs/harness/13_SECURITY.md`; first sweep recorded in `docs/`. `[MEASURE: gitleaks history, Trivy images, pip-audit/npm audit at the final gate]`
 
-**AI usage.** AI wrote much of the code and harness docs. `docs/ai-usage-log.md` records what was asked, what humans changed and what a human must review (P12-T03 completes it). M11, M5 and auth code went through review agents and the other member's review. Decisions: `docs/decisions/` (ADR-001 to ADR-010).
+**AI usage.** AI wrote much of the code and harness docs. `docs/ai-usage-log.md` records what was asked, what humans changed and what a human must review (P12-T03 completes it). M11, M5 and auth code went through review agents and the other member's review. Decisions: `docs/decisions/` (ADR-001 to ADR-012).
 
 ## 8. Known limits and next steps
 
@@ -201,7 +201,7 @@ Status: built (code and tests), partial, not built.
 | M11 | built | `services/verdict/tests/unit/`, `eval/verdict/test_vectors.json`, `config/verdict.yaml` |
 | M12 | built | `services/critic/tests/unit/`, `services/tools/tests/unit/test_sanitiser.py` |
 | M13 | partial | `jobs/evaluation/tests/`, `libs/common/tests/test_budget_reserve.py`, `libs/common/tests/test_tracing.py` |
-| M14 | partial (Jenkins not running; rollback undemonstrated) | `.github/workflows/pr-checks.yml`, `Jenkinsfile`, `k8s/`, `libs/common/tests/test_k8s_manifests.py` |
+| M14 | built: Jenkins runs 8 to 23 green with smoke; rollback shown live (`docs/screenshots/10-rollback.png`) | `.github/workflows/pr-checks.yml`, `Jenkinsfile`, `k8s/`, `libs/common/tests/test_k8s_manifests.py` |
 
 ### A.3 Submission list
 
@@ -212,4 +212,4 @@ Status: built (code and tests), partial, not built.
 | Screenshots with captions | not started | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | in progress | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
-| Signed contribution table matching git | not started (counts below are facts; signatures need people) | `docs/contribution.md`. As of 2026-11-29 on `main`: 99 merged PRs, 47 authored by IfBilal and 52 by T361; commits by identity: IfBilal 167 plus 53 merge commits made in the GitHub UI, T361 146 across three author identities (`git shortlog -sn main`). Every PR was reviewed by the other member; review counts are in the GitHub PR history. |
+| Signed contribution table matching git | not started (counts below are facts; signatures need people) | `docs/contribution.md`. As of 2026-11-29 on `main`: 115 merged PRs, 53 authored by IfBilal and 62 by T361; commits by identity: IfBilal 167 plus 53 merge commits made in the GitHub UI, T361 146 across three author identities (`git shortlog -sn main`). Every PR was reviewed by the other member; review counts are in the GitHub PR history. |

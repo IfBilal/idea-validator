@@ -24,7 +24,12 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m1",
         "replicas": 2,
         "secrets": ["JWT_SECRET"],
-        "extra_env": {"REQUIRE_INPUT_RAIL": "true"},  # no CRITIC_URL, no start: fail closed
+        "extra_env": {
+            "REQUIRE_INPUT_RAIL": "true",  # no CRITIC_URL, no start: fail closed
+            # one trusted proxy (ingress-nginx): rate limits key on the client address it saw. Without this
+            # every user shared the ingress pod's address and its 5 logins and 100 requests per minute.
+            "TRUSTED_PROXY_HOPS": "1",
+        },
         # measured under load (eval/results/resources-2026-11-28.json): bcrypt logins pin one CPU
         "resources": {
             "requests": {"cpu": "500m", "memory": "96Mi"},

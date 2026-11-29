@@ -2,7 +2,7 @@
 CS4032 Software Construction and Development, FAST-NUCES. Semester project (group of 2).
 
 An interactive multi-agent system that helps a student choose a project. It collects startup ideas and products from
-public sources (Hacker News, GitHub, Reddit / Product Hunt), organises them into a map of niches and trends, and works in two modes:
+public sources (Hacker News, GitHub, Stack Exchange; Reddit and Product Hunt are credential-gated and off by policy), organises them into a map of niches and trends, and works in two modes:
 - **Discover**: give your profile, get ideas that fit, including new ideas built from gaps in the data.
 - **Validate**: bring an idea and get **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE** with evidence, what would change it, and how stable it is.
 
@@ -11,8 +11,9 @@ public sources (Hacker News, GitHub, Reddit / Product Hunt), organises them into
 
 ![architecture](docs/harness/figure1_architecture_from_pdf.png)
 
-## This repository currently contains the **build harness**
-Everything a coding agent (Claude Code, Codex) or a human needs to build the system autonomously:
+## Repository layout: the system and the harness it was built with
+The system is built and runs on a local Kubernetes cluster (see the quick start below). The build harness that drove it:
+everything a coding agent (Claude Code, Codex) or a human needs to build the system autonomously:
 | Start here | |
 |---|---|
 | `CLAUDE.md` / `AGENTS.md` | Operating manual for coding agents: rules, loop, stack, commands |
@@ -41,16 +42,16 @@ Everything a coding agent (Claude Code, Codex) or a human needs to build the sys
 
 Keys (LLM provider, GitHub, Reddit / Product Hunt) go in a local `.env` copied from `.env.example`. Never commit it.
 
-## Quick start (fill in as the system is built; must stay ≤ ~10 commands)
+## Quick start (kept to about 10 commands)
 ```bash
 cp .env.example .env            # add LLM_API_KEY / GROQ_API_KEY locally (never committed)
 make setup                      # uv + npm deps, pre-commit
 make k8s-up                     # kind + Calico + registry + ingress + metrics-server
-make images TAG=dev             # build and push the 13 images to localhost:5001
+make images TAG=dev             # build and push the 14 images to localhost:5001
 make deploy TAG=dev             # secrets from .env, manifests, datastores, migrate Job, all Deployments
 make smoke                      # register, login, save a profile, read it back, through the Ingress
 make netpol-test                # only the tool layer reaches the internet; closed edges stay closed
-make seed                       # restore card snapshot (needs the ingestion job, issue #30)
+make seed                       # restore the card snapshot (the ingestion job, `jobs/ingestion`)
 ```
 
 ### Dev databases without Kubernetes (docker compose)
