@@ -105,6 +105,7 @@ Dev B order after the merged foundation: finish in-review PRs (M2 storage #15, M
 - [x] GitHub repo + branch protection (done 2026-11-26; add required status checks once CI works)
 - [x] Dev A: fix `.github/workflows/pr-checks.yml` (fails with a workflow-file error; `mypy services libs jobs` line must become `uv run mypy`) (P0-T07)
 - [x] LLM provider API key → local `.env` (never commit) (Groq key set 2026-11-28)
+- [ ] **Dev A (T361): run the real evaluation on the cluster laptop and open a PR with the results; steps in `docs/TUNING_RUNBOOK.md` (asked on #92). Dev B applies the tuned values after.**
 - [ ] **LLM budget for the tuning run (paid resource): one real verdict costs about 15k tokens and the free tier allows about 200k tokens per model per day, so 74 items (about 1.1M tokens) do not fit in a day; needs a paid key or a multi-day run on a subset. Without it the before/after matrices cannot be produced.** (P10-T02/T04)
 - [x] Second label column: filled by a blind AI labeller at Taimoor's instruction (#153); 33 of 74 agree, 41 differ and Bilal's human label decides every difference. The set therefore has one human labeller plus an AI second opinion, not two humans: the report must say so.
 - [ ] GitHub token; Reddit app credentials; Product Hunt developer token (request on Day 1)
