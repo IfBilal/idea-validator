@@ -17,10 +17,20 @@ from common.errors import NotFound, UpstreamError
 from common.http import ServiceClient
 from common.schemas import EvidenceItem
 
+_ITEM_FIELDS = frozenset(EvidenceItem.model_fields)
+
+
+def _as_item(raw: Any) -> EvidenceItem:
+    """M6's /evidence endpoints return EvidenceFull (whole chunk `text` and `kind` besides the
+    EvidenceItem fields); only the EvidenceItem fields are kept, the strict model refuses extras."""
+    if isinstance(raw, dict):
+        raw = {k: v for k, v in raw.items() if k in _ITEM_FIELDS}
+    return EvidenceItem.model_validate(raw)
+
 
 def _items(payload: Any) -> list[EvidenceItem]:
     try:
-        return [EvidenceItem.model_validate(raw) for raw in payload["items"]]
+        return [_as_item(raw) for raw in payload["items"]]
     except (KeyError, TypeError, ValidationError) as exc:
         raise UpstreamError("M6 returned a malformed evidence payload") from exc
 
@@ -59,6 +69,6 @@ class KnowledgeBaseClient:
         except NotFound:
             return None
         try:
-            return EvidenceItem.model_validate(payload)
+            return _as_item(payload)
         except ValidationError as exc:
             raise UpstreamError("M6 returned a malformed evidence item") from exc
