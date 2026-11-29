@@ -17,7 +17,10 @@ from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from svc_verdict.services.engine_config import EngineConfig
+
 from evaluation.behaviour import finite_number, run_checks, trace_stats
+from evaluation.cases import build_case
 from evaluation.gateway import MAX_TRACE_BYTES, Gateway, GatewayError, NotFoundError, Sleep
 from evaluation.labelled import LabelledItem
 from evaluation.metrics import LABELS
@@ -40,6 +43,7 @@ class RunConfig:
     trace_tries: int = 3
     trace_wait_s: float = 1.0
     run_tag: str = "eval"
+    engine: EngineConfig | None = None  # when set, every card also becomes a tuning case
 
 
 class ItemError(Exception):
@@ -280,7 +284,9 @@ async def _finish(
     checks = run_checks(item, card, system, spent, budget, trace, cfg.max_cost_usd)
     stats = trace_stats(trace)
     cost = finite_number(spent.get("cost_usd"))
+    case = build_case(item, card, cfg.engine) if cfg.engine is not None else None
     return {
+        **({"_case": case} if case is not None else {}),
         "system": system,
         "stability": card["stability"],
         "score": card["score"],

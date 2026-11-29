@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+import yaml
+from svc_verdict.services.engine_config import EngineConfig, parse_engine_config
 
 from evaluation import progress
 from evaluation.gateway import Gateway, GatewayError, Sleep
@@ -40,6 +42,12 @@ RESULT_MARKER = "-----EVAL-RESULT-----"  # the line before the result document i
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="evaluation.run", description=__doc__)
     p.add_argument("--labelled", type=Path, default=Path("eval/labelled/labelled_set.jsonl"))
+    p.add_argument(
+        "--verdict-config",
+        type=Path,
+        default=Path("config/verdict.yaml"),
+        help="M11 rules used to check that each rebuilt tuning case reproduces its verdict",
+    )
     p.add_argument("--out", type=Path, default=Path("eval/results"))
     p.add_argument("--limit", type=int, default=None, help="first N items only")
     p.add_argument("--base-url", default=None, help="gateway URL (default $GATEWAY_URL)")
@@ -149,7 +157,9 @@ async def _execute(
     else:
         progress.start(log, header)
     todo = [i for i in items if i.id not in previous]
+    engine = _load_engine(args.verdict_config)
     cfg = RunConfig(
+        engine=engine,
         concurrency=args.concurrency,
         item_timeout_s=args.item_timeout,
         poll_s=args.poll_interval,
@@ -191,6 +201,8 @@ async def _execute(
         )
     by_id = {r["id"]: r for r in [*previous.values(), *fresh]}
     rows = [by_id[i.id] for i in items if i.id in by_id]
+    cases = [r["_case"] for r in rows if "_case" in r]
+    rows = [{k: v for k, v in r.items() if k != "_case"} for r in rows]
     finished = now()
     meta = {
         "schema": SCHEMA,
@@ -205,6 +217,7 @@ async def _execute(
         "concurrency": cfg.concurrency,
         "resumed": len(previous),
     }
+    meta["tuning_cases"] = len(cases)
     results = build_results(rows, meta)
     document = json.dumps(results, indent=2) + "\n"
     target = args.out / f"{finished.strftime('%Y%m%dT%H%M%SZ')}.json"
@@ -212,6 +225,7 @@ async def _execute(
     try:
         progress.atomic_write(target, document, exclusive=True)
         _say(f"wrote {target}")
+        _write_cases(target, cases)
     except FileExistsError:
         _say(f"{target} already exists: not overwritten (the result is in the log)")
         code = 1
@@ -228,6 +242,26 @@ async def _execute(
     if code == 0 and (results["n"] == 0 or results["error_rate"] > args.max_error_rate):
         return 1
     return code
+
+
+def _load_engine(path: Path) -> EngineConfig | None:
+    """The M11 rules, or None (no tuning cases) when the file is absent or unusable."""
+    try:
+        return parse_engine_config(yaml.safe_load(path.read_text()))
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        _say(f"no tuning cases: cannot load {path} ({type(exc).__name__})")
+        return None
+
+
+def _write_cases(target: Path, cases: list[dict[str, Any]]) -> None:
+    """``<stamp>.cases.jsonl`` next to the result: ``evaluation.cli tune`` reads it as it is."""
+    path = target.with_name(target.stem + ".cases.jsonl")
+    text = "".join(json.dumps(c) + "\n" for c in cases)
+    try:
+        progress.atomic_write(path, text, exclusive=True)
+        _say(f"wrote {path} ({len(cases)} cases)")
+    except FileExistsError:
+        _say(f"{path} already exists: not overwritten")
 
 
 def main(
