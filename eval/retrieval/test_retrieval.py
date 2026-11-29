@@ -109,8 +109,8 @@ def test_no_single_mode_regresses_against_its_own_baseline(result: dict[str, obj
     )
     for mode, expected in baseline["modes"].items():
         if mode == "hybrid+rerank":
-            # its gate is the Recall@5 / MRR@10 test above. Its Recall@10 is 0.74 now, baseline 0.77:
-            # M6 reranks only 12 chunks of 600 characters to fit the CPU (MRR@10 rose 0.818 to 0.859),
+            # gated by the Recall@5 / MRR@10 test above. Recall@10 is 0.74 now, baseline 0.77:
+            # M6 reranks only 12 chunks of 600 chars to fit the CPU (MRR@10 rose 0.818 to 0.859),
             # a trade-off found while writing this test, not a regression to gate on.
             continue
         got = result["modes"][mode]  # type: ignore[index]
