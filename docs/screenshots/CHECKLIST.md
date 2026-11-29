@@ -1,11 +1,11 @@
 # Screenshot checklist (Description §6.3): one-line caption each. Save as PNG here with the listed file name.
 | # | Screenshot | File | Phase | Done |
 |---|---|---|---|---|
-| 1 | Protected main (branch rules) | 01-protected-main.png | P0/P1 | ☐ |
-| 2 | A pull request with required checks | 02-pr-required-checks.png | P1 | ☐ |
-| 3 | The merge-conflict pull request (conflict + resolution) | 03-merge-conflict-pr.png | P1 | ☐ |
-| 4 | Green GitHub Actions run | 04-gha-green.png | P1+ | ☐ |
-| 5 | Failing GitHub Actions run | 05-gha-failing.png | P11 | ☐ |
+| 1 | Protected main (branch rules) | 01-protected-main.png | P0/P1 | ☑ 2026-11-29 (the Branches page: main shows the protection shield; the settings page itself needs admin rights) |
+| 2 | A pull request with required checks | 02-pr-required-checks.png | P1 | ☑ 2026-11-29 (PR #153: code-owner review, 24 checks passed, merged) |
+| 3 | The merge-conflict pull request (conflict + resolution) | 03-merge-conflict-pr.png | P1 | ☑ 2026-11-29 (PR #140: conflict with main, resolved by merge commits, stale review dismissed, re-approved) |
+| 4 | Green GitHub Actions run | 04-gha-green.png | P1+ | ☑ 2026-11-29 |
+| 5 | Failing GitHub Actions run | 05-gha-failing.png | P11 | ☑ 2026-11-29 (commitlint failures, fixed by rebuilding the PRs) |
 | 6 | Green Jenkins run | 06-jenkins-green.png | P1+ | ☑ 2026-11-29 (build summary from the console, see note) |
 | 7 | Failing Jenkins run | 07-jenkins-failing.png | P11 | ☑ 2026-11-29 (run 7, build summary from the console, see note) |
 | 8 | All pods running (`kubectl get pods -n idea-validator`) | 08-pods-running.png | P11 (final) | ☑ 2026-11-29 |
@@ -36,3 +36,5 @@ Screenshots 6 and 7: this Jenkins has no pipeline stage-view plugin, so there is
 summary produced from the real console log through the Jenkins API (stage markers, smoke result, error, rollback line), in a
 terminal window: run 23 (green, on a tree identical to main) and run 7 (failed at Deploy on an all-digit image tag, fixed in #123).
 A capture of the Jenkins web page itself, signed in, is still open if the report wants it.
+
+Screenshots 1 to 5 (2026-11-29) are real browser captures of the public GitHub pages of this repository (it is public, so no sign-in was needed), taken with Playwright. The branch protection settings page needs repository admin rights, so 01 shows the Branches page where `main` carries the protection shield.
