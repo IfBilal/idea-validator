@@ -1,6 +1,6 @@
 # ADR-014: gaps need 2 platforms by default, 1 on the dev cluster
 
-Status: proposed, 2026-11-29. Owner: Dev B (M7). Decision needed from Bilal.
+Status: accepted by Bilal (Dev B, owner of M7), 2026-11-29. Owner: Dev B (M7).
 
 ## Context
 `docs/harness/10` section 8 defines a gap as a cluster of at least 3 complaint/request cards from at least 2 platforms
@@ -19,3 +19,9 @@ how many platforms mentioned it (`description` already states "from N platforms"
 - The decision is reversible by changing one env var; no schema or verdict code changes.
 - If a second request/complaint source is added (a GitHub issues connector or Reddit with permission), set the value back to 2.
 - Alternative not chosen: keep 2 and ship a Discover that returns nothing.
+
+## Check against the assignment
+Neither of the instructor's PDFs sets a platform count for gaps (M7 only "finds gaps"). The 2-platform rule the instructor
+does set is the verdict evidence gate (at least 3 independent sources on at least 2 platforms), which this ADR does not
+touch. The gap rule "at least 3 complaints from at least 2 sources" is our own harness doc (`docs/harness/10`, section 8,
+which says sources, not platforms), so relaxing it on the dev cluster does not relax an assignment requirement.
