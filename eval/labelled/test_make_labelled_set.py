@@ -207,3 +207,20 @@ def test_main_single_flag_writes_a_set_from_one_human(tmp_path: Path) -> None:
     assert m.main(args) == 1 and not out.exists()  # both columns are required by default
     assert m.main([*args, "--single", "bilal"]) == 0
     assert len(out.read_text().splitlines()) == 40
+
+
+def test_an_ai_second_labeller_is_recorded_and_differences_still_need_a_resolution() -> None:
+    labels = full_labels()
+    labels[0] = ("GO", "PIVOT")
+    who = "claude-ai (blind), at Taimoor's instruction"
+    warn: list[str] = []
+    out = m.build(
+        m.parse_worksheet(sheet(labels, extra={0: ("GO", "bilal: human label wins")})),
+        fake_candidates(40),
+        warn,
+        ai_second=who,
+    )
+    assert all(o["second_labeller"] == who for o in out)
+    assert out[0]["human_verdict"] == "GO"  # the human label is what decided the difference
+    with pytest.raises(m.WorksheetError):  # no silent AI win: an unresolved difference is refused
+        m.build(m.parse_worksheet(sheet(labels)), fake_candidates(40), [], ai_second=who)
