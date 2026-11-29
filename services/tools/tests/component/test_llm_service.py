@@ -521,3 +521,21 @@ async def test_the_spend_of_a_run_is_what_its_calls_were_charged() -> None:
     tokens, cost = svc.spend("run_1")
     assert tokens == 1500 and cost == Decimal("0.00125")
     assert svc.spend("run_other") == (0, Decimal(0))
+
+
+async def test_a_provider_error_code_is_reported_but_never_its_message() -> None:
+    """Without the code, three live 400s (json mode needing the word JSON, a failed JSON generation)
+    all read 'the model provider rejected the request'. The short code is an enum, the message is not."""
+    body = json.dumps(
+        {"error": {"code": "json_validate_failed", "message": f"bad key {KEY} in prompt"}}
+    ).encode()
+    poster = FakePoster(reply(status=400, raw=body))
+    with pytest.raises(UpstreamError) as caught:
+        await build(poster).complete(request())
+    assert caught.value.details == {"status": 400, "provider_code": "json_validate_failed"}
+    assert "json_validate_failed" in str(caught.value) and KEY not in str(caught.value)
+    assert KEY not in json.dumps(caught.value.details)
+    odd = json.dumps({"error": {"code": "has spaces and " + KEY}}).encode()
+    with pytest.raises(UpstreamError) as caught2:
+        await build(FakePoster(reply(status=400, raw=odd))).complete(request())
+    assert caught2.value.details == {"status": 400}  # anything that is not a short enum is dropped

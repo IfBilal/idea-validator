@@ -8,6 +8,7 @@ actual cost is charged afterwards, and a run that went over is stopped.
 """
 
 import json
+import re
 from collections import deque
 from collections.abc import Awaitable, Callable, Mapping
 from decimal import Decimal
@@ -42,6 +43,19 @@ MAX_REPLY_BYTES = 2_000_000
 MAX_COUNT = 10_000_000
 MILLION = Decimal(1_000_000)
 log = get_logger("tools.llm")
+
+
+_CODE = re.compile(r"[a-z][a-z0-9_]{0,39}")
+
+
+def _provider_code(body: bytes) -> str | None:
+    """The provider's short error code (an enum such as ``json_validate_failed``), nothing else: the
+    message and the failed generation can hold the prompt or key fragments and are never echoed."""
+    try:
+        code = json.loads(body).get("error", {}).get("code")
+    except (ValueError, AttributeError):
+        return None
+    return code if isinstance(code, str) and _CODE.fullmatch(code) else None
 
 
 class Poster(Protocol):
@@ -288,9 +302,12 @@ class LlmService:
                 )
             if not 200 <= raw.status < 300:
                 # never echo the provider's body: it can contain key fragments or the prompt
-                raise UpstreamError(
-                    "the model provider rejected the request", {"status": raw.status}
-                )
+                details: dict[str, Any] = {"status": raw.status}
+                note = ""
+                if code := _provider_code(raw.body):
+                    details["provider_code"] = code
+                    note = f" ({code})"  # the trace line of every caller then names the cause
+                raise UpstreamError(f"the model provider rejected the request{note}", details)
             return raw
         raise UpstreamError("the model provider could not be reached")  # pragma: no cover
 
