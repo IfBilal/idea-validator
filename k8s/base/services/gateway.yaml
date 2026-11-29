@@ -59,6 +59,8 @@ spec:
               key: REDIS_URL
         - name: REQUIRE_INPUT_RAIL
           value: 'true'
+        - name: TRUSTED_PROXY_HOPS
+          value: '1'
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:

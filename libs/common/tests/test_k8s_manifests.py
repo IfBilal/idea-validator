@@ -316,3 +316,17 @@ def test_cronjobs_of_sources_that_are_off_are_created_suspended() -> None:
         assert jobs[name]["spec"]["suspend"] is True, name
     for name in ("scout-hackernews", "scout-github", "scout-stackexchange"):
         assert not jobs[name]["spec"].get("suspend"), name
+
+
+def test_the_gateway_trusts_exactly_one_proxy_so_rate_limits_are_per_client() -> None:
+    """Found by the security audit: without it every user shared the ingress pod's address."""
+    gateway = next(
+        o
+        for o in _all_objects()
+        if o["kind"] == "Deployment" and o["metadata"]["name"] == "gateway"
+    )
+    env = {
+        e["name"]: e.get("value")
+        for e in gateway["spec"]["template"]["spec"]["containers"][0]["env"]
+    }
+    assert env["TRUSTED_PROXY_HOPS"] == "1"
