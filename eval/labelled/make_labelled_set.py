@@ -62,6 +62,7 @@ def build(
     candidates: dict[str, dict],
     warn: list[str],
     single: str | None = None,
+    ai_second: str | None = None,
 ) -> list[dict[str, object]]:
     if single is not None and single not in HUMANS:
         raise WorksheetError(f"unknown labeller {single!r}, expected one of {HUMANS}")
@@ -109,6 +110,8 @@ def build(
                 "labels": labels,
                 "resolved_by": by,
                 "notes": r.get("notes", ""),
+                # the final verdict is Bilal's human label; this says who the second column is
+                **({"second_labeller": ai_second} if ai_second else {}),
             }
         )
     missing = set(candidates) - {r["id"] for r in rows}
@@ -134,6 +137,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--candidates", type=Path, default=HERE / "candidates.jsonl")
     ap.add_argument("--out", type=Path, default=HERE / "labelled_set.jsonl")
     ap.add_argument("--single", choices=HUMANS, default=None, help="build from one human's column")
+    ap.add_argument(
+        "--ai-second",
+        default=None,
+        metavar="WHO",
+        help="the taimoor column was written by an AI, e.g. 'claude-ai (blind), at Taimoor's"
+        " instruction'; recorded in every row; differences still need resolved/resolved_by",
+    )
     args = ap.parse_args(argv)
     candidates = {
         d["id"]: d
@@ -142,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     warn: list[str] = []
     try:
         rows = parse_worksheet(args.worksheet.read_text())
-        out = build(rows, candidates, warn, single=args.single)
+        out = build(rows, candidates, warn, single=args.single, ai_second=args.ai_second)
     except WorksheetError as e:
         print(f"REFUSED:\n{e}", file=sys.stderr)
         return 1
