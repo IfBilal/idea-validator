@@ -1143,7 +1143,7 @@ def _overlay() -> str:
         "resources": ["../../base"],
         "images": [
             {"name": f"{NAMESPACE}/{n}", "newName": f"localhost:5001/{n}", "newTag": "dev"}
-            for n in [*SERVICES, "ui"]
+            for n in [*SERVICES, "ui", "ingestion"]  # ingestion: the ingest-raw CronJob
         ],
         "replicas": [{"name": n, "count": 1} for n in [*SERVICES, "ui"]],
         "patches": [
