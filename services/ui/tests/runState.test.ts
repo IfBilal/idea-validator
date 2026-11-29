@@ -70,6 +70,23 @@ describe("runReducer", () => {
     expect(resumed.question).toBeUndefined();
   });
 
+  it("goes back to running when the orchestrator names the next step after an answer", () => {
+    // the real orchestrator announces the step it enters, never the word "running" (found by the browser test)
+    const asked = fold([
+      ev("state_changed", { from: "clarify_check", to: "await_answer" }),
+      ev("question", { question_id: "q_hours", text: "How many hours?", range: [0, 400] }),
+    ]);
+    expect(asked.phase).toBe("waiting_answer");
+    const resumed = fold([ev("state_changed", { from: "await_answer", to: "clarify_check" })], asked);
+    expect(resumed.phase).toBe("running");
+    expect(resumed.question).toBeUndefined();
+  });
+
+  it("does not leave a finished run by a late state change", () => {
+    const done = fold([ev("run_completed", {}), ev("state_changed", { from: "card", to: "card" })]);
+    expect(done.phase).toBe("done");
+  });
+
   it("ignores a malformed range and a question without an id", () => {
     seq = 0;
     expect(fold([ev("question", { question_id: "q", range: ["a", 1], text: "t" })]).question?.range).toBeUndefined();
