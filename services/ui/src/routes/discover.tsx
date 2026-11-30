@@ -165,6 +165,7 @@ function IdeaItem({ idea }: { idea: DiscoverIdea }) {
         </p>
       )}
       {idea.reason && <p className="text-sm text-[var(--muted)]">{idea.reason}</p>}
+      <div className="flex flex-wrap gap-4">
       <Link
         to="/validate"
         search={{ title: idea.title, ...(idea.summary ? { idea: idea.summary } : {}) }}
@@ -173,9 +174,19 @@ function IdeaItem({ idea }: { idea: DiscoverIdea }) {
       >
         Validate this idea
       </Link>
+      {SAVED_IDEA_ID.test(idea.idea_id) && (
+        <Link to="/ideas/$ideaId" params={{ ideaId: idea.idea_id }} search={{ v: idea.version }} className="text-sm underline" aria-label={`Open card: ${idea.title}`}>
+          Open card
+        </Link>
+      )}
+      </div>
     </li>
   );
 }
+
+// A Discover idea is only a proposal (an idea_ref): it has a card page only if it was saved as an idea (a UUID).
+// Linking an unsaved one made the gateway answer "request failed validation" (found in the live UI).
+const SAVED_IDEA_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function DroppedList({ items }: { items: { title: string; round?: number | null; reason?: string | null; defeated_by_evidence_ids: string[] }[] }) {
   if (items.length === 0) return null;
