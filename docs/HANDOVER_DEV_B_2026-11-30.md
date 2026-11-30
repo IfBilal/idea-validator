@@ -36,7 +36,7 @@ on anyone: check `gh pr list --state open` first.
    the real system" cell stays proxy unless step 3 is done.
 5. **Fresh-clone success on a second person's machine** (`docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`).
    One failed run is logged and no success yet.
-6. **Hand-checked fine-tune examples:** at least 60, by both members, with `python -m finetune.review`. Never simulate.
+6. **Hand-checked fine-tune examples:** at least 60, checked by a person with `python -m finetune.review` (issue #220 asks for the drafts file). The assignment asks for at least 60 examples checked by hand, not for both members. One person can do all 60 (about 1 to 1.5 hours); to split them, give each person a separate drafts file (`--drafts`), because the tool shows every example from the first one to each reviewer. Never simulate.
 7. **Key hygiene:** rotate the Groq and Kaggle keys that were pasted in chat. Nothing secret is in git (gitleaks is green).
 8. **Final package:** sign `docs/contribution.md` (both members; the numbers match `git shortlog`), export the report PDF
    (at most 10 pages; screenshots are extra) and submit to GCR.
