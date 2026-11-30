@@ -22,4 +22,4 @@ Notes for the reader:
 - Hours are an estimate from commit sessions (gaps over 90 minutes split a session, plus 30 minutes per session). They
   exclude reading, discussion and cluster waiting time, so they under-count; the members may replace them with their own figures.
 - The verdict labels were written by Bilal as a human; the second labeller of that set and the fine-tune teacher are AIs
-  (see `eval/labelled/LABELLING_RECORD.md` and the report). The 60 fine-tune examples were hand-checked by both members (records in `jobs/finetune/data/reviews/`; 60 accepts and 0 edits each).
+  (see `eval/labelled/LABELLING_RECORD.md` and the report). Both members attest that they read the 60 fine-tune examples; the tool records are in `jobs/finetune/data/reviews/` (60 accepts and 0 edits each) and, because their timestamps are not reliable review times, they are an attestation and not evidence of a per-example review (see the report).
