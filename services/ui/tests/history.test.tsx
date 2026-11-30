@@ -40,6 +40,17 @@ function renderAt(path: string) {
 const json = (body: unknown, status = 200) => HttpResponse.json(body as object, { status });
 const cardOf = (id: string) => (id === A ? fixtures.card_a : fixtures.card_b);
 
+describe("My ideas", () => {
+  it("is the list of the user's saved ideas, not a placeholder", async () => {
+    server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
+    renderAt("/ideas");
+    expect(await screen.findByRole("heading", { name: /my ideas/i })).toBeInTheDocument();
+    const list = await screen.findByRole("list", { name: /your ideas/i });
+    expect(within(list).getByText("Notion exporter")).toBeInTheDocument();
+    expect(screen.queryByText(/later slice/i)).not.toBeInTheDocument();
+  });
+});
+
 describe("History", () => {
   it("lists ideas with latest verdict, score and date, exactly as returned", async () => {
     server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
