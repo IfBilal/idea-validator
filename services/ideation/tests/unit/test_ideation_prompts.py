@@ -27,7 +27,7 @@ def test_real_prompts_load_with_their_front_matter_temperature(
 ) -> None:
     prompt = load_prompt(PROMPTS_DIR, name)
     assert prompt.id == name
-    assert prompt.version == (2 if name == "idea_rewriter" else 1)
+    assert prompt.version == (2 if name in ("idea_rewriter", "ideator") else 1)
     assert prompt.temperature == temperature
     assert prompt.system
     assert prompt.user
@@ -139,3 +139,17 @@ def test_every_rendered_system_message_states_the_output_shape() -> None:
         messages = render_messages(prompt, {k: "x" for k in placeholders})
         assert "JSON only" in messages[0]["content"], name
         assert expected[name] in messages[0]["content"], name
+
+
+def test_the_ideator_prompt_shows_an_idea_the_service_accepts() -> None:
+    """Found live: ideator@v1 never told the model the field names, so every idea it wrote failed
+    RawIdea validation (drop_reasons {invalid_schema: 6}). The example in the prompt must be a valid idea."""
+    import json
+    import re
+
+    from svc_ideation.models.ideas import RawIdea
+
+    prompt = load_prompt(PROMPTS_DIR, "ideator")
+    match = re.search(r'\{"ideas": \[(\{.*?\})\]\}', prompt.system)
+    assert match, "the ideator prompt must show the JSON shape"
+    RawIdea.model_validate(json.loads(match.group(1)))

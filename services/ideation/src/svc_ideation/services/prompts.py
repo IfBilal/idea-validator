@@ -39,7 +39,7 @@ def _front_matter_field(front: str, key: str, path: Path) -> str:
 
 
 # the versions config/prompts.yaml marks active (a test pins both); every other prompt is v1
-ACTIVE_VERSIONS = {"idea_rewriter": 2}
+ACTIVE_VERSIONS = {"idea_rewriter": 2, "ideator": 2}
 
 
 def load_prompt(prompts_dir: Path, name: str, version: int | None = None) -> Prompt:

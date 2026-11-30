@@ -53,6 +53,11 @@ spec:
             secretKeyRef:
               name: app-secrets
               key: DATABASE_URL
+        - name: ADMIN_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: ADMIN_TOKEN
         readinessProbe:
           httpGet:
             path: /ready
