@@ -1,6 +1,6 @@
 # ADR-015: security limits accepted on the dev cluster, and what production would do
 
-Status: proposed, 2026-11-29. Owner: Dev A. Source: judgment-day audits (`docs/audits/2026-11-29/`).
+Status: accepted by Bilal (Dev B), 2026-11-30, as the honest record of the limits for the dev cluster; each row keeps its production answer. Owner: Dev A. Source: judgment-day audits (`docs/audits/2026-11-29/`).
 
 These are real, reproduced or read-in-code findings that are **not fixed in code** because the fix is either large
 or changes behaviour the team has not agreed on. Each has a stated reason and a production answer. Nothing here is
