@@ -105,7 +105,7 @@ SERVICES: dict[str, dict[str, Any]] = {
         "replicas": 1,
         "secrets": [],
         "extra_env": {
-            "LLM_JUDGE_MODEL": "hosted-default"
+            "LLM_JUDGE_MODEL": "hosted-cheap"
         },  # its qwen judge timed out the whole run (/check)
     },
     "agentops": {

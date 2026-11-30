@@ -51,7 +51,7 @@ spec:
         - name: TOOLS_URL
           value: http://tools:8000
         - name: LLM_JUDGE_MODEL
-          value: hosted-default
+          value: hosted-cheap
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:
