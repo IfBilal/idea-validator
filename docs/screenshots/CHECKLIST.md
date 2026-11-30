@@ -15,8 +15,8 @@
 | 12 | UI: profile | 12-ui-profile.png | P7 | ☑ 2026-11-29 |
 | 13 | UI: Discover results | 13-ui-discover.png | P7 | ☑ 2026-11-29 (live Discover on 2,836 cards, one-platform gaps, ADR-014: two ideas, both NOT ENOUGH EVIDENCE because the scorers timed out under free-tier load (429), one idea dropped by the skeptic; the Open card link of a Discover idea fails validation, found here) |
 | 14 | UI: verdict card | 14-ui-verdict-card.png | P7 | ☑ 2026-11-29 |
-| 15 | UI: challenge | 15-ui-challenge.png | P7 | ☐ |
-| 16 | UI: what-if version 2 | 16-ui-whatif-v2.png | P7 | ☐ |
+| 15 | UI: challenge | 15-ui-challenge.png | P7 | ☑ 2026-11-30 (a live NO-GO card with Challenge buttons and a claim struck through as "Removed after a challenge"; 15b-ui-challenge-outcome.png shows a Challenge on a claim ending "Defended: the claim stays and the verdict is unchanged") |
+| 16 | UI: what-if version 2 | 16-ui-whatif-v2.png | P7 | ☑ 2026-11-30 (Try your own change created v2 from v1: "Verdict: NO-GO to INSUFFICIENT_EVIDENCE (changed)"; the v2 abstains because its scoring ran into free-tier throttling, which the card says) |
 | 17 | UI: INSUFFICIENT EVIDENCE | 17-ui-insufficient-evidence.png | P7 | ☑ 2026-11-29 (an idea with no real evidence: all six dimensions abstained; the card says the scorers timed out after 240 s, so it shows the abstention path, not the evidence-gate path) |
 | 18 | A trace | 18-trace.png | P9 | ☑ 2026-11-29 |
 | 19 | The dashboard | 19-dashboard.png | P9 | ☑ 2026-11-29 (agentops.dashboard on 92 real runs; the "probe" agent rows are my own diagnostic calls) |
