@@ -12,6 +12,7 @@ from pathlib import Path
 from fastembed import SparseTextEmbedding, TextEmbedding
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 
+from svc_kb.services.cpus import usable_cpus
 from svc_kb.services.search import SparseVec
 
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
@@ -27,10 +28,20 @@ class FastEmbedModels:
     so the first use copies the seed into the writable ``cache_dir`` (an emptyDir). No network.
     """
 
-    def __init__(self, cache_dir: str | None = None, seed_dir: str | None = None) -> None:
+    def __init__(
+        self, cache_dir: str | None = None, seed_dir: str | None = None, threads: int | None = None
+    ) -> None:
+        if threads is not None and threads < 1:
+            raise ValueError("threads must be at least 1")
         self._cache = cache_dir
         self._seed = seed_dir
+        self._threads = threads
         self.loaded = False
+
+    @cached_property
+    def _onnx_threads(self) -> int:
+        """ONNX threads: set explicitly, else the container's CPU quota (see ``cpus.py``)."""
+        return self._threads if self._threads is not None else usable_cpus()
 
     def _prepare_cache(self) -> None:
         if not (self._seed and self._cache):
@@ -42,15 +53,15 @@ class FastEmbedModels:
 
     @cached_property
     def _dense(self) -> TextEmbedding:
-        return TextEmbedding(DENSE_MODEL, cache_dir=self._cache)
+        return TextEmbedding(DENSE_MODEL, cache_dir=self._cache, threads=self._onnx_threads)
 
     @cached_property
     def _sparse(self) -> SparseTextEmbedding:
-        return SparseTextEmbedding(SPARSE_MODEL, cache_dir=self._cache)
+        return SparseTextEmbedding(SPARSE_MODEL, cache_dir=self._cache, threads=self._onnx_threads)
 
     @cached_property
     def _rerank(self) -> TextCrossEncoder:
-        return TextCrossEncoder(RERANK_MODEL, cache_dir=self._cache)
+        return TextCrossEncoder(RERANK_MODEL, cache_dir=self._cache, threads=self._onnx_threads)
 
     def warm(self) -> None:
         """Load all three models now (blocking: run it in a thread) so request one is not slow."""

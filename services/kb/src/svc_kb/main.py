@@ -29,7 +29,9 @@ def build_app(
         store = PgStore(async_sessionmaker(engine, expire_on_commit=False))
         client = AsyncQdrantClient(url=settings.qdrant_url)
         owned.append(client)
-        models = FastEmbedModels(settings.model_cache_dir, settings.model_seed_dir)
+        models = FastEmbedModels(
+            settings.model_cache_dir, settings.model_seed_dir, settings.onnx_threads
+        )
         warm.append(models)
         index = ChunkIndex(
             client,
