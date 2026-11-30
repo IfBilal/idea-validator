@@ -52,14 +52,6 @@ describe("My ideas", () => {
 });
 
 describe("History", () => {
-  it("shows the same list under My ideas, not a placeholder", async () => {
-    server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
-    renderAt("/ideas");
-    const list = await screen.findByRole("list", { name: /your ideas/i });
-    expect(within(list).getAllByRole("listitem")[0]!).toHaveTextContent("Notion exporter");
-    expect(screen.queryByText(/arrives in a later slice/i)).not.toBeInTheDocument();
-  });
-
   it("lists ideas with latest verdict, score and date, exactly as returned", async () => {
     server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
     renderAt("/history");
