@@ -1,4 +1,4 @@
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 
 from common.config import ServiceSettings
 
@@ -15,4 +15,5 @@ class Settings(ServiceSettings):
     model_seed_dir: str | None = (
         None  # read-only models baked into the image, copied to the cache dir
     )
+    onnx_threads: int | None = Field(default=None, ge=1)  # default: the container's CPU quota
     max_body_bytes: int = 1_000_000
