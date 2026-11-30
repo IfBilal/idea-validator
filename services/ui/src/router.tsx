@@ -100,15 +100,6 @@ function Home() {
   );
 }
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="text-[var(--muted)]">This screen arrives in a later slice.</p>
-    </section>
-  );
-}
-
 function NotFound() {
   return (
     <section className="space-y-2">
@@ -165,6 +156,20 @@ const ideaRoute = createRoute({
   },
 });
 
+const validateRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/validate",
+  beforeLoad: requireAuth,
+  // a Discover idea links here with its title and summary: text only, cut to what the form accepts
+  validateSearch: (search: Record<string, unknown>): { title?: string; idea?: string } => ({
+    ...(typeof search.title === "string" && search.title.trim() ? { title: search.title.slice(0, 200) } : {}),
+    ...(typeof search.idea === "string" && search.idea.trim() ? { idea: search.idea.slice(0, 4000) } : {}),
+  }),
+  component: function Validate() {
+    return <ValidatePage prefill={validateRoute.useSearch()} />;
+  },
+});
+
 const compareRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/compare",
@@ -198,13 +203,13 @@ export const routeTree =rootRoute.addChildren([
     component: RegisterPage,
   }),
   protectedRoute("/profile", ProfilePage),
-  protectedRoute("/validate", ValidatePage),
+  validateRoute,
   protectedRoute("/discover", DiscoverPage),
   ideaRoute,
-  protectedRoute("/history", HistoryPage),
+  protectedRoute("/history", () => <HistoryPage />),
   compareRoute,
   traceRoute,
-  protectedRoute("/ideas", () => <Placeholder title="My ideas" />),
+  protectedRoute("/ideas", () => <HistoryPage title="My ideas" />),
 ]);
 export function makeRouter(history?: RouterHistory) {
   return createRouter({ routeTree, history });

@@ -64,6 +64,22 @@ async function run(niche?: string) {
 }
 
 describe("discover page", () => {
+  it("offers to validate a discovered idea (prefilled) instead of a card that does not exist", async () => {
+    server.use(
+      accept(),
+      finish(frame(2, "run_completed", {})),
+      result({ ideas: [idea({ title: "Notion exporter", summary: "Export pages to Markdown." })], dropped: [] }),
+    );
+    renderAt();
+    await run("devtools");
+    const link = await screen.findByRole("link", { name: /validate this idea: notion exporter/i });
+    const url = new URL(link.getAttribute("href") ?? "", "http://x");
+    expect(url.pathname).toBe("/validate");
+    expect(url.searchParams.get("title")).toBe("Notion exporter");
+    expect(url.searchParams.get("idea")).toBe("Export pages to Markdown.");
+    expect(screen.queryByRole("link", { name: /open card/i })).not.toBeInTheDocument();
+  });
+
   it("redirects anonymous visitors to login", async () => {
     clearSession();
     const router = renderAt();
@@ -254,31 +270,6 @@ describe("discover page", () => {
     await run();
     expect(await screen.findByText(/could not be displayed/i)).toBeInTheDocument();
     expect(screen.queryByText("GO")).not.toBeInTheDocument();
-  });
-
-  it("opens the idea card from a result", async () => {
-    server.use(
-      accept(),
-      finish(frame(2, "run_completed", {})),
-      result({ ideas: [idea()], dropped: [] }),
-      http.get(`${API}/ideas/idea_a/versions/1`, () =>
-        HttpResponse.json({
-          idea_id: "idea_a",
-          version: 1,
-          title: "Notion exporter",
-          text: "x",
-          verdict: null,
-          score: null,
-          card: { verdict: null, partial: true, needs_input: ["estimated_effort_hours"] },
-        }),
-      ),
-    );
-    const router = renderAt();
-    await run();
-    await userEvent.click(await screen.findByRole("link", { name: /open card.*notion exporter/i }));
-    await waitFor(() => expect(router.state.location.pathname).toBe("/ideas/idea_a"));
-    expect(router.state.location.search).toMatchObject({ v: 1 });
-    expect(await screen.findByRole("heading", { name: /needs your input/i })).toBeInTheDocument();
   });
 
   it.each([

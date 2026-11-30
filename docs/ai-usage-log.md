@@ -62,3 +62,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-30 | Claude Code | handover addendum: state of the ten open PRs, what works live, the qwen throttle and the cluster drift | Reviewed by Bilal | Docs only; every claim was observed on the cluster the same day |
 | 2026-11-29 | Claude Code | REPORT section 5 filled from the Kaggle fine-tune run; results JSON and screenshot 22 | Reviewed by Bilal | PROVISIONAL: AI teacher labels, compared against the teacher not humans; hosted/latency not run |
 | 2026-11-30 | Claude Code | docs/HANDOVER_FINAL.md: what is left and on whom, exact state | Reviewed by Bilal | Docs only; every claim observed on 2026-11-30 |
+| 2026-11-30 | Claude Code | UI: My ideas now shows the History list (was a placeholder); a Discover idea offers Validate this idea with a prefilled form (the Open card link led to an idea that was never saved); tests first | Reviewed by Bilal | Handover C.1 and C.2 |
