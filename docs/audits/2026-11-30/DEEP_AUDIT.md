@@ -46,7 +46,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G7 | The replay command has never been run on a real stored run. | Guide 7 tracing: replay | **OPEN**: cluster laptop. Matrix M13-02. |
 | G8 | The dev overlay forces 1 replica for gateway and verdict (memory); the base runs 2. | Guide 9, matrix NFR-04 | **OPEN**: cluster laptop. |
 | G9 | Reranked search p95 is 2.7 s against a 500 ms target. | matrix NFR-05 | **OPEN**: needs a change plus a measurement on the cluster (GPU, smaller reranker, or caching). |
-| G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **PARTLY DONE**: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial. |
+| G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: needs one full run (section A and section B) on a second person's machine; Taimoor's cluster laptop has the tools. Evidence so far, which does not close it: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial until that run is logged in `docs/FRESH_CLONE_TEST.md`. |
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
 | G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
 | G13 | Verdict tuning is a PROXY run (ADR-013). The before and after confusion matrices are not from the full pipeline; thresholds are unchanged. | Guide 10 | **DECISION**: apply the proxy values (T_go 80, T_no 55) with a `verdict-guardian` review, or keep them and keep the word PROXY in the report. A full run needs a paid key. |
@@ -59,14 +59,14 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 2** (G10, G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
-**OPEN 9** (G2, G3, G6, G7, G8, G9, G11, G12, G15). Closed or stated plainly: 7 of 19 (done and documented).
+19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
+**OPEN 10** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15). Closed or stated plainly: 7 of 19 (done and documented).
 
 | Needs | Findings |
 |---|---|
 | Taimoor, who holds the Kaggle account and the adapter | G2, G11, G12, G15 |
 | Taimoor, who holds the cluster laptop | G3, G6, G7, G8, G9 |
-| A second person's machine, and a machine with kind and kubectl for section B | G10 (rest) |
+| One full run (sections A and B) on a second person's machine; Taimoor's cluster laptop has the tools | G10 |
 | The members in person: the GCR submission | G18 (rest) |
 | A decision | G13 |
 
