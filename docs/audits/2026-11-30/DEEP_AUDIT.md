@@ -26,8 +26,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 154 of 167 matrix rows are
-done and 13 are partial; none is open.
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 155 of 167 matrix rows are
+done and 12 are partial; none is open (NFR-15 moved to done with G16).
 
 ## 3. Findings, with status
 
@@ -93,3 +93,24 @@ existing 1 approving review, dismiss-stale-reviews and conversation resolution w
 - `docs/FRESH_CLONE_TEST.md`: the section A result on `9ddcabd` (G10). The branch-protection rule itself was applied with the script after the audit text was first written.
 - `PROGRESS.md`: the open work now matches this table.
 - This file.
+
+## 7. Cross-check: every partial matrix row against the findings
+
+Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MATRIX.md` (12 partial rows after NFR-15 moved to done).
+
+| Matrix row | Covered by |
+|---|---|
+| M10-01 (model in its own container, serving) | G11, G15 |
+| M10-03 (60 checked by hand) | G14, and Taimoor revisiting his 24 records |
+| M10-07 (merge and export) | G11 |
+| M10-08 (local serving) | G15 |
+| M10-11 (comparison table) | G12 |
+| M10-13 (requests and limits) | G6 |
+| M13-02 (replay on a real run) | G7 |
+| M14-06 (Jenkins nightly evaluation) | G5 (documented as opt-in) and G13 (the full run) |
+| NFR-04 (2 replicas) | G8 |
+| NFR-05 (search p95) | G9 |
+| NFR-10 (fresh clone) | G10 |
+| R-03 (both members can explain the whole system) | not a finding: it is the oral part, so both members need to be able to explain the project; the docs are written to support it |
+
+Also outside the matrix: the card snapshot (G3, 1,387 of 1,500) and the GCR submission (G18).
