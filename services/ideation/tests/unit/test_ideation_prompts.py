@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -26,7 +27,7 @@ def test_real_prompts_load_with_their_front_matter_temperature(
 ) -> None:
     prompt = load_prompt(PROMPTS_DIR, name)
     assert prompt.id == name
-    assert prompt.version == (2 if name == "idea_rewriter" else 1)
+    assert prompt.version == (2 if name in ("idea_rewriter", "ideator") else 1)
     assert prompt.temperature == temperature
     assert prompt.system
     assert prompt.user
@@ -116,3 +117,39 @@ def test_the_versions_the_service_loads_are_the_active_ones_in_the_registry() ->
     for name in PROMPT_NAMES:
         prompt = load_prompt(PROMPTS_DIR, name)
         assert active[name] == f"{prompt.id}@v{prompt.version}", (name, active[name])
+
+
+def test_every_rendered_system_message_states_the_output_shape() -> None:
+    """Found live (Discover): the output_schema in a prompt's front matter was never sent to the model, so
+    the model invented field names: ideas dropped as invalid_schema, gap analyst answers invalid for
+    every retry until the call timed out. The rendered system message now ends with that shape."""
+    from svc_ideation.runtime import PROMPT_NAMES
+    from svc_ideation.services.prompts import render_messages
+
+    expected = {
+        "ideator": "gap_evidence_ids",
+        "gap_analyst": "missing_features",
+        "skeptic": "objections",
+        "change_suggester": "change_id",
+        "idea_rewriter": "new_text",
+    }
+    for name in PROMPT_NAMES:
+        prompt = load_prompt(PROMPTS_DIR, name)
+        placeholders = set(re.findall(r"\{([a-z_]+)\}", prompt.system + prompt.user))
+        messages = render_messages(prompt, {k: "x" for k in placeholders})
+        assert "JSON only" in messages[0]["content"], name
+        assert expected[name] in messages[0]["content"], name
+
+
+def test_the_ideator_prompt_shows_an_idea_the_service_accepts() -> None:
+    """Found live: ideator@v1 never told the model the field names, so every idea it wrote failed
+    RawIdea validation (drop_reasons {invalid_schema: 6}). The example in the prompt must be a valid idea."""
+    import json
+    import re
+
+    from svc_ideation.models.ideas import RawIdea
+
+    prompt = load_prompt(PROMPTS_DIR, "ideator")
+    match = re.search(r'\{"ideas": \[(\{.*?\})\]\}', prompt.system)
+    assert match, "the ideator prompt must show the JSON shape"
+    RawIdea.model_validate(json.loads(match.group(1)))

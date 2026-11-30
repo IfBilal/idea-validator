@@ -57,6 +57,11 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: INTERNAL_TOKEN
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: ADMIN_TOKEN
             resources:
               requests:
                 cpu: 50m
