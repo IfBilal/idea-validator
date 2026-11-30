@@ -27,7 +27,9 @@ class Timeouts(BaseModel):
     scorer: float = 60
     scout: float = 60
     verdict: float = 2
-    critic: float = 5
+    critic: float = (
+        60  # not the 5 s of docs/harness/07: the LLM judge makes one model call per claim
+    )
     approval: float = 2
     llm: float = 60
 
