@@ -43,6 +43,7 @@ from svc_agentops.repositories.files import JsonlTraceFiles
 DECISION = "m11_verdict"
 MAX_SNAPSHOT_LINES = 2_000_000
 MAX_RUNS_SCANNED = 400
+ADMIN_TOKEN_HEADER = "X-Admin-Token"  # noqa: S105 (a header name, not a secret)
 HTTP_TIMEOUT_S = 10.0
 
 
@@ -300,8 +301,12 @@ def runs_from_dir(directory: Path, limit: int) -> Iterator[list[dict[str, Any]]]
         yield [rec for _, rec in rows]
 
 
-def runs_from_url(url: str, token: str | None, limit: int) -> Iterator[list[dict[str, Any]]]:
+def runs_from_url(
+    url: str, token: str | None, limit: int, admin_token: str | None = None
+) -> Iterator[list[dict[str, Any]]]:
     headers = {INTERNAL_TOKEN_HEADER: token} if token else {}
+    if admin_token:  # M13 refuses an all-users listing without it (#101, #149)
+        headers[ADMIN_TOKEN_HEADER] = admin_token
     base = url.rstrip("/")
     seen, after = 0, None
     while seen < limit:
@@ -383,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.trace_dir:
             runs = runs_from_dir(Path(args.trace_dir), MAX_RUNS_SCANNED)
         elif args.url:
-            runs = runs_from_url(args.url, token, MAX_RUNS_SCANNED)
+            runs = runs_from_url(args.url, token, MAX_RUNS_SCANNED, os.environ.get("ADMIN_TOKEN"))
         verdicts = extract_verdicts(runs)
         if stats is None and snapshot is None and not verdicts:
             print(
