@@ -62,7 +62,7 @@ async def test_valid_idea_is_returned_with_a_stable_ref_and_niche() -> None:
     result = await service(FakeLlm(reply(raw_idea()))).ideate(request())
     assert result.reason is None
     assert result.round == 1
-    assert result.prompt_version == "ideator@v1"
+    assert result.prompt_version == "ideator@v2"
     [idea] = result.ideas
     assert idea.title == "Study Planner Lite"
     assert idea.idea_ref.startswith("idea_")
