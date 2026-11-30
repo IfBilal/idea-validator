@@ -167,12 +167,12 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 ## 8. Known limits and next steps
 
 - A real Validate run now completes on the cluster and stores a card from real evidence (for example PIVOT 53 and PIVOT 60 with all six dimensions scored, gates passing, stable under 14 sensitivity runs), but the corpus is developer-centric and 113 cards short of 1,500, so ideas outside developer tools mostly abstain and end as INSUFFICIENT_EVIDENCE. That is the engine being honest about thin evidence, not a defect, and it limits how many ideas can be demonstrated as GO or NO-GO on real data.
-- The scoring model has no hand-checked training data yet (>= 60 reviews by both members needed).
+- The scoring model has no hand-checked training data yet (at least 60 examples must be checked by a person; the assignment does not require both members).
 - Thresholds and weights are the starting values `t1`/`w1`: the proxy tuning (74 human-labelled verdicts, an AI teacher's scores) proposed `T_go 80, T_no 55` and was deliberately not applied (ADR-013); a run of the real system is needed before changing them.
 - The sanitiser is heuristic (letter-spacing obfuscation is not caught).
 - M7 clustering has no ground truth: niche names are TF-IDF keywords, quality is judged by reading the largest niches (section 4), not by a metric.
 - **Discover rests on one platform (ADR-014).** The free sources give request and complaint posts from one platform only (Stack Exchange; Reddit is not allowed, GitHub has no issues connector). Our own gap rule asks for complaints from at least 2 sources, which finds 0 gaps on the real snapshot and 15 with a minimum of 1 platform. The code default stays 2; the dev cluster sets `GAP_MIN_PLATFORMS=1`, so Discover works but each gap is evidence from one community, and the card says how many platforms mentioned it. This does not touch the verdict evidence gate (3 independent sources on 2 platforms), which every Validate verdict still has to pass.
-- Open items are human or hardware work: the hand-check of the fine-tune examples by both members, a full-system tuning run on the cluster laptop (only if the thresholds are to change), a fresh-clone run on a second machine, and signing the contribution table.
+- Open items are human or hardware work: the hand-check of 60 fine-tune examples by a person, a full-system tuning run on the cluster laptop (only if the thresholds are to change), a fresh-clone run on a second machine, and signing the contribution table.
 
 ## Appendix A. Requirement to evidence map
 
@@ -208,7 +208,7 @@ Status: built (code and tests), partial, not built.
 | M8 | built | `services/ideation/tests/unit/test_ideation_rules.py`, `services/orchestrator/tests/unit/test_orch_debate.py` |
 | M9 | built | `services/validators/tests/`, `rubrics/` |
 | M10 | partial (prompt builder, validation and hosted fallback built; the fine-tuned model is trained but its export and serving were not run) | `services/scorer/tests/`, `jobs/finetune/src/finetune/compare.py` |
-| M10t | built (pipeline ran once on Kaggle with AI-teacher data, provisional; the hand-check by both members is open) | `jobs/finetune/`, `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
+| M10t | built (pipeline ran once on Kaggle with AI-teacher data, provisional; the hand-check of 60 examples by a person is open) | `jobs/finetune/`, `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
 | M11 | built | `services/verdict/tests/unit/`, `eval/verdict/test_vectors.json`, `config/verdict.yaml` |
 | M12 | built | `services/critic/tests/unit/`, `services/tools/tests/unit/test_sanitiser.py` |
 | M13 | built (traces, registry, drift, dashboard, evaluation harness) | `jobs/evaluation/tests/`, `libs/common/tests/test_budget_reserve.py`, `libs/common/tests/test_tracing.py` |
