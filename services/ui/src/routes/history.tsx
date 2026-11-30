@@ -29,7 +29,7 @@ const day = (stamp: string) => (
   </time>
 );
 
-export function HistoryPage() {
+export function HistoryPage({ title = "History" }: { title?: string }) {
   const query = useInfiniteQuery({
     queryKey: ["ideas"],
     queryFn: ({ pageParam }) => listIdeas(pageParam),
@@ -40,7 +40,7 @@ export function HistoryPage() {
   return (
     <section className="max-w-3xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">History</h1>
+        <h1 className="text-2xl font-semibold">{title}</h1>
         <Link to="/compare" search={{}} className="text-sm underline">
           Compare two ideas
         </Link>
