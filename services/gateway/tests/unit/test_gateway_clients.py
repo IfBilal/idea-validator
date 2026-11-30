@@ -391,3 +391,28 @@ async def test_a_list_endpoint_that_answers_with_an_object_is_a_502() -> None:
 async def test_cancel_never_raises() -> None:
     await OrchestratorClient(raw_client(500, {})).cancel("run_1", USER)
     await OrchestratorClient(raw_client(404, {})).cancel("run_1", USER)
+
+
+async def test_detail_prefers_the_stored_card_over_the_engine_payload() -> None:
+    """Found live: detail() replaced the stored full card (claims, evidence, notes) with the engine-only
+    verdict_payload whenever that key existed, so Challenge never saw a claim to challenge."""
+    stored = {"verdict": "PIVOT", "claims": [{"claim_id": "cl_demand_pain"}], "evidence": {}}
+    engine_only = {"verdict": "PIVOT", "score": 53.0}
+    body = {
+        "idea_id": "i1", "title": "t", "version": 1, "text": "x", "created_at": "2026-11-30T00:00:00Z",
+        "change_note": None, "parent_version": None, "clarifications": {}, "verdict": "PIVOT", "score": 53.0, "stability": "STABLE",
+        "card": stored, "verdict_payload": engine_only,
+    }  # fmt: skip
+    detail = await IdeaClient(raw_client(200, body)).detail("i1", USER, 1)
+    assert detail.card == stored
+
+
+async def test_detail_falls_back_to_the_engine_payload_when_no_card_is_stored() -> None:
+    engine_only = {"verdict": "GO", "score": 80.0}
+    body = {
+        "idea_id": "i1", "title": "t", "version": 1, "text": "x", "created_at": "2026-11-30T00:00:00Z",
+        "change_note": None, "parent_version": None, "clarifications": {}, "verdict": "GO", "score": 80.0, "stability": "STABLE",
+        "card": None, "verdict_payload": engine_only,
+    }  # fmt: skip
+    detail = await IdeaClient(raw_client(200, body)).detail("i1", USER, 1)
+    assert detail.card == engine_only
