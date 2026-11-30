@@ -216,7 +216,7 @@ Status: built (code and tests), partial, not built.
 |---|---|---|
 | Repository incl. README that starts the system | partial | `README.md`, `docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`; the repository is public and `docs/screenshots/04-gha-green.png` was captured logged out (the GitHub header shows "Sign in") |
 | Report <= 10 pages | draft | this file |
-| Screenshots with captions | not started | `docs/report/SCREENSHOTS_CHECKLIST.md` |
+| Screenshots with captions | 14 of 22 on main, 3 more in open PRs, see `docs/screenshots/CHECKLIST.md` | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | in progress | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
 | Signed contribution table matching git | not started (counts below are facts; signatures need people) | `docs/contribution.md`. As of 2026-11-29 on `main`: 115 merged PRs, 53 authored by IfBilal and 62 by T361; commits by identity: IfBilal 167 plus 53 merge commits made in the GitHub UI, T361 146 across three author identities (`git shortlog -sn main`). Every PR was reviewed by the other member; review counts are in the GitHub PR history. |
