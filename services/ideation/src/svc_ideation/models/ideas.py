@@ -99,6 +99,17 @@ class Idea(IdeaBody):
         return cls(**raw.model_dump(), idea_ref=idea_ref_for(raw.title), niche=niche)
 
 
+class TypedIdea(Message):
+    """The student's own idea as typed in Validate: only what is known about it.
+
+    No gap and no feature list: the Skeptic (Validate step 6) argues against it with evidence it
+    fetches itself, and nothing else about the idea is invented for it."""
+
+    idea_ref: Ref
+    title: Title
+    summary: Text
+
+
 class Objection(Message):
     objection_id: Ref
     idea_ref: Ref

@@ -6,7 +6,7 @@ from typing import Any
 from common.schemas import EvidenceItem
 
 from ..clients.kb import KnowledgeBaseClient
-from ..models.ideas import Idea
+from ..models.ideas import Idea, TypedIdea
 
 Query = tuple[str, list[str] | None]  # (query text, kinds filter)
 
@@ -37,8 +37,10 @@ def envelope_list(key: str) -> Any:
     return parse
 
 
-def idea_view(idea: Idea) -> dict[str, Any]:
+def idea_view(idea: Idea | TypedIdea) -> dict[str, Any]:
     """What a model may see about an idea: no earlier findings, no scores."""
+    if isinstance(idea, TypedIdea):
+        return {"idea_ref": idea.idea_ref, "title": idea.title, "summary": idea.summary}
     return {
         "idea_ref": idea.idea_ref,
         "title": idea.title,

@@ -9,7 +9,7 @@ from common.schemas.base import Message
 from common.schemas.types import Dimension, EvidenceId
 
 from ..config import MAX_ROUNDS
-from .ideas import Change, Idea, Objection, Ref, RunId, Short, Text
+from .ideas import Change, Idea, Objection, Ref, RunId, Short, Text, TypedIdea
 
 MAX_IDEA_TEXT = 4000  # docs/harness/05 §0: idea text <= 4,000 chars
 NicheStatus = Literal["rising", "flat", "saturated"]
@@ -77,7 +77,7 @@ class GapAnalystResponse(Message):
 
 class SkepticRequest(Message):
     run_id: RunId
-    ideas: list[Idea] = Field(min_length=1, max_length=20)
+    ideas: list[Idea | TypedIdea] = Field(min_length=1, max_length=20)
     profile: StudentProfile | None = None
     scores: dict[str, dict[Dimension, Annotated[float, Field(ge=0, le=5)]]] | None = None
 

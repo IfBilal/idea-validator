@@ -344,6 +344,7 @@ class DiscoverNodes:
                 title=idea.title,
                 overrides={EFFORT: float(debate.scope_hours(idea.est_scope))},
                 interactive=False,
+                skeptic_done=True,  # the debate (step 5) already argued against this idea
                 objections=debate.m11_objections(
                     [Objection.model_validate(o) for o in state.accepted.get(idea.idea_ref, [])]
                 ),

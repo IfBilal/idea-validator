@@ -381,3 +381,52 @@ async def test_skeptic_fails_loudly_when_the_knowledge_base_is_down() -> None:
     kb.fail = True
     with pytest.raises(UpstreamError):
         await skeptic_service(FakeLlm("{}"), kb).challenge(skeptic_request())
+
+
+# ---- Validate step 6: the Skeptic also takes the student's own typed idea ----------------------------
+def typed(**over: Any) -> dict[str, Any]:
+    base = {
+        "idea_ref": "idea_typed1",
+        "title": "Habit app",
+        "summary": "A habit tracker for two friends.",
+    }
+    return {**base, **over}
+
+
+def test_a_typed_idea_is_a_valid_skeptic_input_and_a_full_idea_still_is() -> None:
+    req = SkepticRequest.model_validate(
+        {"run_id": "run_1", "ideas": [typed(), idea().model_dump()]}
+    )
+    assert req.ideas[0].idea_ref == "idea_typed1"
+    assert len(req.ideas) == 2
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        typed(title=""),  # empty title
+        typed(summary="x" * 1001),  # over the 1000 char limit
+        typed(idea_ref=""),  # no reference
+        {"idea_ref": "idea_typed1", "title": "t"},  # no summary
+    ],
+)
+def test_a_malformed_typed_idea_is_refused(bad: dict[str, Any]) -> None:
+    with pytest.raises(ValueError):
+        SkepticRequest.model_validate({"run_id": "run_1", "ideas": [bad]})
+
+
+async def test_the_skeptic_objects_to_a_typed_idea_with_evidence() -> None:
+    llm = FakeLlm({"objections": [objection("idea_typed1")]})
+    req = SkepticRequest.model_validate({"run_id": "run_1", "ideas": [typed()]})
+    result = await skeptic_service(llm, kb_with(E3)).challenge(req)
+    [obj] = result.objections
+    assert obj.idea_ref == "idea_typed1" and obj.evidence_ids == [eid(3)]
+    sent = json.dumps(llm.requests[0]["messages"])
+    assert "Habit app" in sent and "habit tracker" in sent
+
+
+async def test_an_objection_for_an_idea_that_was_not_sent_is_discarded() -> None:
+    llm = FakeLlm({"objections": [objection("idea_other")]})
+    req = SkepticRequest.model_validate({"run_id": "run_1", "ideas": [typed()]})
+    result = await skeptic_service(llm, kb_with(E3)).challenge(req)
+    assert result.objections == [] and result.discarded == 1

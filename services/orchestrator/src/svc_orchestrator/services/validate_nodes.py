@@ -37,6 +37,27 @@ from .run_context import RunContext
 # the next candidate only multiplies the load (a 4xx for one candidate is not an outage).
 OUTAGE_ERRORS = (UpstreamError, UpstreamTimeout, RateLimited, Unavailable)
 
+
+TYPED_TITLE_MAX = 200  # the limits of the M8 Skeptic's typed-idea input
+TYPED_SUMMARY_MAX = 1000
+
+
+def typed_idea(state: ValidateState) -> dict[str, Any]:
+    """The student's own idea as the Skeptic's typed input: reference, title, summary.
+
+    Nothing else is invented (no features, no gap): the Skeptic fetches its own evidence."""
+    text = " ".join(state.idea_text.split())
+    title = " ".join((state.title or "").split())
+    if not title:  # first sentence of the text, else its first words
+        first = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
+        title = first
+    return {
+        "idea_ref": state.idea_id,
+        "title": title[:TYPED_TITLE_MAX].strip() or "idea",
+        "summary": text[:TYPED_SUMMARY_MAX].strip() or "idea",
+    }
+
+
 Update = dict[str, Any]
 
 
@@ -711,7 +732,7 @@ class ValidateNodes:
         if removed:
             update["scores"] = [s.model_dump(mode="json") for s in new_scores]
             update["notes"] = [f"claims removed as unsupported: {', '.join(removed)}"]
-        if state.structured_idea and not state.skeptic_done:
+        if state.whatif is None and not state.skeptic_done:  # a what-if version is not argued again
             await self._skeptic(state, new_scores, update)
         return update
 
@@ -719,7 +740,7 @@ class ValidateNodes:
         self, state: ValidateState, scores: list[DimensionScore], update: Update
     ) -> None:
         """Step 6: M8 objects, M12 keeps the evidence-backed ones, M11 recomputes with them."""
-        idea = state.structured_idea or {}
+        idea = state.structured_idea or typed_idea(state)
         ref = str(idea.get("idea_ref", state.idea_id))
         score_map: dict[str, dict[str, float]] = {
             ref: {str(s.dimension): s.score for s in scores if s.score is not None}

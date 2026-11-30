@@ -146,10 +146,62 @@ async def test_no_objections_from_the_skeptic_cause_no_recompute() -> None:
     assert state.status is RunStatus.SUCCEEDED
 
 
-async def test_a_plain_text_idea_has_no_skeptic_step() -> None:
-    world = skeptic_world()
-    await run(Harness(world))
+def typed_world(*, ref_of: Any = None) -> FakeWorld:
+    """A Skeptic that objects (competition) to whatever idea reference it was sent."""
+    world = FakeWorld()
+
+    def reply(body: dict[str, Any]) -> dict[str, Any]:
+        return {"objections": [make_objection(1, {"idea_ref": body["ideas"][0]["idea_ref"]})]}
+
+    world.skeptic_fn = reply
+    world.verdict_fn = lambda req: fake_verdict(
+        req, "PIVOT" if req["objections_accepted"] else "GO"
+    )
+    return world
+
+
+async def test_a_plain_text_idea_gets_the_skeptic_step_with_its_own_text_only() -> None:
+    world = typed_world()
+    h = Harness(world)
+    state = await run(h, idea_text="A habit tracker for two friends.", title="Habit app")
+    assert world.count("ideation", "POST /skeptic") == 1
+    sent = world.bodies("ideation", "POST /skeptic")[0]["ideas"][0]
+    assert sent["title"] == "Habit app" and sent["summary"] == "A habit tracker for two friends."
+    assert set(sent) == {"idea_ref", "title", "summary"}  # nothing else is invented for it
+    scores = world.bodies("ideation", "POST /skeptic")[0]["scores"]
+    assert scores == {sent["idea_ref"]: {d: 3.5 for d in DIMS}}
+    # an accepted objection reaches M11 and the verdict is M11's answer to the recompute
+    assert world.bodies(*VERDICT)[-1]["objections_accepted"]
+    assert state.card is not None and state.card["verdict"] == "PIVOT"
+
+
+async def test_a_typed_idea_without_a_title_gets_one_from_its_first_words() -> None:
+    world = typed_world()
+    text = "Tool that exports notes to Markdown. " + "More detail. " * 5
+    await run(Harness(world), idea_text=text, title=None)
+    sent = world.bodies("ideation", "POST /skeptic")[0]["ideas"][0]
+    assert sent["title"] == "Tool that exports notes to Markdown."
+
+
+async def test_a_very_long_typed_idea_is_cut_to_the_limits_of_the_skeptic_input() -> None:
+    world = typed_world()
+    await run(Harness(world), idea_text="x" * 5000, title="t" * 500)
+    sent = world.bodies("ideation", "POST /skeptic")[0]["ideas"][0]
+    assert len(sent["summary"]) <= 1000 and len(sent["title"]) <= 200
+
+
+async def test_a_what_if_version_does_not_run_the_skeptic_again() -> None:
+    world = typed_world()
+    await run(Harness(world), whatif={"base_version": 1, "custom_change": "make it offline"})
     assert world.count("ideation", "POST /skeptic") == 0
+
+
+async def test_a_failing_skeptic_on_a_typed_idea_keeps_the_verdict() -> None:
+    world = typed_world()
+    world.faults[("ideation", "POST /skeptic")] = [503, 503, 503]
+    state = await run(Harness(world), idea_text="A habit tracker for two friends.")
+    assert state.status is RunStatus.SUCCEEDED and state.degraded is True
+    assert state.card is not None and state.card["verdict"] == "GO"
 
 
 async def test_a_failing_skeptic_degrades_but_keeps_the_settled_verdict() -> None:
