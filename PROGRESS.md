@@ -13,7 +13,7 @@
 | Last Jenkins deploy | run 44 (2026-11-29): Build, Push, Deploy, Smoke green on the local deploy branch (main plus #191 to #195). Runs 24, 26, 29 to 33 failed on disk full, a bad cached npm layer and Docker bridge DNS (fixed by building on the host network, #182); run 36 failed and rolled back on a real bug (critic image prompt, fixed in #187) |
 | Cards in KB | 2,836 live (Hacker News 1,039, GitHub 1,007, Stack Exchange 790 after the first `ingest-raw` run, #180); the committed snapshot `cards-20261127` still has 1,387 (target 1,500). Lobsters is off (robots.txt) |
 | Retrieval baseline (Recall@5 / MRR) | 0.606 / 0.837 (hybrid+rerank, 27 queries, AI-reviewed labels, `eval/retrieval/LABEL_REVIEW.md`; no human spot-check) |
-| Fine-tune examples (total / hand-checked) | 946 train rows, 177 held-out, all AI-teacher scored (provisional); 0 hand-checked. Student 1.5B: valid output 58 to 100 percent, MAE vs teacher 1.61 to 0.45 (held-out) |
+| Fine-tune examples (total / hand-checked) | 946 train rows, 177 held-out, all AI-teacher scored (provisional); 0 hand-checked by a person, 60 AI-checked (35 percent hold up: jobs/finetune/runs/AI_CHECK_2026-11-30.md). Student 1.5B: valid output 58 to 100 percent, MAE vs teacher 1.61 to 0.45 (held-out) |
 | Labelled verdict set | 74 items, Bilal's human labels (10 GO, 16 PIVOT, 36 NO-GO, 12 INSUFFICIENT_EVIDENCE); the second labeller is a blind AI (agreement 0.446, kappa 0.268) |
 | Proxy tuning (ADR-013) | before: agreement 0.297, kappa 0.139, 4 false GO; proposal T_go 80 / T_no 55 cuts false GO to 0 and held-out cost 26 percent; NOT applied |
 | Free-tier limit that bites | one Validate is about 10k tokens; concurrent runs make the scorer return 429 and abstain. Run one thing at a time |
