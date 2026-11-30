@@ -89,7 +89,9 @@ SERVICES: dict[str, dict[str, Any]] = {
             # paced calls to the free hosted tier can queue for minutes (see M5 TokenPacer)
             "LLM_TIMEOUT_S": "180",
             # each free Groq model has its own daily token cap; both gpt-oss ones ran out in testing
-            "MODEL_NAME": "hosted-qwen",
+            # hosted-default, not hosted-qwen: under real use qwen answers 429 and the scorers abstain
+            # (2026-11-30: with hosted-qwen every dimension abstained, with hosted-default 5 of 6 scored)
+            "MODEL_NAME": "hosted-default",
             # local-first only after a GGUF has been copied in (scripts/load_local_model.sh) and the
             # CPU can decode it in time; on the 12-core laptop it could not, so hosted stays first
             "LOCAL_LLM_URL": "",
@@ -102,7 +104,9 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m12",
         "replicas": 1,
         "secrets": [],
-        "extra_env": {"LLM_JUDGE_MODEL": "hosted-qwen"},  # a model that still has free-tier quota
+        "extra_env": {
+            "LLM_JUDGE_MODEL": "hosted-cheap"
+        },  # its qwen judge timed out the whole run (/check)
     },
     "agentops": {
         "module": "m13",

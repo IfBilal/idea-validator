@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -116,6 +117,28 @@ def test_the_versions_the_service_loads_are_the_active_ones_in_the_registry() ->
     for name in PROMPT_NAMES:
         prompt = load_prompt(PROMPTS_DIR, name)
         assert active[name] == f"{prompt.id}@v{prompt.version}", (name, active[name])
+
+
+def test_every_rendered_system_message_states_the_output_shape() -> None:
+    """Found live (Discover): the output_schema in a prompt's front matter was never sent to the model, so
+    the model invented field names: ideas dropped as invalid_schema, gap analyst answers invalid for
+    every retry until the call timed out. The rendered system message now ends with that shape."""
+    from svc_ideation.runtime import PROMPT_NAMES
+    from svc_ideation.services.prompts import render_messages
+
+    expected = {
+        "ideator": "gap_evidence_ids",
+        "gap_analyst": "missing_features",
+        "skeptic": "objections",
+        "change_suggester": "change_id",
+        "idea_rewriter": "new_text",
+    }
+    for name in PROMPT_NAMES:
+        prompt = load_prompt(PROMPTS_DIR, name)
+        placeholders = set(re.findall(r"\{([a-z_]+)\}", prompt.system + prompt.user))
+        messages = render_messages(prompt, {k: "x" for k in placeholders})
+        assert "JSON only" in messages[0]["content"], name
+        assert expected[name] in messages[0]["content"], name
 
 
 def test_the_ideator_prompt_shows_an_idea_the_service_accepts() -> None:
