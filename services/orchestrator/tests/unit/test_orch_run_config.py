@@ -78,3 +78,12 @@ def test_missing_deep_search_defaults_to_no_scouting() -> None:
 def test_load_from_a_directory(tmp_path: Path) -> None:
     (tmp_path / "budgets.yaml").write_text(yaml.safe_dump(MINIMAL))
     assert load_run_config("validate", config_dir=tmp_path).limits.max_pages == 4
+
+
+def test_the_critic_step_waits_long_enough_for_its_llm_judge() -> None:
+    """Found live: /check timed out the whole run at the old 5 s default. A claim the lexical check
+    cannot support goes to the LLM judge, one model call (about 1 s each, more under pacing) per claim,
+    and a run has up to six claims."""
+    from svc_orchestrator.services.run_config import Timeouts
+
+    assert Timeouts().critic >= 60
