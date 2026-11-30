@@ -10,8 +10,15 @@ from typing import Any, ClassVar
 
 import pytest
 
+from svc_kb.services import cpus as cpus_mod
 from svc_kb.services import models as models_mod
-from svc_kb.services.cpus import usable_cpus
+
+
+def usable_cpus(**kwargs: Any) -> int:
+    """The real function with host and affinity pinned to 16 unless a test says otherwise."""
+    kwargs.setdefault("host", 16)
+    kwargs.setdefault("affinity", 16)
+    return cpus_mod.usable_cpus(**kwargs)
 
 
 def cgroup2(tmp_path: Path, text: str) -> Path:
@@ -46,11 +53,17 @@ def test_cgroup_v1_quota_is_read_when_there_is_no_v2_file(tmp_path: Path) -> Non
     quota.write_text("200000\n")
     period.write_text("100000\n")
     assert (
-        usable_cpus(cpu_max=tmp_path / "missing", cfs_quota=quota, cfs_period=period, host=16) == 2
+        usable_cpus(
+            cpu_max=tmp_path / "missing", cfs_quota=quota, cfs_period=period, host=16, affinity=16
+        )
+        == 2
     )
     quota.write_text("-1\n")  # v1 spells "no limit" as -1
     assert (
-        usable_cpus(cpu_max=tmp_path / "missing", cfs_quota=quota, cfs_period=period, host=16) == 16
+        usable_cpus(
+            cpu_max=tmp_path / "missing", cfs_quota=quota, cfs_period=period, host=16, affinity=16
+        )
+        == 16
     )
 
 
