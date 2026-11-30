@@ -177,3 +177,16 @@ def test_m8_does_not_retry_m5_but_still_retries_the_read_only_services() -> None
     assert rt._tools is not None and rt._tools._max_retries == 0
     assert rt._kb is not None and rt._kb._max_retries == 2
     assert rt._analyst is not None and rt._analyst._max_retries == 2
+
+
+async def test_kb_batch_items_with_the_full_chunk_text_and_kind_are_accepted() -> None:
+    """Found live (Discover IDEATE 502): M6 /evidence/batch returns EvidenceFull, which carries the whole
+    chunk as `text` and a `kind` besides the EvidenceItem fields, and the strict model refused the extras."""
+    full = {
+        **evidence(1).model_dump(mode="json"),
+        "text": "the whole chunk " * 20,
+        "kind": "request",
+    }
+    found = await kb_with({"items": [full], "missing": []}).existing_evidence([eid(1)])
+    assert list(found) == [eid(1)]
+    assert "text" not in found[eid(1)].model_dump()  # the quote is what the model sees

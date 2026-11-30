@@ -113,19 +113,22 @@ Measured on 27 hand-written queries (24 pooled plus 3 unpooled; 3 more are unans
 
 **Task.** One idea, one dimension, retrieved evidence in; `score`, `confidence`, `evidence_ids`, `reason` out. No verdict (`jobs/finetune/README.md`). **Settings**: base `Qwen/Qwen2.5-1.5B-Instruct`, QLoRA nf4, LoRA r=16 alpha 32 dropout 0.05 on q,k,v,o,gate,up,down, lr 2e-4 cosine, warmup 5%, early stopping on validation loss, seed 42, loss on assistant tokens only (`jobs/finetune/src/finetune/masking.py`), batch 2 x accumulation 8; deviations from the spec are listed in ADR-010. Export: merged, GGUF Q4_K_M, llama.cpp behind the M10 wrapper, hosted fallback through M5.
 
-**Data.** Stratified candidates, drafted by a hosted model, hand-reviewed with `python -m finetune.review` by both members, split by idea with an overlap assertion against the labelled verdict set (`jobs/finetune/src/finetune/split.py`). `[MEASURE: examples per dimension x level, total (target >= 300), hand-checked (target >= 60), split sizes]`
+**Data (provisional, AI teacher).** No hand-checked set exists, so this run is labelled PROVISIONAL everywhere. A 7B teacher (`Qwen/Qwen2.5-7B-Instruct`, a free Kaggle GPU kernel) generated project ideas by domain, retrieved evidence by BM25 over the snapshot, and scored each idea on the six dimensions with the production prompts and rubrics (`scorer@v2`); a target was kept only if it parsed, cited evidence ids that were in its own prompt, and scored in half points. 946 training rows (from 1,584 teacher rows: 960 train, 180 eval and 444 on the 74 labelled ideas; invalid answers dropped), 177 held-out rows, split by idea with an overlap assertion against the labelled verdict set (the labelled ideas are never trained on). The 74 labelled ideas are scored by teacher, base and tuned student for the comparison. Reddit data is not used. Artifacts: `jobs/finetune/runs/kaggle-2026-11-29.json`, `eval/results/finetune_comparison-2026-11-29.json`; the adapter (74 MB) is not in git.
 
-**Measured so far (pipeline check on synthetic data, not a quality result).** Smoke figures are in `jobs/finetune/runs/smoke.json` and `jobs/finetune/runs/smoke_serving.json`. `[MEASURE: settings table and loss curve from the real run's jobs/finetune/runs/<run>.json and PNG]`
+**Training.** LoRA r=16 on `Qwen/Qwen2.5-1.5B-Instruct`, 3 epochs, 90 steps, 13,574 s of GPU time on one Kaggle GPU (about 4 hours with generation, 15,079 s in all). Training loss fell from 0.301 (step 45) to 0.246 (step 90); the log starts at step 45 and the first half of the curve was not kept.
 
-**Comparison** `[MEASURE: finetune compare output -> eval/results/finetune_comparison.json; screenshot 22]`:
+**Comparison (against the teacher, NOT against human labels; the hosted model was not run in this comparison).**
 
-| Model | MAE vs human | within-1 | valid JSON | real evidence ids | p50 latency | cost |
-|---|---|---|---|---|---|---|
-| base 1.5B | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
-| fine-tuned (Q4_K_M) | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
-| hosted | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` | `[MEASURE]` |
+| Model | rows | valid JSON and real evidence ids | MAE vs teacher | within 0.5 of teacher | exact score match |
+|---|---|---|---|---|---|
+| base 1.5B, held-out ideas | 177 | 57.6 % | 1.608 | 6.2 % | 5.1 % |
+| fine-tuned 1.5B, held-out ideas | 177 | 100 % | 0.455 | 78.0 % | 74.6 % |
+| base 1.5B, the 74 labelled ideas | 430 | 47.0 % | 1.814 | 5.8 % | 5.4 % |
+| fine-tuned 1.5B, the 74 labelled ideas | 430 | 100 % | 0.663 | 66.1 % | 62.6 % |
 
-**A case where fine-tuning did not help.** `[MEASURE: take it from the comparison output: an example where fine-tuned is not better than base or hosted; quote it and explain]`
+Latency, cost and the Q4_K_M export were not measured in this run (the GGUF export and CPU benchmark are `jobs/finetune/README.md` steps that did not run). The "MAE vs human" and hosted-model columns the spec asks for are open: there is no hand-checked human score set for the dimensions, only human verdict labels.
+
+**A case where fine-tuning did not help.** The student learned to imitate the teacher, so every figure above measures agreement with an AI, not accuracy. Two measured limits: (1) it generalises worse to the real ideas than to generated ones (MAE vs teacher 0.455 on held-out generated ideas, 0.663 on the 74 labelled ideas; within-0.5 78 % against 66 %), because the training ideas are teacher-written; (2) the teacher is itself unproven: on the labelled ideas the proxy tuning run (section 3) shows teacher-scored verdicts agree with Bilal's human labels only 30 % of the time (kappa 0.14), so a student that matches the teacher faithfully inherits that gap.
 
 ## 6. AgenticOps results
 
