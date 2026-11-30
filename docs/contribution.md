@@ -21,4 +21,4 @@ Notes for the reader:
   replacement PRs after GitHub closed a stacked PR); the commit author is the one who wrote it.
 - Taimoor's hours are estimated from commit timestamps; Bilal's are his own estimate.
 - The verdict labels were written by Bilal as a human; the second labeller of that set and the fine-tune teacher are AIs
-  (see `eval/labelled/LABELLING_RECORD.md` and the report). Both members attest that they read the 60 fine-tune examples; the tool records are in `jobs/finetune/data/reviews/` (Taimoor: 60 accepts and 0 edits; Bilal: 36 accepts and 24 changes applied from his stated verdict, see the report); the timestamps of the original records are not reliable review times, so they are an attestation and not evidence of a per-example review.
+  (see `eval/labelled/LABELLING_RECORD.md` and the report). Both members attest that they read the 60 fine-tune examples; the tool records are in `jobs/finetune/data/reviews/` (Taimoor: 60 accepts; Bilal: 36 kept and 24 changed after reading the Claude check, see the report).
