@@ -66,7 +66,16 @@ class IdeatorService:
             return result(reason=BAD_OUTPUT)
 
         ideas, dropped = await self._enforce(request, proposals, gaps)
-        self._log.info("ideate_done", run_id=request.run_id, kept=len(ideas), dropped=len(dropped))
+        reasons: dict[str, int] = {}
+        for d in dropped:
+            reasons[d.reason] = reasons.get(d.reason, 0) + 1
+        self._log.info(
+            "ideate_done",
+            run_id=request.run_id,
+            kept=len(ideas),
+            dropped=len(dropped),
+            drop_reasons=reasons,  # why an empty Discover is empty (found live: kept 0, dropped 6)
+        )
         return result(ideas, dropped, NO_IDEAS)
 
     # -- input side -------------------------------------------------------------------------
