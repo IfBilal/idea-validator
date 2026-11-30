@@ -54,20 +54,20 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
 | G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **PARTLY DONE**: `services/ui/tests/keyboard.test.tsx` (11 tests, the verdict card on GO, PIVOT with changes, NO-GO and INSUFFICIENT EVIDENCE cards) and `services/ui/tests/keyboard_screens.test.tsx` (9 tests: login, register, profile, validate, discover, compare, history). They check that every control has an accessible name, no tabindex is positive, Tab reaches every control in order, Enter submits the single-line login and Discover forms, Challenge and Try this change work from the keyboard, and quotes use native details/summary. 20 tests pass, typecheck and lint clean. Not done: the idea page and the run/trace page, and a manual pass in a real browser (jsdom cannot show focus rings or native summary toggling). |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
-| G18 | Real signatures on the contribution table and the GCR submission. | Project 6 items 1 and 5 | **OPEN**: members only. Typed names are in and accepted by the members. |
+| G18 | Signatures on the contribution table, and the GCR submission. | Project 6 items 1 and 5 | **PARTLY DONE**: the signatures are done; both members chose typed names as their signature, so the table is complete. Left: the GCR submission itself (repository link, report PDF, screenshots, AI-usage log and ADRs, contribution table), which the members do in person. |
 | G19 | Two tests in `services/ui/tests/history.test.tsx` (Compare: malformed response, gateway error) fail on the audit laptop (Node 24) in the full run and pass in CI (Node 22); with `-t malformed` alone nothing fails, so the failure depends on test order. | CI reliability | **DOCUMENTED**: not caused by the audit, not investigated further; if it shows up in CI, fix the shared MSW handler state. |
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 3** (G1, G4, G5). **PARTLY DONE 1** (G16). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
-**OPEN 11** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15, G18). Closed or stated plainly: 6 of 19 (done and documented).
+19 findings. **DONE 3** (G1, G4, G5). **PARTLY DONE 2** (G16, G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
+**OPEN 10** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15). Closed or stated plainly: 6 of 19 (done and documented).
 
 | Needs | Findings |
 |---|---|
-| The Kaggle account or the adapter | G2, G11, G12, G15 |
-| The cluster laptop (Taimoor) | G3, G6, G7, G8, G9 |
+| Taimoor, who holds the Kaggle account and the adapter | G2, G11, G12, G15 |
+| Taimoor, who holds the cluster laptop | G3, G6, G7, G8, G9 |
 | A second person or machine | G10 |
-| The members in person | G18 |
+| The members in person: the GCR submission | G18 (rest) |
 | A decision | G13 |
 | A real-browser pass and two screens (idea page, trace page) | G16 (rest) |
 
