@@ -156,6 +156,20 @@ const ideaRoute = createRoute({
   },
 });
 
+const validateRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/validate",
+  beforeLoad: requireAuth,
+  // a Discover idea links here with its title and summary: text only, cut to what the form accepts
+  validateSearch: (search: Record<string, unknown>): { title?: string; idea?: string } => ({
+    ...(typeof search.title === "string" && search.title.trim() ? { title: search.title.slice(0, 200) } : {}),
+    ...(typeof search.idea === "string" && search.idea.trim() ? { idea: search.idea.slice(0, 4000) } : {}),
+  }),
+  component: function Validate() {
+    return <ValidatePage prefill={validateRoute.useSearch()} />;
+  },
+});
+
 const compareRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/compare",
@@ -189,7 +203,7 @@ export const routeTree =rootRoute.addChildren([
     component: RegisterPage,
   }),
   protectedRoute("/profile", ProfilePage),
-  protectedRoute("/validate", ValidatePage),
+  validateRoute,
   protectedRoute("/discover", DiscoverPage),
   ideaRoute,
   protectedRoute("/history", () => <HistoryPage />),

@@ -14,9 +14,9 @@ import { useRun } from "@/lib/useRun";
 
 const MAX_IDEA = 4000;
 
-export function ValidatePage() {
-  const [title, setTitle] = useState("");
-  const [idea, setIdea] = useState("");
+export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: string } } = {}) {
+  const [title, setTitle] = useState(prefill?.title ?? "");
+  const [idea, setIdea] = useState(prefill?.idea ?? "");
   const [errors, setErrors] = useState<{ title?: string; idea?: string }>({});
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
   const start = useMutation({ mutationFn: () => startValidate({ title: title.trim(), idea_text: idea.trim(), idea_id: null }, key.current) });

@@ -165,11 +165,21 @@ function IdeaItem({ idea }: { idea: DiscoverIdea }) {
         </p>
       )}
       {idea.reason && <p className="text-sm text-[var(--muted)]">{idea.reason}</p>}
+      <div className="flex flex-wrap gap-4">
+      <Link
+        to="/validate"
+        search={{ title: idea.title, ...(idea.summary ? { idea: idea.summary } : {}) }}
+        className="text-sm underline"
+        aria-label={`Validate this idea: ${idea.title}`}
+      >
+        Validate this idea
+      </Link>
       {SAVED_IDEA_ID.test(idea.idea_id) && (
         <Link to="/ideas/$ideaId" params={{ ideaId: idea.idea_id }} search={{ v: idea.version }} className="text-sm underline" aria-label={`Open card: ${idea.title}`}>
           Open card
         </Link>
       )}
+      </div>
     </li>
   );
 }

@@ -46,6 +46,31 @@ async function submitIdea() {
 }
 
 describe("validate page", () => {
+  it("prefills the form from the link a Discover idea offers", async () => {
+    const router = makeRouter(
+      createMemoryHistory({
+        initialEntries: ["/validate?title=Notion%20exporter&idea=Export%20pages%20to%20Markdown%20cleanly."],
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByLabelText("Title")).toHaveValue("Notion exporter");
+    expect(screen.getByLabelText("Your idea")).toHaveValue("Export pages to Markdown cleanly.");
+  });
+
+  it("ignores a prefill that is not text and starts empty", async () => {
+    const router = makeRouter(createMemoryHistory({ initialEntries: ["/validate?title=1&idea[]=x"] }));
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByLabelText("Your idea")).toHaveValue("");
+  });
+
   it("validates the form before calling the gateway", async () => {
     renderValidate();
     await userEvent.click(await screen.findByRole("button", { name: /^validate$/i }));

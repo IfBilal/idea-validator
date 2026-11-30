@@ -88,6 +88,22 @@ describe("discover page: the card link", () => {
 });
 
 describe("discover page", () => {
+  it("offers to validate a discovered idea (prefilled) instead of a card that does not exist", async () => {
+    server.use(
+      accept(),
+      finish(frame(2, "run_completed", {})),
+      result({ ideas: [idea({ title: "Notion exporter", summary: "Export pages to Markdown." })], dropped: [] }),
+    );
+    renderAt();
+    await run("devtools");
+    const link = await screen.findByRole("link", { name: /validate this idea: notion exporter/i });
+    const url = new URL(link.getAttribute("href") ?? "", "http://x");
+    expect(url.pathname).toBe("/validate");
+    expect(url.searchParams.get("title")).toBe("Notion exporter");
+    expect(url.searchParams.get("idea")).toBe("Export pages to Markdown.");
+    expect(screen.queryByRole("link", { name: /open card/i })).not.toBeInTheDocument();
+  });
+
   it("redirects anonymous visitors to login", async () => {
     clearSession();
     const router = renderAt();
