@@ -128,6 +128,8 @@ Measured on 27 hand-written queries (24 pooled plus 3 unpooled; 3 more are unans
 
 Latency, cost and the Q4_K_M export were not measured in this run (the GGUF export and CPU benchmark are `jobs/finetune/README.md` steps that did not run). The "MAE vs human" and hosted-model columns the spec asks for are open: there is no hand-checked human score set for the dimensions, only human verdict labels.
 
+**AI check of 60 training examples (not a hand check).** At Taimoor's instruction a Claude session read 60 stratified training examples (10 per dimension) and recorded verdicts in `jobs/finetune/runs/ai_check-2026-11-30.jsonl`; no example is marked `hand_checked` (that stays a person's act, still 0). Only 21 of 60 (35 percent) hold up as written: 19 need another score, 12 cite the wrong cards, 8 teach something wrong (details in `jobs/finetune/runs/AI_CHECK_2026-11-30.md`). The training data is therefore noisy and the student, which matches the teacher, learned that noise: this fine-tune demonstrates the pipeline and is not a quality scorer.
+
 **A case where fine-tuning did not help.** The student learned to imitate the teacher, so every figure above measures agreement with an AI, not accuracy. Two measured limits: (1) it generalises worse to the real ideas than to generated ones (MAE vs teacher 0.455 on held-out generated ideas, 0.663 on the 74 labelled ideas; within-0.5 78 % against 66 %), because the training ideas are teacher-written; (2) the teacher is itself unproven: on the labelled ideas the proxy tuning run (section 3) shows teacher-scored verdicts agree with Bilal's human labels only 30 % of the time (kappa 0.14), so a student that matches the teacher faithfully inherits that gap.
 
 ## 6. AgenticOps results
