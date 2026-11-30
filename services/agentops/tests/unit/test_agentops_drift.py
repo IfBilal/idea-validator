@@ -307,3 +307,22 @@ def test_a_malformed_snapshot_line_is_skipped(tmp_path: Path) -> None:
         fh.write('{"source": "a", "published_at": "2026-11-01"}\nnot json\n[1]\n{"source": 5}\n')
     snap = drift.summarise_snapshot(path)
     assert snap.cards == {"a": 1}
+
+
+def test_the_url_reader_sends_the_admin_credential_for_the_all_users_listing() -> None:
+    """Found live: after #149 scoped trace reads, the drift CronJob got 422 from GET /runs (no user_id and no
+    admin credential), so the drift report has not run since. It reads every user's runs: it must send it."""
+    import httpx
+    import respx
+
+    from agentops.drift import runs_from_url
+
+    with respx.mock(base_url="http://agentops:8000") as mock:
+        listing = mock.get("/runs").mock(return_value=httpx.Response(200, json={"runs": []}))
+        assert list(runs_from_url("http://agentops:8000", "tok", 10, admin_token="adm")) == []
+    sent = listing.calls.last.request.headers
+    assert sent["x-internal-token"] == "tok" and sent["x-admin-token"] == "adm"
+    with respx.mock(base_url="http://agentops:8000") as mock:
+        listing = mock.get("/runs").mock(return_value=httpx.Response(200, json={"runs": []}))
+        assert list(runs_from_url("http://agentops:8000", "tok", 10)) == []
+    assert "x-admin-token" not in listing.calls.last.request.headers

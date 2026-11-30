@@ -56,3 +56,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-29 | Claude Code | ADR-014 marked accepted by Bilal, with the check against the instructor's PDFs | Reviewed by Bilal | The decision is Bilal's; the report must say Discover ideas rest on one platform |
 | 2026-11-29 | Claude Code | REPORT: the one-platform Discover limit (ADR-014) and the U2 status | Reviewed by Bilal | Wording matches the ADR; the verdict evidence gate is stated as untouched |
 | 2026-11-29 | Claude Code | screenshots 13 and 17 from the live UI and their checklist notes | Reviewed by Bilal | Both show abstentions caused partly by free-tier scorer timeouts; the notes say so |
+| 2026-11-29 | Claude Code | REPORT section 5 filled from the Kaggle fine-tune run; results JSON and screenshot 22 | Reviewed by Bilal | PROVISIONAL: AI teacher labels, compared against the teacher not humans; hosted/latency not run |
