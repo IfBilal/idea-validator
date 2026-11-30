@@ -19,8 +19,8 @@
 | 16 | UI: what-if version 2 | 16-ui-whatif-v2.png | P7 | ☐ |
 | 17 | UI: INSUFFICIENT EVIDENCE | 17-ui-insufficient-evidence.png | P7 | ☑ 2026-11-29 (an idea with no real evidence: all six dimensions abstained; the card says the scorers timed out after 240 s, so it shows the abstention path, not the evidence-gate path) |
 | 18 | A trace | 18-trace.png | P9 | ☑ 2026-11-29 |
-| 19 | The dashboard | 19-dashboard.png | P9 | ☐ |
-| 20 | A drift report | 20-drift-report.png | P9 | ☐ |
+| 19 | The dashboard | 19-dashboard.png | P9 | ☑ 2026-11-29 (agentops.dashboard on 92 real runs; the "probe" agent rows are my own diagnostic calls) |
+| 20 | A drift report | 20-drift-report.png | P9 | ☑ 2026-11-29 (drift CronJob run once on the cluster; flags verdict_shift, TVD 0.60) |
 | 21 | The retrieval result | 21-retrieval-result.png | P3 | ☑ 2026-11-29 (27 queries, four modes, gate pass, 18 tests) |
 | 22 | The fine-tuning comparison | 22-finetune-comparison.png | P8 | ☑ 2026-11-29 (Kaggle run, PROVISIONAL, AI teacher; vs teacher not human) |
 Extra (nice for report): approval dialog, live run panel (done: extra-live-run-panel.png, extra-clarifying-question.png, extra-validate-form.png), HPA scaling (done: 25-hpa-scaling.png), Grafana cost panel.
