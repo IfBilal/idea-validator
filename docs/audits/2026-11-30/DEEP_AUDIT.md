@@ -46,30 +46,29 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G7 | The replay command has never been run on a real stored run. | Guide 7 tracing: replay | **OPEN**: cluster laptop. Matrix M13-02. |
 | G8 | The dev overlay forces 1 replica for gateway and verdict (memory); the base runs 2. | Guide 9, matrix NFR-04 | **OPEN**: cluster laptop. |
 | G9 | Reranked search p95 is 2.7 s against a 500 ms target. | matrix NFR-05 | **OPEN**: needs a change plus a measurement on the cluster (GPU, smaller reranker, or caching). |
-| G10 | The fresh-clone run exists only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine are not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: second machine. Matrix NFR-10. |
+| G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **PARTLY DONE**: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial. |
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
 | G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
 | G13 | Verdict tuning is a PROXY run (ADR-013). The before and after confusion matrices are not from the full pipeline; thresholds are unchanged. | Guide 10 | **DECISION**: apply the proxy values (T_go 80, T_no 55) with a `verdict-guardian` review, or keep them and keep the word PROXY in the report. A full run needs a paid key. |
 | G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **DOCUMENTED**: matrix M10-03 is partial, the report says so. Nothing more can be done from files. |
 | G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
-| G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **PARTLY DONE**: `services/ui/tests/keyboard.test.tsx` (11 tests, the verdict card on GO, PIVOT with changes, NO-GO and INSUFFICIENT EVIDENCE cards) and `services/ui/tests/keyboard_screens.test.tsx` (9 tests: login, register, profile, validate, discover, compare, history). They check that every control has an accessible name, no tabindex is positive, Tab reaches every control in order, Enter submits the single-line login and Discover forms, Challenge and Try this change work from the keyboard, and quotes use native details/summary. 20 tests pass, typecheck and lint clean. Not done: the idea page and the run/trace page, and a manual pass in a real browser (jsdom cannot show focus rings or native summary toggling). |
+| G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **DONE**: 23 keyboard tests (`services/ui/tests/keyboard.test.tsx`, `keyboard_screens.test.tsx`, `keyboard_pages.test.tsx`) cover the verdict card on four kinds of card and login, register, profile, validate, discover, compare, history, the actions under a verdict card and the trace page: every control has a name, no tabindex is positive, Tab reaches every control in order, Enter and Space start Challenge, Try this change and the single-line forms. A manual pass in real Chrome against the built UI (mock gateway, keyboard only) logged in with Tab, Enter and typing, filled and submitted Validate, reached the evidence link, the Quote toggle (opened with Enter), Challenge and Try this change, each with a visible focus ring; the verdict is shown as text. The pass found one defect, fixed in this PR: after Try this change the result replaced the pressed button and focus fell to the page body. `ResultActions` now moves focus to the new-version result (`actions.test.tsx` asserts it). Typecheck and lint clean; the full UI suite passes except the two G19 tests. |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
 | G18 | Signatures on the contribution table, and the GCR submission. | Project 6 items 1 and 5 | **PARTLY DONE**: the signatures are done; both members chose typed names as their signature, so the table is complete. Left: the GCR submission itself (repository link, report PDF, screenshots, AI-usage log and ADRs, contribution table), which the members do in person. |
 | G19 | Two tests in `services/ui/tests/history.test.tsx` (Compare: malformed response, gateway error) fail on the audit laptop (Node 24) in the full run and pass in CI (Node 22); with `-t malformed` alone nothing fails, so the failure depends on test order. | CI reliability | **DOCUMENTED**: not caused by the audit, not investigated further; if it shows up in CI, fix the shared MSW handler state. |
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 3** (G1, G4, G5). **PARTLY DONE 2** (G16, G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
-**OPEN 10** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15). Closed or stated plainly: 6 of 19 (done and documented).
+19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 2** (G10, G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
+**OPEN 9** (G2, G3, G6, G7, G8, G9, G11, G12, G15). Closed or stated plainly: 7 of 19 (done and documented).
 
 | Needs | Findings |
 |---|---|
 | Taimoor, who holds the Kaggle account and the adapter | G2, G11, G12, G15 |
 | Taimoor, who holds the cluster laptop | G3, G6, G7, G8, G9 |
-| A second person or machine | G10 |
+| A second person's machine, and a machine with kind and kubectl for section B | G10 (rest) |
 | The members in person: the GCR submission | G18 (rest) |
 | A decision | G13 |
-| A real-browser pass and two screens (idea page, trace page) | G16 (rest) |
 
 ### What was tried from the audit laptop and why the rest could not be done
 
@@ -89,6 +88,8 @@ existing 1 approving review, dismiss-stale-reviews and conversation resolution w
 ## 6. What changed in the PR that adds this file
 
 - `docs/report/REPORT.md` (G4, G5) and `docs/report/REPORT.pdf` rebuilt (`scripts/build_report_pdf.py`).
-- `scripts/set_branch_protection.sh` (G1) and `services/ui/tests/keyboard.test.tsx` and `keyboard_screens.test.tsx` (G16, 20 tests, typecheck and lint clean). The branch-protection rule itself was applied with the script after the audit text was first written.
+- `scripts/set_branch_protection.sh` (G1) and the three keyboard test files (G16, 23 tests, typecheck and lint clean).
+- `services/ui/src/components/ResultActions.tsx`: focus moves to the new-version result after a what-if (found in the real-browser pass, G16).
+- `docs/FRESH_CLONE_TEST.md`: the section A result on `9ddcabd` (G10). The branch-protection rule itself was applied with the script after the audit text was first written.
 - `PROGRESS.md`: the open work now matches this table.
 - This file.
