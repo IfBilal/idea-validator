@@ -55,3 +55,4 @@ Every PR with AI-written code adds a row. Be specific: humans are responsible fo
 | 2026-11-29 | Claude Code | docs/HANDOFF_2026-11-29.md, docs/audits/2026-11-29/*, PROGRESS pointer | Reviewed by Bilal | Docs only; audit reports are AI output, findings re-verified, 3 of 14 were overstated and 1 refuted |
 | 2026-11-29 | Claude Code | ADR-014 marked accepted by Bilal, with the check against the instructor's PDFs | Reviewed by Bilal | The decision is Bilal's; the report must say Discover ideas rest on one platform |
 | 2026-11-29 | Claude Code | REPORT: the one-platform Discover limit (ADR-014) and the U2 status | Reviewed by Bilal | Wording matches the ADR; the verdict evidence gate is stated as untouched |
+| 2026-11-30 | Claude Code | handover addendum: state of the ten open PRs, what works live, the qwen throttle and the cluster drift | Reviewed by Bilal | Docs only; every claim was observed on the cluster the same day |
