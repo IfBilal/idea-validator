@@ -6,11 +6,12 @@ are folded in here. Earlier audits are in `docs/audits/2026-11-29/`.
 
 ## 0. Handover: what is left, in order, and when the project is done
 
-This section is the work list. Do the steps in order; each says what to run, what proves it is done, and which files to update.
-When every box in "Definition of done" at the end of this section is ticked, nothing in this audit is open and the project is
+All the remaining work is Taimoor's (T1 to T11 below). Bilal's part is three things that cannot be handed over: reviewing
+Taimoor's pull requests (the branch rule needs the other member), the oral, and the GCR submission. Do the steps in order; each
+says what to run, what proves it is done, and which files to update. When every box in "Definition of done" at the end of this section is ticked, nothing in this audit is open and the project is
 complete. Everything else in this file is the evidence behind these steps.
 
-### Step 0. Merge the two pull requests (Bilal asks, Taimoor reviews)
+### Step 0. Merge the two pull requests (Taimoor reviews, Bilal merges)
 
 1. Merge PR #229 first (this audit, keyboard tests, report fixes, screenshots, branch-protection script).
 2. Then PR #230 (Bilal's review records). Both rebuild `docs/report/REPORT.pdf`, so the second one will conflict on that file:
@@ -28,23 +29,22 @@ complete. Everything else in this file is the evidence behind these steps.
 | T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | matrix NFR-04, report section 7 |
 | T5 | Run replay on a real stored run. | G7, matrix M13-02 | do one real Validate in the UI, note its run id, then `make replay RUN=<run_id>` | the replay output matches the stored verdict; the output is saved in `docs/report/evidence/` | matrix M13-02, report section 6 |
 | T6 | Bring reranked search under 500 ms p95, or state plainly why it cannot be. | G9, matrix NFR-05 | measure with `scripts/measure_search_latency.py` exactly as its header says, before and after the change | p95 for hybrid+rerank is under 500 ms in a new `eval/results/search-latency-<date>.json` and `make test-retrieval` still passes; or the report says the target is missed and by how much | matrix NFR-05, report section 4 |
-| T7 | Run the full verdict tuning. | G13, matrix M14-06 | follow `docs/TUNING_RUNBOOK.md` (paid key: Bilal approves the spend, at most about $3.70; or the free tier over about 6 days, Option B), then `make tune` | `eval/results/<ts>.json` and `<ts>.cases.jsonl` exist for all 74 labelled ideas, and the before matrix is in report section 3 | thresholds stay T_go 70 / T_no 50 unless the run recommends a change; if it does, follow ADR-013 (bump versions, ADR, `verdict-guardian`, regenerate golden vectors and UI fixtures, rerun for the "after" matrix) |
+| T7 | Run the full verdict tuning. | G13, matrix M14-06 | follow `docs/TUNING_RUNBOOK.md` (choose a paid key, at most about $3.70 by the per-run cap in `config/budgets.yaml`, and tell Bilal before spending; or the free tier over about 6 days, Option B), then `make tune` | `eval/results/<ts>.json` and `<ts>.cases.jsonl` exist for all 74 labelled ideas, and the before matrix is in report section 3 | thresholds stay T_go 70 / T_no 50 unless the run recommends a change; if it does, follow ADR-013 (bump versions, ADR, `verdict-guardian`, regenerate golden vectors and UI fixtures, rerun for the "after" matrix) |
 | T8 | Publish the fine-tune training data. | G2 | download the Kaggle dataset `timi0x/idea-validator-ft-bundle` and the kernel output; commit the train and held-out files if small, otherwise attach them as a GitHub release asset | the files (946 train rows, 177 held-out rows) can be opened from the repository or a linked release | `jobs/finetune/README.md` (link), report section 5, matrix M10-01 |
 | T9 | Export the real fine-tuned model and serve it locally. | G11, G15, matrix M10-07, M10-08, M10-01 | `python -m finetune.export --run scorer-lora-v1 --llama-src ... --quantize-bin ...`, then `python -m finetune.bench --gguf ... --server llama-server --prompts data/val.jsonl`, then serve it behind `POST /score` | a Q4_K_M GGUF of the Kaggle-trained adapter exists (not committed: release asset or registry), the benchmark JSON is in `jobs/finetune/runs/`, and `/score` answers from it | report section 5, the matrix rows named here |
 | T10 | Compare base, fine-tuned and hosted models against the hand-checked set. | G12, matrix M10-11 | `finetune.compare.compare_models` on the hand-checked test rows (needs T1 and T9) | one table with MAE, share within 1 point, valid-JSON rate, share of real evidence ids, latency and cost per score for all three models, plus the existing "did not help" case | report section 5, matrix M10-11 |
 | T11 | One full clean-clone run on your laptop. | G10, matrix NFR-10 | `git clone https://github.com/IfBilal/idea-validator.git fresh`, then `scripts/fresh_clone_check.sh https://github.com/IfBilal/idea-validator.git main`, then in the clone `cp .env.example .env && make k8s-up && make images TAG=dev && make deploy TAG=dev && make smoke && make netpol-test` | every command passes, and a row is added to `docs/FRESH_CLONE_TEST.md` with the date, the machine and the result (say it is the author's second machine) | matrix NFR-10 |
 
-### Bilal's steps
+### Bilal's steps (the only ones that are not Taimoor's)
 
 | # | Do | Closes |
 |---|---|---|
-| B1 | Ask Taimoor to review and merge #229, then #230 (Step 0). | |
-| B2 | Approve the paid LLM key for T7 (at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`), or agree to the multi-day free-tier run. | G13 |
-| B3 | Review Taimoor's pull requests for T1 to T11 (the rule needs the other member). | |
-| B4 | After T1 merges, re-run the merge check (section 9) and update the M10-03 row, the report paragraph, `PROGRESS.md` and G14. | G14 | The 60 hand-checks. Both members first accepted all 60 Qwen labels; the AI check disagreed on 39. Bilal then gave his verdict on all 60 (Qwen kept on 36, 24 changed, PR #230). Taimoor's 60 accepts are unchanged, so the repo's merge reports 24 conflicts and only 36 hand-checked. | Guide 6.1 item 2 (at least 60 checked by hand) | **OPEN**: Taimoor revisits his 24 records (T1); then the merge check shows 0 conflicts and 60 hand-checked and M10-03 can be updated. |
-| B5 | Proofread `docs/report/REPORT.pdf` once more after the last report change, and check that the screenshots in `docs/screenshots/` still match their captions. | |
-| B6 | Both members can explain the whole system in the oral. | matrix R-03 |
-| B7 | Submit through GCR: repository link, `docs/report/REPORT.pdf`, the screenshots, the AI-usage log and ADRs, the contribution table. Do this last. | G18 |
+| B1 | Review Taimoor's pull requests for T1 to T11 (the branch rule needs a review from the other member), and merge #229 then #230 in Step 0. | |
+| B2 | Both members can explain the whole system in the oral. | matrix R-03 |
+| B3 | Submit through GCR, last: repository link, `docs/report/REPORT.pdf`, the screenshots, the AI-usage log and ADRs, the contribution table. | G18 |
+
+Taimoor updates the matrix, the report, `PROGRESS.md` and the finding status himself as he finishes each step (the "Update
+afterwards" column), so no separate documentation step is left for Bilal.
 
 ### Definition of done
 
@@ -61,7 +61,7 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [ ] T11: clean-clone run logged (G10).
 - [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
 - [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
-- [ ] B7: the GCR submission is made.
+- [ ] B1 to B3: Taimoor's pull requests reviewed, the oral prepared, the GCR submission made.
 
 ## 1. How it was done, and what it could not check
 
@@ -108,7 +108,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: needs one full run (section A and section B) on a second person's machine; Taimoor's cluster laptop has the tools. Evidence so far, which does not close it: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial until that run is logged in `docs/FRESH_CLONE_TEST.md`. |
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
 | G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
-| G13 | Verdict tuning is a PROXY run (ADR-013): the six scores came from a 7B teacher on BM25 evidence, not from the real pipeline. The PDF asks to run the system on every labelled idea and show before and after confusion matrices. | Guide 10, Project 6 (report, verdict design) | **OPEN, decided**: the members decided (2026-11-30) not to apply the proxy values (T_go 80, T_no 55) and to do the full tuning run, because the PDF asks for it and the proxy scores are not the production scorer's. Live thresholds stay T_go 70, T_no 50 until that run recommends a change. Needs Taimoor on the cluster (`docs/TUNING_RUNBOOK.md`) and approval to spend on a paid LLM key: 74 items at about 15k tokens is about 1.1M tokens, at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`; the free tier alone would take about 6 days. Afterwards follow the steps in ADR-013 (bump versions, regenerate golden vectors and UI fixtures, `verdict-guardian`, real before and after matrices in the report). |
+| G13 | Verdict tuning is a PROXY run (ADR-013): the six scores came from a 7B teacher on BM25 evidence, not from the real pipeline. The PDF asks to run the system on every labelled idea and show before and after confusion matrices. | Guide 10, Project 6 (report, verdict design) | **OPEN, decided**: the members decided (2026-11-30) not to apply the proxy values (T_go 80, T_no 55) and to do the full tuning run, because the PDF asks for it and the proxy scores are not the production scorer's. Live thresholds stay T_go 70, T_no 50 until that run recommends a change. Taimoor runs it on the cluster (`docs/TUNING_RUNBOOK.md`, step T7) with a paid LLM key or the free tier: 74 items at about 15k tokens is about 1.1M tokens, at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`; the free tier alone would take about 6 days. Afterwards follow the steps in ADR-013 (bump versions, regenerate golden vectors and UI fixtures, `verdict-guardian`, real before and after matrices in the report). |
 | G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **DOCUMENTED**: matrix M10-03 is partial, the report says so. Nothing more can be done from files. |
 | G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
 | G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **DONE**: 23 keyboard tests (`services/ui/tests/keyboard.test.tsx`, `keyboard_screens.test.tsx`, `keyboard_pages.test.tsx`) cover the verdict card on four kinds of card and login, register, profile, validate, discover, compare, history, the actions under a verdict card and the trace page: every control has a name, no tabindex is positive, Tab reaches every control in order, Enter and Space start Challenge, Try this change and the single-line forms. A manual pass in real Chrome against the built UI (mock gateway, keyboard only) logged in with Tab, Enter and typing, filled and submitted Validate, reached the evidence link, the Quote toggle (opened with Enter), Challenge and Try this change, each with a visible focus ring; the verdict is shown as text. The pass found one defect, fixed in this PR: after Try this change the result replaced the pressed button and focus fell to the page body. `ResultActions` now moves focus to the new-version result (`actions.test.tsx` asserts it). Typecheck and lint clean; the full UI suite passes except the two G19 tests. |
@@ -121,14 +121,13 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 2** (G17, G19). **DECISION 0** (G13 was decided and is now an open task).
 **OPEN 12** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G14, G15). Closed or stated plainly: 7 of 19 (done and documented).
 
-| Needs | Findings |
+| Who | Findings |
 |---|---|
-| Taimoor revisiting his 24 review records (T1) | G14 |
-| Taimoor, who holds the Kaggle account and the adapter | G2, G11, G12, G15 |
-| Taimoor, who holds the cluster laptop | G3, G6, G7, G8, G9 |
-| One full run (sections A and B) on a second person's machine; Taimoor's cluster laptop has the tools | G10 |
-| The members in person: the GCR submission | G18 (rest) |
-| Taimoor on the cluster plus approval to spend on a paid key (decision already made: full run, proxy values not applied) | G13 |
+| **Taimoor** (all the remaining work) | G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G14, G15 (steps T1 to T11 in section 0) |
+| Bilal (only what cannot be handed over: PR reviews, the oral, the GCR submission) | G18 (the GCR submission), matrix R-03 |
+
+Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G14 is T1, G3 is T2,
+G6 is T3, G8 is T4, G7 is T5, G9 is T6, G13 is T7, G2 is T8, G11 and G15 are T9, G12 is T10, G10 is T11.
 
 ### What was tried from the audit laptop and why the rest could not be done
 
@@ -206,7 +205,7 @@ Bilal read the Claude check and kept Qwen's label on the other 36. These 24 are 
 | 23 | `idea-7e735d546b4d` | risk | 4.0 | no score (abstain) |
 | 24 | `idea-c0557f0ba435` | risk | 4.0 | no score (abstain) |
 
-## 9. The merge check (T1 and B4)
+## 9. The merge check (T1)
 
 From the repository root, after the review records are on the branch. Today it prints `records 120 conflicts 24 hand_checked 36`; the goal is `records 120 conflicts 0 hand_checked 60`.
 
