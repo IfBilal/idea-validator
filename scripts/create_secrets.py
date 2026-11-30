@@ -53,6 +53,9 @@ def build(
             v[key] = make()
 
     keep("INTERNAL_TOKEN", lambda: rand(24))
+    keep(
+        "ADMIN_TOKEN", lambda: rand(24)
+    )  # agentops all-users reads: its drift job and nothing else
     keep("INGEST_TOKEN", lambda: rand(24))  # only the ingestion job and kb get it
     keep("JWT_SECRET", lambda: rand(32))
     # the evaluation Job's own gateway account (jobs/evaluation); worker slots become user+wN@...
