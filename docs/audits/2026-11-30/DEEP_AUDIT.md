@@ -37,7 +37,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 | # | Finding | PDF reference | Status |
 |---|---|---|---|
-| G1 | `main` has no required status checks (API: `required_status_checks` is null). Only 1 approving review and conversation resolution are set. | Project 4 (M14), Guide 4.2 and 8.1: required checks on `main` | **PARTLY DONE**: `scripts/set_branch_protection.sh` is added; it keeps the existing review rules and adds the 24 checks of section 5 (its list was compared with the check names on PR #228). The audit session could not apply it, because changing branch protection through the API was refused. Owner action: run `scripts/set_branch_protection.sh` once with admin rights, or tick the checks in Settings, Branches, `main`. |
+| G1 | `main` had no required status checks (API: `required_status_checks` was null); only 1 approving review and conversation resolution were set. | Project 4 (M14), Guide 4.2 and 8.1: required checks on `main` | **DONE**: `scripts/set_branch_protection.sh` was run on 2026-11-30 and the rule was read back from the API: 24 required checks (the list in section 5), strict off, 1 approving review, stale reviews dismissed, conversation resolution on, admins not enforced, no force pushes. Every pull request now needs all 24 checks green before it can merge. |
 | G2 | The fine-tune training and held-out data (946 and 177 rows) are not in the repository. Only the 60 drafts and the review records are. The data sits in a private Kaggle dataset (`timi0x/idea-validator-ft-bundle`). | Project 6 item 1, Guide 6.1: fine-tuning data in the repository | **OPEN**: needs Kaggle access (Taimoor). Commit it, or publish it as a release asset and link it from `jobs/finetune/README.md`. |
 | G3 | Committed card snapshot has 1,387 cards; the minimum is 1,500. The live KB reportedly has 2,836. | Project M6i: at least 1,500 cards from 3 sources | **OPEN**: needs an export from the live KB (cluster laptop). |
 | G4 | The report said "cross-encoder rerank of top 50" and then, in the same paragraph, "reranks only 12 chunks". The code constant is 12 (`RERANK_CANDIDATES`), changed on 2026-11-28, and the baseline was re-baselined on 2026-11-29, so the numbers were measured with 12. | report accuracy | **DONE**: the opening phrase now says the top 12 fused chunks. |
@@ -52,32 +52,31 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G13 | Verdict tuning is a PROXY run (ADR-013). The before and after confusion matrices are not from the full pipeline; thresholds are unchanged. | Guide 10 | **DECISION**: apply the proxy values (T_go 80, T_no 55) with a `verdict-guardian` review, or keep them and keep the word PROXY in the report. A full run needs a paid key. |
 | G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **DOCUMENTED**: matrix M10-03 is partial, the report says so. Nothing more can be done from files. |
 | G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
-| G16 | Keyboard navigation of the UI is untested. | matrix NFR-15 | **PARTLY DONE**: `services/ui/tests/keyboard.test.tsx` (11 tests) drives the verdict card with Tab, Enter and Space on a GO, a PIVOT with changes, a NO-GO and an INSUFFICIENT EVIDENCE card: no positive tabindex, every control has an accessible name, Tab visits every control in order, the verdict is text, Challenge and Try this change work from the keyboard, quotes use native details/summary. Not done: the rest of the screens (forms, Discover list, compare) and a manual pass in a real browser. jsdom cannot show focus rings or native summary toggling. |
+| G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **PARTLY DONE**: `services/ui/tests/keyboard.test.tsx` (11 tests, the verdict card on GO, PIVOT with changes, NO-GO and INSUFFICIENT EVIDENCE cards) and `services/ui/tests/keyboard_screens.test.tsx` (9 tests: login, register, profile, validate, discover, compare, history). They check that every control has an accessible name, no tabindex is positive, Tab reaches every control in order, Enter submits the single-line login and Discover forms, Challenge and Try this change work from the keyboard, and quotes use native details/summary. 20 tests pass, typecheck and lint clean. Not done: the idea page and the run/trace page, and a manual pass in a real browser (jsdom cannot show focus rings or native summary toggling). |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
 | G18 | Real signatures on the contribution table and the GCR submission. | Project 6 items 1 and 5 | **OPEN**: members only. Typed names are in and accepted by the members. |
 | G19 | Two tests in `services/ui/tests/history.test.tsx` (Compare: malformed response, gateway error) fail on the audit laptop (Node 24) in the full run and pass in CI (Node 22); with `-t malformed` alone nothing fails, so the failure depends on test order. | CI reliability | **DOCUMENTED**: not caused by the audit, not investigated further; if it shows up in CI, fix the shared MSW handler state. |
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 2** (G4, G5). **PARTLY DONE 2** (G1, G16). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
-**OPEN 11** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15, G18). Closed or stated plainly: 7 of 19 (done and documented).
+19 findings. **DONE 3** (G1, G4, G5). **PARTLY DONE 1** (G16). **DOCUMENTED 3** (G14, G17, G19). **DECISION 1** (G13).
+**OPEN 11** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G15, G18). Closed or stated plainly: 6 of 19 (done and documented).
 
 | Needs | Findings |
 |---|---|
-| The repo owner to run one script | G1 (script ready) |
 | The Kaggle account or the adapter | G2, G11, G12, G15 |
 | The cluster laptop (Taimoor) | G3, G6, G7, G8, G9 |
 | A second person or machine | G10 |
 | The members in person | G18 |
 | A decision | G13 |
-| A real-browser pass and the other screens | G16 (rest) |
+| A real-browser pass and two screens (idea page, trace page) | G16 (rest) |
 
 ### What was tried from the audit laptop and why the rest could not be done
 
 - **G3 and G7:** the local Postgres (`pgdev`) has an empty `kb.cards` table and no stored runs, so there is nothing to snapshot or replay.
 - **G2, G11, G12, G15:** no Kaggle dataset, teacher labels, adapter or GGUF of the fine-tuned model exist on this disk (searched the whole filesystem).
 - **G6, G8, G9:** `kubectl`, `kind` and Docker are not installed here.
-- **G1:** the API call was refused; the script is the hand-over.
+- **G1:** the first attempt to change branch protection was refused by the permission check; on your second request the same script ran and the rule was read back and verified (see the G1 row).
 
 ## 5. The 24 checks to require on `main` (G1)
 
@@ -90,6 +89,6 @@ existing 1 approving review, dismiss-stale-reviews and conversation resolution w
 ## 6. What changed in the PR that adds this file
 
 - `docs/report/REPORT.md` (G4, G5) and `docs/report/REPORT.pdf` rebuilt (`scripts/build_report_pdf.py`).
-- `scripts/set_branch_protection.sh` (G1) and `services/ui/tests/keyboard.test.tsx` (G16, 11 tests, typecheck and lint clean).
+- `scripts/set_branch_protection.sh` (G1) and `services/ui/tests/keyboard.test.tsx` and `keyboard_screens.test.tsx` (G16, 20 tests, typecheck and lint clean). The branch-protection rule itself was applied with the script after the audit text was first written.
 - `PROGRESS.md`: the open work now matches this table.
 - This file.
