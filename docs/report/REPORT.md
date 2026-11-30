@@ -154,7 +154,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 ## 7. Platform
 
-**GitHub flow.** `main` protected (PR only, 1 review, required checks); conventional commits; PR template `.github/pull_request_template.md`; `.github/CODEOWNERS`; the other member reviews. Evidence: `docs/screenshots/01-protected-main.png` (the Branches page, main shows the protection shield; the rule page itself needs admin), `02-pr-required-checks.png` (PR #153, 24 required checks, code-owner review), `03-merge-conflict-pr.png` (PR #140, conflict resolved by merge commits).
+**GitHub flow.** `main` protected (PR only, 1 review, required checks); conventional commits; PR template `.github/pull_request_template.md`; `.github/CODEOWNERS`; the other member reviews. Evidence: `docs/screenshots/01-protected-main.png` (the rule for `main` from the admin settings page: 1 required approval, stale approvals dismissed, 24 required status checks), `02-pr-required-checks.png` (PR #229: 24 successful checks, each labelled Required, merging blocked until 1 approving review), `03-merge-conflict-pr.png` (PR #140, conflict resolved by merge commits).
 
 **GitHub Actions** (`.github/workflows/pr-checks.yml`, every PR): `lint-type` (ruff, format, import-linter, mypy), `unit-tests`, `integration-tests` (testcontainers), `contracts` (schema drift), `docker` (matrix of 14 images, buildx, Trivy CRITICAL), `manifests` (generator drift, kustomize, kubeconform strict, kube-linter), `security` (gitleaks, pip-audit, Trivy fs), `commitlint`. UI and retrieval-gate jobs arrive with their artifacts.
 
