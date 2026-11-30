@@ -4,6 +4,65 @@ Audited tree: `main` at `9ddcabd` (PR #228 merged, no open PRs). Sources: `docs/
 `docs/source/Project_Guide.pdf` (how). This is the second full audit of the day; the first ran on `d387198` and its findings
 are folded in here. Earlier audits are in `docs/audits/2026-11-29/`.
 
+## 0. Handover: what is left, in order, and when the project is done
+
+This section is the work list. Do the steps in order; each says what to run, what proves it is done, and which files to update.
+When every box in "Definition of done" at the end of this section is ticked, nothing in this audit is open and the project is
+complete. Everything else in this file is the evidence behind these steps.
+
+### Step 0. Merge the two pull requests (Bilal asks, Taimoor reviews)
+
+1. Merge PR #229 first (this audit, keyboard tests, report fixes, screenshots, branch-protection script).
+2. Then PR #230 (Bilal's review records). Both rebuild `docs/report/REPORT.pdf`, so the second one will conflict on that file:
+   take either side of the PDF, then run `python3 scripts/build_report_pdf.py` (needs Chrome) and commit the rebuilt PDF.
+3. `main` now requires 24 status checks and 1 approving review from the other member, so every pull request needs the other
+   member's review.
+
+### Taimoor's steps
+
+| # | Do | Closes | Run | Done when | Update afterwards |
+|---|---|---|---|---|---|
+| T1 | Revisit your 24 review records. Bilal's verdicts differ from your accepts on these 24 examples (table in section 8). Decide each one yourself; if you agree with Bilal, enter his value. | G14, matrix M10-03 | build a drafts file with just those 24 rows, then `uv run python -m finetune.review --reviewer taimoor --drafts <that file> --reviews-dir <scratch dir>`, and replace those 24 lines in `jobs/finetune/data/reviews/taimoor.jsonl` with the new records | the merge check in section 9 prints **0 conflicts and 60 hand-checked** | matrix M10-03, the report's review-records paragraphs (section 5), `PROGRESS.md`, G14 |
+| T2 | Export a fresh card snapshot from the live KB. | G3 | `uv run --package idea-validator-ingestion python -m ingestion snapshot` against the cluster database | the manifest in `data/snapshots/` says **total >= 1,500** from **3 sources**; the old snapshot is kept | `data/snapshots/README.md`, report section 4 (card counts), `docs/data-sources.md`; if retrieval numbers change, `eval/retrieval/baseline.json` in a reviewed PR |
+| T3 | Measure requests and limits for every workload. | G6, matrix M10-13 | `scripts/measure_resources.sh 90 > eval/results/resources-<date>.json` with the stack deployed and metrics-server running | the file covers all 14 services, `scripts/gen_k8s.py` carries the measured values, and `python scripts/gen_k8s.py --check` passes | report section 7 (requests and limits), matrix M10-13 |
+| T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | matrix NFR-04, report section 7 |
+| T5 | Run replay on a real stored run. | G7, matrix M13-02 | do one real Validate in the UI, note its run id, then `make replay RUN=<run_id>` | the replay output matches the stored verdict; the output is saved in `docs/report/evidence/` | matrix M13-02, report section 6 |
+| T6 | Bring reranked search under 500 ms p95, or state plainly why it cannot be. | G9, matrix NFR-05 | measure with `scripts/measure_search_latency.py` exactly as its header says, before and after the change | p95 for hybrid+rerank is under 500 ms in a new `eval/results/search-latency-<date>.json` and `make test-retrieval` still passes; or the report says the target is missed and by how much | matrix NFR-05, report section 4 |
+| T7 | Run the full verdict tuning. | G13, matrix M14-06 | follow `docs/TUNING_RUNBOOK.md` (paid key: Bilal approves the spend, at most about $3.70; or the free tier over about 6 days, Option B), then `make tune` | `eval/results/<ts>.json` and `<ts>.cases.jsonl` exist for all 74 labelled ideas, and the before matrix is in report section 3 | thresholds stay T_go 70 / T_no 50 unless the run recommends a change; if it does, follow ADR-013 (bump versions, ADR, `verdict-guardian`, regenerate golden vectors and UI fixtures, rerun for the "after" matrix) |
+| T8 | Publish the fine-tune training data. | G2 | download the Kaggle dataset `timi0x/idea-validator-ft-bundle` and the kernel output; commit the train and held-out files if small, otherwise attach them as a GitHub release asset | the files (946 train rows, 177 held-out rows) can be opened from the repository or a linked release | `jobs/finetune/README.md` (link), report section 5, matrix M10-01 |
+| T9 | Export the real fine-tuned model and serve it locally. | G11, G15, matrix M10-07, M10-08, M10-01 | `python -m finetune.export --run scorer-lora-v1 --llama-src ... --quantize-bin ...`, then `python -m finetune.bench --gguf ... --server llama-server --prompts data/val.jsonl`, then serve it behind `POST /score` | a Q4_K_M GGUF of the Kaggle-trained adapter exists (not committed: release asset or registry), the benchmark JSON is in `jobs/finetune/runs/`, and `/score` answers from it | report section 5, the matrix rows named here |
+| T10 | Compare base, fine-tuned and hosted models against the hand-checked set. | G12, matrix M10-11 | `finetune.compare.compare_models` on the hand-checked test rows (needs T1 and T9) | one table with MAE, share within 1 point, valid-JSON rate, share of real evidence ids, latency and cost per score for all three models, plus the existing "did not help" case | report section 5, matrix M10-11 |
+| T11 | One full clean-clone run on your laptop. | G10, matrix NFR-10 | `git clone https://github.com/IfBilal/idea-validator.git fresh`, then `scripts/fresh_clone_check.sh https://github.com/IfBilal/idea-validator.git main`, then in the clone `cp .env.example .env && make k8s-up && make images TAG=dev && make deploy TAG=dev && make smoke && make netpol-test` | every command passes, and a row is added to `docs/FRESH_CLONE_TEST.md` with the date, the machine and the result (say it is the author's second machine) | matrix NFR-10 |
+
+### Bilal's steps
+
+| # | Do | Closes |
+|---|---|---|
+| B1 | Ask Taimoor to review and merge #229, then #230 (Step 0). | |
+| B2 | Approve the paid LLM key for T7 (at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`), or agree to the multi-day free-tier run. | G13 |
+| B3 | Review Taimoor's pull requests for T1 to T11 (the rule needs the other member). | |
+| B4 | After T1 merges, re-run the merge check (section 9) and update the M10-03 row, the report paragraph, `PROGRESS.md` and G14. | G14 | The 60 hand-checks. Both members first accepted all 60 Qwen labels; the AI check disagreed on 39. Bilal then gave his verdict on all 60 (Qwen kept on 36, 24 changed, PR #230). Taimoor's 60 accepts are unchanged, so the repo's merge reports 24 conflicts and only 36 hand-checked. | Guide 6.1 item 2 (at least 60 checked by hand) | **OPEN**: Taimoor revisits his 24 records (T1); then the merge check shows 0 conflicts and 60 hand-checked and M10-03 can be updated. |
+| B5 | Proofread `docs/report/REPORT.pdf` once more after the last report change, and check that the screenshots in `docs/screenshots/` still match their captions. | |
+| B6 | Both members can explain the whole system in the oral. | matrix R-03 |
+| B7 | Submit through GCR: repository link, `docs/report/REPORT.pdf`, the screenshots, the AI-usage log and ADRs, the contribution table. Do this last. | G18 |
+
+### Definition of done
+
+Tick each when it is true on `main`. The project is complete when all are ticked.
+
+- [ ] PR #229 and PR #230 are merged (Step 0).
+- [ ] T1: the merge check shows 0 conflicts and 60 hand-checked; M10-03 is updated (G14).
+- [ ] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
+- [ ] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
+- [ ] T5: replay run on a real stored run (G7).
+- [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
+- [ ] T7: full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13).
+- [ ] T8, T9, T10: training data published, real model exported and served, comparison table filled (G2, G11, G12, G15).
+- [ ] T11: clean-clone run logged (G10).
+- [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
+- [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
+- [ ] B7: the GCR submission is made.
+
 ## 1. How it was done, and what it could not check
 
 | Done | How |
@@ -59,11 +118,12 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 3** (G14, G17, G19). **DECISION 0** (G13 was decided and is now an open task).
-**OPEN 11** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G15). Closed or stated plainly: 7 of 19 (done and documented).
+19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 2** (G17, G19). **DECISION 0** (G13 was decided and is now an open task).
+**OPEN 12** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G14, G15). Closed or stated plainly: 7 of 19 (done and documented).
 
 | Needs | Findings |
 |---|---|
+| Taimoor revisiting his 24 review records (T1) | G14 |
 | Taimoor, who holds the Kaggle account and the adapter | G2, G11, G12, G15 |
 | Taimoor, who holds the cluster laptop | G3, G6, G7, G8, G9 |
 | One full run (sections A and B) on a second person's machine; Taimoor's cluster laptop has the tools | G10 |
@@ -114,3 +174,50 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 | R-03 (both members can explain the whole system) | not a finding: it is the oral part, so both members need to be able to explain the project; the docs are written to support it |
 
 Also outside the matrix: the card snapshot (G3, 1,387 of 1,500) and the GCR submission (G18).
+
+## 8. Appendix: the 24 examples where Bilal's verdict differs from Qwen's (for T1)
+
+Bilal read the Claude check and kept Qwen's label on the other 36. These 24 are in `jobs/finetune/data/reviews/bilal.jsonl` (PR #230). Taimoor accepted all 60, so these are the examples that conflict. Rows are identified by `idea_id` and dimension in `jobs/finetune/data/drafts.jsonl`.
+
+| # | idea_id | dimension | Qwen's score | Bilal's verdict |
+|---|---|---|---|---|
+| 1 | `idea-1f49c7c60f6f` | competition | 3.0 | no score (abstain) |
+| 2 | `idea-615aaf66ecdb` | competition | 2.0 | 3.0 |
+| 3 | `idea-67751bbf0480` | competition | 2.0 | 3.0 |
+| 4 | `idea-c74547c9ef63` | competition | 2.0 | no score (abstain) |
+| 5 | `idea-ccbfd84dfdfa` | competition | 2.0 | no score (abstain) |
+| 6 | `idea-d103bc7536ba` | competition | 3.0 | 2.0 |
+| 7 | `idea-4a3e734868a0` | demand_pain | 2.0 | 3.0 |
+| 8 | `idea-67751bbf0480` | demand_pain | 2.0 | 1.0 |
+| 9 | `idea-7ba448d81cb7` | demand_pain | 2.0 | no score (abstain) |
+| 10 | `idea-ea075768f0b2` | demand_pain | 2.0 | no score (abstain) |
+| 11 | `idea-c0557f0ba435` | differentiation | 2.0 | no score (abstain) |
+| 12 | `idea-c74547c9ef63` | differentiation | 2.0 | no score (abstain) |
+| 13 | `idea-fa362ef24dfc` | differentiation | 3.0 | no score (abstain) |
+| 14 | `idea-0d56afafc523` | feasibility | 4.0 | 1.5 |
+| 15 | `idea-53ecbbcf8168` | feasibility | 4.0 | 3.0 |
+| 16 | `idea-5699c7893559` | feasibility | 4.0 | 2.5 |
+| 17 | `idea-615aaf66ecdb` | feasibility | 4.0 | 3.0 |
+| 18 | `idea-a5b82f0729ac` | feasibility | 4.0 | 3.5 |
+| 19 | `idea-5d479476a5f6` | learning | 3.0 | 2.0 |
+| 20 | `idea-9f872386d7a4` | learning | 2.0 | no score (abstain) |
+| 21 | `idea-1f49c7c60f6f` | risk | 4.0 | no score (abstain) |
+| 22 | `idea-2e28cffd9675` | risk | 4.0 | no score (abstain) |
+| 23 | `idea-7e735d546b4d` | risk | 4.0 | no score (abstain) |
+| 24 | `idea-c0557f0ba435` | risk | 4.0 | no score (abstain) |
+
+## 9. The merge check (T1 and B4)
+
+From the repository root, after the review records are on the branch. Today it prints `records 120 conflicts 24 hand_checked 36`; the goal is `records 120 conflicts 0 hand_checked 60`.
+
+```bash
+uv run python - <<'PY'
+import json
+from pathlib import Path
+from finetune.review import load_reviews, merge_reviews
+drafts = [json.loads(x) for x in Path('jobs/finetune/data/drafts.jsonl').read_text().splitlines() if x.strip()]
+reviews = load_reviews(Path('jobs/finetune/data/reviews'))
+merged, conflicts = merge_reviews(drafts, reviews)
+print('records', len(reviews), 'conflicts', len(conflicts), 'hand_checked', sum(1 for m in merged if m['meta'].get('hand_checked')))
+PY
+```
