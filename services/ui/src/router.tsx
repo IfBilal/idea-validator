@@ -100,15 +100,6 @@ function Home() {
   );
 }
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="text-[var(--muted)]">This screen arrives in a later slice.</p>
-    </section>
-  );
-}
-
 function NotFound() {
   return (
     <section className="space-y-2">
@@ -201,10 +192,10 @@ export const routeTree =rootRoute.addChildren([
   protectedRoute("/validate", ValidatePage),
   protectedRoute("/discover", DiscoverPage),
   ideaRoute,
-  protectedRoute("/history", HistoryPage),
+  protectedRoute("/history", () => <HistoryPage />),
   compareRoute,
   traceRoute,
-  protectedRoute("/ideas", () => <Placeholder title="My ideas" />),
+  protectedRoute("/ideas", () => <HistoryPage title="My ideas" />),
 ]);
 export function makeRouter(history?: RouterHistory) {
   return createRouter({ routeTree, history });
