@@ -1,0 +1,85 @@
+# Deep audit of `main` against the instructor's two PDFs (2026-11-30)
+
+Audited tree: `main` at `9ddcabd` (PR #228 merged, no open PRs). Sources: `docs/source/Project.pdf` (what to build) and
+`docs/source/Project_Guide.pdf` (how). This is the second full audit of the day; the first ran on `d387198` and its findings
+are folded in here. Earlier audits are in `docs/audits/2026-11-29/`.
+
+## 1. How it was done, and what it could not check
+
+| Done | How |
+|---|---|
+| Verdict engine against the PDF | `pytest services/verdict`: all pass, including the PDF worked example (70.5 GO BORDERLINE, competition 3.0 gives 73.5 stable GO) in unit, component and golden-vector tests |
+| Whole non-integration suite | `pytest -m "not integration and not retrieval"` on a clean checkout: 5,761 passed, 4 skipped, 0 failed, 0 errors (warnings only, Pydantic serialiser) |
+| Config against the PDF tables | `config/verdict.yaml`: weights, T_go 70, T_no 50, floor 1.5, confidence 0.7/0.3, 3 sources on 2 platforms, duplicate override at 3 |
+| Prompts | no prompt asks for or returns a verdict; the critic prompts say they never change scores or verdicts |
+| Containers and cluster files | 16 Dockerfiles (multi-stage, non-root, pinned, no `latest`); 14 deployments with probes, requests, limits, `runAsNonRoot`; default-deny plus a single egress policy for the tool layer (443, private ranges excluded) |
+| Endpoints | every public endpoint of Guide section 3 and every internal one; all 14 services expose `/health`, `/ready`, `/metrics` |
+| UI | code for sign-up, profile, Discover, live events, approval, Validate, verdict card, what-if, challenge, compare, history, INSUFFICIENT EVIDENCE |
+| M5 | allow-list, SSRF guard, cache, run budget, robots.txt, per-domain rate limit, sanitiser; no other service makes outbound HTTP calls |
+| Data and docs | 27 retrieval queries, 74 labelled verdicts, 6 rubrics x 6 anchors x 6 examples, 15 ADRs, 22 numbered screenshots, 7-page report with all 8 required sections, AI-usage log, contribution table |
+| Report numbers against result files | retrieval 0.606 / 0.837, fine-tune 946 train and 177 held-out rows, MAE 1.608 to 0.455, valid output 57.6 to 100 percent: all match `eval/results/` and `jobs/finetune/runs/` |
+| GitHub settings | read through the API |
+
+**Not checked (no tool on the audit laptop):** anything on the live cluster (`kubectl`, `kind` and Docker are not installed), the
+integration tests (testcontainers), the retrieval gate, ruff and mypy, the UI test suite. Statements about pods, live card counts and
+Jenkins runs come from committed evidence files, not from a run during this audit.
+
+## 2. Verdict
+
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 154 of 167 matrix rows are
+done and 13 are partial; none is open.
+
+## 3. Findings, with status
+
+Status values: **DONE** fixed in the PR that adds this file; **OPEN** needs something the audit laptop does not have (who is named);
+**DECISION** needs the members to choose; **DOCUMENTED** a limit that is now stated plainly and is not a defect.
+
+| # | Finding | PDF reference | Status |
+|---|---|---|---|
+| G1 | `main` has no required status checks (API: `required_status_checks` is null). Only 1 approving review and conversation resolution are set. | Project 4 (M14), Guide 4.2 and 8.1: required checks on `main` | **OPEN**: needs a branch-protection change. The audit tried to apply it through the API and the permission check refused it. Owner action: Settings, Branches, `main`, tick "Require status checks to pass", add the 24 checks listed in section 5. |
+| G2 | The fine-tune training and held-out data (946 and 177 rows) are not in the repository. Only the 60 drafts and the review records are. The data sits in a private Kaggle dataset (`timi0x/idea-validator-ft-bundle`). | Project 6 item 1, Guide 6.1: fine-tuning data in the repository | **OPEN**: needs Kaggle access (Taimoor). Commit it, or publish it as a release asset and link it from `jobs/finetune/README.md`. |
+| G3 | Committed card snapshot has 1,387 cards; the minimum is 1,500. The live KB reportedly has 2,836. | Project M6i: at least 1,500 cards from 3 sources | **OPEN**: needs an export from the live KB (cluster laptop). |
+| G4 | The report said "cross-encoder rerank of top 50" and then, in the same paragraph, "reranks only 12 chunks". The code constant is 12 (`RERANK_CANDIDATES`), changed on 2026-11-28, and the baseline was re-baselined on 2026-11-29, so the numbers were measured with 12. | report accuracy | **DONE**: the opening phrase now says the top 12 fused chunks. |
+| G5 | The report said Jenkins runs the evaluation nightly, but the `Eval` stage also needs `EVAL_NIGHTLY=true` on the job (about 15k tokens per labelled item), which is off. The PDF says the nightly full evaluation runs from Jenkins. | Guide 8.2 | **DONE (documented)**: the report now says the nightly evaluation is off by default and why. Turning it on is a **DECISION** (paid key or a smaller set). |
+| G6 | Requests and limits are measured for gateway and profile only. | Guide 6.2, 9: requests and limits from measurements | **OPEN**: cluster laptop (`kubectl top`). Matrix M10-13. |
+| G7 | The replay command has never been run on a real stored run. | Guide 7 tracing: replay | **OPEN**: cluster laptop. Matrix M13-02. |
+| G8 | The dev overlay forces 1 replica for gateway and verdict (memory); the base runs 2. | Guide 9, matrix NFR-04 | **OPEN**: cluster laptop. |
+| G9 | Reranked search p95 is 2.7 s against a 500 ms target. | matrix NFR-05 | **OPEN**: needs a change plus a measurement on the cluster (GPU, smaller reranker, or caching). |
+| G10 | The fresh-clone run exists only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine are not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: second machine. Matrix NFR-10. |
+| G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
+| G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
+| G13 | Verdict tuning is a PROXY run (ADR-013). The before and after confusion matrices are not from the full pipeline; thresholds are unchanged. | Guide 10 | **DECISION**: apply the proxy values (T_go 80, T_no 55) with a `verdict-guardian` review, or keep them and keep the word PROXY in the report. A full run needs a paid key. |
+| G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **DOCUMENTED**: matrix M10-03 is partial, the report says so. Nothing more can be done from files. |
+| G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
+| G16 | Keyboard navigation of the UI is untested. | matrix NFR-15 | **OPEN**: a manual pass or a Playwright test; not done in this audit. |
+| G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
+| G18 | Real signatures on the contribution table and the GCR submission. | Project 6 items 1 and 5 | **OPEN**: members only. Typed names are in and accepted by the members. |
+
+## 4. Count
+
+18 findings. **DONE 2** (G4, G5), **DOCUMENTED 2** (G14, G17), **DECISION 1** (G13), **OPEN 13**.
+
+The 13 open ones by what they need:
+
+| Needs | Findings |
+|---|---|
+| A repository setting (owner) | G1 |
+| The Kaggle account or the adapter | G2, G11, G12, G15 |
+| The cluster laptop (Taimoor) | G3, G6, G7, G8, G9 |
+| A second person or machine | G10 |
+| The members in person | G18 |
+| A manual UI pass (not tried) | G16 |
+
+## 5. The 24 checks to require on `main` (G1)
+
+`commitlint`, `contracts`, `docker (agentops)`, `docker (analyst)`, `docker (critic)`, `docker (gateway)`, `docker (ideation)`,
+`docker (kb)`, `docker (orchestrator)`, `docker (profile)`, `docker (scorer)`, `docker (scouts)`, `docker (tools)`,
+`docker (validators)`, `docker (verdict)`, `docker-ui`, `integration-tests`, `lint-type`, `manifests`, `registry`, `retrieval-gate`,
+`security`, `ui-tests`, `unit-tests`. These are the names the checks report on every pull request (read from PR #228). Keep the
+existing 1 approving review, dismiss-stale-reviews and conversation resolution when you change the rule.
+
+## 6. What changed in the PR that adds this file
+
+- `docs/report/REPORT.md` (G4, G5) and `docs/report/REPORT.pdf` rebuilt (`scripts/build_report_pdf.py`).
+- `PROGRESS.md`: the open work now matches this table.
+- This file.
