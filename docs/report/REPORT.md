@@ -139,8 +139,8 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 | Trace and replay reproducing a verdict | `docs/screenshots/18-trace.png` shows the trace of a real run; the verdict is reproduced from the recorded scores by the verdict engine (golden vectors), and `python -m agentops.replay <run_id>` has not been run on a real run yet |
 | Budget stops and approvals | `[MEASURE: eval harness output, eval/results/*.json]` |
 | Behaviour checks (empty source, debate drop, budget stop, 3-round cap) | `[MEASURE: eval harness output]` |
-| Drift report | `[MEASURE: drift job output; screenshot 20]` |
-| Dashboard (cost per verdict, latency per agent, cache hit rate, fallbacks, blocked injections) | `[MEASURE: screenshot 19]` |
+| Drift report | the drift CronJob ran on the cluster (`docs/screenshots/20-drift-report.png`): sources fresh, 1,449 new cards, verdict shares 0.50 PIVOT / 0.10 NO-GO / 0.40 INSUFFICIENT_EVIDENCE over the last 20 runs against 1.00 INSUFFICIENT_EVIDENCE over the 15 before, total variation distance 0.60 against a 0.20 threshold: flag `verdict_shift` (it fires because the verdict-saving fix and the scorer timeouts changed the mix, not because the corpus drifted) |
+| Dashboard (cost per verdict, latency per agent, cache hit rate, fallbacks, blocked injections) | `agentops.dashboard` (`docs/screenshots/19-dashboard.png`): 92 real runs, cost per verdict $0.0064, per run $0.0024, total $0.224 on the free tier; scorer p50 120 s and gap analyst p50 55 s (free-tier throttling), 2,109 trace records with errors; cache hit rate 0 and fallbacks 0 (no model-call cache and one alias per agent); blocked injections are not shown because the gateway rail writes no trace records |
 
 ## 7. Platform
 
