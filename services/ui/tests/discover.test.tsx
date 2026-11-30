@@ -63,6 +63,30 @@ async function run(niche?: string) {
   await userEvent.click(await screen.findByRole("button", { name: /^discover$/i }));
 }
 
+const SAVED = "3154a394-80d8-43b7-b976-11c9d31c77bf";
+
+describe("discover page: the card link", () => {
+  it("only links to a saved idea: an unsaved Discover idea (idea_ref) has no Open card link", async () => {
+    server.use(
+      http.post(`${API}/discover`, () => HttpResponse.json({ run_id: "run1" }, { status: 202 })),
+      finish(frame(2, "run_completed", {})),
+      result({
+        ideas: [
+          idea({ idea_id: "idea_a", title: "Unsaved" }),
+          idea({ idea_id: "3154a394-80d8-43b7-b976-11c9d31c77bf", title: "Saved" }),
+        ],
+        dropped: [],
+      }),
+    );
+    renderAt();
+    await run();
+    const list = await screen.findByRole("list", { name: "Ranked ideas" });
+    const [unsaved, saved] = within(list).getAllByRole("listitem") as [HTMLElement, HTMLElement];
+    expect(within(unsaved).queryByRole("link", { name: /open card/i })).not.toBeInTheDocument();
+    expect(within(saved).getByRole("link", { name: /open card/i })).toBeInTheDocument();
+  });
+});
+
 describe("discover page", () => {
   it("redirects anonymous visitors to login", async () => {
     clearSession();
@@ -260,10 +284,10 @@ describe("discover page", () => {
     server.use(
       accept(),
       finish(frame(2, "run_completed", {})),
-      result({ ideas: [idea()], dropped: [] }),
-      http.get(`${API}/ideas/idea_a/versions/1`, () =>
+      result({ ideas: [idea({ idea_id: SAVED })], dropped: [] }),
+      http.get(`${API}/ideas/${SAVED}/versions/1`, () =>
         HttpResponse.json({
-          idea_id: "idea_a",
+          idea_id: SAVED,
           version: 1,
           title: "Notion exporter",
           text: "x",
@@ -276,7 +300,7 @@ describe("discover page", () => {
     const router = renderAt();
     await run();
     await userEvent.click(await screen.findByRole("link", { name: /open card.*notion exporter/i }));
-    await waitFor(() => expect(router.state.location.pathname).toBe("/ideas/idea_a"));
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/ideas/${SAVED}`));
     expect(router.state.location.search).toMatchObject({ v: 1 });
     expect(await screen.findByRole("heading", { name: /needs your input/i })).toBeInTheDocument();
   });
