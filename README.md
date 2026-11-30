@@ -12,7 +12,7 @@ public sources (Hacker News, GitHub, Stack Exchange; Reddit and Product Hunt are
 ![architecture](docs/harness/figure1_architecture_from_pdf.png)
 
 ## Repository layout: the system and the harness it was built with
-The system is built and runs on a local Kubernetes cluster (see the quick start below). The build harness that drove it:
+The system is built and runs on a local Kubernetes cluster (see the quick start below); `docs/HANDOFF_2026-11-29.md` is the current state and work list. The build harness that drove it holds
 everything a coding agent (Claude Code, Codex) or a human needs to build the system autonomously:
 | Start here | |
 |---|---|

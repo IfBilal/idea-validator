@@ -6,15 +6,17 @@
 ## Status
 | Field | Value |
 |---|---|
-| Current phase | **Everything planned is built and merged, and a real Validate completes on the kind cluster (PIVOT 53.0 and 60.0, all six claims supported). Jenkins builds, deploys and smoke-tests the main tree (run 23 green). Open: the fine-tune run (a Kaggle GPU kernel is queued), the second human label column, the final report numbers and some screenshots.** |
-| Current task | Dev A (2026-11-29): fine-tune Phase B on a free Kaggle GPU (kernel idea-validator-finetune, provisional: AI-teacher labels), screenshots 1 to 5, report cells. Dev B: the before/after tuning run (needs an LLM budget and the second label column). Humans: Taimoor's label column and retrieval-label spot-check (#92, #89). |
-| Not built yet / unproven | the fine-tune result (queued on Kaggle), the second human label column (an AI blind labeller exists, kappa 0.268 against Bilal), the tuning run (LLM budget), screenshots 1 to 5 (need a signed-in GitHub) and 13 to 17, 19 to 22, report [MEASURE] cells, Discover/Challenge/what-if/compare/history in a browser, the nightly Eval (opt-in since #144) |
-| Last green main commit | merge of #151 (2026-11-29): all 48 CI checks green |
-| Last Jenkins deploy | run 23 (2026-11-29, 546 s): Build, Push, Deploy, Smoke green on a tree identical to main; docs/report/evidence/jenkins-run-23-2026-11-29.txt |
-| Cards in KB | 1,387 / 1,500 (sources 3 / 3: Hacker News 497, GitHub 500, Stack Exchange 390; Lobsters is off, its robots.txt forbids crawlers) |
-| Retrieval baseline (Recall@5 / MRR) | 0.599 / 0.818 (hybrid+rerank, 24 AI-assisted labelled queries; a human spot-check is pending) |
-| Fine-tune examples (total / hand-checked) | 0 / 0 (pipeline ready, waits for the KB snapshot) |
-| Labelled verdict set | 74 candidates; Bilal's 74 human labels are in the worksheet (10 GO, 16 PIVOT, 36 NO-GO, 12 thin evidence) and `labelled_set.jsonl` is built from them (single labeller, #140); Taimoor's independent column is still empty; the AI set is `labelled_set.ai.jsonl` (comparison only) |
+| Current phase | **Built, merged and deployed on the kind cluster.** Validate works live (PIVOT 53 with six claims supported), a first validation is saved to M2 (History, My ideas), What-if got past its rewrite step, Discover returns ideas live on 2,836 cards (one-platform gaps, ADR-014; scorers abstain under free-tier load). Open work is evidence, not features: see "Not built yet / unproven". Hand-over: `docs/HANDOFF_2026-11-29.md`; audits: `docs/audits/2026-11-29/`. |
+| Current task | Dev A: waiting on review of #191 to #196 (Discover contract, drop log, ideator prompt, output shape for all five M8 prompts, fine-tune write-up, screenshots 13 and 17); then What-if/Challenge live proof (screenshots 15, 16), dashboard and drift screenshots (19, 20), closing issues #88, #89, #92, #49. Dev B: ADR decisions, any full-system tuning run. |
+| Not built yet / unproven | the full-system tuning run (only a PROXY run exists, ADR-013: thresholds unchanged); fine-tune comparison against human scores, hosted model, latency and the GGUF export (the Kaggle run is provisional, AI teacher); screenshots 15, 16, 19, 20; the report PDF; the signed contribution table; a fresh-clone run by the other member; the Validate-time Skeptic (never runs, `structured_idea` is not set); per-service tokens, TLS and the lockout trade-off (ADR-015); NFR-04 availability on the dev overlay (1 replica); search latency (unmeasured) |
+| Last green main commit | merge of #190 (2026-11-29), CI green on every PR |
+| Last Jenkins deploy | run 44 (2026-11-29): Build, Push, Deploy, Smoke green on the local deploy branch (main plus #191 to #195). Runs 24, 26, 29 to 33 failed on disk full, a bad cached npm layer and Docker bridge DNS (fixed by building on the host network, #182); run 36 failed and rolled back on a real bug (critic image prompt, fixed in #187) |
+| Cards in KB | 2,836 live (Hacker News 1,039, GitHub 1,007, Stack Exchange 790 after the first `ingest-raw` run, #180); the committed snapshot `cards-20261127` still has 1,387 (target 1,500). Lobsters is off (robots.txt) |
+| Retrieval baseline (Recall@5 / MRR) | 0.606 / 0.837 (hybrid+rerank, 27 queries, AI-reviewed labels, `eval/retrieval/LABEL_REVIEW.md`; no human spot-check) |
+| Fine-tune examples (total / hand-checked) | 946 train rows, 177 held-out, all AI-teacher scored (provisional); 0 hand-checked. Student 1.5B: valid output 58 to 100 percent, MAE vs teacher 1.61 to 0.45 (held-out) |
+| Labelled verdict set | 74 items, Bilal's human labels (10 GO, 16 PIVOT, 36 NO-GO, 12 INSUFFICIENT_EVIDENCE); the second labeller is a blind AI (agreement 0.446, kappa 0.268) |
+| Proxy tuning (ADR-013) | before: agreement 0.297, kappa 0.139, 4 false GO; proposal T_go 80 / T_no 55 cuts false GO to 0 and held-out cost 26 percent; NOT applied |
+| Free-tier limit that bites | one Validate is about 10k tokens; concurrent runs make the scorer return 429 and abstain. Run one thing at a time |
 
 ## Team
 | Role | Name | Roll no. | GitHub | Owns |
