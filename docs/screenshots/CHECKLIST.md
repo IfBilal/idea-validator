@@ -13,11 +13,11 @@
 | 10 | A rollback (`kubectl rollout undo`) | 10-rollback.png | P11 | ☑ 2026-11-29 |
 | 11 | NetworkPolicy test (non-M5 fails, M5 succeeds) | 11-netpol-test.png | P1/P11 | ☑ 2026-11-29 |
 | 12 | UI: profile | 12-ui-profile.png | P7 | ☑ 2026-11-29 |
-| 13 | UI: Discover results | 13-ui-discover.png | P7 | ☐ |
+| 13 | UI: Discover results | 13-ui-discover.png | P7 | ☑ 2026-11-29 (live Discover on 2,836 cards, one-platform gaps, ADR-014: two ideas, both NOT ENOUGH EVIDENCE because the scorers timed out under free-tier load (429), one idea dropped by the skeptic; the Open card link of a Discover idea fails validation, found here) |
 | 14 | UI: verdict card | 14-ui-verdict-card.png | P7 | ☑ 2026-11-29 |
 | 15 | UI: challenge | 15-ui-challenge.png | P7 | ☐ |
 | 16 | UI: what-if version 2 | 16-ui-whatif-v2.png | P7 | ☐ |
-| 17 | UI: INSUFFICIENT EVIDENCE | 17-ui-insufficient-evidence.png | P7 | ☐ |
+| 17 | UI: INSUFFICIENT EVIDENCE | 17-ui-insufficient-evidence.png | P7 | ☑ 2026-11-29 (an idea with no real evidence: all six dimensions abstained; the card says the scorers timed out after 240 s, so it shows the abstention path, not the evidence-gate path) |
 | 18 | A trace | 18-trace.png | P9 | ☑ 2026-11-29 |
 | 19 | The dashboard | 19-dashboard.png | P9 | ☐ |
 | 20 | A drift report | 20-drift-report.png | P9 | ☐ |
