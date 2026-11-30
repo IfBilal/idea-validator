@@ -1,8 +1,8 @@
-# Idea Generator with Go / No-Go: project report (DRAFT)
+# Idea Generator with Go / No-Go: project report
 
 CS4032 Software Construction and Development, FAST-NUCES. Group of 2: Taimoor (24i-3015, `T361`) and Bilal (24i-3166, `IfBilal`). Repository: https://github.com/IfBilal/idea-validator
 
-> Draft rules. Facts the repository proves are written out and cite a file. Anything that needs real data is `[MEASURE: ...]` naming the command or artifact that produces it. Before PDF export (at most 10 pages, screenshots excluded), grep for `[MEASURE` and `[TODO` and resolve all. Page budget follows `docs/report/REPORT_OUTLINE.md`. When this draft was written, `PROGRESS.md` said the UI, scouts, ingestion, model serving and the M13 stores were not built, so sections 4 to 6 hold the design plus placeholders.
+> Reading guide. Every statement is backed by a file, a test or a committed result named next to it. Figures that came from a proxy (an AI teacher instead of the production scorer) or from an AI labeller are labelled PROXY or AI in plain words. Screenshots are in `docs/screenshots/` and are not counted in the page limit.
 
 ## 1. Summary and changes from the architecture
 
@@ -19,13 +19,15 @@ The rule everything is built around: **the language model never outputs or adjus
 | M2 is a separate service from the M1 gateway | Layered backend as in Assignment 1 | `services/profile/`, `services/gateway/` |
 | Third source is keyless; Reddit and Product Hunt optional | Approval/token cannot be scheduled; scraping or logging in is forbidden | `docs/decisions/ADR-009-third-keyless-data-source.md`, `docs/data-sources.md` |
 | Fine-tuning uses transformers + PEFT (QLoRA on a local 8 GB GPU for the Phase A smoke run; the real run is a free Kaggle GPU kernel, `idea-validator-finetune`), not Unsloth on Colab | Same QLoRA method and hyperparameters; no data upload | `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
-| M7 clusters by deterministic agglomeration on TF-IDF, not HDBSCAN on embeddings (first slice) | No real cards yet; deterministic; to be revisited | `docs/decisions/ADR-011-analyst-clustering.md` |
+| M7 clusters by deterministic agglomeration on TF-IDF, not HDBSCAN on embeddings (first slice) | Run on the 1,387-card snapshot: 94 niches (47 rising, 47 flat, 0 saturated), 39 cards unassigned; deterministic, no embedding model needed | `docs/decisions/ADR-011-analyst-clustering.md` |
 
 Work split (`PROGRESS.md`): Dev A (Taimoor) owns M14, M5, M4, M6i, M6, the UI, M10t, M10 serving and M13 operations. Dev B (Bilal) owns M11, M2, the M1 gateway, M3, M9, M8, M7, M12 and M13 evaluation.
 
 ## 2. Modules and architecture
 
-`[TODO: replace the Figure 1 copy in docs/harness with our own diagram: 14 deployed services (13 modules plus the UI), 4 datastores, NetworkPolicy edges from scripts/gen_k8s.py, telemetry edges to M13.]`
+![Deployed architecture: 14 services, their datastores and every allowed call; only M5 reaches the internet](architecture.svg)
+
+*Figure 1. Our own architecture, drawn by `scripts/gen_architecture_diagram.py` from the same call table that generates the NetworkPolicies (`scripts/gen_k8s.py`), so it cannot drift from what is deployed.*
 
 | Module | Directory | Responsibility (what exists) |
 |---|---|---|
@@ -40,11 +42,11 @@ Work split (`PROGRESS.md`): Dev A (Taimoor) owns M14, M5, M4, M6i, M6, the UI, M
 | M7 Analyst | `services/analyst` | Deterministic niches, monthly series, rising/flat/saturated, gaps, features |
 | M8 Idea Generator | `services/ideation` | Ideator, Gap Analyst, Skeptic, Change Suggester, Idea Rewriter; code-enforced rules (known gap, real evidence ids, effort vs hours, similarity to existing products) |
 | M9 Validation | `services/validators` | Four parallel scorers, one rubric each (`rubrics/*@v1.yaml`), feature prior + model blend, abstain without valid evidence |
-| M10 Scoring Model | `services/scorer` | Prompt builder, reply validation, hosted fallback through M5; llama.cpp serving is Dev A's task |
+| M10 Scoring Model | `services/scorer` | Prompt builder, reply validation, hosted fallback through M5; the llama.cpp serving wrapper is built, the GGUF export and CPU benchmark of the fine-tuned model were not run (section 5) |
 | M10t Fine-tuning | `jobs/finetune` | Candidates, draft labels, review CLI, split by idea, QLoRA train, export, compare, benchmark |
 | M11 Verdict Engine | `services/verdict` | Gates, weights, thresholds, confidence, challenge, sensitivity, what-if; rules in `config/verdict.yaml` |
 | M12 Critic | `services/critic` | Claim check, competitor-name check against the KB, input rail, approval evaluation, objection filtering |
-| M13 AgenticOps | `services/agentops`, `jobs/evaluation` | Evaluation harness, metrics, tuning grid, regression gate in `jobs/evaluation`; trace store, registry and dashboard still skeleton in `services/agentops` |
+| M13 AgenticOps | `services/agentops`, `jobs/evaluation` | Evaluation harness, metrics, tuning grid, regression gate and tuning cases in `jobs/evaluation`; trace store, prompt and rubric registry, drift report and dashboard in `services/agentops` |
 | M14 Platform | `.github/workflows/pr-checks.yml`, `Jenkinsfile`, `k8s/`, `scripts/` | CI, delivery, Kubernetes |
 
 Stack (`CLAUDE.md` section 6, `docs/harness/29_TECH_STACK.md`): Python 3.12 + uv, FastAPI + Pydantic v2, httpx, structlog JSON logs, PostgreSQL 16 + SQLAlchemy async + Alembic, Redis 7, Qdrant, LangGraph (ADR-007), PydanticAI, Qwen2.5-1.5B-Instruct + QLoRA, kind + Calico + ingress-nginx, Kustomize, GitHub Actions, Jenkins. Every service exposes `/health`, `/ready`, `/metrics`.
@@ -53,7 +55,7 @@ Stack (`CLAUDE.md` section 6, `docs/harness/29_TECH_STACK.md`): Python 3.12 + uv
 
 **Gates, in order** (`config/verdict.yaml`): Evidence (at least 3 sources on at least 2 platforms, else `INSUFFICIENT_EVIDENCE`); Feasibility (effort fits hours, else `NO-GO` with the hours gap); Risk (no legal/safety blocker, else `NO-GO` naming it); Duplicate (no same-user clone unless Differentiation >= 3, else `NO-GO` naming the product).
 
-**Weights** (sum 100; description presets, unchanged so far): startup 25/20/20/15/15/5, portfolio 15/15/15/25/10/20, course project 10/10/15/35/10/20 over demand_pain, competition, differentiation, feasibility, risk, learning. `[MEASURE: if tuning changes a weight, list old/new and justification; source eval/results/tuning-*.json + ADR]`
+**Weights** (sum 100; description presets, unchanged so far): startup 25/20/20/15/15/5, portfolio 15/15/15/25/10/20, course project 10/10/15/35/10/20 over demand_pain, competition, differentiation, feasibility, risk, learning. No weight was changed: the proxy tuning run proposed none and its threshold proposal was not applied (ADR-013).
 
 **Thresholds**: `T_go 70`, `T_no 50`, floor `1.5` on the first five dimensions only. Score in [50,70) or a floor breach gives `PIVOT` naming the weakest dimension. **Confidence** = `0.7 x mean(dim confidence) + 0.3 x min(1, sources/5)`; below 0.5 gives `INSUFFICIENT_EVIDENCE`. **Challenge**: each accepted objection gives score -0.5 (max -1.0 per dimension) and confidence -0.1. **Sensitivity**: each weight +/-20% plus the least-confident score +/-1, 14 runs; any flip gives `BORDERLINE`. **What would make this GO**: the smallest change that changes the verdict (step 0.5, at most 3 candidates); applying it re-runs scorers and engine and stores a new version.
 
@@ -76,9 +78,9 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 **Evidence or abstain.** Scores carry `evidence_ids` that exist in M6; a scorer without valid evidence returns `score: null`, `confidence: 0` (`services/validators/tests/unit/test_validators_runner.py`). M12 rejects competitor names that are not KB cards. M8 drops ideas that cite unknown gaps or invented evidence ids (`services/ideation/tests/unit/test_ideation_rules.py`).
 
-**Tests.** 24 golden vectors cover every gate, threshold edge, floor rule, challenge cap, sensitivity flip and what-if (`eval/verdict/test_vectors.json`, reference `eval/verdict/reference_engine.py`, production check `services/verdict/tests/unit/test_golden_vectors.py`). `[MEASURE: uv run pytest services/verdict --cov -q -> test count and coverage]`
+**Tests.** 24 golden vectors cover every gate, threshold edge, floor rule, challenge cap, sensitivity flip and what-if (`eval/verdict/test_vectors.json`, reference `eval/verdict/reference_engine.py`, production check `services/verdict/tests/unit/test_golden_vectors.py`). The verdict engine has 121 tests and 99 percent line coverage (550 statements, 6 missed; `uv run pytest services/verdict --cov=svc_verdict`, measured 2026-11-30).
 
-**Worked example** (the description's portfolio example, reproduced as golden vectors): scores 3.5/2.0/3.0/4.0/3.5/4.5, weights 15/15/15/25/10/20, all gates pass. Weighted score 70.5, no floor breach, so `GO`. Feasibility weight -20% gives about 69.9, so the card reads `GO, BORDERLINE`. `[MEASURE: add one real idea run through the live system (POST /validate, then GET /ideas/{id}/versions/{n}); paste verdict, gates, six scores with evidence ids, confidence, stability; screenshot 14]`
+**Worked example** (the description's portfolio example, reproduced as golden vectors): scores 3.5/2.0/3.0/4.0/3.5/4.5, weights 15/15/15/25/10/20, all gates pass. Weighted score 70.5, no floor breach, so `GO`. Feasibility weight -20% gives about 69.9, so the card reads `GO, BORDERLINE`. **A real run** (a card stored by the live system, kept as `jobs/evaluation/tests/fixtures/live_card_pivot.json`): verdict `PIVOT`, score 53.0, confidence 0.58, stability `STABLE` (14 sensitivity runs, 0 flips), all four gates pass (evidence 15 sources on 3 platforms), weakest dimension feasibility. Six scores, each citing cards of the knowledge base: demand 3.0, competition 3.5, differentiation 3.0, feasibility 2.0, risk 4.5, learning 2.0, with confidences 0.27 to 0.53 and evidence such as `card_7c4031b6#c0` and `card_aa52c6c7#c0`. What would make it GO: raise feasibility from 2.0 to 4.5 (score 70.5, but not stable). Screenshot 14 (`docs/screenshots/14-ui-verdict-card.png`) shows a verdict card in the UI.
 
 **Tuning, before and after.** Tooling exists: `jobs/evaluation/src/evaluation/metrics.py` (agreement, kappa, confusion matrix, false-GO), `tuning.py` (bounded grid over thresholds and weights with k-fold; never edits `config/verdict.yaml`), `gate.py` (regression gate). The labelled set (`eval/labelled/labelled_set.jsonl`) has 74 items: Bilal's human labels decide every verdict (10 clear GO, 36 clear NO-GO, 16 borderline, 12 thin evidence); the second column is Taimoor's, labelled for him by Claude Code (an AI, blind) at his instruction, so this is a human-plus-AI set, not two humans (`eval/labelled/LABELLING_RECORD.md`).
 
@@ -96,9 +98,9 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 **Sources and ethics.** Official APIs only: Hacker News (Firebase, Algolia), GitHub REST, Stack Exchange as the third keyless source (390 cards; ADR-009); Lobsters is off because its robots.txt forbids crawlers. Reddit and Product Hunt are credential-gated and optional. Terms, robots behaviour and limits: `docs/data-sources.md`, `config/sources.yaml`. M5 enforces https only, exact-host allow-list, public addresses only, robots.txt (24 h cache), per-domain Redis token bucket, no cookies or logins, redirects re-checked per hop, size caps, a 30 s overall deadline (`services/tools/README.md`). No private data is kept.
 
-**Counts.** The first real snapshot (`data/snapshots/cards-20261127.jsonl.gz`) holds 1,387 cards from three keyless sources: GitHub 500, Hacker News 497, Stack Exchange 390 (target: at least 1,500 from at least 3 sources, so 113 short; wider scouts are merged but not yet run). Mixed kinds: repos, products, requests, discussions, complaints. The corpus is developer-centric, which is why ideas outside developer tools have thin evidence and abstain. `[MEASURE: niches found and top rising/saturated niches from M7 POST /recompute]`
+**Counts.** The first real snapshot (`data/snapshots/cards-20261127.jsonl.gz`) holds 1,387 cards from three keyless sources: GitHub 500, Hacker News 497, Stack Exchange 390 (target: at least 1,500 from at least 3 sources, so 113 short; wider scouts are merged but not yet run). Mixed kinds: repos, products, requests, discussions, complaints. The corpus is developer-centric, which is why ideas outside developer tools have thin evidence and abstain. **Niches** (the real M7 code run on this snapshot, 2026-11-30): 94 niches, 47 rising and 47 flat, none saturated, 39 cards unassigned; the largest rising niches by their TF-IDF keywords are agent/ai/code (235 cards), saas/boilerplate/react (186), source/open/dashboard (76) and node/launcher/npm (56). Gaps: 0 with a minimum of 2 platforms, 15 with 1 (ADR-014).
 
-**Retrieval.** Qdrant dense + sparse BM25 with RRF, cross-encoder rerank of top 50, filters by date/source/niche, citations by `card_id` (`services/kb/src/svc_kb/services/search.py`, `docs/decisions/ADR-002-hybrid-search.md`). Evaluation: hand-written queries in `eval/retrieval/queries.yaml` (requirement: at least 20). `eval/retrieval/baseline.json` holds the first labelled run (24 queries: hybrid+rerank Recall@5 0.599, MRR@10 0.818); the latest run (`eval/results/retrieval-2026-11-28.json`) gives 0.598 and 0.859 because M6 now reranks only 12 chunks of 600 characters to fit the CPU: Recall@10 fell from 0.766 to 0.738 while MRR@10 rose, and the gate stays within 0.02 on Recall@5 and MRR@10.
+**Retrieval.** Qdrant dense + sparse BM25 with RRF, cross-encoder rerank of top 50, filters by date/source/niche, citations by `card_id` (`services/kb/src/svc_kb/services/search.py`, `docs/decisions/ADR-002-hybrid-search.md`). Evaluation: hand-written queries in `eval/retrieval/queries.yaml` (requirement: at least 20). `eval/retrieval/baseline.json` was re-baselined on 27 queries (hybrid+rerank Recall@5 0.606, MRR@10 0.837, `eval/results/retrieval-2026-11-29.json`); M6 reranks only 12 chunks of 600 characters to fit the CPU, which costs a little Recall@10 and raises MRR@10, and the gate allows 0.02 on Recall@5 and MRR@10. A test shows the gate can fail (a shuffled ranker falls below the baseline). Search latency was measured (`eval/results/search-latency-2026-11-30.json`): hybrid p95 138 ms meets the 500 ms target; hybrid with rerank, which Validate uses, is p95 2.7 s on the CPU, about five times over (a GPU or a smaller reranker is the fix).
 
 | Mode | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
@@ -134,13 +136,13 @@ Latency, cost and the Q4_K_M export were not measured in this run (the GGUF expo
 
 ## 6. AgenticOps results
 
-Built and tested: JSON logs on every service; trace record schema (`schemas/trace_record.schema.json`) and client (`libs/common/src/common/tracing.py`), used by M3 and M5 `/llm`; per-run budgets in `config/budgets.yaml`, enforced in M3 by an atomic Redis check-and-charge (`libs/common/src/common/budget.py`, `libs/common/tests/test_budget_reserve.py`) and in M5 by page/byte limits; approvals above budget with a 600 s timeout counted as decline; versioned prompts (`prompts/`) and rubrics; evaluation harness (`jobs/evaluation`); injection defence (M5 sanitiser, `<evidence>` delimiters, critic). Not built yet (`PROGRESS.md`): trace store and `/runs/{id}/trace`, replay, registry endpoint, drift job, dashboard.
+Built and tested: JSON logs on every service; trace record schema (`schemas/trace_record.schema.json`) and client (`libs/common/src/common/tracing.py`), used by M3 and M5 `/llm`; per-run budgets in `config/budgets.yaml`, enforced in M3 by an atomic Redis check-and-charge (`libs/common/src/common/budget.py`, `libs/common/tests/test_budget_reserve.py`) and in M5 by page/byte limits; approvals above budget with a 600 s timeout counted as decline; versioned prompts (`prompts/`) and rubrics; evaluation harness (`jobs/evaluation`); injection defence (M5 sanitiser, `<evidence>` delimiters, critic). Also built: the trace store and `/runs/{id}/trace`, the prompt and rubric registry (a CI check fails on an unregistered change), the drift job and the dashboard. Replay (`python -m agentops.replay`) exists but has not been run on a real run.
 
 | Result | Value |
 |---|---|
 | Trace and replay reproducing a verdict | `docs/screenshots/18-trace.png` shows the trace of a real run; the verdict is reproduced from the recorded scores by the verdict engine (golden vectors), and `python -m agentops.replay <run_id>` has not been run on a real run yet |
-| Budget stops and approvals | `[MEASURE: eval harness output, eval/results/*.json]` |
-| Behaviour checks (empty source, debate drop, budget stop, 3-round cap) | `[MEASURE: eval harness output]` |
+| Budget stops and approvals | covered by behaviour tests that pass (`services/orchestrator/tests/behaviour/test_orch_behaviour_budget_stop.py`, 20 tests, and `test_orch_behaviour_approval_declined.py`, 12: anything but an explicit approve is a decline, an unanswered approval expires as declined, the decline is traced); a run over budget stops with no final verdict |
+| Behaviour checks (empty source, debate drop, budget stop, 3-round cap) | nine behaviour test files, 109 tests, all passing on 2026-11-30 (`pytest services/orchestrator/tests/behaviour`): empty source, debate drop, budget stop, the three-round cap, approval declined, cache hit, invalid scorer JSON, a poisoned page, tool timeout |
 | Drift report | the drift CronJob ran on the cluster (`docs/screenshots/20-drift-report.png`): sources fresh, 1,449 new cards, verdict shares 0.50 PIVOT / 0.10 NO-GO / 0.40 INSUFFICIENT_EVIDENCE over the last 20 runs against 1.00 INSUFFICIENT_EVIDENCE over the 15 before, total variation distance 0.60 against a 0.20 threshold: flag `verdict_shift` (it fires because the verdict-saving fix and the scorer timeouts changed the mix, not because the corpus drifted) |
 | Dashboard (cost per verdict, latency per agent, cache hit rate, fallbacks, blocked injections) | `agentops.dashboard` (`docs/screenshots/19-dashboard.png`): 92 real runs, cost per verdict $0.0064, per run $0.0024, total $0.224 on the free tier; scorer p50 120 s and gap analyst p50 55 s (free-tier throttling), 2,109 trace records with errors; cache hit rate 0 and fallbacks 0 (no model-call cache and one alias per agent); blocked injections are not shown because the gateway rail writes no trace records |
 
@@ -154,23 +156,23 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 
 **Docker.** One Dockerfile per service (`services/*/Dockerfile`): multi-stage, pinned `python:3.12.16-slim-bookworm`, non-root UID 10001, root `.dockerignore`, built from the repo root, tagged by commit SHA (`make images TAG=<sha>`), Trivy in CI.
 
-**Kubernetes** (`k8s/`, ADR-005): kind + Calico, local registry `localhost:5001`, ingress-nginx, metrics-server, Kustomize `base/` + `overlays/dev`, namespace `idea-validator` with Pod Security `restricted`. Manifests are generated from one table in `scripts/gen_k8s.py` (test and CI job fail on drift): non-root, read-only root filesystem, no privilege escalation, seccomp RuntimeDefault, `/health` and `/ready` probes, ConfigMaps from `config/`, Secrets from `.env` (`scripts/create_secrets.sh`), a migrate Job (`k8s/base/jobs/migrate.yaml`), datastores (`k8s/base/data/`), gateway HPA (`k8s/base/hpa.yaml`), Ingress. NetworkPolicy: default deny, DNS, one rule per call-graph edge, internet egress only for `app: tools` (`k8s/base/netpol/`). `make netpol-test` (`scripts/netpol_test.sh`) shows a non-M5 pod failing and M5 succeeding. Rollback is `kubectl rollout undo`. `[MEASURE: screenshots 8-11]`
+**Kubernetes** (`k8s/`, ADR-005): kind + Calico, local registry `localhost:5001`, ingress-nginx, metrics-server, Kustomize `base/` + `overlays/dev`, namespace `idea-validator` with Pod Security `restricted`. Manifests are generated from one table in `scripts/gen_k8s.py` (test and CI job fail on drift): non-root, read-only root filesystem, no privilege escalation, seccomp RuntimeDefault, `/health` and `/ready` probes, ConfigMaps from `config/`, Secrets from `.env` (`scripts/create_secrets.sh`), a migrate Job (`k8s/base/jobs/migrate.yaml`), datastores (`k8s/base/data/`), gateway HPA (`k8s/base/hpa.yaml`), Ingress. NetworkPolicy: default deny, DNS, one rule per call-graph edge, internet egress only for `app: tools` (`k8s/base/netpol/`). `make netpol-test` (`scripts/netpol_test.sh`) shows a non-M5 pod failing and M5 succeeding. Rollback is `kubectl rollout undo`. Evidence: `docs/screenshots/08-pods-running.png`, `09-rollout.png`, `10-rollback.png`, `11-netpol-test.png`.
 
-**Requests and limits.** Method: run `scripts/measure_resources.sh` (P11-T01) under a fixed load while sampling `kubectl top pod`; take p95 CPU and peak memory per service; set requests near p50 and limits at p95 plus headroom; commit the CSV. The measured run is committed as `eval/results/resources-2026-11-28.json` (per-service p95 and peak, derived requests and limits); the gateway and profile services are set from it in `scripts/gen_k8s.py` (gateway memory limit lowered from 384Mi to 192Mi against a measured 57Mi peak, CPU limit added), the others still carry the generator defaults until the next measured pass. `[HPA demo screenshot]`
+**Requests and limits.** Method: run `scripts/measure_resources.sh` (P11-T01) under a fixed load while sampling `kubectl top pod`; take p95 CPU and peak memory per service; set requests near p50 and limits at p95 plus headroom; commit the CSV. The measured run is committed as `eval/results/resources-2026-11-28.json` (per-service p95 and peak, derived requests and limits); the gateway and profile services are set from it in `scripts/gen_k8s.py` (gateway memory limit lowered from 384Mi to 192Mi against a measured 57Mi peak, CPU limit added), the others still carry the generator defaults until the next measured pass. HPA: `docs/screenshots/25-hpa-scaling.png`.
 
-**Security design.** Only M5 reaches the internet (NetworkPolicy). M5 connects to the checked address (no DNS rebinding). Fetched text is data: sanitised, wrapped in `<evidence>`, never obeyed, critic checks claims. Internal endpoints need `X-Internal-Token`; the browser talks to M1 only; JWT, argon2id with lockout, fail-closed Redis rate limits. Schemas validate inputs and outputs (`libs/common/tests/test_schema_drift.py`). No secrets in git (`.env.example` names only, gitleaks, `.pre-commit-config.yaml`). Checklist: `docs/harness/13_SECURITY.md`; first sweep recorded in `docs/`. `[MEASURE: gitleaks history, Trivy images, pip-audit/npm audit at the final gate]`
+**Security design.** Only M5 reaches the internet (NetworkPolicy). M5 connects to the checked address (no DNS rebinding). Fetched text is data: sanitised, wrapped in `<evidence>`, never obeyed, critic checks claims. Internal endpoints need `X-Internal-Token`; the browser talks to M1 only; JWT, argon2id with lockout, fail-closed Redis rate limits. Schemas validate inputs and outputs (`libs/common/tests/test_schema_drift.py`). No secrets in git (`.env.example` names only, gitleaks, `.pre-commit-config.yaml`). Checklist: `docs/harness/13_SECURITY.md`; first sweep recorded in `docs/`. Scans: the `security` CI job (gitleaks over the PR history, Trivy filesystem, pip-audit over the locked dependencies, one documented ignore for `PYSEC-2026-4240`, a client SDK that is not imported) and the `docker` job (Trivy on all 14 images) are green on every merged PR; GitHub Actions are pinned by commit SHA; a read of the whole tracked tree for key patterns found none (`docs/audits/2026-11-29/`).
 
-**AI usage.** AI wrote much of the code and harness docs. `docs/ai-usage-log.md` records what was asked, what humans changed and what a human must review (P12-T03 completes it). M11, M5 and auth code went through review agents and the other member's review. Decisions: `docs/decisions/` (ADR-001 to ADR-012).
+**AI usage.** AI wrote much of the code and harness docs. `docs/ai-usage-log.md` records what was asked, what humans changed and what a human must review (one row per AI-assisted change; the labelled-set, fine-tune and retrieval-label reviews that were done by an AI are named as such). M11, M5 and auth code went through review agents and the other member's review. Decisions: `docs/decisions/` (ADR-001 to ADR-015).
 
 ## 8. Known limits and next steps
 
 - A real Validate run now completes on the cluster and stores a card from real evidence (for example PIVOT 53 and PIVOT 60 with all six dimensions scored, gates passing, stable under 14 sensitivity runs), but the corpus is developer-centric and 113 cards short of 1,500, so ideas outside developer tools mostly abstain and end as INSUFFICIENT_EVIDENCE. That is the engine being honest about thin evidence, not a defect, and it limits how many ideas can be demonstrated as GO or NO-GO on real data.
 - The scoring model has no hand-checked training data yet (>= 60 reviews by both members needed).
-- Thresholds and weights are starting values until tuned on a human-labelled set (about 40 items, so tuning is k-fold and conservative; a false GO is the costly error).
+- Thresholds and weights are the starting values `t1`/`w1`: the proxy tuning (74 human-labelled verdicts, an AI teacher's scores) proposed `T_go 80, T_no 55` and was deliberately not applied (ADR-013); a run of the real system is needed before changing them.
 - The sanitiser is heuristic (letter-spacing obfuscation is not caught).
-- M7 clustering quality is unmeasured on real data.
+- M7 clustering has no ground truth: niche names are TF-IDF keywords, quality is judged by reading the largest niches (section 4), not by a metric.
 - **Discover rests on one platform (ADR-014).** The free sources give request and complaint posts from one platform only (Stack Exchange; Reddit is not allowed, GitHub has no issues connector). Our own gap rule asks for complaints from at least 2 sources, which finds 0 gaps on the real snapshot and 15 with a minimum of 1 platform. The code default stays 2; the dev cluster sets `GAP_MIN_PLATFORMS=1`, so Discover works but each gap is evidence from one community, and the card says how many platforms mentioned it. This does not touch the verdict evidence gate (3 independent sources on 2 platforms), which every Validate verdict still has to pass.
-- Next: data path, tuning, UI, M13 stores, resource measurement, Jenkins, screenshots, signed contribution table.
+- Open items are human or hardware work: the hand-check of the fine-tune examples by both members, a full-system tuning run on the cluster laptop (only if the thresholds are to change), a fresh-clone run on a second machine, and signing the contribution table.
 
 ## Appendix A. Requirement to evidence map
 
@@ -183,13 +185,13 @@ Status: built (code and tests), partial, not built.
 | U1 | Sign up, log in, save and edit profile | built (API and UI pages) | `services/gateway/src/svc_gateway/api/routes.py`, `services/profile/tests/integration/test_profile_api.py`, `scripts/smoke_test.sh` |
 | U2 | Discover: ranked ideas with verdict and reason | built; runs on real data with one-platform gaps (ADR-014) | `services/orchestrator/tests/component/test_orch_discover.py`, `services/ideation/` |
 | U3 | Watch agents live | built (SSE endpoint and the UI live run panel) | `services/gateway/tests/unit/test_gateway_streaming.py`, `services/gateway/tests/integration/test_redis_events.py` |
-| U4 | Approve or decline deep search | built (API) | `services/critic/tests/unit/test_critic_approval.py`, `config/budgets.yaml` |
-| U5 | Submit idea, answer only useful questions | built (API) | `services/orchestrator/tests/component/test_orch_validate_graph.py` |
+| U4 | Approve or decline deep search | built (API and UI approval prompt) | `services/critic/tests/unit/test_critic_approval.py`, `config/budgets.yaml` |
+| U5 | Submit idea, answer only useful questions | built (API and UI; `docs/screenshots/extra-clarifying-question.png`) | `services/orchestrator/tests/component/test_orch_validate_graph.py` |
 | U6 | Verdict card | built (engine, API and UI card; `services/ui/tests/verdictcard.test.tsx`) | `services/verdict/tests/component/test_verdict_api.py`, `schemas/verdict.schema.json` |
-| U7 | What would make this GO, version 2 | built (API) | `services/verdict/tests/unit/test_whatif.py` |
-| U8 | Challenge | built (API); Skeptic wiring partial | `services/orchestrator/tests/component/test_orch_challenge.py`, `services/verdict/tests/unit/test_challenge.py` |
-| U9 | Compare ideas, history | built (API) | `services/profile/tests/integration/test_storage_api.py`, gateway `/compare`, `/ideas` |
-| U10 | INSUFFICIENT EVIDENCE explained | built (engine) | `services/verdict/tests/unit/test_confidence_and_abstention.py`, `services/verdict/tests/unit/test_gates.py` |
+| U7 | What would make this GO, version 2 | built (API and UI); live What-if needed the prompt, timeout and model fixes of 2026-11-30 | `services/verdict/tests/unit/test_whatif.py` |
+| U8 | Challenge | built (API and UI); the Skeptic runs in Validate step 6 (#207); live proof screenshots are 15 and 16 | `services/orchestrator/tests/component/test_orch_challenge.py`, `services/verdict/tests/unit/test_challenge.py` |
+| U9 | Compare ideas, history | built (API and UI: History, My ideas, Compare) | `services/profile/tests/integration/test_storage_api.py`, gateway `/compare`, `/ideas` |
+| U10 | INSUFFICIENT EVIDENCE explained | built (engine and UI; `docs/screenshots/17-ui-insufficient-evidence.png`) | `services/verdict/tests/unit/test_confidence_and_abstention.py`, `services/verdict/tests/unit/test_gates.py` |
 
 ### A.2 Modules
 
@@ -200,16 +202,16 @@ Status: built (code and tests), partial, not built.
 | M3 | built (deviations in README) | `services/orchestrator/tests/`, `services/orchestrator/README.md` |
 | M4 | built | `services/scouts/tests/`, `config/sources.yaml`, `docs/data-sources.md` |
 | M5 | built (connectors come with M4) | `services/tools/tests/`, `k8s/base/netpol/tools-internet.yaml`, `scripts/netpol_test.sh` |
-| M6 | partial (store and search built; seed and measurement missing) | `services/kb/tests/`, `eval/retrieval/queries.yaml` |
+| M6 | built (store, hybrid search, seed from the snapshot, retrieval measured) | `services/kb/tests/`, `eval/retrieval/queries.yaml` |
 | M6i | built | `jobs/ingestion/tests/`, `data/snapshots/cards-20261127.jsonl.gz`, `make seed` |
-| M7 | built on fixtures | `services/analyst/tests/` |
+| M7 | built; run on the real snapshot (94 niches, gaps with ADR-014) | `services/analyst/tests/` |
 | M8 | built | `services/ideation/tests/unit/test_ideation_rules.py`, `services/orchestrator/tests/unit/test_orch_debate.py` |
 | M9 | built | `services/validators/tests/`, `rubrics/` |
-| M10 | partial | `services/scorer/tests/`, `jobs/finetune/src/finetune/compare.py` |
-| M10t | partial (pipeline only) | `jobs/finetune/`, `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
+| M10 | partial (prompt builder, validation and hosted fallback built; the fine-tuned model is trained but its export and serving were not run) | `services/scorer/tests/`, `jobs/finetune/src/finetune/compare.py` |
+| M10t | built (pipeline ran once on Kaggle with AI-teacher data, provisional; the hand-check by both members is open) | `jobs/finetune/`, `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md` |
 | M11 | built | `services/verdict/tests/unit/`, `eval/verdict/test_vectors.json`, `config/verdict.yaml` |
 | M12 | built | `services/critic/tests/unit/`, `services/tools/tests/unit/test_sanitiser.py` |
-| M13 | partial | `jobs/evaluation/tests/`, `libs/common/tests/test_budget_reserve.py`, `libs/common/tests/test_tracing.py` |
+| M13 | built (traces, registry, drift, dashboard, evaluation harness) | `jobs/evaluation/tests/`, `libs/common/tests/test_budget_reserve.py`, `libs/common/tests/test_tracing.py` |
 | M14 | built: Jenkins runs 8 to 23 green with smoke; rollback shown live (`docs/screenshots/10-rollback.png`) | `.github/workflows/pr-checks.yml`, `Jenkinsfile`, `k8s/`, `libs/common/tests/test_k8s_manifests.py` |
 
 ### A.3 Submission list
@@ -217,8 +219,8 @@ Status: built (code and tests), partial, not built.
 | Item | Status | Where |
 |---|---|---|
 | Repository incl. README that starts the system | partial | `README.md`, `docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`; the repository is public and `docs/screenshots/04-gha-green.png` was captured logged out (the GitHub header shows "Sign in") |
-| Report <= 10 pages | draft | this file |
-| Screenshots with captions | 14 of 22 on main, 3 more in open PRs, see `docs/screenshots/CHECKLIST.md` | `docs/report/SCREENSHOTS_CHECKLIST.md` |
-| AI-usage log | in progress | `docs/ai-usage-log.md` |
+| Report <= 10 pages | built: `docs/report/REPORT.pdf` is 6 pages (`scripts/build_report_pdf.py`; screenshots are extra) | this file |
+| Screenshots with captions | see `docs/screenshots/CHECKLIST.md` for the numbered list and what each shows | `docs/report/SCREENSHOTS_CHECKLIST.md` |
+| AI-usage log | built, one row per AI-assisted change | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
-| Signed contribution table matching git | not started (counts below are facts; signatures need people) | `docs/contribution.md`. As of 2026-11-29 on `main`: 115 merged PRs, 53 authored by IfBilal and 62 by T361; commits by identity: IfBilal 167 plus 53 merge commits made in the GitHub UI, T361 146 across three author identities (`git shortlog -sn main`). Every PR was reviewed by the other member; review counts are in the GitHub PR history. |
+| Signed contribution table matching git | table filled from git and the PR history; typed names, real signatures still to be added by the members | `docs/contribution.md` (verify with `git shortlog -sne main` and the `gh` commands at its top) |
