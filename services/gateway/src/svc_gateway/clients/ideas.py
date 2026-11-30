@@ -53,7 +53,9 @@ class IdeaClient:
         path = f"/internal/ideas/{idea_id}/versions/{version}"
         params = {"user_id": user_id}
         data = await guarded(lambda: self._client.get_json(path, params=params), "idea version")
-        if isinstance(data, dict) and "verdict_payload" in data:
+        # the stored full card (claims, evidence, notes) wins; the engine-only payload is only the
+        # fallback for versions without a card: replacing it unconditionally hid every claim
+        if isinstance(data, dict) and "verdict_payload" in data and not data.get("card"):
             data = {**data, "card": data["verdict_payload"]}
         return parse(VersionCard, data)
 
