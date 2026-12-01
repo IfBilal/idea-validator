@@ -1,0 +1,23 @@
+{
+  "by_kind": {
+    "complaint": 6,
+    "product": 1039,
+    "repo": 1007,
+    "request": 784
+  },
+  "by_platform": {
+    "github": 1007,
+    "hackernews": 1040,
+    "stackexchange": 790
+  },
+  "by_source": {
+    "github": 1007,
+    "hackernews": 1039,
+    "stackexchange": 790
+  },
+  "date": "2026-12-01",
+  "file": "cards-20261201.jsonl.gz",
+  "format": 1,
+  "sha256": "96654e045194b8bde10ac19afb6c4b7ade33b26f9ef0b032b14279ac5a02c268",
+  "total": 2836
+}

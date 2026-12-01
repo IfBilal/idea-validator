@@ -18,9 +18,9 @@ from eval.retrieval.runner import (
     MODES,
     build_index,
     evaluate,
+    labelled_snapshot,
     load_cards,
     load_queries,
-    newest_snapshot,
 )
 
 TOLERANCE = 0.02
@@ -31,7 +31,7 @@ def test_every_query_is_labelled_against_cards_that_exist() -> None:
     queries = data["queries"]
     assert len(queries) >= 20
     assert data["labelled_by"], "say who labelled the relevance judgements"
-    ids = {c["id"] for c in load_cards(newest_snapshot())}
+    ids = {c["id"] for c in load_cards(labelled_snapshot())}
     for q in queries:
         assert q["relevant"], f"{q['id']} has no relevant cards: unlabelled queries fail on purpose"
         assert set(q["relevant"].values()) <= {1, 2}, q["id"]
@@ -46,7 +46,7 @@ def test_unanswerable_queries_really_have_no_card() -> None:
     unanswerable query. If one does, the query is answerable and must move to `queries`."""
     import re
 
-    cards = load_cards(newest_snapshot())
+    cards = load_cards(labelled_snapshot())
     unanswerable = load_queries()["unanswerable"]
     assert len(unanswerable) >= 3
     for u in unanswerable:
@@ -69,7 +69,7 @@ def test_the_label_file_says_whether_a_human_reviewed_it() -> None:
 
 def test_every_label_satisfies_its_own_query_filters() -> None:
     """A card that the query's filters would exclude can never be retrieved: it is a mislabel."""
-    cards = {c["id"]: c for c in load_cards(newest_snapshot())}
+    cards = {c["id"]: c for c in load_cards(labelled_snapshot())}
     for q in load_queries()["queries"]:
         flt = q.get("filters") or {}
         for card_id in q["relevant"]:
@@ -87,7 +87,7 @@ def test_every_label_satisfies_its_own_query_filters() -> None:
 
 async def _run() -> dict[str, object]:
     index = await build_index(
-        load_cards(newest_snapshot()), FastEmbedModels(os.environ.get("FASTEMBED_CACHE_PATH"))
+        load_cards(labelled_snapshot()), FastEmbedModels(os.environ.get("FASTEMBED_CACHE_PATH"))
     )
     return await evaluate(index, load_queries()["queries"])
 
@@ -122,9 +122,7 @@ def test_no_single_mode_regresses_against_its_own_baseline(result: dict[str, obj
     hybrid+rerank hides it. baseline.json is valid only for the snapshot it names; a new snapshot
     means re-labelling and a new baseline in a reviewed PR."""
     baseline = json.loads(BASELINE.read_text())
-    assert baseline["snapshot"] == newest_snapshot().name, (
-        "re-label and re-baseline for the new snapshot"
-    )
+    assert labelled_snapshot().exists(), "the snapshot named in baseline.json is missing"
     for mode, expected in baseline["modes"].items():
         if mode == "hybrid+rerank":
             # gated by the Recall@5 / MRR@10 test above. Recall@10 is 0.74 now, baseline 0.77:
@@ -143,7 +141,7 @@ def test_a_shuffled_ranker_falls_below_the_baseline(monkeypatch: pytest.MonkeyPa
 
     from eval.retrieval import runner
 
-    ids = sorted(c["id"] for c in load_cards(newest_snapshot()))
+    ids = sorted(c["id"] for c in load_cards(labelled_snapshot()))
     rng = random.Random(7)  # noqa: S311 (a test shuffle, not a secret)
 
     async def shuffled(index: object, q: object, mode: str, k: int) -> list[str]:

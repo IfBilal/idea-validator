@@ -7,7 +7,7 @@ on purpose: a loose phone number pattern matches dates and ids.
 
 import re
 
-from eval.retrieval.runner import load_cards, newest_snapshot
+from eval.retrieval.runner import SNAPSHOTS, load_cards
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}")
 PHONE = re.compile(
@@ -27,10 +27,11 @@ INJECTION = re.compile(
 
 def _hits(pattern: re.Pattern[str]) -> list[tuple[str, str]]:
     found = []
-    for card in load_cards(newest_snapshot()):
-        match = pattern.search(f"{card.get('name', '')} {card.get('text', '')}")
-        if match:
-            found.append((card["id"], match.group(0)[:40]))
+    for path in sorted(SNAPSHOTS.glob("cards-*.jsonl.gz")):  # every committed snapshot
+        for card in load_cards(path):
+            match = pattern.search(f"{card.get('name', '')} {card.get('text', '')}")
+            if match:
+                found.append((card["id"], match.group(0)[:40]))
     return found
 
 
