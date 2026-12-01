@@ -392,6 +392,23 @@ def _dump(*docs: dict[str, Any]) -> str:
     )
 
 
+def _spread(name: str) -> dict[str, Any]:
+    """Prefer a different node for each replica (kube-linter no-anti-affinity): one node loss must not take both."""
+    return {
+        "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+                {
+                    "weight": 100,
+                    "podAffinityTerm": {
+                        "labelSelector": {"matchLabels": {"app": name}},
+                        "topologyKey": "kubernetes.io/hostname",
+                    },
+                }
+            ]
+        }
+    }
+
+
 def _deployment(name: str) -> str:
     svc = SERVICES[name]
     container = {
@@ -459,6 +476,8 @@ def _deployment(name: str) -> str:
     }
     if "grace_s" in svc:
         deployment["spec"]["template"]["spec"]["terminationGracePeriodSeconds"] = svc["grace_s"]
+    if svc["replicas"] > 1:
+        deployment["spec"]["template"]["spec"]["affinity"] = _spread(name)
     docs = [deployment, service]
     if pvc := svc.get("pvc"):
         pod = deployment["spec"]["template"]["spec"]
@@ -517,6 +536,7 @@ def _ui_workload() -> str:
                 "metadata": {"labels": {"app": "ui", "module": UI["module"]}},
                 "spec": {
                     "serviceAccountName": "app",
+                    "affinity": _spread("ui"),
                     "automountServiceAccountToken": False,
                     "securityContext": {
                         "runAsNonRoot": True,

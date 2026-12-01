@@ -58,6 +58,19 @@ def test_the_namespace_enforces_the_restricted_pod_security_standard() -> None:
 
 
 @pytest.mark.parametrize("dep", _deployments(), ids=lambda d: d["metadata"]["name"])
+def test_a_deployment_with_two_replicas_prefers_different_nodes(dep: dict[str, Any]) -> None:
+    """kube-linter no-anti-affinity: replicas of one Deployment should not share a node by choice."""
+    if dep["spec"]["replicas"] < 2:
+        return
+    anti = dep["spec"]["template"]["spec"]["affinity"]["podAntiAffinity"]
+    (term,) = anti["preferredDuringSchedulingIgnoredDuringExecution"]
+    assert term["podAffinityTerm"]["topologyKey"] == "kubernetes.io/hostname"
+    assert term["podAffinityTerm"]["labelSelector"]["matchLabels"] == {
+        "app": dep["metadata"]["name"]
+    }
+
+
+@pytest.mark.parametrize("dep", _deployments(), ids=lambda d: d["metadata"]["name"])
 def test_every_deployment_is_hardened(dep: dict[str, Any]) -> None:
     spec = dep["spec"]["template"]["spec"]
     assert spec["automountServiceAccountToken"] is False

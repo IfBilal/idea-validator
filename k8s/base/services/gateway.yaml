@@ -107,6 +107,15 @@ spec:
       - name: app-config
         configMap:
           name: app-config
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: gateway
+              topologyKey: kubernetes.io/hostname
 ---
 apiVersion: v1
 kind: Service
