@@ -70,6 +70,24 @@ def test_emails_and_handles_are_still_masked() -> None:
         assert secret not in card.text
 
 
+@pytest.mark.parametrize(
+    ("path", "name"),
+    [
+        ("/Users/mohit/Library/x", "mohit"),
+        ("/home/chiragbhansali/.config", "chiragbhansali"),
+        ("C:\\Users\\zaydahmad\\Desktop", "zaydahmad"),
+        ("c:/users/Jacob/Documents", "Jacob"),
+    ],
+)
+def test_the_user_name_in_a_home_path_is_masked_and_the_rest_of_the_path_is_kept(
+    path: str, name: str
+) -> None:
+    card = map_item(item(text=f"error in {path} line 3"), fetched_on=TODAY)
+    assert name not in card.text
+    assert "[user removed]" in card.text
+    assert "line 3" in card.text
+
+
 def test_an_at_handle_is_masked_but_the_email_domain_is_not_double_masked() -> None:
     card = map_item(item(text="a@b.io and @someone"), fetched_on=TODAY)
     assert card.text.count("[email removed]") == 1
