@@ -1,0 +1,23 @@
+# make replay on real stored runs, 2026-12-01 (kind cluster idea-validator, agentops pod)
+
+$ make replay RUN=run_2eadcbf788ef
+replay of run_2eadcbf788ef: 3 recorded M11 verdict step(s)
+  verdict step 1: REPRODUCED
+  verdict step 2: REPRODUCED
+  verdict step 3: REPRODUCED
+result: same verdict
+exit=0
+
+$ make replay RUN=run_ab0f5de34294
+replay of run_ab0f5de34294: 2 recorded M11 verdict step(s)
+  verdict step 1: REPRODUCED
+  verdict step 2: REPRODUCED
+result: same verdict
+exit=0
+
+$ make replay RUN=run_ee380a02bdd5
+replay of run_ee380a02bdd5: 0 recorded M11 verdict step(s)
+cannot replay: no recorded M11 verdict step in this run
+command terminated with exit code 2
+make: *** [Makefile:65: replay] Error 2
+exit=2
