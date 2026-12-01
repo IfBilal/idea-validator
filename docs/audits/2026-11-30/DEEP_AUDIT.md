@@ -27,7 +27,7 @@ complete. Everything else in this file is the evidence behind these steps.
 | T2 | Export a fresh card snapshot from the live KB. | G3 | `uv run --package idea-validator-ingestion python -m ingestion snapshot` against the cluster database | the manifest in `data/snapshots/` says **total >= 1,500** from **3 sources**; the old snapshot is kept | **DONE (2026-12-01)**: `cards-20261201` exported from the live KB: 2,836 cards, 3 sources; retrieval evaluation stays pinned to `cards-20261127` (labels were pooled on it). |
 | T3 | Measure requests and limits for every workload. | G6, matrix M10-13 | `scripts/measure_resources.sh 90 > eval/results/resources-<date>.json` with the stack deployed and metrics-server running | the file covers all 14 services, `scripts/gen_k8s.py` carries the measured values, and `python scripts/gen_k8s.py --check` passes | report section 7 (requests and limits), matrix M10-13 |
 | T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | matrix NFR-04, report section 7 |
-| T5 | Run replay on a real stored run. | G7, matrix M13-02 | do one real Validate in the UI, note its run id, then `make replay RUN=<run_id>` | the replay output matches the stored verdict; the output is saved in `docs/report/evidence/` | matrix M13-02, report section 6 |
+| T5 | Run replay on a real stored run. | G7, matrix M13-02 | do one real Validate in the UI, note its run id, then `make replay RUN=<run_id>` | the replay output matches the stored verdict; the output is saved in `docs/report/evidence/` | **DONE (2026-12-01)**: PR #232, `docs/report/evidence/replay-2026-12-01.txt`. |
 | T6 | Bring reranked search under 500 ms p95, or state plainly why it cannot be. | G9, matrix NFR-05 | measure with `scripts/measure_search_latency.py` exactly as its header says, before and after the change | p95 for hybrid+rerank is under 500 ms in a new `eval/results/search-latency-<date>.json` and `make test-retrieval` still passes; or the report says the target is missed and by how much | matrix NFR-05, report section 4 |
 | T7 | Run the full verdict tuning. | G13, matrix M14-06 | follow `docs/TUNING_RUNBOOK.md` (choose a paid key, at most about $3.70 by the per-run cap in `config/budgets.yaml`, and tell Bilal before spending; or the free tier over about 6 days, Option B), then `make tune` | `eval/results/<ts>.json` and `<ts>.cases.jsonl` exist for all 74 labelled ideas, and the before matrix is in report section 3 | thresholds stay T_go 70 / T_no 50 unless the run recommends a change; if it does, follow ADR-013 (bump versions, ADR, `verdict-guardian`, regenerate golden vectors and UI fixtures, rerun for the "after" matrix) |
 | T8 | Publish the fine-tune training data. | G2 | download the Kaggle dataset `timi0x/idea-validator-ft-bundle` and the kernel output; commit the train and held-out files if small, otherwise attach them as a GitHub release asset | the files (946 train rows, 177 held-out rows) can be opened from the repository or a linked release | **DONE (2026-12-01)**: the teacher rows (946 train, 177 held-out, 430 on the labelled ideas, plus unparsed ones) are in `jobs/finetune/data/teacher_labels.jsonl.gz`. |
@@ -50,11 +50,11 @@ afterwards" column), so no separate documentation step is left for Bilal.
 
 Tick each when it is true on `main`. The project is complete when all are ticked.
 
-- [ ] PR #229 and PR #230 are merged (Step 0).
+- [x] PR #229 and PR #230 are merged (Step 0).
 - [ ] T1: the merge check shows 0 conflicts and 60 hand-checked; M10-03 is updated (G14).
-- [ ] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
+- [x] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
 - [ ] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
-- [ ] T5: replay run on a real stored run (G7).
+- [x] T5: replay run on a real stored run (G7).
 - [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
 - [ ] T7: full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13).
 - [ ] T8, T9, T10: training data published, real model exported and served, comparison table filled (G2, G11, G12, G15).
@@ -85,8 +85,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 155 of 167 matrix rows are
-done and 12 are partial; none is open (NFR-15 moved to done with G16).
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 156 of 167 matrix rows are
+done and 11 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
 
 ## 3. Findings, with status
 
@@ -97,8 +97,8 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | # | Finding | PDF reference | Status |
 |---|---|---|---|
 | G1 | `main` had no required status checks (API: `required_status_checks` was null); only 1 approving review and conversation resolution were set. | Project 4 (M14), Guide 4.2 and 8.1: required checks on `main` | **DONE**: `scripts/set_branch_protection.sh` was run on 2026-11-30 and the rule was read back from the API: 24 required checks (the list in section 5), strict off, 1 approving review, stale reviews dismissed, conversation resolution on, admins not enforced, no force pushes. Every pull request now needs all 24 checks green before it can merge. |
-| G2 | The fine-tune training and held-out data (946 and 177 rows) are not in the repository. Only the 60 drafts and the review records are. The data sits in a private Kaggle dataset (`timi0x/idea-validator-ft-bundle`). | Project 6 item 1, Guide 6.1: fine-tuning data in the repository | **OPEN**: needs Kaggle access (Taimoor). Commit it, or publish it as a release asset and link it from `jobs/finetune/README.md`. |
-| G3 | Committed card snapshot has 1,387 cards; the minimum is 1,500. The live KB reportedly has 2,836. | Project M6i: at least 1,500 cards from 3 sources | **OPEN**: needs an export from the live KB (cluster laptop). |
+| G2 | The fine-tune training and held-out data (946 and 177 rows) are not in the repository. Only the 60 drafts and the review records are. The data sits in a private Kaggle dataset (`timi0x/idea-validator-ft-bundle`). | Project 6 item 1, Guide 6.1: fine-tuning data in the repository | **DONE (2026-12-01)**: the teacher rows are in `jobs/finetune/data/teacher_labels.jsonl.gz` (946 train, 177 held-out), described in `TEACHER_DATA.md` and linked from `jobs/finetune/README.md` (PR #233). |
+| G3 | Committed card snapshot has 1,387 cards; the minimum is 1,500. The live KB reportedly has 2,836. | Project M6i: at least 1,500 cards from 3 sources | **DONE (2026-12-01)**: `data/snapshots/cards-20261201.jsonl.gz` holds 2,836 cards from 3 sources, user names in home paths masked (PR #236). Retrieval is still evaluated on `cards-20261127` because the new cards are not labelled; the report gives both sets of numbers. |
 | G4 | The report said "cross-encoder rerank of top 50" and then, in the same paragraph, "reranks only 12 chunks". The code constant is 12 (`RERANK_CANDIDATES`), changed on 2026-11-28, and the baseline was re-baselined on 2026-11-29, so the numbers were measured with 12. | report accuracy | **DONE**: the opening phrase now says the top 12 fused chunks. |
 | G5 | The report said Jenkins runs the evaluation nightly, but the `Eval` stage also needs `EVAL_NIGHTLY=true` on the job (about 15k tokens per labelled item), which is off. The PDF says the nightly full evaluation runs from Jenkins. | Guide 8.2 | **DONE (documented)**: the report now says the nightly evaluation is off by default and why. Turning it on is a **DECISION** (paid key or a smaller set). |
 | G6 | Requests and limits are measured for gateway and profile only. | Guide 6.2, 9: requests and limits from measurements | **OPEN**: cluster laptop (`kubectl top`). Matrix M10-13. |
@@ -109,7 +109,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
 | G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
 | G13 | Verdict tuning is a PROXY run (ADR-013): the six scores came from a 7B teacher on BM25 evidence, not from the real pipeline. The PDF asks to run the system on every labelled idea and show before and after confusion matrices. | Guide 10, Project 6 (report, verdict design) | **OPEN, decided**: the members decided (2026-11-30) not to apply the proxy values (T_go 80, T_no 55) and to do the full tuning run, because the PDF asks for it and the proxy scores are not the production scorer's. Live thresholds stay T_go 70, T_no 50 until that run recommends a change. Taimoor runs it on the cluster (`docs/TUNING_RUNBOOK.md`, step T7) with a paid LLM key or the free tier: 74 items at about 15k tokens is about 1.1M tokens, at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`; the free tier alone would take about 6 days. Afterwards follow the steps in ADR-013 (bump versions, regenerate golden vectors and UI fixtures, `verdict-guardian`, real before and after matrices in the report). |
-| G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **DOCUMENTED**: matrix M10-03 is partial, the report says so. Nothing more can be done from files. |
+| G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **OPEN**: Bilal gave a verdict on all 60 (Qwen kept on 36, 24 changed, PR #230); Taimoor's 60 accepts are unchanged, so the merge check (section 9) shows 24 conflicts and 36 hand-checked. Step T1. |
 | G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
 | G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **DONE**: 23 keyboard tests (`services/ui/tests/keyboard.test.tsx`, `keyboard_screens.test.tsx`, `keyboard_pages.test.tsx`) cover the verdict card on four kinds of card and login, register, profile, validate, discover, compare, history, the actions under a verdict card and the trace page: every control has a name, no tabindex is positive, Tab reaches every control in order, Enter and Space start Challenge, Try this change and the single-line forms. A manual pass in real Chrome against the built UI (mock gateway, keyboard only) logged in with Tab, Enter and typing, filled and submitted Validate, reached the evidence link, the Quote toggle (opened with Enter), Challenge and Try this change, each with a visible focus ring; the verdict is shown as text. The pass found one defect, fixed in this PR: after Try this change the result replaced the pressed button and focus fell to the page body. `ResultActions` now moves focus to the new-version result (`actions.test.tsx` asserts it). Typecheck and lint clean; the full UI suite passes except the two G19 tests. |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
@@ -118,12 +118,12 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 4** (G1, G4, G5, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 2** (G17, G19). **DECISION 0** (G13 was decided and is now an open task).
-**OPEN 12** (G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G14, G15). Closed or stated plainly: 7 of 19 (done and documented).
+19 findings. **DONE 7** (G1, G2, G3, G4, G5, G7, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
+**OPEN 9** (G6, G8, G9, G10, G11, G12, G13, G14, G15). Closed or stated plainly: 9 of 19 (done and documented).
 
 | Who | Findings |
 |---|---|
-| **Taimoor** (all the remaining work) | G2, G3, G6, G7, G8, G9, G10, G11, G12, G13, G14, G15 (steps T1 to T11 in section 0) |
+| **Taimoor** (all the remaining work) | G6, G8, G9, G10, G11, G12, G13, G14, G15 (steps T1, T3, T4, T6, T7, T9, T10, T11 in section 0; T2, T5 and T8 are done) |
 | Bilal (only what cannot be handed over: PR reviews, the oral, the GCR submission) | G18 (the GCR submission), matrix R-03 |
 
 Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G14 is T1, G3 is T2,
@@ -155,7 +155,7 @@ existing 1 approving review, dismiss-stale-reviews and conversation resolution w
 
 ## 7. Cross-check: every partial matrix row against the findings
 
-Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MATRIX.md` (12 partial rows after NFR-15 moved to done).
+Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MATRIX.md` (11 partial rows after NFR-15 and M13-02 moved to done).
 
 | Matrix row | Covered by |
 |---|---|
@@ -165,7 +165,6 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 | M10-08 (local serving) | G15 |
 | M10-11 (comparison table) | G12 |
 | M10-13 (requests and limits) | G6 |
-| M13-02 (replay on a real run) | G7 |
 | M14-06 (Jenkins nightly evaluation) | G5 (documented as opt-in) and G13 (the full run) |
 | NFR-04 (2 replicas) | G8 |
 | NFR-05 (search p95) | G9 |
