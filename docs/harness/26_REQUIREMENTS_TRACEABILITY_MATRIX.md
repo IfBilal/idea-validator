@@ -109,7 +109,7 @@ Status set 2026-11-30 for every row from the tests and committed results named i
 | M10-11 | Comparison of base, fine-tuned, hosted: MAE, within-1, valid-JSON, real-evidence-id share, latency, cost. | D4, G6.3 | 11 | P5,P8 | services/scorer/tests, finetune.compare | fine-tuning comparison screenshot (partial: compared against the AI teacher, not humans; hosted model and latency not run) | 🟡 |
 | M10-12 | One example where fine-tuning did not help, explained. | G6.3, D6 | 11 | P5,P8 | services/scorer/tests, finetune.compare | fine-tuning comparison screenshot | ✅ |
 | M10t-01 | Data, scripts and documented commands in the repository. | D4 | 11 | P8 | jobs/finetune/tests (split) | repo jobs/finetune | ✅ |
-| M10-13 | K8s requests/limits from measurements. | G6.2 | 11 | P5,P8 | services/scorer/tests, finetune.compare | fine-tuning comparison screenshot (partial: measured for gateway and profile only) | 🟡 |
+| M10-13 | K8s requests/limits from measurements. | G6.2 | 11 | P5,P8 | services/scorer/tests, finetune.compare | fine-tuning comparison screenshot (measured for all 19 workloads on 2026-12-01, `eval/results/resources-2026-12-01.json`; kb CPU request raised to 1 core, the rest unchanged because measured use is far below it) | ✅ |
 | M11-01 | Plain code, no LLM. | D4, D5 | 08 | P2,P10 | services/verdict/tests + golden vectors | report worked example + confusion matrices | ✅ |
 | M11-02 | Same input gives same output (deterministic). | D4 | 08 | P2,P10 | services/verdict/tests + golden vectors | report worked example + confusion matrices | ✅ |
 | M11-03 | Rules in a ConfigMap (weights, thresholds, floors). | D4, G9 | 08 | P2,P10 | services/verdict/tests + golden vectors | report worked example + confusion matrices | ✅ |
