@@ -109,10 +109,10 @@ still mention people: it is kept short (8,000 chars), and processed rows can be 
 Running the scouts for real, Lobsters failed with "M5 refused the request". Its `robots.txt` says `User-agent: *  Disallow: /` and
 `Content-Signal: ai-input=no, ai-train=no`; only a few named search engines are allowed. M5 checks robots.txt, so it refused, and
 that is correct: we do not work around it. The source is disabled in `config/sources.yaml` and its CronJob is suspended. The three-source
-minimum is met by Hacker News, GitHub and Stack Exchange (all three ran live through M5: 500 + 500 + 390 raw items, 1,387 cards).
+minimum is met by Hacker News, GitHub and Stack Exchange (all three ran live through M5: 500 + 500 + 390 raw items in the first run, 1,387 cards; 2,836 cards after the scheduled runs).
 
 ## First snapshot and what it can answer
-`data/snapshots/cards-20261127.jsonl.gz`: 1,387 cards (GitHub 500 repos, Hacker News 497 Show/Ask HN, Stack Exchange 390
-programmer questions). The mix is developer-heavy, so retrieval queries about students, journaling, event management and similar
+`data/snapshots/cards-20261201.jsonl.gz` is the corpus: 2,836 cards (GitHub 1,007 repos, Hacker News 1,039 Show/Ask HN, Stack Exchange 790
+programmer questions), exported from the live KB on 2026-12-01 and containing every card of the first snapshot `cards-20261127.jsonl.gz` (1,387 cards: GitHub 500, Hacker News 497, Stack Exchange 390), which stays because the retrieval labels were pooled on it. The mix is developer-heavy, so retrieval queries about students, journaling, event management and similar
 were not answerable; `eval/retrieval/queries.yaml` was adapted to what the corpus can answer. More topics need more scout topics or
 sources (Product Hunt and Reddit once credentials exist), not different code.

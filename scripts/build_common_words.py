@@ -5,7 +5,7 @@ M12 must flag a product name that the cited evidence does not contain, but a cap
 of a sentence ("Effort fits the budget.") is just a sentence. A word counts as ordinary English when,
 in the corpus, it appears in lower case at least MIN_LOWER times, is never capitalised in the middle of
 a sentence (which is how names behave: "alternative to Notion") and is capitalised at most a third as
-often as it is lower case. Run after a new snapshot:
+often as it is lower case. Pinned to VOCAB_SNAPSHOT; to rebuild from another snapshot:
     uv run python scripts/build_common_words.py [snapshot.jsonl.gz]
 """
 
@@ -18,6 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "services/critic/src/svc_critic/data/common_words.txt"
+# The vocabulary is pinned to the snapshot it was built from, not the newest file: a larger snapshot would
+# change the critic's entity check, and that is a change to review on its own (rebuild, rerun the M12 tests).
+VOCAB_SNAPSHOT = ROOT / "data/snapshots/cards-20261127.jsonl.gz"
 MIN_LOWER = 5
 COMMON_ENOUGH = (
     25  # a word in a card name is a product word unless it is very common in running text
@@ -61,8 +64,7 @@ def build(texts: list[str], name_words: frozenset[str] = frozenset()) -> list[st
 
 
 def main() -> None:
-    files = sorted((ROOT / "data/snapshots").glob("cards-*.jsonl.gz"))
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else files[-1]
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else VOCAB_SNAPSHOT
     texts: list[str] = []
     names: set[str] = set()
     with gzip.open(path, "rt", encoding="utf-8") as handle:

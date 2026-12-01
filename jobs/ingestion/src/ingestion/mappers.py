@@ -30,6 +30,11 @@ _DOMAIN = re.compile(r"[A-Za-z0-9_-]{1,63}(?:\.[A-Za-z0-9_-]{1,63}){1,8}")
 _MAX_LOCAL = 64
 _HANDLE = re.compile(r"(?<![\w/])/?(?:u|user)/[A-Za-z0-9_-]{2,40}")
 _AT_HANDLE = re.compile(r"(?<![\w@.])@[A-Za-z0-9_]{2,40}")
+# a user name inside a home directory path: /Users/<name>/, /home/<name>/, C:\Users\<name>\
+_HOME_PATH = re.compile(
+    r"(/Users/|/home/|(?i:\b[A-Z]:[\\/]{1,2}Users[\\/]{1,2}))"
+    r"[^/\\\s\"'<>:*]{1,40}"
+)
 _SPACES = re.compile(r"[^\S\n]+")
 _BLANKS = re.compile(r"\n{3,}")
 _HN_PREFIX = re.compile(r"^\s*(?:show|ask|launch|tell)\s+hn\s*[:\-\u2013\u2014]\s*", re.IGNORECASE)
@@ -94,6 +99,7 @@ def _clean(text: str) -> str:
     text = _mask_emails(text)
     text = _HANDLE.sub("[user removed]", text)
     text = _AT_HANDLE.sub("[user removed]", text)
+    text = _HOME_PATH.sub(r"\1[user removed]", text)
     text = "\n".join(_SPACES.sub(" ", line).strip() for line in text.split("\n"))
     return _BLANKS.sub("\n\n", text).strip()
 
