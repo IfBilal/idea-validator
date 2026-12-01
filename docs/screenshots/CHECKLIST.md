@@ -1,8 +1,8 @@
 # Screenshot checklist (Description §6.3): one-line caption each. Save as PNG here with the listed file name.
 | # | Screenshot | File | Phase | Done |
 |---|---|---|---|---|
-| 1 | Protected main (branch rules) | 01-protected-main.png | P0/P1 | ☑ 2026-11-29 (the Branches page: main shows the protection shield; the settings page itself needs admin rights) |
-| 2 | A pull request with required checks | 02-pr-required-checks.png | P1 | ☑ 2026-11-29 (PR #153: code-owner review, 24 checks passed, merged) |
+| 1 | Protected main (branch rules) | 01-protected-main.png | P0/P1 | ☑ 2026-11-30 (retaken from the admin settings page: rule for `main` with 1 required approval, stale approvals dismissed, and the required status checks list) |
+| 2 | A pull request with required checks | 02-pr-required-checks.png | P1 | ☑ 2026-11-30 (retaken on PR #229: "All checks have passed, 24 successful checks", each labelled Required, and "Merging is blocked" until 1 approving review) |
 | 3 | The merge-conflict pull request (conflict + resolution) | 03-merge-conflict-pr.png | P1 | ☑ 2026-11-29 (PR #140: conflict with main, resolved by merge commits, stale review dismissed, re-approved) |
 | 4 | Green GitHub Actions run | 04-gha-green.png | P1+ | ☑ 2026-11-29 |
 | 5 | Failing GitHub Actions run | 05-gha-failing.png | P11 | ☑ 2026-11-29 (commitlint failures, fixed by rebuilding the PRs) |

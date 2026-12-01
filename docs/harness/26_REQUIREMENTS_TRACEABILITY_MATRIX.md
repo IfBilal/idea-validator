@@ -171,6 +171,6 @@ Status set 2026-11-30 for every row from the tests and committed results named i
 | NFR-12 | Recorded-response replay so agent logic is testable without a model, fast and free. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-13 | Weights, thresholds, floors, budgets, rubric versions in ConfigMaps; no code change to tune. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-14 | Fine-tune settings, data splits, eval commands committed; seeds fixed; image tags = commit SHA. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
-| NFR-15 | Keyboard navigable, colour + text for verdict (not colour only), semantic HTML. | team/derived | 13, 14, 16 | all | see 14 | report (partial: semantic HTML and text with colour used, keyboard use not tested) | 🟡 |
+| NFR-15 | Keyboard navigable, colour + text for verdict (not colour only), semantic HTML. | team/derived | 13, 14, 16 | all | see 14 | report, `services/ui/tests/keyboard*.test.tsx` (23 tests), real-Chrome keyboard pass (semantic HTML, verdict as text and colour, keyboard use tested on every screen; one focus defect found and fixed, `docs/audits/2026-11-30/DEEP_AUDIT.md` G16) | ✅ |
 
 Total requirements: **167**.

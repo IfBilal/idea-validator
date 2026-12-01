@@ -177,6 +177,8 @@ describe("what-if", () => {
     await userEvent.click(screen.getByRole("button", { name: "Try this change" }));
     expect(await screen.findByText(/New version v2 \(from v1\)/)).toBeInTheDocument();
     expect(body).toEqual({ version: 1, change_id: "ch1" });
+    // focus moves to the result: the button that was pressed is gone (NFR-15)
+    await waitFor(() => expect(screen.getByText(/New version v2/).closest("[role=status]")).toHaveFocus());
     expect(screen.getByText(/Verdict: PIVOT → GO \(changed\) · score 60 → 73.5/)).toBeInTheDocument();
     const diff = screen.getByRole("list", { name: "Dimension changes" });
     expect(within(diff).getAllByRole("listitem")).toHaveLength(1); // unchanged dimensions are not listed

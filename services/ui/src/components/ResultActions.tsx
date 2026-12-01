@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApprovalDialog, QuestionCard } from "@/components/Prompts";
 import { RunPanel } from "@/components/RunPanel";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,19 @@ type Active = { kind: "challenge"; runId: string; claimText: string } | { kind: 
  * custom one. Each action is a run of its own; its outcome is shown below the card. A new version is
  * rendered with its own ResultActions, so actions can be chained. One action at a time.
  */
+/** The new-version result replaces the button that was pressed, so focus moves to it (keyboard and screen reader users). */
+function FocusedStatus({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+  return (
+    <div ref={ref} role="status" tabIndex={-1} className="space-y-1 outline-none">
+      {children}
+    </div>
+  );
+}
+
 export function ResultActions({ ideaId, version, raw }: { ideaId: string; version: number; raw: unknown }) {
   const [active, setActive] = useState<Active | null>(null);
   const [custom, setCustom] = useState("");
@@ -151,14 +164,14 @@ function Outcome({ kind, ideaId, version, raw, stopReason }: { kind: "challenge"
   const next = out.version ?? version + 1;
   return (
     <div className="space-y-3">
-      <div role="status" className="space-y-1">
+      <FocusedStatus>
         <p className="font-medium">
           New version v{next}
           {out.baseVersion !== undefined ? ` (from v${out.baseVersion})` : ""}
         </p>
         {out.changeNote && <p className="text-sm text-[var(--muted)]">{out.changeNote}</p>}
         {out.diff && <DiffView diff={out.diff} />}
-      </div>
+      </FocusedStatus>
       <ResultActions ideaId={ideaId} version={next} raw={raw} />
     </div>
   );
