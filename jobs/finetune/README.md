@@ -28,3 +28,10 @@ Decisions and deviations: `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md`.
 * The comparison refuses synthetic or unchecked rows and gives every model the same prompt and token budget.
 * Synthetic data (`finetune.synthetic`) is marked `synthetic: true`, git-ignored and refused by the dataset builder.
 * No weights, no secrets in git (`*.gguf`, `*.safetensors`, `.env` are ignored).
+
+## Teacher data (published)
+
+The AI-labelled rows behind the Kaggle run (1,584 rows: 946 train and 177 held-out with a parsed teacher answer, 430 on the
+labelled ideas) are in [`data/teacher_labels.jsonl.gz`](data/teacher_labels.jsonl.gz); [`data/TEACHER_DATA.md`](data/TEACHER_DATA.md)
+describes the fields and counts. The labels are an AI's and provisional. The adapter (74 MB) is not in git; its results are in
+`runs/kaggle-2026-11-29.json`.
