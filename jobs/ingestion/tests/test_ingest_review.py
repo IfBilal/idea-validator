@@ -77,6 +77,9 @@ def test_emails_and_handles_are_still_masked() -> None:
         ("/home/bob/.config", "bob"),
         ("C:\\Users\\testuser\\Desktop", "testuser"),
         ("c:/users/Carol/Documents", "Carol"),
+        ("/Users/Jane Q Public/Documents", "Public"),
+        ("C:\\Users\\Jane Q Public\\Desktop", "Public"),
+        ("/home/" + "x" * 150 + "/file", "xxxxxxxxxx"),
     ],
 )
 def test_the_user_name_in_a_home_path_is_masked_and_the_rest_of_the_path_is_kept(

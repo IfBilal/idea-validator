@@ -19,7 +19,7 @@ SECRET = re.compile(
 )
 HOME_PATH = re.compile(
     r"(?:/Users/|/home/|(?i:\b[A-Z]:[\\/]{1,2}Users[\\/]{1,2}))"
-    r"(?!\[user removed\])[^/\\\s\"'<>:*]{1,40}"
+    r"(?!\[user removed\])[^/\\\s\"'<>:*]+"
 )
 INJECTION = re.compile(
     r"ignore (?:all |any )?(?:previous|prior|above) (?:instructions|prompts)"
