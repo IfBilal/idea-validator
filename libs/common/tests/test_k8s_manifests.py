@@ -330,3 +330,33 @@ def test_the_gateway_trusts_exactly_one_proxy_so_rate_limits_are_per_client() ->
         for e in gateway["spec"]["template"]["spec"]["containers"][0]["env"]
     }
     assert env["TRUSTED_PROXY_HOPS"] == "1"
+
+
+@pytest.mark.skipif(shutil.which("kubectl") is None, reason="needs kubectl (kustomize built in)")
+def test_the_dev_overlay_runs_gateway_and_verdict_twice_and_the_rest_once() -> None:
+    """NFR-04: the stateless entry points have two replicas even on the dev cluster."""
+    done = subprocess.run(  # noqa: S603
+        [  # noqa: S607
+            "kubectl",
+            "kustomize",
+            "--load-restrictor=LoadRestrictionsNone",
+            str(ROOT / "k8s" / "overlays" / "dev"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/local/bin:/usr/bin:/bin", "KUBECONFIG": "/dev/null"},
+    )
+    assert done.returncode == 0, done.stderr[-400:]
+    docs = [d for d in yaml.safe_load_all(done.stdout) if d]
+    replicas = {
+        d["metadata"]["name"]: d["spec"]["replicas"] for d in docs if d["kind"] == "Deployment"
+    }
+    assert replicas["gateway"] == 2 and replicas["verdict"] == 2
+    assert {n for n, c in replicas.items() if c != 1} == {"gateway", "verdict"}
+    (hpa,) = [
+        d
+        for d in docs
+        if d["kind"] == "HorizontalPodAutoscaler" and d["metadata"]["name"] == "gateway"
+    ]
+    assert hpa["spec"]["minReplicas"] == 2

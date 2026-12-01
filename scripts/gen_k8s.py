@@ -1147,6 +1147,12 @@ def _kustomization() -> str:
     )
 
 
+TWO_REPLICAS_ON_DEV = (
+    "gateway",
+    "verdict",
+)  # NFR-04: stateless and small, so the kind cluster can run two
+
+
 def _overlay() -> str:
     doc = {
         "apiVersion": "kustomize.config.k8s.io/v1beta1",
@@ -1156,19 +1162,14 @@ def _overlay() -> str:
             {"name": f"{NAMESPACE}/{n}", "newName": f"localhost:5001/{n}", "newTag": "dev"}
             for n in [*SERVICES, "ui", "ingestion"]  # ingestion: the ingest-raw CronJob
         ],
-        "replicas": [{"name": n, "count": 1} for n in [*SERVICES, "ui"]],
-        "patches": [
-            {
-                "target": {"kind": "HorizontalPodAutoscaler", "name": "gateway"},
-                "patch": yaml.safe_dump(
-                    [{"op": "replace", "path": "/spec/minReplicas", "value": 1}]
-                ),
-            }
+        "replicas": [
+            {"name": n, "count": 2 if n in TWO_REPLICAS_ON_DEV else 1} for n in [*SERVICES, "ui"]
         ],
     }
     return (
         HEADER
-        + "# kind overlay: one replica each, images from the local registry. deploy.sh sets the real tag.\n"
+        + "# kind overlay: one replica each (gateway and verdict two), images from the local registry.\n"
+        + "# deploy.sh sets the real tag.\n"
         + yaml.safe_dump(doc, sort_keys=False)
     )
 
