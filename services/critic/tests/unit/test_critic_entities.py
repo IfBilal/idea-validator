@@ -211,7 +211,7 @@ def test_the_vocabulary_file_is_exactly_what_the_build_script_makes_from_the_sna
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    snapshot = sorted((root / "data" / "snapshots").glob("cards-*.jsonl.gz"))[-1]
+    snapshot = module.VOCAB_SNAPSHOT
     with gzip.open(snapshot, "rt", encoding="utf-8") as handle:
         rows = [json.loads(line) for line in handle]
     texts = [f"{r['name']}. {r['text']}" for r in rows]

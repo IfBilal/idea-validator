@@ -38,6 +38,14 @@ def newest_snapshot(directory: Path = SNAPSHOTS) -> Path:
     return files[-1]
 
 
+def labelled_snapshot(directory: Path = SNAPSHOTS) -> Path:
+    """The snapshot the labels were pooled on (named in baseline.json).
+
+    A newer, larger snapshot is the corpus, but its extra cards are unjudged, so measuring on it
+    would understate recall; label and re-baseline it in a reviewed PR before switching."""
+    return directory / json.loads(BASELINE.read_text())["snapshot"]
+
+
 def load_cards(path: Path) -> list[dict[str, Any]]:
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
@@ -135,7 +143,7 @@ async def _pool(
 
 
 async def main(argv: Sequence[str]) -> None:
-    cards = load_cards(newest_snapshot())
+    cards = load_cards(labelled_snapshot())
     index = await build_index(cards, FastEmbedModels(os.environ.get("FASTEMBED_CACHE_PATH")))
     data = load_queries()
     if "--pool" in argv:
@@ -143,7 +151,7 @@ async def main(argv: Sequence[str]) -> None:
         await _pool(index, {c["id"]: c for c in cards}, todo)
         return
     result = await evaluate(index, data["queries"])
-    result["snapshot"] = newest_snapshot().name
+    result["snapshot"] = labelled_snapshot().name
     out = ROOT / "eval" / "results" / f"retrieval-{date.today().isoformat()}.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
