@@ -90,3 +90,16 @@ final verdicts are therefore all human decisions (10 clear GO, 36 clear NO-GO, 1
 set is not provisional and the evaluation and tuning job accepts it. Sets that are AI-only (`labelled_set.ai.jsonl`,
 `labelled_set.ai_blind.jsonl`) stay refused by the tuner (#122). This is a human-plus-AI set, not two humans: reports must
 say so.
+
+## Effort estimates added (2026-12-02)
+
+The first real evaluation run (4 of the 74 items) failed on all four with `unanswered_question`: the system asks for an effort
+estimate when the scorers cannot provide one ("No verdict can be given without an effort estimate"), and the labelled set had no
+`estimated_effort_hours` for the harness to answer with. Every item now has one.
+
+How they were made: a Claude Code session (an AI) estimated, for each idea, the hours a competent student team needs to build a working
+version, **from the idea text alone**, before looking at any verdict, category or label. They are rough, one value per idea
+(the same idea with a different profile gets the same estimate), capped at 10,000 (the engine's maximum) for ideas that are out of
+reach for anyone (a new large model, worldwide maps, a self-driving stack). They are inputs, not labels, but they decide the
+feasibility gate, so a different estimate can change a verdict: that is a limit of the tuning result, not a hidden knob. Bilal, as the
+labeller, should review them.
