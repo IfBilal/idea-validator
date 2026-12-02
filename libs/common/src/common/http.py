@@ -70,6 +70,7 @@ class ServiceClient:
         base_url: str,
         *,
         timeout_s: float,
+        connect_timeout_s: float | None = None,
         max_retries: int = 2,
         internal_token: str | None = None,
         backoff_s: float = 0.2,
@@ -80,7 +81,10 @@ class ServiceClient:
         self._internal_token = internal_token
         self._backoff_s = backoff_s
         self._client = httpx.AsyncClient(
-            base_url=base_url, timeout=timeout_s, transport=transport, follow_redirects=False
+            base_url=base_url,
+            timeout=httpx.Timeout(timeout_s, connect=connect_timeout_s or timeout_s),
+            transport=transport,
+            follow_redirects=False,
         )
 
     async def aclose(self) -> None:

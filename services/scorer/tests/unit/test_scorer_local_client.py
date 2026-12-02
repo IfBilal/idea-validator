@@ -99,3 +99,14 @@ async def test_not_ready_when_the_warm_up_completion_fails() -> None:
         return httpx.Response(500, text="oom")
 
     assert await _client(handler).ready() is False
+
+
+def test_connecting_to_an_unreachable_server_is_abandoned_after_a_few_seconds() -> None:
+    """Measured on the cluster: with llm-local stopped the request waited 163 s before the hosted
+    fallback ran, because the whole read timeout also applied to connecting."""
+    client = LocalLlamaClient(
+        "http://llama.test", model="scorer-lora@v1", timeout_s=120, transport=None
+    )
+    timeout = client._http._client.timeout
+    assert timeout.connect is not None and timeout.connect <= 5
+    assert timeout.read == 120

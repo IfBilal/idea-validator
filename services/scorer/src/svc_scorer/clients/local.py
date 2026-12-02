@@ -15,6 +15,9 @@ from common.http import ServiceClient
 from .llm import _content
 
 CHAT_PATH = "/v1/chat/completions"
+CONNECT_TIMEOUT_S = (
+    3.0  # a stopped server must fail over to the hosted model quickly, not after the read timeout
+)
 WARM_UP_MAX_TOKENS = 16
 
 SCORE_JSON_SCHEMA: dict[str, Any] = {
@@ -42,7 +45,11 @@ class LocalLlamaClient:
         self.model = model
         # no transport-level retries: the scoring service owns the retry-once-then-fall-back policy
         self._http = ServiceClient(
-            base_url, timeout_s=timeout_s, max_retries=0, transport=transport
+            base_url,
+            timeout_s=timeout_s,
+            connect_timeout_s=CONNECT_TIMEOUT_S,
+            max_retries=0,
+            transport=transport,
         )
         self._warm = False
 
