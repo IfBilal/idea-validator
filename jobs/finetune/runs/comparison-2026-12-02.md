@@ -1,3 +1,5 @@
+> **These 60 rows are training rows of the fine-tuned model.** Each has the same prompt as a `train` row in `jobs/finetune/data/teacher_labels.jsonl.gz` (all 44 ideas among them were trained on), and 36 of the 60 labels are still its training targets. The fine-tuned figures below therefore measure fit to data it saw, not generalisation, and cannot be compared fairly with base or hosted; the split-by-idea rule is not met for this table.
+
 | Model | MAE vs human (95% CI) | Within 1 point | Valid JSON | Real evidence ids | Latency p50/p95 (s) | Cost / score (USD) |
 |---|---|---|---|---|---|---|
 | base | 2.10 [1.61, 2.60] | 0.48 | 0.85 | 0.91 | 22.81/39.83 | 0.00000 |

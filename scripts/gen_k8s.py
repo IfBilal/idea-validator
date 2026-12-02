@@ -683,7 +683,7 @@ def _statefulset(name: str) -> str:
             "args": [
                 "until [ -f /models/model.gguf ]; do sleep 5; done; "
                 "exec /app/llama-server -m /models/model.gguf --host 0.0.0.0 --port 8080 "
-                "-c 4096 -t 4 --no-webui"
+                "-c 24576 -np 6 -t 4 --no-webui"
             ],
             "startupProbe": {  # liveness waits until the model has been copied in and has loaded
                 "httpGet": {"path": "/health", "port": 8080},
