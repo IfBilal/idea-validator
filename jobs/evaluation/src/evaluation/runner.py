@@ -212,6 +212,16 @@ async def _fetch_trace(
     return None
 
 
+def _no_score_by_design(card: Mapping[str, Any]) -> bool:
+    """INSUFFICIENT_EVIDENCE has no score (it abstains); a NO-GO from a failed gate has none either
+    because the engine stops at the gate. A NO-GO with every gate passed must have a score."""
+    if card["verdict"] == "INSUFFICIENT_EVIDENCE":
+        return True
+    gates = card.get("gates")
+    failed = isinstance(gates, dict) and any(v != "pass" for v in gates.values())
+    return card["verdict"] == "NO-GO" and failed
+
+
 def _card(view: Mapping[str, Any]) -> dict[str, Any]:
     state = view["state"]
     if state == "budget_stopped":
@@ -227,6 +237,8 @@ def _card(view: Mapping[str, Any]) -> dict[str, Any]:
         raise ItemError("malformed_card")
     for key in ("score", "confidence"):
         value = card.get(key)
+        if value is None and _no_score_by_design(card):
+            continue  # M11 gave no score: it abstained, or a gate decided the verdict
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise ItemError("malformed_card")
     return card
