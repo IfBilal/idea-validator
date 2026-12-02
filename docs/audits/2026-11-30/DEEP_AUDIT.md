@@ -25,10 +25,10 @@ complete. Everything else in this file is the evidence behind these steps.
 |---|---|---|---|---|---|
 | T1 | Revisit your 24 review records. Bilal's verdicts differ from your accepts on these 24 examples (table in section 8). Decide each one yourself; if you agree with Bilal, enter his value. | G14, matrix M10-03 | build a drafts file with just those 24 rows, then `uv run python -m finetune.review --reviewer taimoor --drafts <that file> --reviews-dir <scratch dir>`, and replace those 24 lines in `jobs/finetune/data/reviews/taimoor.jsonl` with the new records | the merge check in section 9 prints **0 conflicts and 60 hand-checked** | matrix M10-03, the report's review-records paragraphs (section 5), `PROGRESS.md`, G14 |
 | T2 | Export a fresh card snapshot from the live KB. | G3 | `uv run --package idea-validator-ingestion python -m ingestion snapshot` against the cluster database | the manifest in `data/snapshots/` says **total >= 1,500** from **3 sources**; the old snapshot is kept | **DONE (2026-12-01)**: `cards-20261201` exported from the live KB: 2,836 cards, 3 sources; retrieval evaluation stays pinned to `cards-20261127` (labels were pooled on it). |
-| T3 | Measure requests and limits for every workload. | G6, matrix M10-13 | `scripts/measure_resources.sh 90 > eval/results/resources-<date>.json` with the stack deployed and metrics-server running | the file covers all 14 services, `scripts/gen_k8s.py` carries the measured values, and `python scripts/gen_k8s.py --check` passes | report section 7 (requests and limits), matrix M10-13 |
-| T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | matrix NFR-04, report section 7 |
+| T3 | Measure requests and limits for every workload. | G6, matrix M10-13 | `scripts/measure_resources.sh 90 > eval/results/resources-<date>.json` with the stack deployed and metrics-server running | the file covers all 14 services, `scripts/gen_k8s.py` carries the measured values, and `python scripts/gen_k8s.py --check` passes | **DONE (2026-12-01)**: PR #239, `eval/results/resources-2026-12-01.json` (19 workloads, measured limits stated); kb CPU request raised to 1 core. |
+| T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | **DONE (2026-12-01)**: PR #240, `docs/report/evidence/replicas-2026-12-01.txt` (gateway and verdict 2/2, 60 of 60 requests answered with one pod deleted). |
 | T5 | Run replay on a real stored run. | G7, matrix M13-02 | do one real Validate in the UI, note its run id, then `make replay RUN=<run_id>` | the replay output matches the stored verdict; the output is saved in `docs/report/evidence/` | **DONE (2026-12-01)**: PR #232, `docs/report/evidence/replay-2026-12-01.txt`. |
-| T6 | Bring reranked search under 500 ms p95, or state plainly why it cannot be. | G9, matrix NFR-05 | measure with `scripts/measure_search_latency.py` exactly as its header says, before and after the change | p95 for hybrid+rerank is under 500 ms in a new `eval/results/search-latency-<date>.json` and `make test-retrieval` still passes; or the report says the target is missed and by how much | matrix NFR-05, report section 4 |
+| T6 | Bring reranked search under 500 ms p95, or state plainly why it cannot be. | G9, matrix NFR-05 | measure with `scripts/measure_search_latency.py` exactly as its header says, before and after the change | p95 for hybrid+rerank is under 500 ms in a new `eval/results/search-latency-<date>.json` and `make test-retrieval` still passes; or the report says the target is missed and by how much | **PARTLY DONE (2026-12-02)**: PR #238 cut hybrid+rerank p95 from 2.7 s to about 0.66 s (`eval/results/search-latency-2026-12-01.json`); the 0.5 s target is still missed. Left: fewer rerank candidates (needs a retrieval re-baseline) or a smaller reranker, or state the shortfall as final in the report. |
 | T7 | Run the full verdict tuning. | G13, matrix M14-06 | follow `docs/TUNING_RUNBOOK.md` (choose a paid key, at most about $3.70 by the per-run cap in `config/budgets.yaml`, and tell Bilal before spending; or the free tier over about 6 days, Option B), then `make tune` | `eval/results/<ts>.json` and `<ts>.cases.jsonl` exist for all 74 labelled ideas, and the before matrix is in report section 3 | thresholds stay T_go 70 / T_no 50 unless the run recommends a change; if it does, follow ADR-013 (bump versions, ADR, `verdict-guardian`, regenerate golden vectors and UI fixtures, rerun for the "after" matrix) |
 | T8 | Publish the fine-tune training data. | G2 | download the Kaggle dataset `timi0x/idea-validator-ft-bundle` and the kernel output; commit the train and held-out files if small, otherwise attach them as a GitHub release asset | the files (946 train rows, 177 held-out rows) can be opened from the repository or a linked release | **DONE (2026-12-01)**: the teacher rows (946 train, 177 held-out, 430 on the labelled ideas, plus unparsed ones) are in `jobs/finetune/data/teacher_labels.jsonl.gz`. |
 | T9 | Export the real fine-tuned model and serve it locally. | G11, G15, matrix M10-07, M10-08, M10-01 | `python -m finetune.export --run scorer-lora-v1 --llama-src ... --quantize-bin ...`, then `python -m finetune.bench --gguf ... --server llama-server --prompts data/val.jsonl`, then serve it behind `POST /score` | a Q4_K_M GGUF of the Kaggle-trained adapter exists (not committed: release asset or registry), the benchmark JSON is in `jobs/finetune/runs/`, and `/score` answers from it | report section 5, the matrix rows named here |
@@ -53,11 +53,11 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [x] PR #229 and PR #230 are merged (Step 0).
 - [ ] T1: the merge check shows 0 conflicts and 60 hand-checked; M10-03 is updated (G14).
 - [x] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
-- [ ] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
+- [x] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
 - [x] T5: replay run on a real stored run (G7).
 - [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
 - [ ] T7: full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13).
-- [ ] T8, T9, T10: training data published, real model exported and served, comparison table filled (G2, G11, G12, G15).
+- [ ] T8 (done), T9, T10: training data published (done), real model exported and served, comparison table filled (G2 done; G11, G12, G15 open).
 - [ ] T11: clean-clone run logged (G10).
 - [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
 - [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
@@ -85,8 +85,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 156 of 167 matrix rows are
-done and 11 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 158 of 167 matrix rows are
+done and 9 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
 
 ## 3. Findings, with status
 
@@ -118,16 +118,16 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 7** (G1, G2, G3, G4, G5, G7, G16). **PARTLY DONE 1** (G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
-**OPEN 9** (G6, G8, G9, G10, G11, G12, G13, G14, G15). Closed or stated plainly: 9 of 19 (done and documented).
+19 findings. **DONE 9** (G1, G2, G3, G4, G5, G6, G7, G8, G16). **PARTLY DONE 2** (G9, G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
+**OPEN 6** (G10, G11, G12, G13, G14, G15). Closed or stated plainly: 11 of 19 (done and documented).
 
 | Who | Findings |
 |---|---|
-| **Taimoor** (all the remaining work) | G6, G8, G9, G10, G11, G12, G13, G14, G15 (steps T1, T3, T4, T6, T7, T9, T10, T11 in section 0; T2, T5 and T8 are done) |
+| **Taimoor** (all the remaining work) | G9 (rest of T6), G10, G11, G12, G13, G14, G15 (steps T1, T6, T7, T9, T10, T11 in section 0; T2, T3, T4, T5 and T8 are done) |
 | Bilal (only what cannot be handed over: PR reviews, the oral, the GCR submission) | G18 (the GCR submission), matrix R-03 |
 
-Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G14 is T1, G3 is T2,
-G6 is T3, G8 is T4, G7 is T5, G9 is T6, G13 is T7, G2 is T8, G11 and G15 are T9, G12 is T10, G10 is T11.
+Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G14 is T1, G9 is T6, G13 is T7,
+G11 and G15 are T9, G12 is T10, G10 is T11 (G2, G3, G6, G7 and G8 were T8, T2, T3, T5 and T4, now done).
 
 ### What was tried from the audit laptop and why the rest could not be done
 
@@ -155,7 +155,7 @@ existing 1 approving review, dismiss-stale-reviews and conversation resolution w
 
 ## 7. Cross-check: every partial matrix row against the findings
 
-Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MATRIX.md` (11 partial rows after NFR-15 and M13-02 moved to done).
+Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MATRIX.md` (9 partial rows after NFR-15, M13-02, M10-13 and NFR-04 moved to done).
 
 | Matrix row | Covered by |
 |---|---|
@@ -164,14 +164,12 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 | M10-07 (merge and export) | G11 |
 | M10-08 (local serving) | G15 |
 | M10-11 (comparison table) | G12 |
-| M10-13 (requests and limits) | G6 |
 | M14-06 (Jenkins nightly evaluation) | G5 (documented as opt-in) and G13 (the full run) |
-| NFR-04 (2 replicas) | G8 |
 | NFR-05 (search p95) | G9 |
 | NFR-10 (fresh clone) | G10 |
 | R-03 (both members can explain the whole system) | not a finding: it is the oral part, so both members need to be able to explain the project; the docs are written to support it |
 
-Also outside the matrix: the card snapshot (G3, 1,387 of 1,500) and the GCR submission (G18).
+Also outside the matrix: the GCR submission (G18). The card snapshot (G3) is done.
 
 ## 8. Appendix: the 24 examples where Bilal's verdict differs from Qwen's (for T1)
 
