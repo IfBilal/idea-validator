@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-02",
+  "note": "REAL Kaggle-trained adapter (Qwen2.5-1.5B-Instruct LoRA, labels from an AI teacher, provisional) merged, converted and quantised on the cluster laptop (12 cores, no GPU); not the smoke adapter of smoke_serving.json",
+  "export": {
+    "gguf": "scorer-lora-v1.gguf",
+    "quant": "Q4_K_M",
+    "size_bytes": 986048160,
+    "sha256": "b2ee8ee49b4404bff2d723bbbf324a56e0edd4a6fea4b7cc3436c0b06d00fa31",
+    "path": "bf16 merge on CPU, Q8_0 then requantised to Q4_K_M (finetune.export --lean)",
+    "llama_cpp_commit": "08dc1ce",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter": "jobs/finetune: Kaggle run kaggle-2026-11-29, 74 MB, not in git",
+    "weights": "not in git; attached to the GitHub release scorer-lora-v1-provisional"
+  },
+  "bench_cpu_4_threads": {
+    "latency_s": {
+      "p50": 25.625300248495478,
+      "p95": 33.84486778980136
+    },
+    "n": 20,
+    "rss_mb_max": 2005.359375,
+    "rss_mb_mean": 1925.3214285714287,
+    "prompt_tokens_mean": null,
+    "threads": 4,
+    "valid_object_rate": 1.0,
+    "what": "finetune.bench, llama-server 1 slot, ctx 4096, JSON-schema constrained decoding, first 20 of the 177 held-out teacher rows (real production-format prompts with evidence)"
+  },
+  "serving_on_the_cluster": {
+    "local_first": {
+      "how": "GGUF copied into the llm-local pod, scorer set to LOCAL_LLM_URL=http://llm-local:8080 and LOCAL_MODEL_NAME=scorer-lora@v1",
+      "request": "POST /score demand_pain@v1, 3 real evidence quotes from the KB",
+      "seconds": 33.0,
+      "answer": {
+        "model": "scorer-lora@v1",
+        "fallback": false,
+        "score": 2.0,
+        "confidence": 0.5,
+        "evidence_ids_cited": 3
+      }
+    },
+    "hosted_fallback": {
+      "how": "llm-local scaled to 0, same request",
+      "seconds": 163.4,
+      "answer": {
+        "model": "hosted-default",
+        "fallback": true,
+        "score": 2.0
+      },
+      "log": "scorer_local_unavailable then scorer_fallback_to_hosted",
+      "why_slow": "the local client waited on the unreachable service before falling back"
+    },
+    "restored_after": "scorer back to hosted-only (LOCAL_LLM_URL empty, model name unchanged); llm-local now holds the fine-tuned GGUF, the earlier Llama-3.2-3B file is kept in the PVC as model-llama-3.2-3b.gguf.bak"
+  },
+  "verdict": "The real model exports, quantises to 935 MiB and serves behind /score with the hosted fallback. On this CPU a score takes about 26 s at p50 (34 s p95) with real prompts, so it is too slow to be the Validate path (6 dimensions, cache-miss p95 target 60 s): hosted stays the default. The smoke figure of 3.6 s was for 570-token prompts; real prompts are much longer."
+}
