@@ -23,7 +23,7 @@ complete. Everything else in this file is the evidence behind these steps.
 
 | # | Do | Closes | Run | Done when | Update afterwards |
 |---|---|---|---|---|---|
-| T1 | Revisit your 24 review records. Bilal's verdicts differ from your accepts on these 24 examples (table in section 8). Decide each one yourself; if you agree with Bilal, enter his value. | G14, matrix M10-03 | build a drafts file with just those 24 rows, then `uv run python -m finetune.review --reviewer taimoor --drafts <that file> --reviews-dir <scratch dir>`, and replace those 24 lines in `jobs/finetune/data/reviews/taimoor.jsonl` with the new records | the merge check in section 9 prints **0 conflicts and 60 hand-checked** | matrix M10-03, the report's review-records paragraphs (section 5), `PROGRESS.md`, G14 |
+| T1 (done 2026-12-02) | Revisit your 24 review records. Bilal's verdicts differ from your accepts on these 24 examples (table in section 8). Decide each one yourself; if you agree with Bilal, enter his value. | G14, matrix M10-03 | build a drafts file with just those 24 rows, then `uv run python -m finetune.review --reviewer taimoor --drafts <that file> --reviews-dir <scratch dir>`, and replace those 24 lines in `jobs/finetune/data/reviews/taimoor.jsonl` with the new records | the merge check in section 9 prints **0 conflicts and 60 hand-checked** | matrix M10-03, the report's review-records paragraphs (section 5), `PROGRESS.md`, G14 |
 | T2 | Export a fresh card snapshot from the live KB. | G3 | `uv run --package idea-validator-ingestion python -m ingestion snapshot` against the cluster database | the manifest in `data/snapshots/` says **total >= 1,500** from **3 sources**; the old snapshot is kept | **DONE (2026-12-01)**: `cards-20261201` exported from the live KB: 2,836 cards, 3 sources; retrieval evaluation stays pinned to `cards-20261127` (labels were pooled on it). |
 | T3 | Measure requests and limits for every workload. | G6, matrix M10-13 | `scripts/measure_resources.sh 90 > eval/results/resources-<date>.json` with the stack deployed and metrics-server running | the file covers all 14 services, `scripts/gen_k8s.py` carries the measured values, and `python scripts/gen_k8s.py --check` passes | **DONE (2026-12-01)**: PR #239, `eval/results/resources-2026-12-01.json` (19 workloads, measured limits stated); kb CPU request raised to 1 core. |
 | T4 | Show 2 replicas for gateway and verdict on the deployed cluster (the dev overlay forces 1 for memory). | G8, matrix NFR-04 | remove the `replicas: 1` entries for gateway and verdict in `k8s/overlays/dev/kustomization.yaml` (or document a bigger machine), `make deploy`, then `kubectl -n idea-validator get deploy` | both deployments show 2/2 ready; screenshot saved in `docs/screenshots/` | **DONE (2026-12-01)**: PR #240, `docs/report/evidence/replicas-2026-12-01.txt` (gateway and verdict 2/2, 60 of 60 requests answered with one pod deleted). |
@@ -51,7 +51,7 @@ afterwards" column), so no separate documentation step is left for Bilal.
 Tick each when it is true on `main`. The project is complete when all are ticked.
 
 - [x] PR #229 and PR #230 are merged (Step 0).
-- [ ] T1: the merge check shows 0 conflicts and 60 hand-checked; M10-03 is updated (G14).
+- [x] T1: the merge check shows 0 conflicts and 60 hand-checked (2026-12-02: Taimoor accepted Bilal's 24 verdicts; the records carry `applied_by`); M10-03 stays partial because the checks are attestations (G14).
 - [x] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
 - [x] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
 - [x] T5: replay run on a real stored run (G7).
@@ -160,7 +160,7 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 | Matrix row | Covered by |
 |---|---|
 | M10-01 (model in its own container, serving) | G11, G15 (done) |
-| M10-03 (60 checked by hand) | G14, and Taimoor revisiting his 24 records |
+| M10-03 (60 checked by hand) | G14 (T1 done: 0 conflicts) |
 | M10-07 (merge and export) | G11 (done) |
 | M10-08 (local serving) | G15 (done) |
 | M10-11 (comparison table) | G12 |
@@ -204,7 +204,7 @@ Bilal read the Claude check and kept Qwen's label on the other 36. These 24 are 
 
 ## 9. The merge check (T1)
 
-From the repository root, after the review records are on the branch. Today it prints `records 120 conflicts 24 hand_checked 36`; the goal is `records 120 conflicts 0 hand_checked 60`.
+From the repository root, after the review records are on the branch. It printed `records 120 conflicts 24 hand_checked 36`; since 2026-12-02 it prints `records 120 conflicts 0 hand_checked 60`.
 
 ```bash
 uv run python - <<'PY'
