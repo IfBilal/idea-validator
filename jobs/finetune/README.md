@@ -35,3 +35,12 @@ The AI-labelled rows behind the Kaggle run (1,584 rows: 946 train and 177 held-o
 labelled ideas) are in [`data/teacher_labels.jsonl.gz`](data/teacher_labels.jsonl.gz); [`data/TEACHER_DATA.md`](data/TEACHER_DATA.md)
 describes the fields and counts. The labels are an AI's and provisional. The adapter (74 MB) is not in git; its results are in
 `runs/kaggle-2026-11-29.json`.
+
+## Real model, exported and served (2026-12-02)
+
+The Kaggle adapter was merged on the CPU, converted and quantised to Q4_K_M with `python -m finetune.export --lean` (llama.cpp `08dc1ce`):
+935 MiB, sha256 `b2ee8ee49b4404bff2d723bbbf324a56e0edd4a6fea4b7cc3436c0b06d00fa31`. The weights are not in git; they are attached to the
+[release `scorer-lora-v1-provisional`](https://github.com/IfBilal/idea-validator/releases/tag/scorer-lora-v1-provisional). The benchmark and the
+`/score` demonstration (local answer and hosted fallback) are in [`runs/real_serving.json`](runs/real_serving.json). On a 12-core CPU a score takes about 26 s
+(p50) with real prompts, so hosted stays the default scorer. To serve it: `scripts/load_local_model.sh scorer-lora-v1.gguf`, restart `llm-local-0`, then set
+`LOCAL_LLM_URL=http://llm-local:8080` and `LOCAL_MODEL_NAME=scorer-lora@v1` on the scorer.

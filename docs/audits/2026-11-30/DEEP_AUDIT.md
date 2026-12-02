@@ -57,7 +57,7 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [x] T5: replay run on a real stored run (G7).
 - [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
 - [ ] T7: full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13).
-- [ ] T8 (done), T9, T10: training data published (done), real model exported and served, comparison table filled (G2 done; G11, G12, G15 open).
+- [ ] T8 (done), T9 (done), T10: training data published and the real model exported and served (G2, G11, G15 done), comparison table filled (G12 open).
 - [ ] T11: clean-clone run logged (G10).
 - [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
 - [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
@@ -85,8 +85,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 158 of 167 matrix rows are
-done and 9 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 161 of 167 matrix rows are
+done and 6 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
 
 ## 3. Findings, with status
 
@@ -106,11 +106,11 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G8 | The dev overlay forced 1 replica for gateway and verdict (memory); the base runs 2. | Guide 9, matrix NFR-04 | **DONE (2026-12-02)**: the dev overlay now keeps both at 2 (generator, regenerated manifests, a test); shown 2/2 on the cluster and 60 of 60 requests answered while a gateway pod was deleted (`docs/report/evidence/replicas-2026-12-01.txt`). |
 | G9 | Reranked search p95 was 2.7 s against a 500 ms target. | matrix NFR-05 | **PARTLY DONE (2026-12-01)**: p95 is now about 0.66 s (`eval/results/search-latency-2026-12-01.json`): the query embedders run on one thread so their thread pools do not spend the CPU quota. Still above 500 ms; a higher CPU limit did not help. Open: fewer rerank candidates (needs a retrieval re-baseline) or a smaller reranker. |
 | G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: needs one full run (section A and section B) on a second person's machine; Taimoor's cluster laptop has the tools. Evidence so far, which does not close it: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial until that run is logged in `docs/FRESH_CLONE_TEST.md`. |
-| G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only (`jobs/finetune/runs/smoke_serving.json`), not on the Kaggle-trained adapter, which is not in the repository. | Guide 6.2 | **OPEN**: needs the Kaggle adapter. Matrix M10-07 partial. |
+| G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only, not on the Kaggle-trained adapter. | Guide 6.2 | **DONE (2026-12-02)**: the Kaggle adapter was merged on the CPU, quantised to Q4_K_M (935 MiB), sha256 b2ee8ee4..., attached to the release `scorer-lora-v1-provisional`; `jobs/finetune/runs/real_serving.json`. |
 | G12 | The fine-tune comparison is against the AI teacher only. No base, fine-tuned and hosted comparison against human scores; latency and cost columns empty. | Guide 6.3 | **OPEN**: needs G11 first. Matrix M10-11 partial. |
 | G13 | Verdict tuning is a PROXY run (ADR-013): the six scores came from a 7B teacher on BM25 evidence, not from the real pipeline. The PDF asks to run the system on every labelled idea and show before and after confusion matrices. | Guide 10, Project 6 (report, verdict design) | **OPEN, decided**: the members decided (2026-11-30) not to apply the proxy values (T_go 80, T_no 55) and to do the full tuning run, because the PDF asks for it and the proxy scores are not the production scorer's. Live thresholds stay T_go 70, T_no 50 until that run recommends a change. Taimoor runs it on the cluster (`docs/TUNING_RUNBOOK.md`, step T7) with a paid LLM key or the free tier: 74 items at about 15k tokens is about 1.1M tokens, at most about $3.70 by the `$0.05` per-run cap in `config/budgets.yaml`; the free tier alone would take about 6 days. Afterwards follow the steps in ADR-013 (bump versions, regenerate golden vectors and UI fixtures, `verdict-guardian`, real before and after matrices in the report). |
 | G14 | The 60 hand-checks are the members' own attestation; the record timestamps are not review times, and the AI check found 35 percent of the examples hold up. | Guide 6.1 item 2 | **OPEN**: Bilal gave a verdict on all 60 (Qwen kept on 36, 24 changed, PR #230); Taimoor's 60 accepts are unchanged, so the merge check (section 9) shows 24 conflicts and 36 hand-checked. Step T1. |
-| G15 | Local llama.cpp serving of the real model is untested (the smoke GGUF served live in P8-T07). | Guide 6.2 | **OPEN**: with G11. Matrix M10-08 partial. |
+| G15 | Local llama.cpp serving of the real model was untested. | Guide 6.2 | **DONE (2026-12-02)**: served in the llm-local pod; `/score` answered from it (33 s) and from the hosted fallback with the pod stopped. On CPU a score takes 25.6 s p50 and 33.8 s p95 with real prompts, so it is not the Validate path. |
 | G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **DONE**: 23 keyboard tests (`services/ui/tests/keyboard.test.tsx`, `keyboard_screens.test.tsx`, `keyboard_pages.test.tsx`) cover the verdict card on four kinds of card and login, register, profile, validate, discover, compare, history, the actions under a verdict card and the trace page: every control has a name, no tabindex is positive, Tab reaches every control in order, Enter and Space start Challenge, Try this change and the single-line forms. A manual pass in real Chrome against the built UI (mock gateway, keyboard only) logged in with Tab, Enter and typing, filled and submitted Validate, reached the evidence link, the Quote toggle (opened with Enter), Challenge and Try this change, each with a visible focus ring; the verdict is shown as text. The pass found one defect, fixed in this PR: after Try this change the result replaced the pressed button and focus fell to the page body. `ResultActions` now moves focus to the new-version result (`actions.test.tsx` asserts it). Typecheck and lint clean; the full UI suite passes except the two G19 tests. |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
 | G18 | Signatures on the contribution table, and the GCR submission. | Project 6 items 1 and 5 | **PARTLY DONE**: the signatures are done; both members chose typed names as their signature, so the table is complete. Left: the GCR submission itself (repository link, report PDF, screenshots, AI-usage log and ADRs, contribution table), which the members do in person. |
@@ -118,21 +118,21 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 9** (G1, G2, G3, G4, G5, G6, G7, G8, G16). **PARTLY DONE 2** (G9, G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
-**OPEN 6** (G10, G11, G12, G13, G14, G15). Closed or stated plainly: 11 of 19 (done and documented).
+19 findings. **DONE 11** (G1, G2, G3, G4, G5, G6, G7, G8, G11, G15, G16). **PARTLY DONE 2** (G9, G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
+**OPEN 4** (G10, G12, G13, G14). Closed or stated plainly: 15 of 19 (done and documented).
 
 | Who | Findings |
 |---|---|
-| **Taimoor** (all the remaining work) | G9 (rest of T6), G10, G11, G12, G13, G14, G15 (steps T1, T6, T7, T9, T10, T11 in section 0; T2, T3, T4, T5 and T8 are done) |
+| **Taimoor** (all the remaining work) | G9 (rest of T6), G10, G12, G13, G14 (steps T1, T6, T7, T10, T11 in section 0; T2, T3, T4, T5, T8 and T9 are done) |
 | Bilal (only what cannot be handed over: PR reviews, the oral, the GCR submission) | G18 (the GCR submission), matrix R-03 |
 
 Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G14 is T1, G9 is T6, G13 is T7,
-G11 and G15 are T9, G12 is T10, G10 is T11 (G2, G3, G6, G7 and G8 were T8, T2, T3, T5 and T4, now done).
+G12 is T10, G10 is T11 (G2, G3, G6, G7, G8, G11 and G15 were T8, T2, T3, T5, T4 and T9, now done).
 
 ### What was tried from the audit laptop and why the rest could not be done
 
 - **G3 and G7:** the local Postgres (`pgdev`) has an empty `kb.cards` table and no stored runs, so there is nothing to snapshot or replay.
-- **G2, G11, G12, G15:** no Kaggle dataset, teacher labels, adapter or GGUF of the fine-tuned model exist on this disk (searched the whole filesystem).
+- **G2, G11, G12, G15 (as of the first audit):** no Kaggle dataset, teacher labels, adapter or GGUF were on that disk; the adapter and teacher labels were later found in the hand-over folder and G2, G11 and G15 are done.
 - **G6, G8, G9:** `kubectl`, `kind` and Docker are not installed here.
 - **G1:** the first attempt to change branch protection was refused by the permission check; on your second request the same script ran and the rule was read back and verified (see the G1 row).
 
@@ -159,10 +159,10 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 
 | Matrix row | Covered by |
 |---|---|
-| M10-01 (model in its own container, serving) | G11, G15 |
+| M10-01 (model in its own container, serving) | G11, G15 (done) |
 | M10-03 (60 checked by hand) | G14, and Taimoor revisiting his 24 records |
-| M10-07 (merge and export) | G11 |
-| M10-08 (local serving) | G15 |
+| M10-07 (merge and export) | G11 (done) |
+| M10-08 (local serving) | G15 (done) |
 | M10-11 (comparison table) | G12 |
 | M14-06 (Jenkins nightly evaluation) | G5 (documented as opt-in) and G13 (the full run) |
 | NFR-05 (search p95) | G9 |
