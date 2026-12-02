@@ -5,6 +5,7 @@ spent its quota in a burst and was then throttled, so the reranker took about 2.
 threads equal to the quota (509 ms against 221 ms under a 4-CPU cgroup quota, same model, same scores).
 """
 
+import asyncio
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -104,13 +105,16 @@ class Spy:
         Spy.seen.append(kwargs)
 
 
-def test_all_three_models_get_the_thread_count(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_only_the_reranker_gets_the_full_thread_count(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Measured in the pod (4 CPU quota): with 4 threads on all three models the rerank of 12 chunks took
+    1.3 s, because the idle thread pools of the query embedders spin and spend the quota; with one
+    thread for the embedders it takes 0.53 s. A query is one short text, so one thread is enough."""
     Spy.seen = []
     for name in ("TextEmbedding", "SparseTextEmbedding", "TextCrossEncoder"):
         monkeypatch.setattr(models_mod, name, Spy)
     m = models_mod.FastEmbedModels(threads=3)
     _ = (m._dense, m._sparse, m._rerank)
-    assert [s["threads"] for s in Spy.seen] == [3, 3, 3]
+    assert [s["threads"] for s in Spy.seen] == [1, 1, 3]
 
 
 def test_without_an_explicit_count_the_container_quota_is_used(
@@ -126,3 +130,25 @@ def test_without_an_explicit_count_the_container_quota_is_used(
 def test_an_explicit_count_below_one_is_refused() -> None:
     with pytest.raises(ValueError, match="threads"):
         models_mod.FastEmbedModels(threads=0)
+
+
+def test_a_batch_is_embedded_by_a_full_thread_dense_model_and_a_query_by_the_one_thread_model(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Indexing embeds many chunks and nothing reranks right after it, so it may use the whole quota;
+    a search embeds one query and reranks at once, so it must not leave a spinning pool behind."""
+    used: list[int] = []
+
+    class Dense:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            self.threads = kwargs["threads"]
+
+        def embed(self, texts: list[str]) -> list[Any]:
+            used.append(self.threads)
+            return [type("V", (), {"tolist": lambda self: [0.0]})() for _ in texts]
+
+    monkeypatch.setattr(models_mod, "TextEmbedding", Dense)
+    m = models_mod.FastEmbedModels(threads=4)
+    asyncio.run(m.dense(["one query"]))
+    asyncio.run(m.dense([f"chunk {i}" for i in range(50)]))
+    assert used == [1, 4]
