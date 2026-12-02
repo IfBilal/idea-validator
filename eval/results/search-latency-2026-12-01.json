@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "what": "warm M6 /search latency inside the kb pod (4 CPU limit), k=10, 27 labelled queries x 2 calls per mode, idle cluster, 2,836 cards; scripts/measure_search_latency.py",
+  "nfr05_target_ms": 500,
+  "after_this_change": {
+    "hybrid": {
+      "calls": 54,
+      "p50_ms": 34,
+      "p95_ms": 49,
+      "max_ms": 66
+    },
+    "hybrid_rerank": {
+      "calls": 54,
+      "p50_ms": 569,
+      "p95_ms": 661,
+      "max_ms": 772
+    }
+  },
+  "before": {
+    "2026-11-30 (default ONNX threads)": {
+      "hybrid_rerank_p50_ms": 2412,
+      "hybrid_rerank_p95_ms": 2716
+    },
+    "2026-12-01 main with #219 (threads = CPU quota, all three models at 4)": {
+      "hybrid_rerank_p50_ms": 1335,
+      "hybrid_rerank_p95_ms": 1466
+    }
+  },
+  "cause": "with the dense and sparse query embedders at 4 threads each, the rerank of 12 chunks took 1.3 s inside the pod's 4-CPU quota (cgroup throttled in 92% of periods during a run); in the same pod with the dense embedder at 1 thread it took 0.53 s (p50, standalone benchmark: dense,sparse,rerank threads 4,4,4 = 1299 ms; 1,1,4 = 526 ms; 4,1,4 = 1298 ms; 2,1,4 = 801 ms)",
+  "cpu_limit_check": "raising the kb CPU limit from 4 to 6 (threads 6) gave p50 560 ms, p95 about 640 ms: no meaningful gain, so the limit stays at 4",
+  "verdict": "NFR-05 is still missed for hybrid+rerank: p95 about 0.66 s against 0.5 s. Hybrid alone (p95 about 50 ms) meets it. Next options: fewer than 12 rerank candidates (needs a retrieval re-baseline) or a smaller reranker."
+}
