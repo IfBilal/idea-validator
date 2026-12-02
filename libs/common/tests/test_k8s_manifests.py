@@ -373,3 +373,16 @@ def test_the_dev_overlay_runs_gateway_and_verdict_twice_and_the_rest_once() -> N
         if d["kind"] == "HorizontalPodAutoscaler" and d["metadata"]["name"] == "gateway"
     ]
     assert hpa["spec"]["minReplicas"] == 2
+
+
+def test_llm_local_has_room_for_the_six_parallel_scorer_requests() -> None:
+    """The scorer sends six requests at once. With 4096 tokens shared by 4 slots they overflowed the
+    context ('Context size has been exceeded', HTTP 500) and every score fell back to the hosted model."""
+    sts = {o["metadata"]["name"]: o for o in _all_objects() if o["kind"] == "StatefulSet"}[
+        "llm-local"
+    ]
+    command = " ".join(sts["spec"]["template"]["spec"]["containers"][0]["args"])
+    slots = int(command.split("-np ")[1].split()[0])
+    total_ctx = int(command.split("-c ")[1].split()[0])
+    assert slots >= 6
+    assert total_ctx // slots >= 4096  # a prompt with its evidence plus the reply
