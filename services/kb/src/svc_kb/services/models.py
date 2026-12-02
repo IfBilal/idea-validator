@@ -21,6 +21,9 @@ SPARSE_MODEL = "Qdrant/bm25"
 RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
 
 
+QUERY_BATCH = 4  # up to this many texts is a search query, more is an indexing batch
+
+
 class FastEmbedModels:
     """``seed_dir`` holds the models baked into the image, read-only.
 
@@ -53,11 +56,18 @@ class FastEmbedModels:
 
     @cached_property
     def _dense(self) -> TextEmbedding:
+        """The query embedder: one thread. More threads leave a spinning pool behind that spends the
+        container's CPU quota and slows the rerank after it (1.3 s against 0.53 s, measured)."""
+        return TextEmbedding(DENSE_MODEL, cache_dir=self._cache, threads=1)
+
+    @cached_property
+    def _dense_bulk(self) -> TextEmbedding:
+        """Used for indexing batches, where nothing is reranked right after: the whole quota."""
         return TextEmbedding(DENSE_MODEL, cache_dir=self._cache, threads=self._onnx_threads)
 
     @cached_property
     def _sparse(self) -> SparseTextEmbedding:
-        return SparseTextEmbedding(SPARSE_MODEL, cache_dir=self._cache, threads=self._onnx_threads)
+        return SparseTextEmbedding(SPARSE_MODEL, cache_dir=self._cache, threads=1)
 
     @cached_property
     def _rerank(self) -> TextCrossEncoder:
@@ -70,7 +80,8 @@ class FastEmbedModels:
         self.loaded = True
 
     async def dense(self, texts: list[str]) -> list[list[float]]:
-        return await asyncio.to_thread(lambda: [v.tolist() for v in self._dense.embed(texts)])
+        model = self._dense if len(texts) <= QUERY_BATCH else self._dense_bulk
+        return await asyncio.to_thread(lambda: [v.tolist() for v in model.embed(texts)])
 
     async def sparse(self, texts: list[str]) -> list[SparseVec]:
         def run() -> list[SparseVec]:
