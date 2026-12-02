@@ -76,8 +76,11 @@ def _valid_row(row: Any, ids: set[str]) -> bool:
         return False
     if row.get("system") not in LABELS or row.get("stability") not in ("STABLE", "BORDERLINE"):
         return False
-    if not _finite(row.get("score")) or not _finite(row.get("confidence")):
-        return False
+    # M11 gives no score for an abstention or a gate NO-GO (the runner already checked which)
+    abstained = row.get("system") in ("INSUFFICIENT_EVIDENCE", "NO-GO")
+    for key in ("score", "confidence"):
+        if not _finite(row.get(key)) and not (abstained and row.get(key) is None):
+            return False
     if not isinstance(row.get("run_id"), str):
         return False
     behaviour = row.get("behaviour")

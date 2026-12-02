@@ -48,7 +48,7 @@ SERVICES: dict[str, dict[str, Any]] = {
     },
     "orchestrator": {"module": "m3", "replicas": 2, "secrets": ["DATABASE_URL"]},
     "scouts": {"module": "m4", "replicas": 1, "secrets": ["DATABASE_URL"]},
-    "tools": {"module": "m5", "replicas": 2, "secrets": ["GROQ_API_KEY"]},
+    "tools": {"module": "m5", "replicas": 2, "secrets": ["GROQ_API_KEY", "GEMINI_API_KEY"]},
     "kb": {
         "module": "m6",
         "replicas": 2,
