@@ -38,7 +38,13 @@ def parse_dotenv(text: str) -> dict[str, str]:
     return out
 
 
-OPTIONAL_KEYS = ("GITHUB_TOKEN", "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "PRODUCTHUNT_TOKEN")
+OPTIONAL_KEYS = (
+    "GITHUB_TOKEN",
+    "REDDIT_CLIENT_ID",
+    "REDDIT_CLIENT_SECRET",
+    "PRODUCTHUNT_TOKEN",
+    "GEMINI_API_KEY",  # only for the hosted-gemini alias
+)
 
 
 def build(
