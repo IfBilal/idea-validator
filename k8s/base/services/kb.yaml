@@ -81,7 +81,7 @@ spec:
           failureThreshold: 3
         resources:
           requests:
-            cpu: 250m
+            cpu: '1'
             memory: 768Mi
           limits:
             cpu: '4'

@@ -53,9 +53,11 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m6",
         "replicas": 2,
         "secrets": ["DATABASE_URL", "INGEST_TOKEN"],
-        # three ONNX models are loaded and embedding runs on the CPU: the generic placeholder starved it
+        # three ONNX models are loaded and embedding runs on the CPU: the generic placeholder starved it.
+        # Measured 2026-12-01 (eval/results/resources-2026-12-01.json): a search run uses the whole 4 CPU
+        # quota (p95 3.9 cores) and 1.27 Gi, so the CPU request is 1 core, not the 250m it had.
         "resources": {
-            "requests": {"cpu": "250m", "memory": "768Mi"},
+            "requests": {"cpu": "1", "memory": "768Mi"},
             "limits": {"cpu": "4", "memory": "2Gi"},
         },
     },
@@ -302,7 +304,7 @@ CRONJOB_CALLS = ["postgres", "tools"]
 UI_PORT = 8080
 UI = {"module": "m1", "replicas": 2, "uid": 101, "api_base_url": "/api"}
 IMAGE_TAG = "unset"  # the overlay / deploy script sets the commit SHA; never "latest"
-RESOURCES = {  # idle services: measured use is far below this (eval/results/resources-2026-11-28.json)
+RESOURCES = {  # idle services: measured peak 63m CPU, 113Mi (eval/results/resources-2026-12-01.json)
     "requests": {"cpu": "50m", "memory": "128Mi"},
     "limits": {"cpu": "500m", "memory": "384Mi"},
 }
