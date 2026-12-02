@@ -1,0 +1,20 @@
+# 2 replicas for gateway and verdict on the kind cluster, 2026-12-01
+
+$ kubectl -n idea-validator get deploy gateway verdict
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+gateway   2/2     2            2           4d7h
+verdict   2/2     2            2           4d7h
+
+$ kubectl -n idea-validator get pods -o wide (gateway, verdict)
+NAME READY STATUS NODE
+gateway-79b4744f98-7xpl7 1/1 Running idea-validator-worker2
+gateway-79b4744f98-85rpg 1/1 Running idea-validator-worker
+verdict-594cdc4798-stn27 1/1 Running idea-validator-worker2
+verdict-594cdc4798-vpcjc 1/1 Running idea-validator-worker
+
+$ kubectl -n idea-validator get hpa gateway
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+gateway   Deployment/gateway   cpu: 1%/70%   2         5         3          4d7h
+
+# availability while one gateway pod is deleted: 60 requests to /api/health through the ingress, 0.5 s apart
+200: 60, other: 0

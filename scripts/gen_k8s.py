@@ -394,6 +394,23 @@ def _dump(*docs: dict[str, Any]) -> str:
     )
 
 
+def _spread(name: str) -> dict[str, Any]:
+    """Prefer a different node for each replica (kube-linter no-anti-affinity): one node loss must not take both."""
+    return {
+        "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+                {
+                    "weight": 100,
+                    "podAffinityTerm": {
+                        "labelSelector": {"matchLabels": {"app": name}},
+                        "topologyKey": "kubernetes.io/hostname",
+                    },
+                }
+            ]
+        }
+    }
+
+
 def _deployment(name: str) -> str:
     svc = SERVICES[name]
     container = {
@@ -461,6 +478,8 @@ def _deployment(name: str) -> str:
     }
     if "grace_s" in svc:
         deployment["spec"]["template"]["spec"]["terminationGracePeriodSeconds"] = svc["grace_s"]
+    if svc["replicas"] > 1:
+        deployment["spec"]["template"]["spec"]["affinity"] = _spread(name)
     docs = [deployment, service]
     if pvc := svc.get("pvc"):
         pod = deployment["spec"]["template"]["spec"]
@@ -519,6 +538,7 @@ def _ui_workload() -> str:
                 "metadata": {"labels": {"app": "ui", "module": UI["module"]}},
                 "spec": {
                     "serviceAccountName": "app",
+                    "affinity": _spread("ui"),
                     "automountServiceAccountToken": False,
                     "securityContext": {
                         "runAsNonRoot": True,
@@ -1149,6 +1169,12 @@ def _kustomization() -> str:
     )
 
 
+TWO_REPLICAS_ON_DEV = (
+    "gateway",
+    "verdict",
+)  # NFR-04: stateless and small, so the kind cluster can run two
+
+
 def _overlay() -> str:
     doc = {
         "apiVersion": "kustomize.config.k8s.io/v1beta1",
@@ -1158,19 +1184,14 @@ def _overlay() -> str:
             {"name": f"{NAMESPACE}/{n}", "newName": f"localhost:5001/{n}", "newTag": "dev"}
             for n in [*SERVICES, "ui", "ingestion"]  # ingestion: the ingest-raw CronJob
         ],
-        "replicas": [{"name": n, "count": 1} for n in [*SERVICES, "ui"]],
-        "patches": [
-            {
-                "target": {"kind": "HorizontalPodAutoscaler", "name": "gateway"},
-                "patch": yaml.safe_dump(
-                    [{"op": "replace", "path": "/spec/minReplicas", "value": 1}]
-                ),
-            }
+        "replicas": [
+            {"name": n, "count": 2 if n in TWO_REPLICAS_ON_DEV else 1} for n in [*SERVICES, "ui"]
         ],
     }
     return (
         HEADER
-        + "# kind overlay: one replica each, images from the local registry. deploy.sh sets the real tag.\n"
+        + "# kind overlay: one replica each (gateway and verdict two), images from the local registry.\n"
+        + "# deploy.sh sets the real tag.\n"
         + yaml.safe_dump(doc, sort_keys=False)
     )
 

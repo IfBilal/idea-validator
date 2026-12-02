@@ -58,6 +58,19 @@ def test_the_namespace_enforces_the_restricted_pod_security_standard() -> None:
 
 
 @pytest.mark.parametrize("dep", _deployments(), ids=lambda d: d["metadata"]["name"])
+def test_a_deployment_with_two_replicas_prefers_different_nodes(dep: dict[str, Any]) -> None:
+    """kube-linter no-anti-affinity: replicas of one Deployment should not share a node by choice."""
+    if dep["spec"]["replicas"] < 2:
+        return
+    anti = dep["spec"]["template"]["spec"]["affinity"]["podAntiAffinity"]
+    (term,) = anti["preferredDuringSchedulingIgnoredDuringExecution"]
+    assert term["podAffinityTerm"]["topologyKey"] == "kubernetes.io/hostname"
+    assert term["podAffinityTerm"]["labelSelector"]["matchLabels"] == {
+        "app": dep["metadata"]["name"]
+    }
+
+
+@pytest.mark.parametrize("dep", _deployments(), ids=lambda d: d["metadata"]["name"])
 def test_every_deployment_is_hardened(dep: dict[str, Any]) -> None:
     spec = dep["spec"]["template"]["spec"]
     assert spec["automountServiceAccountToken"] is False
@@ -330,3 +343,33 @@ def test_the_gateway_trusts_exactly_one_proxy_so_rate_limits_are_per_client() ->
         for e in gateway["spec"]["template"]["spec"]["containers"][0]["env"]
     }
     assert env["TRUSTED_PROXY_HOPS"] == "1"
+
+
+@pytest.mark.skipif(shutil.which("kubectl") is None, reason="needs kubectl (kustomize built in)")
+def test_the_dev_overlay_runs_gateway_and_verdict_twice_and_the_rest_once() -> None:
+    """NFR-04: the stateless entry points have two replicas even on the dev cluster."""
+    done = subprocess.run(  # noqa: S603
+        [  # noqa: S607
+            "kubectl",
+            "kustomize",
+            "--load-restrictor=LoadRestrictionsNone",
+            str(ROOT / "k8s" / "overlays" / "dev"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/local/bin:/usr/bin:/bin", "KUBECONFIG": "/dev/null"},
+    )
+    assert done.returncode == 0, done.stderr[-400:]
+    docs = [d for d in yaml.safe_load_all(done.stdout) if d]
+    replicas = {
+        d["metadata"]["name"]: d["spec"]["replicas"] for d in docs if d["kind"] == "Deployment"
+    }
+    assert replicas["gateway"] == 2 and replicas["verdict"] == 2
+    assert {n for n, c in replicas.items() if c != 1} == {"gateway", "verdict"}
+    (hpa,) = [
+        d
+        for d in docs
+        if d["kind"] == "HorizontalPodAutoscaler" and d["metadata"]["name"] == "gateway"
+    ]
+    assert hpa["spec"]["minReplicas"] == 2
