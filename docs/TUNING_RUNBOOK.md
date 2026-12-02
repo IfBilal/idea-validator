@@ -28,6 +28,10 @@ export EVAL_USER=... EVAL_PASSWORD=...        # the eval account (same values as
 uv run python -m evaluation.run --base-url http://127.0.0.1/api --out eval/results --resume --limit 12 \
     --max-total-cost-usd 0.5
 ```
+On the free tier add `--concurrency 1`: the default (4 items at once) queues the scorers behind the 7,500 tokens-per-minute
+pacing of M5, they time out and every dimension abstains ("scorers failed after retries"), which wastes the day's tokens (found on
+2026-12-02). One item takes about 3 to 5 minutes that way.
+
 Run it daily with a higher `--limit` (12, 24, 36, ...); `--resume` skips ids already in
 `eval/results/progress.jsonl`. When all 74 are done the last run writes the final `<ts>.json` and `<ts>.cases.jsonl`.
 Check the base URL with `curl http://127.0.0.1/api/health` first.

@@ -227,3 +227,30 @@ async def test_run_all_orders_rows_by_input_and_bounds_workers() -> None:
 
 def test_slot_email_keeps_the_domain() -> None:
     assert slot_email("eval@x.org", 3) == "eval+w3@x.org"
+
+
+async def test_an_abstaining_insufficient_evidence_card_has_no_score_and_is_a_verdict() -> None:
+    """M11 abstains with score and confidence null (the PDF: it does not guess). 12 of the 74
+    human labels are INSUFFICIENT_EVIDENCE, so such a card must not be counted as an error."""
+    card = good_card("INSUFFICIENT_EVIDENCE", score=None, confidence=None)
+    row = await run_one(FakeGateway({"eval L1": {"card": card}}), make_item())
+    assert row["status"] == "ok" and row["system"] == "INSUFFICIENT_EVIDENCE"
+
+
+async def test_a_decided_verdict_without_a_score_is_still_malformed() -> None:
+    row = await run_one(
+        FakeGateway({"eval L1": {"card": good_card("GO", score=None)}}), make_item()
+    )
+    assert row["status"] == "error" and row["error"] == "malformed_card"
+
+
+async def test_a_finished_abstention_row_is_valid_for_resume_so_it_is_not_run_again() -> None:
+    """Otherwise every daily resume would pay for the INSUFFICIENT_EVIDENCE items again."""
+    from evaluation.progress import _valid_row
+
+    card = good_card("INSUFFICIENT_EVIDENCE", score=None, confidence=None)
+    row = await run_one(FakeGateway({"eval L1": {"card": card}}), make_item())
+    assert _valid_row(row, {"L1"})
+    decided = await run_one(FakeGateway({"eval L1": {"card": good_card("GO")}}), make_item())
+    assert _valid_row(decided, {"L1"})
+    assert not _valid_row({**decided, "score": None}, {"L1"})

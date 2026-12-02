@@ -227,6 +227,8 @@ def _card(view: Mapping[str, Any]) -> dict[str, Any]:
         raise ItemError("malformed_card")
     for key in ("score", "confidence"):
         value = card.get(key)
+        if value is None and card["verdict"] == "INSUFFICIENT_EVIDENCE":
+            continue  # M11 abstained: no score and no confidence, by design
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise ItemError("malformed_card")
     return card
