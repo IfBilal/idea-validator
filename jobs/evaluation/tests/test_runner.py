@@ -254,3 +254,16 @@ async def test_a_finished_abstention_row_is_valid_for_resume_so_it_is_not_run_ag
     decided = await run_one(FakeGateway({"eval L1": {"card": good_card("GO")}}), make_item())
     assert _valid_row(decided, {"L1"})
     assert not _valid_row({**decided, "score": None}, {"L1"})
+
+
+async def test_a_no_go_from_a_failed_gate_has_no_score_but_a_threshold_no_go_must() -> None:
+    gate = good_card(
+        "NO-GO", score=None, confidence=None, gates={"evidence": "pass", "feasibility": "fail"}
+    )
+    ok = await run_one(FakeGateway({"eval L1": {"card": gate}}), make_item())
+    assert ok["status"] == "ok" and ok["system"] == "NO-GO"
+    open_gates = good_card(
+        "NO-GO", score=None, confidence=None, gates={"evidence": "pass", "feasibility": "pass"}
+    )
+    bad = await run_one(FakeGateway({"eval L1": {"card": open_gates}}), make_item())
+    assert bad["status"] == "error" and bad["error"] == "malformed_card"

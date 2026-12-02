@@ -76,7 +76,8 @@ def _valid_row(row: Any, ids: set[str]) -> bool:
         return False
     if row.get("system") not in LABELS or row.get("stability") not in ("STABLE", "BORDERLINE"):
         return False
-    abstained = row.get("system") == "INSUFFICIENT_EVIDENCE"  # M11 gives no score then, by design
+    # M11 gives no score for an abstention or a gate NO-GO (the runner already checked which)
+    abstained = row.get("system") in ("INSUFFICIENT_EVIDENCE", "NO-GO")
     for key in ("score", "confidence"):
         if not _finite(row.get(key)) and not (abstained and row.get(key) is None):
             return False
