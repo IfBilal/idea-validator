@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-01",
+  "method": "kubectl top pod every 5 s for two phases, 19 workloads: (A) a real Validate run (ingress, orchestrator, M5 evidence, features, reached the scorers) and a Discover run (failed at ideation with HTTP 504 from the LLM provider) with no other load; (B) 6 load_test workers (register/login/profile/health through the ingress) for 100 s plus two search-latency runs on kb. 139 samples per pod for gateway... see samples.",
+  "limits_of_this_measurement": [
+    "The Validate run was still in the scorer stage when its 7-minute watch ended (free-tier LLM latency); the scorer, critic and verdict pods therefore show light use, not a full run.",
+    "The Discover run failed at ideation (HTTP 504 from the LLM provider), so ideation and analyst show only the failed run.",
+    "Phase B also loaded the host, so the search latency in it (hybrid+rerank p95 about 1.2 s) is higher than the idle figure in search-latency-2026-12-01.json."
+  ],
+  "workloads": {
+    "agentops": {
+      "cpu_m_p95": 18,
+      "cpu_m_max": 26,
+      "mem_mi_max": 64,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "analyst": {
+      "cpu_m_p95": 9,
+      "cpu_m_max": 13,
+      "mem_mi_max": 113,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "critic": {
+      "cpu_m_p95": 7,
+      "cpu_m_max": 9,
+      "mem_mi_max": 44,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "gateway": {
+      "cpu_m_p95": 460,
+      "cpu_m_max": 771,
+      "mem_mi_max": 59,
+      "configured_requests": {
+        "cpu": "500m",
+        "memory": "96Mi"
+      },
+      "configured_limits": {
+        "cpu": "1",
+        "memory": "192Mi"
+      },
+      "samples": 279
+    },
+    "ideation": {
+      "cpu_m_p95": 13,
+      "cpu_m_max": 14,
+      "mem_mi_max": 51,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "kb": {
+      "cpu_m_p95": 3931,
+      "cpu_m_max": 3997,
+      "mem_mi_max": 1271,
+      "configured_requests": {
+        "cpu": "250m",
+        "memory": "768Mi"
+      },
+      "configured_limits": {
+        "cpu": "4",
+        "memory": "2Gi"
+      },
+      "samples": 139
+    },
+    "llm-local": {
+      "cpu_m_p95": 1,
+      "cpu_m_max": 1,
+      "mem_mi_max": 1870,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "4",
+        "memory": "4Gi"
+      },
+      "samples": 139
+    },
+    "orchestrator": {
+      "cpu_m_p95": 33,
+      "cpu_m_max": 59,
+      "mem_mi_max": 96,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "postgres": {
+      "cpu_m_p95": 40,
+      "cpu_m_max": 49,
+      "mem_mi_max": 69,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+      },
+      "samples": 139
+    },
+    "profile": {
+      "cpu_m_p95": 125,
+      "cpu_m_max": 553,
+      "mem_mi_max": 85,
+      "configured_requests": {
+        "cpu": "500m",
+        "memory": "192Mi"
+      },
+      "configured_limits": {
+        "cpu": "1",
+        "memory": "320Mi"
+      },
+      "samples": 139
+    },
+    "qdrant": {
+      "cpu_m_p95": 29,
+      "cpu_m_max": 31,
+      "mem_mi_max": 41,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "768Mi"
+      },
+      "samples": 139
+    },
+    "redis": {
+      "cpu_m_p95": 62,
+      "cpu_m_max": 63,
+      "mem_mi_max": 9,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "samples": 139
+    },
+    "redis-tools": {
+      "cpu_m_p95": 41,
+      "cpu_m_max": 42,
+      "mem_mi_max": 9,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "samples": 139
+    },
+    "scorer": {
+      "cpu_m_p95": 36,
+      "cpu_m_max": 63,
+      "mem_mi_max": 58,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "scouts": {
+      "cpu_m_p95": 7,
+      "cpu_m_max": 7,
+      "mem_mi_max": 71,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "tools": {
+      "cpu_m_p95": 33,
+      "cpu_m_max": 37,
+      "mem_mi_max": 70,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "ui": {
+      "cpu_m_p95": 1,
+      "cpu_m_max": 1,
+      "mem_mi_max": 16,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "validators": {
+      "cpu_m_p95": 14,
+      "cpu_m_max": 19,
+      "mem_mi_max": 54,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    },
+    "verdict": {
+      "cpu_m_p95": 6,
+      "cpu_m_max": 7,
+      "mem_mi_max": 48,
+      "configured_requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      },
+      "configured_limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      },
+      "samples": 139
+    }
+  },
+  "flags": [
+    "kb: peak CPU 3997m is over 80% of its 4 limit",
+    "kb: p95 CPU 3931m is above its 250m request",
+    "redis: p95 CPU 62m is above its 50m request"
+  ],
+  "decision": "No change to the configured requests and limits. The 2x-maximum CPU limits that scripts/measure_resources.py suggests for the idle services (about 40m to 130m) would throttle them on a burst, so the generous defaults stay; the measured peaks sit far below them. kb is the only workload near its CPU limit (it uses the whole 4 CPU quota while reranking), and its memory peak is 1.27 Gi of 2 Gi."
+}
