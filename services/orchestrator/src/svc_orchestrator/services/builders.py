@@ -118,8 +118,18 @@ def is_thin(n_sources: int, n_platforms: int) -> bool:
     return n_sources < MIN_SOURCES or n_platforms < MIN_PLATFORMS
 
 
-def scorer_evidence(items: Iterable[EvidenceItem]) -> list[dict[str, str]]:
-    return [{"evidence_id": i.evidence_id, "quote": i.quote} for i in items]
+def scorer_evidence(items: Iterable[EvidenceItem]) -> list[dict[str, str | None]]:
+    """The passages a scorer may cite, with what tells sources and products apart (issue #270)."""
+    return [
+        {
+            "evidence_id": i.evidence_id,
+            "quote": i.quote,
+            "card_name": (i.card_name or "")[:200] or None,  # ScoreEvidence caps it at 200
+            "source": i.source,
+            "published": i.published_at.strftime("%Y-%m") if i.published_at else None,
+        }
+        for i in items
+    ]
 
 
 # ---- scores: evidence or abstain -----------------------------------------------------------

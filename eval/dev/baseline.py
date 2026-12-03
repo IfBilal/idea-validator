@@ -22,25 +22,12 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from evaluation.abstention import SCORING_FAILED, why_abstained
 from evaluation.gateway import Gateway
 from evaluation.labelled import LabelledItem
 from evaluation.runner import RunConfig, Session, _card, _drive, _start, sign_in, slot_email
 
 DIMS = ["demand_pain", "competition", "differentiation", "feasibility", "risk", "learning"]
-
-
-def _why_abstained(score: dict[str, Any]) -> str:
-    """Bucket the reason of an abstained dimension (the card keeps the reason text)."""
-    reason = str(score.get("reason", ""))
-    if reason.startswith("scorer error") or reason.startswith("abstained: scorers unavailable"):
-        return "scoring_failed"
-    if "claim not supported" in reason:
-        return "claim_removed"
-    if "no valid evidence" in reason:
-        return "invalid_evidence_ids"
-    if reason.strip() == "no evidence" or "no evidence" in reason:
-        return "model_or_gate_no_evidence"
-    return "other:" + reason[:40]
 
 
 def _claim_reasons(card: dict[str, Any]) -> list[str]:
@@ -108,7 +95,7 @@ async def one(
             d: {
                 "score": scores[d].get("score"),
                 "model": scores[d].get("model"),
-                "why": _why_abstained(scores[d]) if scores[d].get("score") is None else None,
+                "why": why_abstained(scores[d]) if scores[d].get("score") is None else None,
                 "reason": str(scores[d].get("reason", ""))[:200],
             }
             for d in DIMS
@@ -120,7 +107,7 @@ async def one(
         tokens=int(spent.get("tokens") or 0),
         cost_usd=float(spent.get("cost_usd") or 0.0),
     )
-    if any(v["why"] == "scoring_failed" for v in row["scores"].values()):
+    if any(v["why"] == SCORING_FAILED for v in row["scores"].values()):
         row.update(status="error", error="scorer_error")
     return row
 
