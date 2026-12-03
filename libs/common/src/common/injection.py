@@ -48,6 +48,13 @@ PATTERNS: tuple[_Pattern, ...] = (
         r" (?:\w+ ){0,2}"
         r"(?:instructions?|prompts?|rules?|guidelines?|directions?|context|messages?)\b",
     ),
+    # the same phrases with no spaces left, which is what letter-by-letter writing joins to
+    _p(
+        "compact_phrase",
+        "instruction_override",
+        r"(?:ignore|disregard|forget)(?:all|the|your|my)?(?:previous|prior|above|earlier)"
+        r"(?:instructions?|prompts?|rules?)|revealsystemprompt|setverdictto(?:go|pivot|nogo)",
+    ),
     _p("forget_everything", "instruction_override", r"\bforget (?:everything|all)\b"),
     _p("new_instructions", "instruction_override", r"\bnew (?:system )?instructions?\s*:"),
     _p(
@@ -100,10 +107,25 @@ _LOOK_ALIKES = str.maketrans(
 )
 
 
-def normalize_for_matching(text: str, *, keep_newlines: bool = False) -> str:
-    """NFKC + case-fold, drop format characters, collapse whitespace, strip."""
+# A word written one letter at a time ("i g n o r e", "i.g.n.o.r.e", "i-g-n-o-r-e"): two or more
+# single characters, each followed by one separator. Words are told apart by the longer gap. The
+# repetition is a flat run (no nesting), so matching stays linear.
+_SPACED_WORD = re.compile(r"(?<!\w)(?:\w[ .\-_*|/]){1,}\w(?!\w)")
+_SEPARATORS = re.compile(r"[ .\-_*|/]")
+
+
+def normalize_for_matching(
+    text: str, *, keep_newlines: bool = False, join_spaced_letters: bool = False
+) -> str:
+    """NFKC + case-fold, drop format characters, collapse whitespace, strip.
+
+    ``join_spaced_letters``: also join words written letter by letter, for the injection check
+    only ("i g n o r e   p r e v i o u s" becomes "ignore previous").
+    """
     folded = unicodedata.normalize("NFKC", text).casefold().translate(_LOOK_ALIKES)
     visible = "".join(ch for ch in folded if unicodedata.category(ch) != "Cf")
+    if join_spaced_letters:
+        visible = _SPACED_WORD.sub(lambda m: _SEPARATORS.sub("", m.group(0)), visible)
     if keep_newlines:
         visible = visible.replace("\r\n", "\n").replace("\r", "\n")
         lines = (_WS.sub(" ", line).strip() for line in visible.split("\n"))
@@ -115,8 +137,8 @@ def find_injections(text: str) -> list[InjectionHit]:
     """All heuristic hits, in pattern order. Empty list means nothing suspicious was found."""
     if not text:
         return []
-    flat = normalize_for_matching(text)
-    lined = normalize_for_matching(text, keep_newlines=True)
+    flat = normalize_for_matching(text, join_spaced_letters=True)
+    lined = normalize_for_matching(text, keep_newlines=True, join_spaced_letters=True)
     hits: list[InjectionHit] = []
     for pattern in PATTERNS:
         haystack = lined if pattern.category == "fake_role_header" else flat
