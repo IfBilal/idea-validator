@@ -1,0 +1,376 @@
+{
+  "failure_case": {
+    "compared_with": "hosted",
+    "dimension": "learning",
+    "finetuned_mae": 0.55,
+    "found": true,
+    "hosted_mae": 0.4,
+    "n": 10,
+    "train_examples_per_level": {}
+  },
+  "hosted_errors": [],
+  "hosted_model": "hosted-cheap",
+  "max_tokens": 800,
+  "models": {
+    "base": {
+      "abstain_rate": 0.1,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.8,
+        "mae_on_numbers": 1.1808510638297873,
+        "no_number_given_where_label_has_one": 5,
+        "rows_with_abstain_label": 8,
+        "rows_with_number": 52,
+        "within_1_on_numbers": 0.5961538461538461
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 11.870886746499309,
+        "p95": 16.439033887101687
+      },
+      "mae": 1.4387755102040816,
+      "mae_ci95": [
+        1.1122448979591837,
+        1.8061224489795917
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 1.5,
+          "n": 10,
+          "within_1": 0.375
+        },
+        "demand_pain": {
+          "mae": 2.95,
+          "n": 10,
+          "within_1": 0.1
+        },
+        "differentiation": {
+          "mae": 1.2857142857142858,
+          "n": 10,
+          "within_1": 0.5714285714285714
+        },
+        "feasibility": {
+          "mae": 0.2222222222222222,
+          "n": 10,
+          "within_1": 1.0
+        },
+        "learning": {
+          "mae": 0.8333333333333334,
+          "n": 10,
+          "within_1": 1.0
+        },
+        "risk": {
+          "mae": 1.4444444444444444,
+          "n": 10,
+          "within_1": 0.5555555555555556
+        }
+      },
+      "real_evidence_rate": 0.9183673469387755,
+      "valid_json_rate": 0.9166666666666666,
+      "within_1": 0.5714285714285714
+    },
+    "finetuned": {
+      "abstain_rate": 0.08333333333333333,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.8833333333333333,
+        "mae_on_numbers": 0.35,
+        "no_number_given_where_label_has_one": 2,
+        "rows_with_abstain_label": 8,
+        "rows_with_number": 52,
+        "within_1_on_numbers": 0.9038461538461539
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 9.849419179499819,
+        "p95": 14.13925125685491
+      },
+      "mae": 0.5545454545454546,
+      "mae_ci95": [
+        0.32727272727272727,
+        0.7909090909090909
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 0.5,
+          "n": 10,
+          "within_1": 0.9
+        },
+        "demand_pain": {
+          "mae": 0.8333333333333334,
+          "n": 10,
+          "within_1": 0.6666666666666666
+        },
+        "differentiation": {
+          "mae": 1.0,
+          "n": 10,
+          "within_1": 0.7142857142857143
+        },
+        "feasibility": {
+          "mae": 0.15,
+          "n": 10,
+          "within_1": 1.0
+        },
+        "learning": {
+          "mae": 0.55,
+          "n": 10,
+          "within_1": 0.9
+        },
+        "risk": {
+          "mae": 0.4444444444444444,
+          "n": 10,
+          "within_1": 0.8888888888888888
+        }
+      },
+      "real_evidence_rate": 1.0,
+      "valid_json_rate": 1.0,
+      "within_1": 0.8545454545454545
+    },
+    "hosted": {
+      "abstain_rate": 0.4,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.7,
+        "mae_on_numbers": 1.1571428571428573,
+        "no_number_given_where_label_has_one": 17,
+        "rows_with_abstain_label": 8,
+        "rows_with_number": 52,
+        "within_1_on_numbers": 0.5192307692307693
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 1.3654974374985613,
+        "p95": 39.0409141253509
+      },
+      "mae": 1.125,
+      "mae_ci95": [
+        0.8888888888888888,
+        1.375
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 1.8333333333333333,
+          "n": 10,
+          "within_1": 0.5
+        },
+        "demand_pain": {
+          "mae": 1.0833333333333333,
+          "n": 10,
+          "within_1": 0.6666666666666666
+        },
+        "differentiation": {
+          "mae": 1.6,
+          "n": 10,
+          "within_1": 0.4
+        },
+        "feasibility": {
+          "mae": 0.8333333333333334,
+          "n": 10,
+          "within_1": 1.0
+        },
+        "learning": {
+          "mae": 0.4,
+          "n": 10,
+          "within_1": 1.0
+        },
+        "risk": {
+          "mae": 1.0,
+          "n": 10,
+          "within_1": 1.0
+        }
+      },
+      "real_evidence_rate": 0.7222222222222222,
+      "valid_json_rate": 1.0,
+      "within_1": 0.7777777777777778
+    }
+  },
+  "n_test": 60,
+  "raw_outputs": {
+    "base": [
+      "{\"score\": 3, \"confidence\": 0.85, \"evidence_ids\": [\"card_e65a2223#c0\", \"card_6908013b#c0\", \"card_d52ce190#c0\"], \"reason\": \"The evidence shows that there are multiple competitors in the market for screen reader enhancers, including plainApp and Outloud Reader. The Neui framework is also a competitor, but it does not have as many features or a clear niche as the other options provided.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_baeec8c9#c0\", \"card_4fa1941f#c0\"], \"reason\": \"The evidence suggests that there is one competitor in the KB for Bob's idea and it is a GUI-based database tool (FileMaker Pro). This indicates a niche market, but it is not saturated as there are other competitors. The customer wants to build a video game without programming background, which shows that there is still room for new ideas in this segment.\"}",
+      "{\"score\": 3, \"confidence\": 1, \"evidence_ids\": [\"card_0d336b86#c0\", \"card_affeb78c#c0\", \"card_113ae1d9#c0\", \"card_09c1c760#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the security market, including Git repositories and other open-source tools. The dashboard idea is not unique or innovative enough to stand out from these existing options.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_88f1f6a7#c0\", \"card_e3d93f2e#c0\", \"card_8cf9bc00#c0\", \"card_73d9c793#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the sleep tracking niche, with features similar to Charlie's idea. The use of a smartphone accelerometer and microphone for sleep tracking is not unique, as evidenced by the batch file/cmd example, microVM, stickless NVIDIA FP16 Tensor Unlock, and vertical-align with Bootstrap 3.\"}",
+      "{\"score\": 3, \"confidence\": 4.5, \"evidence_ids\": [\"card_ce8fcaac#c0\", \"card_ce796aac#c0\", \"card_6a816029#c0\", \"card_fbcf9e20#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the market, including Docxtract and Pasteup. The additional information about abinthomasonline/repo2txt also indicates a niche market for converting GitHub repository contents into text files.\"}",
+      "{\"score\": 3, \"confidence\": 1.5, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_39da9c5b#c0\", \"card_99d49ed2#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the social networking space for volunteers, including FMRL and Emelyn. The project is described as a decentralized web platform specifically designed for volunteer collaboration, which aligns with the idea of Diana's need to connect with other volunteers for group activities.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the digital notebook space, including open-source alternatives like Notesnook and Gpython. However, it does not provide a clear indication of how many or which specific competitors are present.\"}",
+      "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"card_f28055dd#c0\", \"card_9f2f32dd#c0\", \"card_226bd356#c0\", \"card_7c7222bc#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the frontend development and CSS styling niche, with a focus on providing tools for standardizing stylesheets according to best practices. The IDEs mentioned (Sliminality/ply, Graphvein, dendoink/FrontendWingman) all offer similar features but do not appear to be directly competing against each other in the frontend development space.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_a003435f#c0\", \"card_dd0dd91f#c0\", \"card_66ac6837#c0\", \"card_7a316e80#c0\"], \"reason\": \"The evidence suggests that there is one competitor in the niche of finding best deals on flights and accommodations, which aligns with the idea of Diana needing to find the most cost-effective options. The other competitors mentioned are not directly related to flight or accommodation booking.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_14111cda#c0\", \"card_29f7fe34#c0\", \"card_8b1a0139#c0\", \"card_56e5ab40#c0\"], \"reason\": \"The evidence suggests that there is a niche in the market for a no-code model deployment platform, as evidenced by ModelXare and other similar projects. The user's need to integrate machine learning models into existing workflows aligns with this niche, as it provides a solution for non-technical business users who require a no-code platform.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_8fc39495\", \"card_39da9c5b\", \"card_99d49ed2\"], \"reason\": \"The evidence shows that the project is a social networking site for volunteers to collaborate and plan events, which aligns with the idea of Diana's core feature. The sources also indicate growth in the last 6 months.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_e7903b50#c0\", \"card_fce41af6#c0\", \"card_47f99f38#c0\", \"card_47e397aa#c0\"], \"reason\": \"The evidence shows that the parent is finding it hard to communicate with teachers and mentions a secure messaging platform for real-time updates, which aligns with the idea of enabling a secure communication tool. The sources are independent and show recurring problems in education technology.\"}",
+      "{\"score\": 3, \"confidence\": 0.75, \"evidence_ids\": [\"card_cc0ef259\", \"card_fce41af6\", \"card_e1974810\", \"card_c8581f68\"], \"reason\": \"The evidence shows that the user connects with peers and mentors through a secure, moderated online community platform. This indicates growth in the last 6 months as it is related to mental health journey support.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_423061d1#c0\", \"card_336a48dc#c0\", \"card_e48ecc15#c0\", \"card_75fdaa4e#c0\"], \"reason\": \"The evidence shows that Voom is a feedback tool for human attention, which aligns with the idea of Alice needing an efficient dashboard to track code review feedback. The features mentioned in the evidence support the core feature of a dashboard to visualize feedback trends.\"}",
+      "{\"score\": 0, \"confidence\": 0.1667, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence does not provide any information about staying organized or pain points related to multiple subjects. The sources are unrelated and do not support the idea of a centralized digital notebook for notes and resources.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_336a48dc#c0\", \"card_7fda4d0d#c0\"], \"reason\": \"The evidence shows that the user wants a mobile app to report issues easily by submitting feedback and bug reports with screenshots and video recordings. The features of the application are discussed in detail, including how Google's Feedback Tool allows users to take in-browser screenshots for bug reporting, Voom provides feedback stamps for human evaluation, and Sibuna is a FOSS distributed load balancer that generates unique identifiers.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_1f336605#c0\", \"card_aec1e9eb#c0\"], \"reason\": \"The evidence shows that Diana is facing a recurring problem of finding consistent workout routines and progress tracking. The features mentioned in the evidence, such as personalized workout plan generation and progress tracking, align with her complaint about staying consistent with her workouts.\"}",
+      "{\"score\": 5, \"confidence\": 0.9, \"evidence_ids\": [\"card_e8221eed#c0\", \"card_226bd356#c0\", \"card_b62ffca0#c0\", \"card_7fbd9d35#c0\"], \"reason\": \"The evidence strongly supports the idea by providing multiple sources and platforms that highlight the need for a solution to track and manage dependencies in open-source projects. The features of automated dependency update and conflict resolution tool are also clearly mentioned, indicating a recurring problem with no growth shown in the last 6 months.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_8b2c8613#c0\", \"card_e9f43a12#c0\", \"card_cb01f999#c0\", \"card_903e5bba#c0\"], \"reason\": \"The evidence shows multiple independent sources on 2+ platforms that highlight the importance of automated code review systems for ensuring code quality before submission. The system described in the idea can check for common coding errors and style violations, which aligns with the features provided by codexstar69/bug-hunter, Best practices for retrofitting legacy code, and miracodeai/mira.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_996e317f#c0\", \"card_ec65244d#c0\", \"card_be8d12b5#c0\", \"card_63447916#c0\"], \"reason\": \"The evidence shows that the small business owner lacks technical expertise in setting up API integrations. The dashboard is user-friendly and guides them through the setup process, which addresses their pain point of not having the necessary technical skills.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_0d336b86#c0\", \"card_dedc4b75#c0\", \"card_29f5bb74#c0\", \"card_7a316e80#c0\"], \"reason\": \"The idea of using a tool to aggregate bug reports from multiple projects is not directly addressed by any existing KB product. The evidence suggests that the tester needs a solution for tracking bugs across multiple projects, which aligns with the idea.\"}",
+      "{\"score\": 4, \"confidence\": 0.85, \"evidence_ids\": [\"card_8b2c8613#c0\", \"card_e9f43a12#c0\", \"card_cb01f999#c0\", \"card_903e5bba#c0\"], \"reason\": \"The idea of using an automated code review system to ensure code quality before submission targets the gap in existing products, which are either open-source or have limited features. The evidence supports this by mentioning multiple AI-based tools that offer similar functionalities.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_cdea8936#c0\", \"card_f799bd9e#c0\", \"card_4d49a229#c0\", \"card_4f15a7bb#c0\"], \"reason\": \"The idea identifies a gap in the market for keyboard navigation aids, which is not addressed by existing KB products. The evidence supports this claim with references to GearLint and Vim shortcuts, indicating that there is a need for an intuitive keyboard shortcut system.\"}",
+      "{\"score\": 4, \"confidence\": 1.0, \"evidence_ids\": [\"card_ce8fcaac#c0\", \"card_ce796aac#c0\", \"card_6a816029#c0\", \"card_fbcf9e20#c0\"], \"reason\": \"The idea targets a clear unaddressed gap in the nearest product, which is the lack of an app that converts lecture slides into interactive study guides. The evidence supports this by highlighting features like Docxtract and Pasteup, which address similar issues for file uploads and automatic conversion.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [\"card_f45c97ac#c0\", \"card_8578be46#c0\", \"card_3bd11b09#c0\", \"card_47e397aa#c0\"], \"reason\": \"The evidence does not support any score; the idea is a renamed copy of an existing product.\"}",
+      "{\"score\": 0, \"confidence\": 0.25, \"evidence_ids\": [\"card_a003435f#c0\", \"card_dd0dd91f#c0\", \"card_66ac6837#c0\", \"card_7a316e80#c0\"], \"reason\": \"The evidence does not support any score. The idea is a renamed copy of an existing product, and the features do not differentiate it from the nearest product.\"}",
+      "{\n  \"score\": null,\n  \"confidence\": 0.1,\n  \"evidence_ids\": [\"card_9eefbadd#c0\", \"card_cc0ef259#c0\", \"card_b1ecda61#c0\"],\n  \"reason\": \"The evidence does not support any score.\"\n}",
+      "{\"score\": 0, \"confidence\": 0.25, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence does not support any score. The idea and features do not match the criteria provided.\"}",
+      "{\"score\": null, \"confidence\": 0.13, \"evidence_ids\": [\"card_44e06fd4#c0\", \"card_ba949640#c0\"], \"reason\": \"The evidence does not support any score; it discusses unrelated topics and does not provide specific information about the idea or its features.\"}",
+      "{\"score\": 1, \"confidence\": 0.5, \"evidence_ids\": [\"card_3a13d190#c0\", \"card_fa6c1738#c0\", \"card_1f336605#c0\", \"card_9a64aab8#c0\"], \"reason\": \"The idea of creating a platform for collaborative development and application of style guidelines is not directly addressed by any of the cited products, but there are some minor differences in UI and price compared to existing products.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\"], \"reason\": \"The evidence supports the idea of a centralized digital notebook for notes and resources. The features match with the profile, as it is an open-source tool that fits within the available hours.\"}",
+      "{\"score\": 3, \"confidence\": 1.5, \"evidence_ids\": [\"card_3a13d190#c0\", \"card_fa6c1738#c0\", \"card_1f336605#c0\"], \"reason\": \"The technical writer can use Python and React to create a platform for collaborative development of style guides, which fits the available hours (240) and compute fit criteria. The evidence suggests that maintaining consistency in AI-generated content is challenging but achievable.\"}",
+      "{\"score\": 3, \"confidence\": 1.0, \"evidence_ids\": [\"card_2795006c#c0\", \"card_cc0ef259#c0\"], \"reason\": \"The evidence suggests a command to remove local git tags that are no longer on the remote repository and an AI agent exploring a mobile app. These do not directly relate to Bob's goal of finding local volunteering opportunities or his skills in Python, React, Docker, ML, etc.\"}",
+      "{\n  \"score\": 4,\n  \"confidence\": 0.85,\n  \"evidence_ids\": [\"card_47e397aa#c0\", \"card_6908013b#c0\", \"card_1f336605#c0\", \"card_b6b7019a#c0\"],\n  \"reason\": \"The evidence supports the idea of using a software that syncs stage lights and visuals with music in real-time. The CSS demo shows real-time effects, Outloud Reader demonstrates natural voice reading, joonoo.art maintains consistency across images, and Hubris is a low-effort collaboration tool for notes.\"\n}",
+      "{\"score\": 4, \"confidence\": 1.0, \"evidence_ids\": [\"card_9d0265a8#c0\"], \"reason\": \"The evidence suggests a weekly playlist generation system using Spotify's catalogues, which aligns with the idea of automatically generating playlists based on mood and time of day.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_336a48dc#c0\", \"card_423061d1#c0\", \"card_7fda4d0d#c0\", \"card_cc0ef259#c0\"], \"reason\": \"The evidence supports the idea of a mobile app user reporting issues by taking screenshots and video recordings. The HTML5/Canvas/JavaScript screenshot feature, Voom's feedback API, Sibuna for secure identifiers, and strategies for generating unique IDs all align with the goal of creating an easy-to-use application for users to report bugs directly from their devices.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_14111cda#c0\", \"card_29f7fe34#c0\", \"card_8b1a0139#c0\", \"card_56e5ab40#c0\"], \"reason\": \"The evidence supports the idea of a no-code model deployment platform by mentioning decentralized AI models, PostgreSQL database design considerations, and Git branching models. The user has experience with JavaScript and is interested in web development, which aligns with the need for a no-code platform.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_e65a2223#c0\", \"card_6908013b#c0\", \"card_d52ce190#c0\"], \"reason\": \"The evidence supports the feasibility of building an AI-driven interface for web interfaces. The features described in the evidence align with the idea of enhancing navigation and interaction through highlighting and reading out interactive elements, which is feasible given the available hours, compute resources, and skills.\"}",
+      "{\"score\": 4, \"confidence\": 0.85, \"evidence_ids\": [\"card_88f1f6a7#c0\", \"card_e3d93f2e#c0\", \"card_8cf9bc00#c0\", \"card_73d9c793#c0\"], \"reason\": \"The evidence suggests that the user can sleep for 5 seconds in a batch file, which is useful for monitoring sleep quality. The features of smartphone accelerometer and microphone align with the idea of tracking sleep using these devices. The compute fit score is high as the laptop meets the required compute needs. The skill overlap indicates there are overlapping skills between JavaScript and other programming languages that can be used to implement this feature.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_0d336b86#c0\", \"card_dedc4b75#c0\", \"card_29f5bb74#c0\"], \"reason\": \"The evidence supports the idea of using a tool to aggregate bug reports from multiple sources, which fits with the profile's skills and interests in devtools.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_88f1f6a7#c0\", \"card_e3d93f2e#c0\", \"card_8cf9bc00#c0\", \"card_73d9c793#c0\"], \"reason\": \"The evidence supports the idea of using smartphone accelerometer and microphone for sleep tracking, which is Charlie's interest. The features mention multiple platforms (Windows, MicroVM, Stickless NVIDIA FP16 Tensor Unlock) and sources (Twitter Bootstrap 3), indicating a strong demo for a CV.\"}",
+      "{\"score\": 4, \"confidence\": 1, \"evidence_ids\": [\"card_0d336b86#c0\", \"card_affeb78c#c0\", \"card_113ae1d9#c0\", \"card_09c1c760#c0\"], \"reason\": \"The evidence supports the idea of consolidating security alerts from multiple sources into a single, actionable list. The dashboard would be useful for a security analyst dealing with complex vulnerability management.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_cdea8936#c0\", \"card_f799bd9e#c0\", \"card_4d49a229#c0\", \"card_4f15a7bb#c0\"], \"reason\": \"The evidence supports the idea of a keyboard navigation aid for physically disabled users by providing examples and resources related to similar tools or features. The profile shows proficiency in Python, which is relevant to the project's goal.\"}",
+      "{\"score\": 3, \"confidence\": 0.85, \"evidence_ids\": [\"card_423061d1#c0\", \"card_336a48dc#c0\", \"card_e48ecc15#c0\", \"card_75fdaa4e#c0\"], \"reason\": \"The evidence suggests that Voom is a feedback platform, which aligns with Alice's interest in web development and her goal of building a portfolio. The dashboard feature to visualize feedback trends seems relevant for tracking code review feedback efficiently.\"}",
+      "{\"score\": 3, \"confidence\": 1.5, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_39da9c5b#c0\", \"card_99d49ed2#c0\"], \"reason\": \"The evidence suggests that Diana is interested in web development and has some experience with JavaScript, which aligns with the idea of a social networking site for volunteers. The project URL and repository URLs provide additional context about the platform's functionality.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_1f336605#c0\", \"card_8d6755e0#c0\", \"card_aec1e9eb#c0\"], \"reason\": \"The evidence supports that Diana is learning new skills in the field of AI and tech, which are in demand. The personalized workout plan generator and job search platform showcase her ability to create innovative solutions.\"}",
+      "{\"score\": 3, \"confidence\": 1, \"evidence_ids\": [\"card_0ede5fda#c0\", \"card_44e06fd4#c0\", \"card_05a0e0a9#c0\", \"card_ba949640#c0\"], \"reason\": \"The evidence supports that Alice can learn how to manage tasks efficiently by copying existing code, which is a core feature of the task. This aligns with her skills and interests in Python, React, Docker, ML, and AI.\"}",
+      "{\n  \"score\": null,\n  \"confidence\": 0.5,\n  \"evidence_ids\": [\"card_0d336b86#c0\", \"card_dedc4b75#c0\", \"card_29f5bb74#c0\", \"card_7a316e80#c0\"],\n  \"reason\": \"The evidence does not provide clear support for any specific score. The provided text discusses different aspects of software development and testing, but it lacks a strong connection to the idea of teaching skills in demand or creating a CV.\"\n}",
+      "{\"score\": 3, \"confidence\": 1.5, \"evidence_ids\": [\"card_3a13d190#c0\", \"card_fa6c1738#c0\", \"card_1f336605#c0\"], \"reason\": \"The technical writer is creating a platform for collaborative development and application of style guidelines, which aligns with the interests in devtools. The evidence suggests that they are working on maintaining consistency across multiple platforms (e.g., image generation models), indicating a strong interest in novelty and skills not commonly taught.\"}",
+      "{\n  \"score\": null,\n  \"confidence\": 0,\n  \"evidence_ids\": [\"card_baeec8c9#c0\", \"card_84f55766#c0\", \"card_4fa1941f#c0\", \"card_f309afc6#c0\"],\n  \"reason\": \"The evidence does not provide any information about Bob's skills, interests, or how they relate to the idea of creating a tool for visualizing music listening habits. The provided text is unrelated and does not support any score.\"\n}",
+      "{\"score\": 3, \"confidence\": 1, \"evidence_ids\": [\"card_0d336b86#c0\", \"card_affeb78c#c0\", \"pushsecurity/browser-identity-attacks-matrix\", \"auth0-developer-hub/auth0-b2b-saas-starter\"], \"reason\": \"The evidence suggests that the idea involves multiple platforms and sources, which may lead to a risk of platform-dependency or data handling issues. However, it does not explicitly mention any legal, privacy, safety, or ToS concerns.\"}",
+      "{\"score\": 2, \"confidence\": 0.95, \"evidence_ids\": [\"card_e8221eed#c0\", \"card_226bd356#c0\", \"card_b62ffca0#c0\", \"card_7fbd9d35#c0\"], \"reason\": \"The evidence suggests that a package manager is better suited for managing dependencies in open-source projects due to its simplicity, faster build times, and lack of internet connection requirements. However, the article also mentions that an open source project can effectively compete with a traditional closed-source product by offering free and open solutions.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_423061d1#c0\", \"card_336a48dc#c0\", \"card_e48ecc15#c0\", \"card_75fdaa4e#c0\"], \"reason\": \"The evidence provided does not indicate any legal, privacy, safety, or platform-dependency concerns. The feedback is from a free website feedback tool and an open-source project for managing secrets, which suggests that the idea is safe to proceed with.\"}",
+      "{\"score\": 2, \"confidence\": 0.8, \"evidence_ids\": [\"card_baeec8c9#c0\", \"card_4fa1941f#c0\"], \"reason\": \"The evidence suggests that the father is using FileMaker Pro for a small practice database and his son is building a video game without programming background, indicating a lack of technical expertise. This could lead to potential risks such as data security issues or user experience problems.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_1f336605#c0\", \"card_8d6755e0#c0\", \"card_aec1e9eb#c0\"], \"reason\": \"The evidence shows that the project is using open-source tools and APIs, which are generally safe and reliable. The features include a personalized workout plan generator and progress tracker, which does not involve any legal, privacy, safety, or platform-dependency concerns.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [\"card_0ede5fda#c0\", \"card_44e06fd4#c0\", \"card_05a0e0a9#c0\", \"card_ba949640#c0\"], \"reason\": \"The evidence does not provide any information about the risk associated with the idea.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_ce8fcaac#c0\", \"card_ce796aac#c0\", \"card_6a816029#c0\", \"card_fbcf9e20#c0\"], \"reason\": \"The app is designed to handle multiple platforms and sources, converting lecture slides into interactive study guides. It uses open-source tools like Docxtract and Pasteup, which are stable and have clear terms of service. The app does not collect personal data or require scraping logged-in pages.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_14111cda#c0\", \"card_29f7fe34#c0\", \"card_8b1a0139#c0\", \"card_56e5ab40#c0\"], \"reason\": \"The evidence suggests that the project aims to create a decentralized AI model platform, which could potentially involve handling sensitive personal data. The use of open-source tools and no-code platforms also indicates a lack of expertise in regulated domains.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_8fc39495\", \"card_39da9c5b\", \"card_99d49ed2\"], \"reason\": \"The evidence provided does not indicate any legal, privacy, safety, or platform-dependency concerns related to the idea. The project is described as a social networking site for volunteers and uses WebRTC for content delivery, which aligns with open-source principles.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_996e317f#c0\", \"card_ec65244d#c0\", \"card_be8d12b5#c0\", \"card_63447916#c0\"], \"reason\": \"The evidence suggests that the product is overkill or too difficult to use, and it's not clear how the small business owner can manage API integrations without technical expertise. The dashboard seems promising as a solution for those lacking in technical skills.\"}"
+    ],
+    "finetuned": [
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_6908013b#c0\", \"card_d52ce190#c0\"], \"reason\": \"Several competitors exist in the market, including Outloud Reader and Neui which offer similar features but are not directly addressing the need for a screen reader enhancer.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_baeec8c9#c0\", \"card_4fa1941f#c0\"], \"reason\": \"Several competitors exist in the market for tools that help users visualize and analyze data (E1, E2). The niche is not clearly defined or dominated by a single player.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_113ae1d9#c0\", \"card_09c1c760#c0\"], \"reason\": \"Several competitors exist in the market for security analytics and dashboarding tools (E1, E2, E3). The niche is not clearly defined or dominated by a single player.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_8cf9bc00#c0\"], \"reason\": \"Several competitors exist in the market, including Stickless NVIDIA FP16 Tensor Unlock via UEFI with S3 Sleep (v2.0).\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_6a816029#c0\"], \"reason\": \"Several competitors exist in the market for creating interactive study guides (E4).\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_99d49ed2#c0\"], \"reason\": \"Several competitors exist in the market, including FMRL and Emelyn, indicating a crowded niche.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\"], \"reason\": \"Several competitors exist in the market for a centralized digital notebook, including NoteSnoo, Gpython, and WebLidar. These tools offer similar features but are not directly competing with Bob's idea.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9f2f32dd#c0\", \"card_7c7222bc#c0\"], \"reason\": \"Several competitors exist in the market for frontend development tools and plugins, indicating a crowded niche.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_a003435f#c0\", \"card_dd0dd91f#c0\", \"card_66ac6837#c0\", \"card_7a316e80#c0\"], \"reason\": \"Several competitors exist in the market, including Best Black Friday SaaS Deals (E1). The evidence does not indicate a clear niche or unique value proposition for Diana.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_14111cda#c0\", \"card_8b1a0139#c0\"], \"reason\": \"Several competitors exist in the space of model deployment and integration, including ModelXare (E1). There are also discussions about the accuracy of business logic versus models (E2), but these do not directly address the need for a no-code platform.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_62809464#c0\"], \"reason\": \"There are mentions of social networking sites and tools that could potentially help volunteers connect, but no direct evidence of a specific problem or need for a dedicated platform.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [\"card_e7903b50#c0\", \"card_fce41af6#c0\", \"card_47f99f38#c0\", \"card_47e397aa#c0\"], \"reason\": \"No evidence directly addresses the need for a secure messaging platform to improve communication with teachers.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_e1974810#c0\", \"card_c8581f68#c0\"], \"reason\": \"Two mentions of mental health support but not specifically for social connection or peer interaction.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_423061d1#c0\", \"card_336a48dc#c0\", \"card_e48ecc15#c0\", \"card_75fdaa4e#c0\"], \"reason\": \"There are mentions of feedback tools and the need for user input, but they do not specifically address tracking code review feedback efficiently.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_9242af03#c0\", \"card_706fd7e5#c0\", \"card_dd92e50a#c0\"], \"reason\": \"There are mentions of note-taking tools but no clear evidence of a recurring problem related to staying organized among multiple subjects. The sources suggest different approaches to note-taking, including open-source alternatives and terminal-based notebooks.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_336a48dc#c0\"], \"reason\": \"One source mentions the ability to take in-browser screenshots for reporting bugs (E1).\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_8d6755e0#c0\"], \"reason\": \"The evidence suggests challenges in creating consistent content and managing resources for AI projects, but does not directly address the difficulty of sticking to workout routines.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_e8221eed#c0\", \"card_226bd356#c0\", \"card_b62ffca0#c0\", \"card_7fbd9d35#c0\"], \"reason\": \"The evidence discusses the pros and cons of different approaches to managing dependencies, but does not provide a clear indication of a recurring problem or growth in demand for such a tool.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_8b2c8613#c0\", \"card_cb01f999#c0\"], \"reason\": \"Multiple sources indicate the need for automated code review systems to check for common coding errors and style violations (E1, E4). One source specifically mentions a tool that can fix security vulnerabilities automatically.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_996e317f#c0\", \"card_ec65244d#c0\"], \"reason\": \"The evidence suggests that small businesses face challenges in setting up API integrations due to the complexity and cost involved. However, it does not provide specific details about a user-friendly dashboard or the need for such a tool.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_7a316e80#c0\"], \"reason\": \"People use programming books because they face a challenge and use programming as a tool to overcome it.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_8b2c8613#c0\", \"card_cb01f999#c0\"], \"reason\": \"The idea of an automated code review system is similar to existing tools like Codex and Mira, which offer some features but do not specifically address the need for ensuring code quality before submission.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_4d49a229#c0\", \"card_4f15a7bb#c0\"], \"reason\": \"The idea suggests an intuitive keyboard shortcut system for web and application navigation, but the evidence does not support this as a distinct feature from existing products.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_6a816029#c0\"], \"reason\": \"The app offers interactive study guides from lecture slides, which is distinct from existing tools like Docxtract and Pasteup that focus on file management.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9d0265a8#c0\"], \"reason\": \"Bob's idea for automatically generating playlists based on mood and time of day is minorly different from existing weekly playlist generation services.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_9242af03#c0\", \"card_dd92e50a#c0\"], \"reason\": \"Notesnook and xwmx/nb offer similar features but are not directly related to organizing notes or resources.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_1f336605#c0\"], \"reason\": \"The idea involves creating consistent style guides through collaboration, which is different from the existing tools that focus on generating images or finding group times.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_9242af03#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there are some skills to learn (note-taking and organization tools); compute fits.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_1f336605#c0\"], \"reason\": \"The effort is estimated to be less than 90% of available hours; some skills to learn are needed for consistent style guides and collaboration tools (E2).\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_cc0ef259#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (AI agent exploration); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_6908013b#c0\"], \"reason\": \"Effort <= 70% of available hours; at most one skill to learn; compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_9d0265a8#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there are no skills missing; compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_336a48dc#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (screenshotting and video recording); the compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_14111cda#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (model deployment platform); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_6908013b#c0\", \"card_d52ce190#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there are skills present but some learning required; compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_8cf9bc00#c0\"], \"reason\": \"The project fits within available hours and compute resources; Charlie has experience with JavaScript but needs to learn more skills related to sleep tracking.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_29f5bb74#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (bug tracking); compute fits.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_88f1f6a7#c0\", \"card_e3d93f2e#c0\", \"card_8cf9bc00#c0\"], \"reason\": \"The idea involves using a smartphone for sleep tracking but does not provide evidence of novel skills or significant learning. It also does not align with the given profile and interests.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_113ae1d9#c0\", \"card_09c1c760#c0\"], \"reason\": \"The dashboard consolidates security alerts from multiple sources into a single actionable list, which is a wanted skill in the student's interest. It involves integrating different tools and platforms.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_4d49a229#c0\", \"card_4f15a7bb#c0\"], \"reason\": \"The project teaches the student about keyboard navigation and provides a practical skill in web development.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_423061d1#c0\", \"card_336a48dc#c0\", \"card_e48ecc15#c0\"], \"reason\": \"Voom and the feedback tools mentioned teach skills in web development and user experience design. However, they do not directly address tracking code review feedback efficiently.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_62809464#c0\"], \"reason\": \"Diana's project teaches her to build a social networking site, which is relevant to her interests and can be useful for connecting with other volunteers. The evidence shows that she has experience in web development and can learn new skills through this project.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_8d6755e0#c0\"], \"reason\": \"Diana's project involves creating a personalized workout plan generator and tracking progress, which is a new skill for her but not necessarily in high demand. The evidence shows that building AI-driven tools can be challenging.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_44e06fd4#c0\", \"card_ba949640#c0\"], \"reason\": \"The evidence discusses task management and the challenges of managing complex tasks, which aligns with Alice's need for efficient task assignment and tracking.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_29f5bb74#c0\"], \"reason\": \"The tool helps track bugs across multiple projects, which is a wanted skill for the tester.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_1f336605#c0\"], \"reason\": \"The idea involves creating consistent style guides through collaboration and automation, which aligns with the student's interests in devtools and their existing skills in Python and React.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_4fa1941f#c0\"], \"reason\": \"The evidence shows that Bob's customer wants insights into his software development process, which could help him improve his design skills.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_113ae1d9#c0\", \"card_09c1c760#c0\"], \"reason\": \"The dashboard will consolidate security alerts from multiple sources, which is a manageable concern as it uses stable public APIs with clear terms.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_226bd356#c0\"], \"reason\": \"The project involves tracking and managing dependencies, which can be simplified by using a package manager rather than a static library folder (E1).\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_423061d1#c0\", \"card_e48ecc15#c0\"], \"reason\": \"The dashboard will use a stable public API for feedback visualization (E1). However, the evidence does not specify if the feedback is handled securely or if there are any legal implications.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_baeec8c9#c0\", \"card_84f55766#c0\"], \"reason\": \"The tool will use FileMaker Pro for data storage and visualization (E1). However, there is no evidence of a stable public API or clear terms for such tools.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_b1ecda61#c0\", \"card_8d6755e0#c0\"], \"reason\": \"Diana's idea involves generating personalized workout plans and tracking progress, which could be achieved using stable public APIs with clear terms (E2). However, the evidence does not provide specific details on the feasibility or potential risks.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_ce8fcaac#c0\", \"card_6a816029#c0\"], \"reason\": \"The app will use stable public APIs and tools to generate interactive study guides from lecture slides (E1). However, it may require handling of sensitive personal data if the student's privacy is a concern.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_14111cda#c0\"], \"reason\": \"ModelXare uses a decentralized approach to AI models, which aligns with the idea of integrating machine learning into existing workflows without requiring technical expertise.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_62809464#c0\"], \"reason\": \"Diana's project involves hosting a social networking site for volunteers, which aligns with the capabilities of WebRTC and existing platforms like Claude. However, there are no specific details about the platform dependencies or user data handling.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_996e317f#c0\", \"card_ec65244d#c0\"], \"reason\": \"The dashboard provides a user-friendly interface for setting up and managing API connections, which is suitable for small businesses without technical expertise (E1). However, the evidence suggests that integrating APIs can be complex and may require additional resources.\"}"
+    ],
+    "hosted": [
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_6908013b#c0\"],\"reason\":\"Outloud Reader is a native text\u2011to\u2011speech app that reads any page aloud and highlights phrases, showing a small early competitor in the space.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_ce8fcaac#c0\",\"card_ce796aac#c0\",\"card_6a816029#c0\"],\"reason\":\"Docxtract, Pasteup, and repo2txt are tools that transform documents or code into other formats, but none directly offer interactive study guides from lecture slides.\"}",
+      "{\"score\":5,\"confidence\":0.6,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_9242af03#c0\",\"card_706fd7e5#c0\",\"card_dd92e50a#c0\"],\"reason\":\"There are several existing note\u2011taking tools such as Notesnook, gpython, and nb that provide similar core features for organizing notes and resources.\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_f28055dd#c0\",\"card_7c7222bc#c0\"],\"reason\":\"There are several existing tools that inspect or debug CSS, such as the CSS inspection aid mentioned in evidence (E1) and the Frontend Wingman tool (E4), indicating multiple competitors but none dominant.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_14111cda#c0\"],\"reason\":\"ModelXare is a decentralized AI model platform that routes user intent to micro-models (E1).\"}",
+      "{\"score\":0,\"confidence\":0.2,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":0,\"confidence\":0.3,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":0,\"confidence\":0.2,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_e8221eed#c0\",\"card_226bd356#c0\",\"card_b62ffca0#c0\",\"card_7fbd9d35#c0\"],\"reason\":\"The evidence mentions challenges with dependency management and build/versioning in open\u2011source projects, indicating a recurring problem.\"}",
+      "{\"score\":4,\"confidence\":0.9,\"evidence_ids\":[\"card_8b2c8613#c0\",\"card_e9f43a12#c0\",\"card_cb01f999#c0\",\"card_903e5bba#c0\"],\"reason\":\"Multiple independent tools (Bug Hunter, Mira, Vibecosystem, and a legacy code testing approach) provide automated code review and quality checks across different platforms.\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_996e317f#c0\"],\"reason\":\"Bloque is a hosted MCP gateway for teams without an IT department.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_8b2c8613#c0\",\"card_cb01f999#c0\"],\"reason\":\"The idea proposes an automated code review system that checks for common coding errors and style violations, similar to existing tools such as Bug\u2011Hunter and Mira, which also provide automated code review and fix capabilities.\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_cdea8936#c0\",\"card_f799bd9e#c0\"],\"reason\":\"GearLint provides mouse and keyboard fault tests, indicating a need for better keyboard navigation (E1). Pythonic Emacs mode offers code navigation via keyboard, showing existing solutions but not a comprehensive web/app navigation aid (E2).\"}",
+      "{\"score\":0,\"confidence\":0.6,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":2,\"confidence\":0.4,\"evidence_ids\":[\"card_9242af03#c0\",\"card_dd92e50a#c0\"],\"reason\":\"Existing open\u2011source note\u2011taking apps such as Notesnook and xwmx/nb provide centralized digital notebooks with features like encryption, tagging, and versioning.\"}",
+      "{\"score\":0,\"confidence\":0.2,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":4,\"confidence\":0.9,\"evidence_ids\":[\"card_9242af03#c0\",\"card_dd92e50a#c0\"],\"reason\":\"The evidence shows existing open\u2011source note\u2011taking tools that can be adapted to a centralized digital notebook, and the project fits the available compute and skill overlap.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.9,\"evidence_ids\":[\"card_47e397aa#c0\"],\"reason\":\"Real\u2011time lights and shadows can be implemented with CSS 3D, showing that a real\u2011time visual sync is technically feasible (E47e397aa).\"}",
+      "{\"score\":5,\"confidence\":0.9,\"evidence_ids\":[\"card_9d0265a8\"],\"reason\":\"Weekly playlists of random songs from the streaming catalogues (E4).\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_336a48dc#c0\"],\"reason\":\"The evidence shows that a web\u2011based feedback tool can capture screenshots using JavaScript and submit them with feedback, indicating that the core functionality is feasible with web technologies.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_6908013b#c0\",\"card_d52ce190#c0\"],\"reason\":\"The evidence shows existing open\u2011source text\u2011to\u2011speech and AI\u2011agent frameworks that could be adapted to highlight and read out interactive elements (E2, E4).\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_29f5bb74#c0\"],\"reason\":\"The evidence shows that a tester can add a failing unit test when a bug is found, indicating the ability to track bugs and integrate them into a build process.\"}",
+      "{\"score\":null,\"confidence\":0,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_cdea8936#c0\"],\"reason\":\"GearLint is a browser-based mouse, keyboard, and controller fault tests.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_336a48dc#c0\",\"card_423061d1#c0\"],\"reason\":\"Using HTML5/Canvas/JavaScript to take in-browser screenshots (E2). Voom \u2013 An API for Human Feedback (E1).\"}",
+      "{\"score\":3,\"confidence\":0.4,\"evidence_ids\":[\"card_8fc39495#c0\"],\"reason\":\"The evidence shows a project that hosts a website and streaming from a browser using WebRTC, indicating the feasibility of building a web-based social networking site for volunteers.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_b1ecda61#c0\"],\"reason\":\"No-equipment workout generator with 3D-to-2D SVG figures\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_0ede5fda#c0\",\"card_44e06fd4#c0\"],\"reason\":\"The evidence discusses task management and technical debt in software projects, indicating that the idea involves managing tasks and tracking progress (E1, E2).\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":1.0,\"evidence_ids\":[],\"reason\":\"No legal, privacy, safety or platform-dependency concern found.\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_423061d1#c0\",\"card_336a48dc#c0\",\"card_e48ecc15#c0\",\"card_75fdaa4e#c0\"],\"reason\":\"The evidence describes publicly available feedback tools and APIs that do not involve sensitive personal data or restricted platforms, indicating no legal, privacy, safety, or platform-dependency concerns.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_b1ecda61#c0\"],\"reason\":\"The evidence describes a workout generator that does not involve sensitive personal data or restricted APIs, indicating no legal, privacy, safety, or platform-dependency concerns.\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[],\"reason\":\"No legal, privacy, safety or platform-dependency concern found.\"}",
+      "{\"score\":5,\"confidence\":0.9,\"evidence_ids\":[],\"reason\":\"The idea involves converting lecture slides into interactive study guides, which does not raise legal, privacy, safety, or platform-dependency concerns.\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_14111cda#c0\"],\"reason\":\"ModelXare keeps data 100% private by downloading models locally (E1).\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_8fc39495#c0\"],\"reason\":\"The project uses WebRTC to host a social networking site, which is a standard, publicly available technology with no inherent legal or privacy concerns.\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_996e317f#c0\"],\"reason\":\"Bloque is a hosted MCP gateway for teams without an IT department, indicating a user-friendly solution that does not raise legal or privacy concerns.\"}"
+    ]
+  }
+}

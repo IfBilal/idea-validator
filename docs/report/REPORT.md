@@ -164,6 +164,27 @@ The real model was then exported and served (2026-12-02, `jobs/finetune/runs/rea
 
 Reading it: only the base and hosted columns are measured on data the model did not train on: on the 33 rows with a number the base model's error is 1.03 and the hosted model's 0.86, and hosted abstains where the labels abstain more often (77 against 63 percent); the base model produces invalid JSON (15 percent) and invented ids (9 percent). The fine-tuned column is reported for completeness and supports no claim that fine-tuning helped; the fair figures for the fine-tuned model are the 177 held-out rows above, against the AI teacher. Nobody does well on risk (MAE 2.75 to 3.00). A fair three-model comparison needs a retrain without these 44 ideas, or hand-checked held-out rows. Limits: the labels are an AI teacher's drafts plus the members' attested checks, so this measures agreement with them, not accuracy; 60 rows is small (the intervals overlap); and the fine-tuned model was trained to imitate the same teacher.
 
+**Comparison on 60 held-out rows (2026-12-03), the fair one.** The same three models on 60 rows whose ideas are **not** in the fine-tuning training data (`jobs/finetune/data/drafts_heldout.jsonl`, checked: none of the 60 ideas is a training idea). The labels are the teacher's drafts, which Taimoor accepted unchanged (60 accepts, 0 changed, recorded within seconds of each other: an attestation, not a per-example check; `jobs/finetune/data/reviews_heldout/taimoor.jsonl`). Everything else as above: Q4_K_M files on llama.cpp with the schema enforced for the two local models, `hosted-cheap` (gpt-oss-20b, free tier, cost 0) for the hosted one, 0 hosted errors; raw outputs in `jobs/finetune/runs/comparison-heldout-2026-12-03.json`. 8 of the 60 labels are abstentions, so numbers and abstentions are reported apart as before.
+
+| Model | MAE, all 60 (95% CI) | Within 1, all | MAE, 52 rows with a number | Within 1, those 52 | Abstain agreement, all 60 | Valid JSON | Real evidence ids | Latency p50 / p95 (s) |
+|---|---|---|---|---|---|---|---|---|
+| base | 1.44 [1.11, 1.81] | 0.57 | 1.18 | 0.60 | 0.80 | 0.92 | 0.92 | 11.9 / 16.4 |
+| fine-tuned | 0.55 [0.33, 0.79] | 0.85 | 0.35 | 0.90 | 0.88 | 1.00 | 1.00 | 9.8 / 14.1 |
+| hosted | 1.12 [0.89, 1.38] | 0.78 | 1.16 | 0.52 | 0.70 | 1.00 | 0.72 | 1.4 / 39.0 |
+
+Per-dimension MAE (all 60):
+
+| Dimension | base | fine-tuned | hosted |
+|---|---|---|---|
+| competition | 1.50 | 0.50 | 1.83 |
+| demand_pain | 2.95 | 0.83 | 1.08 |
+| differentiation | 1.29 | 1.00 | 1.60 |
+| feasibility | 0.22 | 0.15 | 0.83 |
+| learning | 0.83 | 0.55 | 0.40 |
+| risk | 1.44 | 0.44 | 1.00 |
+
+Reading it: on ideas it has not seen, the fine-tuned model agrees with the labels far better than the base model (MAE 0.55 against 1.44; on the 52 rows with a number 0.35 against 1.18; valid JSON 100 against 92 percent) and than the hosted model (1.12), and it cites only real evidence ids (100 percent against 72 for hosted). This is what a model trained to imitate a teacher should do when scored against that same teacher's labels, so it shows that the imitation generalises to unseen ideas, **not** that the fine-tuned model is more accurate than a person or than the hosted model. The one dimension where it does not win is learning (hosted 0.40 against 0.55), the case where fine-tuning did not help here. Hosted is the fastest per call at the median (1.4 s) but its p95 (39.0 s) includes the free-tier pacing waits; the fine-tuned model takes about 10 s on this CPU. Limits: 60 rows, intervals overlap in places, labels are an AI teacher's, and the earlier 60-row table above (training rows) stays as the record of what was run first.
+
 **A case where fine-tuning did not help.** The student learned to imitate the teacher, so every figure above measures agreement with an AI, not accuracy. Two measured limits: (1) it generalises worse to the real ideas than to generated ones (MAE vs teacher 0.455 on held-out generated ideas, 0.663 on the 74 labelled ideas; within-0.5 78 % against 66 %), because the training ideas are teacher-written; (2) the teacher is itself unproven: on the labelled ideas the proxy tuning run (section 3) shows teacher-scored verdicts agree with Bilal's human labels only 30 % of the time (kappa 0.14), so a student that matches the teacher faithfully inherits that gap.
 
 ## 6. AgenticOps results
@@ -204,7 +225,7 @@ Built and tested: JSON logs on every service; trace record schema (`schemas/trac
 - The sanitiser is heuristic (letter-spacing obfuscation is not caught).
 - M7 clustering has no ground truth: niche names are TF-IDF keywords, quality is judged by reading the largest niches (section 4), not by a metric.
 - **Discover rests on one platform (ADR-014).** The free sources give request and complaint posts from one platform only (Stack Exchange; Reddit is not allowed, GitHub has no issues connector). Our own gap rule asks for complaints from at least 2 sources, which finds 0 gaps on the real snapshot and 15 with a minimum of 1 platform. The code default stays 2; the dev cluster sets `GAP_MIN_PLATFORMS=1`, so Discover works but each gap is evidence from one community, and the card says how many platforms mentioned it. This does not touch the verdict evidence gate (3 independent sources on 2 platforms), which every Validate verdict still has to pass.
-- What is left, stated plainly: the three-model comparison on the held-out rows is being run (a model comparison on non-training rows, against teacher labels accepted by a person; see section 5) and the reranked-search latency target is still missed (p95 about 0.66 s against 0.5 s). The independent fresh-clone run on a second machine, the GCR submission and the rotation of the keys that were pasted into a chat are reported done by Taimoor on 2026-12-03 (his statement; no receipt is stored in the repository). The contribution table is signed (typed names). `docs/audits/2026-11-30/DEEP_AUDIT.md` lists every finding.
+- What is left, stated plainly: the reranked-search latency target is still missed (p95 about 0.66 s against 0.5 s). The three-model comparison on 60 held-out rows is done (above) but its labels are the teacher's drafts accepted by a person, not independent human scores. The independent fresh-clone run on a second machine, the GCR submission and the rotation of the keys that were pasted into a chat are reported done by Taimoor on 2026-12-03 (his statement; no receipt is stored in the repository). The contribution table is signed (typed names). `docs/audits/2026-11-30/DEEP_AUDIT.md` lists every finding.
 
 ## Appendix A. Requirement to evidence map
 
