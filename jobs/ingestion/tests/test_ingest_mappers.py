@@ -215,3 +215,39 @@ def test_raw_item_accepts_aliases_and_ignores_unknown_fields() -> None:
 def test_raw_item_rejects_an_unknown_source() -> None:
     with pytest.raises(ValueError, match="unknown source"):
         RawItem.model_validate({"source": "myspace", "url": "https://a.com/x"})
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "see /home/alice for details",
+        "see /home/alice/project/x.py for details",
+        "open C:\\Users\\Alice Smith\\Desktop\\a.txt now",
+        "path /Users/bob",
+        "already masked: /home/[user removed] for details",
+        "already masked: /home/[user removed]/src/a.py",
+    ],
+)
+def test_scrubbing_twice_gives_the_same_text_as_once(text: str) -> None:
+    from ingestion.mappers import _clean
+
+    once = _clean(text)
+    assert "alice" not in once.lower() and "bob" not in once.lower()
+    assert _clean(once) == once
+    assert "removed] removed]" not in once
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "/home/[user removed]alice/x",
+        "/home/[user removed]bob",
+        "C:\\Users\\[user removed] Alice\\x",
+        "/home/@jo alice/x",
+    ],
+)
+def test_a_mask_followed_by_more_name_does_not_hide_the_rest_of_the_name(text: str) -> None:
+    from ingestion.mappers import _clean
+
+    out = _clean(text)
+    assert "alice" not in out and "bob" not in out

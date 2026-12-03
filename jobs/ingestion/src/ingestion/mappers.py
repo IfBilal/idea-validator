@@ -34,7 +34,16 @@ _AT_HANDLE = re.compile(r"(?<![\w@.])@[A-Za-z0-9_]{2,40}")
 _HOME_PREFIX = r"(?:/Users/|/home/|(?i:\b[A-Z]:[\\/]{1,2}Users[\\/]{1,2}))"
 # the name runs to the next path separator (it may contain spaces, as Windows names do); with none
 # after it, to the next space. The first branch is bounded (128); the second is linear.
-_HOME_PATH = re.compile(rf"({_HOME_PREFIX})(?:[^/\\\n\"'<>:*]{{1,128}}(?=[/\\])|[^/\\\s\"'<>:*]+)")
+_NAME_END = r"[/\\\s\"'<>:*]"
+_MASK = r"\[user removed\]"
+_HOME_PATH = re.compile(
+    rf"({_HOME_PREFIX})(?:"
+    # a mask followed by more name (glued, or spaced up to a separator): all of it is removed ...
+    rf"{_MASK}(?:[^/\\\n\"'<>:*]{{1,128}}(?=[/\\])|[^/\\\s\"'<>:*]+)"
+    # ... an exactly masked name is left alone (scrubbing twice equals once) ...
+    rf"|(?!{_MASK}(?:{_NAME_END}|$))"
+    rf"(?:[^/\\\n\"'<>:*]{{1,128}}(?=[/\\])|[^/\\\s\"'<>:*]+))"
+)
 _SPACES = re.compile(r"[^\S\n]+")
 _BLANKS = re.compile(r"\n{3,}")
 _HN_PREFIX = re.compile(r"^\s*(?:show|ask|launch|tell)\s+hn\s*[:\-\u2013\u2014]\s*", re.IGNORECASE)
