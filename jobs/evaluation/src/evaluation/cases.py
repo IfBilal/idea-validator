@@ -35,6 +35,24 @@ def _counts(scores: list[Mapping[str, Any]]) -> tuple[int, int] | None:
     return (sources, platforms) if sources is not None and platforms is not None else None
 
 
+def _recorded_gate_inputs(card: Mapping[str, Any]) -> dict[str, Any] | None:
+    """The gate inputs M3 really sent to M11, when the card carries them.
+
+    The live gate is fed M7's own effort estimate, so rebuilding the effort from the labelled item
+    replays another verdict."""
+    recorded = card.get("verdict_input")
+    gate = recorded.get("gate_inputs") if isinstance(recorded, Mapping) else None
+    if not isinstance(gate, Mapping):
+        return None
+    keys = ("n_sources", "n_platforms", "estimated_effort_hours", "risk_blocker", "duplicate_of")
+    if not all(k in gate for k in keys):
+        return None
+    effort = gate["estimated_effort_hours"]
+    if isinstance(effort, bool) or not isinstance(effort, int | float):
+        return None
+    return {k: gate[k] for k in keys}
+
+
 def _effort(item: LabelledItem, feasibility_failed: bool) -> float:
     profile = item.profile
     available = (
@@ -80,7 +98,8 @@ def build_case(
             }
             for s in raw_scores
         ],
-        "gate_inputs": {
+        "gate_inputs": _recorded_gate_inputs(card)
+        or {
             "n_sources": counts[0],
             "n_platforms": counts[1],
             "estimated_effort_hours": _effort(item, gates.get("feasibility") == "fail"),

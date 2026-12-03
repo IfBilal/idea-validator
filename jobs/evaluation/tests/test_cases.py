@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 import yaml
-from evaluation.cases import build_case
+from evaluation.cases import _counts, build_case
 from evaluation.labelled import LabelledItem
 from evaluation.tuning import TuningCase, load_cases
 from svc_verdict.services.engine import run_core
@@ -110,3 +110,26 @@ def test_a_case_survives_the_jsonl_round_trip_through_the_tuning_loader(tmp_path
     path.write_text(json.dumps(case) + "\n")
     (loaded,) = load_cases(path)
     assert loaded.id == "L1" and loaded.human_reviewed is True
+
+
+def test_the_case_uses_the_gate_inputs_the_live_run_recorded_not_the_labelled_estimate() -> None:
+    """The live gate is fed M7's own effort estimate, not the labelled one. Rebuilding the case with
+    the labelled estimate (10,000 h) replays a different verdict and drops the case (13 of 74 in the
+    2026-12-03 run), so the card's own recorded M11 input is used when it has one."""
+    live = copy.deepcopy(CARD)
+    effort = 40.0
+    sources, platforms = _counts(live["scores"]) or (0, 0)
+    live["verdict_input"] = {
+        "gate_inputs": {
+            "n_sources": sources,
+            "n_platforms": platforms,
+            "estimated_effort_hours": effort,
+            "risk_blocker": None,
+            "duplicate_of": None,
+        }
+    }
+    case = build_case(item(estimated_effort_hours=10_000), live, CFG)
+    assert case is not None
+    assert case["input"]["gate_inputs"]["estimated_effort_hours"] == effort
+    # without the recorded input the labelled estimate would make the replay fail the feasibility gate
+    assert build_case(item(estimated_effort_hours=10_000), CARD, CFG) is None
