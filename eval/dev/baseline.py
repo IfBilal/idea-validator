@@ -1,7 +1,7 @@
 """Measure the Validate flow on the DEVELOPMENT set (eval/dev/ideas.jsonl).
 
 Never run this on the 74 labelled ideas. Usage (cluster up; EVAL_USER, EVAL_PASSWORD and
-EVAL_IMAGE_TAG set):
+EVAL_IMAGE_TAG and EVAL_SCORER_MODEL set):
     uv run python eval/dev/baseline.py --out eval/results/dev-baseline-2026-12-03.json [--limit N]
 
 One row per idea is appended to <out>.rows.jsonl as it finishes, so a run stopped by a free-tier
@@ -12,6 +12,7 @@ here: every number comes from the card the gateway returned. The set is for meas
 import argparse
 import asyncio
 import collections
+import hashlib
 import json
 import os
 import re
@@ -51,7 +52,7 @@ def _claim_reasons(card: dict[str, Any]) -> list[str]:
     return out
 
 
-def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def summarise(rows: list[dict[str, Any]], planned: int) -> dict[str, Any]:
     ok = [r for r in rows if r["status"] == "ok"]
     per_dim = {d: sum(1 for r in ok if r["scores"][d]["score"] is not None) for d in DIMS}
     why: collections.Counter[str] = collections.Counter()
@@ -63,9 +64,12 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         claims.update(r["claims_removed"])
     n = len(ok)
     return {
-        "ideas_total": len(rows),
+        "ideas_planned": planned,
+        "ideas_run": len(rows),
         "ideas_ok": n,
+        "ideas_not_run": planned - len(rows),
         "errors": dict(collections.Counter(r["error"] for r in rows if r["status"] != "ok")),
+        "error_rows": [{"id": r["id"], "error": r["error"]} for r in rows if r["status"] != "ok"],
         "dimensions_scored": sum(per_dim.values()),
         "dimensions_possible": 6 * n,
         "share_scored": round(sum(per_dim.values()) / (6 * n), 4) if n else None,
@@ -142,13 +146,28 @@ async def main(argv: list[str]) -> int:
         )
         for r in raw
     ][: args.limit]
+    image_tag = os.environ.get("EVAL_IMAGE_TAG", "")
+    scorer_model = os.environ.get("EVAL_SCORER_MODEL", "")
+    if not image_tag or not scorer_model:
+        print("set EVAL_IMAGE_TAG and EVAL_SCORER_MODEL (the deployed tag and MODEL_NAME)")
+        return 2
+    header = {
+        "ideas_sha256": hashlib.sha256(args.ideas.read_bytes()).hexdigest(),
+        "image_tag": image_tag,
+        "scorer_model": scorer_model,
+    }
     rows_file = args.out.with_suffix(".rows.jsonl")
-    done = {}
+    latest: dict[str, dict[str, Any]] = {}  # the newest row of each idea; an error row is kept
     if rows_file.exists():
-        for line in rows_file.read_text().splitlines():
+        lines = rows_file.read_text().splitlines()
+        if not lines or json.loads(lines[0]).get("header") != header:
+            print(f"refusing to resume {rows_file}: another ideas file, image tag or scorer model")
+            return 2
+        for line in lines[1:]:
             r = json.loads(line)
-            if r["status"] == "ok":
-                done[r["id"]] = r
+            latest[r["id"]] = r
+    else:
+        rows_file.write_text(json.dumps({"header": header}) + "\n")
     cfg = RunConfig(concurrency=1, run_tag=time.strftime("%m%d%H%M%S"), max_cost_usd=0.05)
     async with httpx.AsyncClient(base_url=args.base_url, timeout=httpx.Timeout(30.0)) as client:
         gateway = Gateway(client, retries=2)
@@ -156,22 +175,22 @@ async def main(argv: list[str]) -> int:
             gateway, slot_email(os.environ["EVAL_USER"], 0), os.environ["EVAL_PASSWORD"]
         )
         for item in items:
-            if item.id in done:
+            if latest.get(item.id, {}).get("status") == "ok":
                 continue
             row = await one(gateway, session, item, cfg)
             with rows_file.open("a") as f:
                 f.write(json.dumps(row) + "\n")
+            latest[item.id] = row
             print(item.id, row["status"], row.get("verdict") or row.get("error"), flush=True)
             if row["status"] != "ok":
                 break  # a failing scorer or quota: stop, do not burn the day's calls
-            done[item.id] = row
-    rows = [done[i.id] for i in items if i.id in done]
-    summary = summarise(rows)
-    summary["image_tag"] = os.environ.get("EVAL_IMAGE_TAG", "")
+    rows = [latest[i.id] for i in items if i.id in latest]
+    summary = summarise(rows, planned=len(items))
+    summary.update(header)
     summary["date"] = time.strftime("%Y-%m-%d")
     args.out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
-    return 0 if len(rows) == len(items) else 1
+    return 0 if summary["ideas_ok"] == len(items) else 1
 
 
 if __name__ == "__main__":
