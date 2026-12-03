@@ -34,8 +34,13 @@ MAX_OBJECTION_TEXT = 600  # the critic's limit for one objection
 class CriticClient(BaseClient):
     name = "M12 critic"
 
-    async def check(self, run_id: str, claims: list[dict[str, Any]]) -> ClaimCheckResponse:
-        data = await self._call("POST", "/check", {"run_id": run_id, "claims": claims})
+    async def check(
+        self, run_id: str, claims: list[dict[str, Any]], idea_text: str | None = None
+    ) -> ClaimCheckResponse:
+        body: dict[str, Any] = {"run_id": run_id, "claims": claims}
+        if idea_text:
+            body["idea_text"] = idea_text[:4000]
+        data = await self._call("POST", "/check", body)
         return self._parse(ClaimCheckResponse, data)
 
     async def evaluate_approval(

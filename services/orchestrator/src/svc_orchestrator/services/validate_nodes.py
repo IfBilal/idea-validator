@@ -723,7 +723,7 @@ class ValidateNodes:
             return {"claim_results": [], "verdict_final": True}  # nothing to challenge
 
         async def call() -> Any:
-            response = await self.ctx.clients.critic.check(self.ctx.run_id, claims)
+            response = await self.ctx.clients.critic.check(self.ctx.run_id, claims, state.idea_text)
             return [r.model_dump(mode="json") for r in response.results]
 
         out = await self._step(

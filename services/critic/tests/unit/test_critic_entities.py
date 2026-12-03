@@ -346,3 +346,71 @@ def test_a_stack_tool_named_in_a_profile_claim_is_not_a_competitor(dimension: st
 def test_the_same_stack_tool_in_a_market_claim_still_needs_evidence() -> None:
     claim = "Users prefer docker over spreadsheets."
     assert find_unsupported_entities(claim, ["x"], [], "demand_pain") != []
+
+
+# ---- #271: the idea's own subject is not an invented competitor
+IDEA = "A tool that exports Notion pages to Markdown for developers."
+BODY_EXPORT = "A tool that converts notes into clean markdown files for developers."
+
+
+async def check_with_idea(text: str, dimension: str | None, idea: str | None) -> tuple[bool, str]:
+    claim = Claim(claim_id="c1", text=text, evidence_ids=[TRELLO], dimension=dimension)
+    request = ClaimCheckRequest(run_id="r", claims=[claim], idea_text=idea)
+    (r,) = (await checker(body=BODY_EXPORT, name=None).check(request)).results
+    return r.supported, r.reason
+
+
+async def test_the_issue_reproduction_without_the_idea_still_removes_the_claim() -> None:
+    supported, reason = await check_with_idea(
+        "Developers want to export Notion pages to markdown, and a tool converts notes into "
+        "clean markdown files.",
+        "demand_pain",
+        None,
+    )
+    assert supported is False and "Notion" in reason
+
+
+async def test_a_name_from_the_idea_may_be_mentioned_as_the_idea_itself() -> None:
+    supported, reason = await check_with_idea(
+        "Developers want to export Notion pages to markdown, and a tool converts notes into "
+        "clean markdown files.",
+        "demand_pain",
+        IDEA,
+    )
+    assert supported is True, reason
+
+
+@pytest.mark.parametrize("dimension", ["competition", "differentiation"])
+async def test_competition_claims_get_no_free_names(dimension: str) -> None:
+    supported, reason = await check_with_idea(
+        "Notion pages export to markdown, and a tool converts notes into clean markdown files.",
+        dimension,
+        IDEA,
+    )
+    assert supported is False and "Notion" in reason
+
+
+async def test_a_product_assertion_about_the_idea_name_still_needs_a_card() -> None:
+    supported, reason = await check_with_idea(
+        "Notion already offers an export, and a tool converts notes into clean markdown files.",
+        "demand_pain",
+        IDEA,
+    )
+    assert supported is False and "Notion" in reason
+
+
+async def test_an_unrelated_product_is_not_excused_by_the_idea() -> None:
+    supported, reason = await check_with_idea(
+        "Developers want Asana exports, and a tool converts notes into clean markdown files.",
+        "demand_pain",
+        IDEA,
+    )
+    assert supported is False and "Asana" in reason
+
+
+def test_the_idea_allow_list_is_capped_and_empty_without_an_idea() -> None:
+    from svc_critic.services.entities import MAX_IDEA_NAMES, idea_names
+
+    assert idea_names(None) == frozenset() and idea_names("") == frozenset()
+    many = " ".join(f"Product{i}X" for i in range(100))
+    assert len(idea_names(many)) <= MAX_IDEA_NAMES

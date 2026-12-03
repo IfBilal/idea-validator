@@ -208,11 +208,37 @@ def _contains(haystack: str, needle: str) -> bool:
     return re.search(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])", haystack, re.IGNORECASE) is not None
 
 
+# A claim that does something with a product ("Notion already offers ...", "Asana charges ...")
+# is a claim about that product, so the idea's own name does not excuse it: it needs a card.
+_ASSERTION = re.compile(
+    r"^\W{0,3}(?:\w+ ){0,2}?(?:already|currently|also|still|offers?|provides?|charges?|costs?"
+    r"|has|have|does|do|supports?|dominates?|leads?|owns?|sells?|competes?|is (?:the|a|an))\b",
+    re.IGNORECASE,
+)
+MAX_IDEA_NAMES = 20
+_NO_FREE_NAMES = frozenset({"competition", "differentiation"})  # these are about other products
+
+
+def idea_names(idea_text: str | None) -> frozenset[str]:
+    """Names the student's own idea text mentions (capped: the text is user input)."""
+    if not idea_text:
+        return frozenset()
+    return frozenset(extract_entities(idea_text[:4000])[:MAX_IDEA_NAMES])
+
+
+def _asserts_about(claim: str, name: str) -> bool:
+    for match in re.finditer(re.escape(name), claim):
+        if _ASSERTION.match(claim[match.end() : match.end() + 40]):
+            return True
+    return False
+
+
 def find_unsupported_entities(
     claim: str,
     evidence_texts: Iterable[str],
     card_names: Iterable[str | None],
     dimension: str | None = None,
+    allowed: frozenset[str] = frozenset(),
 ) -> list[str]:
     """Names in ``claim`` that appear in none of the evidence texts or card names.
 
@@ -221,8 +247,10 @@ def find_unsupported_entities(
     """
     texts = [t for t in evidence_texts if t]
     names = [n for n in card_names if n]
+    free = allowed if dimension not in _NO_FREE_NAMES else frozenset()
     return [
         e
         for e in extract_entities(claim, dimension)
         if not (any(_contains(t, e) for t in texts) or matches_any(e, names))
+        and not (e in free and not _asserts_about(claim, e))
     ]

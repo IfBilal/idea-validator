@@ -56,6 +56,17 @@
             ],
             "additionalProperties": false
           }
+        },
+        "idea_text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4000
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
