@@ -147,3 +147,23 @@ async def test_scorer_errors_reported_by_m9_degrade_the_card_and_it_is_not_cache
     assert state.card is not None and state.card["degraded"] is True
     assert any("scoring failed" in n and "demand_pain" in n for n in state.card["notes"])
     assert world.cache == {}
+
+
+async def test_a_card_answered_by_a_fallback_model_is_not_cached_under_the_configured_key() -> None:
+    world = FakeWorld()
+
+    def scorer(body: dict[str, Any]) -> Any:
+        scores = world._scores(body)
+        scores[0] = {**scores[0], "model": "hosted-zai", "fallback": True}
+        return {"scores": scores, "extra": world.extra}
+
+    world.score_fn = scorer
+    h = Harness(world)
+    await h.start()
+    state = await h.state()
+    assert state.card is not None
+    assert any("fallback model answered" in n for n in state.card["notes"])
+    assert world.cache == {}  # a fallback answer is never served as the configured model's result
+    control = FakeWorld()
+    await Harness(control).start()
+    assert len(control.cache) == 1  # a normal run is cached

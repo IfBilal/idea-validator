@@ -29,6 +29,8 @@ class Alias(BaseModel):
     requests_per_minute: int | None = Field(default=None, ge=1)
     # reasoning models spend most of max_tokens thinking; 'low' keeps a score call short and cheap
     reasoning_effort: Literal["low", "medium", "high"] | None = None
+    # aliases tried in order when this one is rate limited, over its daily cap or failing (#285)
+    fallback: list[str] = Field(default_factory=list, max_length=3)
 
 
 class LlmConfig(BaseModel):
@@ -50,6 +52,14 @@ def parse_llm_config(data: dict[str, Any], allow_list: Iterable[str]) -> LlmConf
         host = (parts.hostname or "").lower().rstrip(".")
         if host not in allowed:
             raise ValueError(f"alias {name}: host {host!r} is not on the allow-list")
+        chain = [name, *alias.fallback]
+        if len(set(chain)) != len(chain):
+            raise ValueError(f"alias {name}: the fallback chain repeats an alias")
+        for other in alias.fallback:
+            if other not in config.aliases:
+                raise ValueError(f"alias {name}: fallback {other!r} is not an alias")
+            if config.aliases[other].fallback:
+                raise ValueError(f"alias {name}: fallback {other!r} has a fallback of its own")
     return config
 
 

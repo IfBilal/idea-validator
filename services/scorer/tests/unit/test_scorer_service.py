@@ -184,3 +184,39 @@ async def test_transport_errors_propagate_unchanged(error: Exception) -> None:
 async def test_unknown_rubric_dimension_is_rejected() -> None:
     with pytest.raises(ValidationFailed):
         await _service(FakeLlm()).score(_request("verdict@v1"))
+
+
+class DetailedLlm:
+    """A client that can say which M5 alias answered (a fallback may have)."""
+
+    def __init__(self, text: str, alias: str, fallback_from: str | None) -> None:
+        self.text, self.alias, self.fallback_from = text, alias, fallback_from
+
+    async def complete(self, *, run_id: str, system: str, user: str, max_tokens: int) -> str:
+        return self.text
+
+    async def complete_detailed(
+        self, *, run_id: str, system: str, user: str, max_tokens: int
+    ) -> Any:
+        from svc_scorer.clients.llm import LlmAnswer
+
+        return LlmAnswer(self.text, self.alias, self.fallback_from)
+
+
+async def test_a_fallback_answer_is_recorded_under_the_model_that_gave_it() -> None:
+    llm = DetailedLlm(_reply(), "hosted-zai", "hosted-default")
+    service = ScoringService(
+        llm, PromptBuilder(ROOT / "rubrics", ROOT / "prompts"), model_name="hosted-default"
+    )
+    result = await service.score(_request())
+    assert result.score == 3.5
+    assert result.model == "hosted-zai" and result.fallback is True
+
+
+async def test_a_primary_answer_keeps_the_requested_alias_and_no_fallback_flag() -> None:
+    llm = DetailedLlm(_reply(), "hosted-default", None)
+    service = ScoringService(
+        llm, PromptBuilder(ROOT / "rubrics", ROOT / "prompts"), model_name="hosted-default"
+    )
+    result = await service.score(_request())
+    assert result.model == "hosted-default" and result.fallback is False

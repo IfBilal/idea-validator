@@ -109,6 +109,10 @@ async def one(
     )
     if any(v["why"] == SCORING_FAILED for v in row["scores"].values()):
         row.update(status="error", error="scorer_error")
+    pinned = os.environ.get("EVAL_SCORER_MODEL", "")
+    others = {v["model"] for v in row["scores"].values() if v["score"] is not None} - {pinned}
+    if pinned and others and row["status"] == "ok":
+        row.update(status="error", error="other_model")  # a fallback answered: never mix models
     return row
 
 
