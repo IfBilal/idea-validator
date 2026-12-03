@@ -917,6 +917,23 @@ class ValidateNodes:
         }
         if state.missing_inputs:
             card["missing"] = list(state.missing_inputs)
+        if settled and state.scores:
+            causes = builders.abstention_causes(state.scores, state.claim_results)
+            if causes:
+                card["abstention_causes"] = causes
+                if card.get("verdict") == "INSUFFICIENT_EVIDENCE":
+                    # the engine only knows "a score is null"; say why, per dimension, and keep
+                    # what it knows better than we do: a failed evidence gate, a low confidence
+                    card["engine_reasons"] = card.get("reasons")
+                    reasons, missing = builders.explain_abstentions(causes)
+                    card["reasons"] = [
+                        *builders.engine_lines(card.get("reasons"), "abstained (no evidence)"),
+                        *reasons,
+                    ]
+                    card["missing"] = [
+                        *builders.engine_lines(card.get("missing"), "evidence for "),
+                        *missing,
+                    ]
         if settled:
             card["changes"] = list(state.changes)
             card["verdict_input"] = state.verdict_input
