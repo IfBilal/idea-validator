@@ -251,3 +251,25 @@ def test_a_mask_followed_by_more_name_does_not_hide_the_rest_of_the_name(text: s
 
     out = _clean(text)
     assert "alice" not in out and "bob" not in out
+
+
+@pytest.mark.parametrize(
+    ("tags", "kind"),
+    [
+        (["bug"], "complaint"),
+        (["Bug", "ui"], "complaint"),
+        (["enhancement"], "request"),
+        ([], "request"),
+    ],
+)
+def test_a_github_issue_is_a_complaint_when_it_is_a_bug_otherwise_a_request(
+    tags: list[str], kind: str
+) -> None:
+    item = raw(
+        source="github", title="Export loses images", metadata={"kind": "issue", "tags": tags}
+    )
+    assert classify_kind(item) == kind
+
+
+def test_a_github_repository_is_still_a_repo() -> None:
+    assert classify_kind(raw(source="github", title="acme/notes")) == "repo"

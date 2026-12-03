@@ -116,3 +116,17 @@ minimum is met by Hacker News, GitHub and Stack Exchange (all three ran live thr
 programmer questions), exported from the live KB on 2026-12-01 and containing every card of the first snapshot `cards-20261127.jsonl.gz` (1,387 cards: GitHub 500, Hacker News 497, Stack Exchange 390), which stays because the retrieval labels were pooled on it. The mix is developer-heavy, so retrieval queries about students, journaling, event management and similar
 were not answerable; `eval/retrieval/queries.yaml` was adapted to what the corpus can answer. More topics need more scout topics or
 sources (Product Hunt and Reddit once credentials exist), not different code.
+
+
+## GitHub issues (added 2026-12-03, issue #268)
+
+The GitHub connector can read bug and feature-request issues of repositories already in the corpus
+(`issue_repos` in `config/sources.yaml`, empty by default). Official REST API only
+(`GET /repos/{owner}/{repo}/issues?labels=...`), through M5, the same allowed host `api.github.com`.
+Stored: issue title, body (first 2,000 characters, with e-mails, handles and home paths masked by the
+ingestion mapper), labels, comment count, URL. **Not stored: the author, any user id or login.**
+Terms: GitHub Terms of Service, API terms section
+(https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and the REST API rate
+limits (https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api); not re-read
+in full for this note. The scout's per-source rate limit and request cap apply. Kind: a bug label gives
+`complaint`, other labels `request` (`ingestion.mappers.classify_kind`).

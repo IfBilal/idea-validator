@@ -505,3 +505,52 @@ async def test_producthunt_without_token_fails_before_any_call() -> None:
     with pytest.raises(FetchFailed):
         await ProductHunt().collect(make_ctx("producthunt", f))
     assert f.calls == []
+
+
+# ------------------------------------------------------ GitHub issues (issue #268)
+ISSUE_ROWS = [
+    {
+        "html_url": "https://github.com/acme/notes/issues/7",
+        "title": "Export loses all images",
+        "body": "Exporting to Markdown drops every image and I lose hours fixing links by hand.",
+        "comments": 14,
+        "created_at": "2026-01-02T10:00:00Z",
+        "labels": [{"name": "bug"}],
+        "user": {"login": "someone-real", "id": 1},
+    },
+    {  # a pull request: the issues endpoint returns them too
+        "html_url": "https://github.com/acme/notes/pull/9",
+        "title": "Fix",
+        "body": "patch",
+        "pull_request": {"url": "x"},
+    },
+    {"html_url": "https://github.com/acme/notes/issues/8", "title": "No body", "body": ""},
+    {"title": "malformed row without a url"},
+]
+
+
+async def test_github_issues_keep_real_issues_and_store_no_author() -> None:
+    f = FakeFetcher()
+    f.add_json("https://api.github.com/repos/acme/notes/issues", ISSUE_ROWS)
+    ctx = make_ctx("github", f, options={"topics": [], "issue_repos": ["acme/notes"]})
+    await GitHub().collect(ctx)
+    assert len(f.calls) == 3  # bug, enhancement, feature request
+    assert "labels=bug" in f.calls[0].url and "sort=comments" in f.calls[0].url
+    (issue,) = {i.url: i for i in ctx.items}.values()
+    assert issue.title == "Export loses all images" and issue.score == 14
+    assert issue.metadata["kind"] == "issue" and issue.metadata["tags"] == ["bug"]
+    assert "someone-real" not in json.dumps(issue.body()) and "login" not in json.dumps(
+        issue.body()
+    )
+    assert ctx.dropped >= 1  # the malformed row
+
+
+async def test_github_issue_repo_names_are_validated_before_any_request() -> None:
+    f = FakeFetcher()
+    ctx = make_ctx(
+        "github",
+        f,
+        options={"topics": [], "issue_repos": ["../../etc/passwd", "a b/c", "ok/repo?x=1", 7]},
+    )
+    await GitHub().collect(ctx)
+    assert f.calls == [] and ctx.dropped == 4
