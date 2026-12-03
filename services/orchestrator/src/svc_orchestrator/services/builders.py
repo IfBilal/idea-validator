@@ -86,7 +86,7 @@ def scorer_evidence(items: Iterable[EvidenceItem]) -> list[dict[str, str | None]
         {
             "evidence_id": i.evidence_id,
             "quote": i.quote,
-            "card_name": i.card_name,
+            "card_name": (i.card_name or "")[:200] or None,  # ScoreEvidence caps it at 200
             "source": i.source,
             "published": i.published_at.strftime("%Y-%m") if i.published_at else None,
         }

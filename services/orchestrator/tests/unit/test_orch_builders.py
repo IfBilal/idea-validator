@@ -591,3 +591,12 @@ def test_scorer_evidence_carries_name_source_and_month_and_validates_as_a_score_
     ScoreEvidence.model_validate(sent)  # the wire shape is the schema's
     [bare] = builders.scorer_evidence([evidence(E1)])
     assert bare["card_name"] is None and bare["published"] is None
+
+
+def test_a_very_long_card_name_is_cut_so_the_scorer_request_stays_valid() -> None:
+    from common.schemas import ScoreEvidence
+
+    item = evidence(E1).model_copy(update={"card_name": "n" * 5000})
+    [sent] = builders.scorer_evidence([item])
+    assert len(sent["card_name"] or "") == 200
+    ScoreEvidence.model_validate(sent)
