@@ -277,11 +277,18 @@ async def test_an_item_whose_scorers_errored_is_an_error_row_not_ok() -> None:
     fake = FakeGateway({"eval L1": {"card": good_card("INSUFFICIENT_EVIDENCE", scores=errored)}})
     row = await run_one(fake, make_item())
     assert row["status"] == "error" and row["error"] == "scorer_error"
-    assert (
-    )  # not retried
 
 
 async def test_a_row_records_how_many_dimensions_were_scored() -> None:
     fake = FakeGateway({"eval L1": {"card": good_card("GO")}})
     row = await run_one(fake, make_item())
     assert row["scored_dimensions"] == 6
+
+
+async def test_a_row_records_which_model_answered_each_dimension() -> None:
+    scores = [
+        {"dimension": d, "score": 3.0, "reason": "ok", "model": "hosted-default"} for d in "ab"
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("GO", scores=scores)}})
+    row = await run_one(fake, make_item())
+    assert row["scorer_models"] == {"hosted-default": 2}
