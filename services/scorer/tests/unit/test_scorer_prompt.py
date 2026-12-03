@@ -128,3 +128,29 @@ def test_rubric_for_another_dimension_is_rejected(tmp_path: Path) -> None:
     (tmp_path / "risk@v1.yaml").write_text("dimension: learning\nanchors: {}\n")
     with pytest.raises(ValidationFailed):
         load_anchors(tmp_path, "risk@v1")
+
+
+def test_each_evidence_block_carries_name_source_and_month_escaped() -> None:
+    ev = ScoreEvidence(
+        evidence_id=ID1,
+        quote="a <b>quote</b>",
+        card_name='nb "notes" <x>',
+        source="github",
+        published="2016-01",
+    )
+    _, user = _builder().build(_request(evidence=[ev]))
+    assert (
+        '<evidence id="card_8f21a3b4#c2" name="nb &quot;notes&quot; &lt;x&gt;" '
+        'source="github" published="2016-01">a &lt;b&gt;quote&lt;/b&gt;</evidence>' in user
+    )
+
+
+def test_missing_metadata_leaves_the_plain_block_and_the_system_prompt_explains_it() -> None:
+    system, user = _builder().build(_request())
+    assert '<evidence id="card_8f21a3b4#c2">notes export is slow</evidence>' in user
+    assert "name" in system and "published" in system and "independent platforms" in system
+
+
+def test_a_bad_month_is_refused_by_the_schema() -> None:
+    with pytest.raises(ValueError):
+        ScoreEvidence(evidence_id=ID1, quote="q", published="2016-13-01")
