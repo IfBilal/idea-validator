@@ -38,7 +38,7 @@ async def test_each_module_is_called_the_expected_number_of_times() -> None:
     w = h.world
     assert w.count("profile", "GET /internal/profiles/u1") == 1
     assert w.count("verdict", "GET /config") == 1
-    assert w.count("kb", "POST /search") == 4
+    assert w.count("kb", "POST /search") == 7
     assert w.count("analyst", "POST /features") == 1
     assert w.count("validators", "POST /score-all") == 1
     assert w.count("verdict", "POST /verdict") == 1
@@ -68,11 +68,11 @@ async def test_the_analyst_gets_the_whole_student_profile_not_the_verdict_subset
     assert sent["user_id"] and sent["skills"] and sent["compute"]
 
 
-async def test_evidence_queries_cover_the_four_angles() -> None:
+async def test_evidence_queries_cover_every_purpose() -> None:
     h = Harness()
     await run(h)
     queries = [b["query"] for b in h.world.bodies("kb", "POST /search")]
-    assert len(set(queries)) == 4
+    assert len(set(queries)) == 7
     assert all(b["run_id"] == "run_1" for b in h.world.bodies("kb", "POST /search"))
 
 
@@ -167,7 +167,7 @@ async def test_a_complete_run_is_stored_under_a_key_with_every_version() -> None
     await run(h)
     (key,) = h.world.cache
     assert key.startswith("verdict:idea_1:1:")
-    assert key.endswith(":p3:rr1:ww1:em11@v1")
+    assert key.endswith(":p3:rr1.q2:ww1:em11@v1")
 
 
 async def test_a_cache_hit_short_circuits_every_expensive_step() -> None:
@@ -343,14 +343,14 @@ async def test_evidence_is_searched_again_after_scouting_not_served_from_the_mem
     world = thin_world()
     world.after_scout = list(FakeWorld().evidence)
     await run(Harness(world))
-    assert world.count("kb", "POST /search") == 8
+    assert world.count("kb", "POST /search") == 14
 
 
 async def test_scouting_happens_at_most_once_even_if_evidence_stays_thin() -> None:
     world = thin_world()  # scouting finds nothing new
     await run(Harness(world))
     assert world.count("scouts", "POST /scout") == 3
-    assert world.count("kb", "POST /search") == 8
+    assert world.count("kb", "POST /search") == 14
 
 
 async def test_deep_search_disabled_by_config_goes_straight_to_scoring() -> None:
@@ -607,7 +607,7 @@ async def test_features_failure_degrades_but_scoring_still_runs() -> None:
 # ---- failures that must stop the run -----------------------------------------------------------
 async def test_when_the_knowledge_base_is_down_the_run_fails_clearly() -> None:
     world = FakeWorld()
-    world.faults[("kb", "POST /search")] = [503] * 20
+    world.faults[("kb", "POST /search")] = [503] * 40
     h = Harness(world)
     state = await run(h)
     assert state.status is RunStatus.FAILED
@@ -787,7 +787,7 @@ async def test_resume_after_the_question_does_not_repeat_evidence_or_scoring() -
         for s, r in (("kb", "POST /search"), ("validators", "POST /score-all"))
     }
     await h.resume(80)
-    assert h.world.count("kb", "POST /search") == before["POST /search"] == 4
+    assert h.world.count("kb", "POST /search") == before["POST /search"] == 7
     assert h.world.count("validators", "POST /score-all") == 1
 
 
