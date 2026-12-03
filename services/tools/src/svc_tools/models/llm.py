@@ -31,6 +31,7 @@ class LlmResponse(Message):
     latency_ms: int
     provider: str
     model: str
+    fallback_from: str | None = None  # the requested alias, when another one answered
 
     @field_serializer("cost_usd")
     def _cost(self, value: Decimal) -> float:
