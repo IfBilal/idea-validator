@@ -42,4 +42,4 @@ Still open: Section B (Kubernetes) from a clean machine, and a run on a second p
 
 ## Second machine (2026-12-03)
 
-The independent run on another machine is reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository). Do not repeat it. A log from that machine would belong here if one is ever added.
+The independent run on another machine is reported done by Taimoor on 2026-12-03 (his statement, accepted by Bilal; no log or receipt is stored in the repository). A log from that machine would belong here if one is ever added.
