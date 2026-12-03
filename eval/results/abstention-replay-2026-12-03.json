@@ -1,0 +1,29 @@
+{
+  "n": 61,
+  "current": {
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 44,
+      "NO-GO": 17
+    },
+    "agreement": 0.295,
+    "false_go": 0
+  },
+  "proposal_A": {
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 43,
+      "NO-GO": 17,
+      "PIVOT": 1
+    },
+    "agreement": 0.295,
+    "false_go": 0
+  },
+  "proposal_B_min4": {
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 43,
+      "NO-GO": 17,
+      "PIVOT": 1
+    },
+    "agreement": 0.295,
+    "false_go": 0
+  }
+}
