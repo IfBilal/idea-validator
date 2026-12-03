@@ -16,17 +16,15 @@ Written by the implementing agent (single agent, no second reviewer) for Taimoor
 
 ## 1. Verdict in one paragraph (the agent's view)
 
-The **engineering is sound and the deterministic core is correct**: the verdict engine reproduces the PDF worked example to the digit, the platform (non-root, read-only, limits, probes, HPA, 38 NetworkPolicies, cronjobs, rate limits, input rail) is in better shape than most course projects, and the tests and gates are green. The **product as a user meets it is not yet working**: on 61 valid labelled runs **not one idea had all six dimensions scored**, and the engine voids the verdict if any dimension abstains, so GO and PIVOT are structurally unreachable; the cards then tell the student that evidence is "missing" even when the cause was a rate limit or a removed claim; and both free LLM tiers are exhausted after two or three validations, so Discover (U2) failed outright and concurrent validations stall. A student today gets "INSUFFICIENT EVIDENCE" for almost everything, with the wrong explanation.
+The **engineering is sound and the deterministic core is correct**: the verdict engine reproduces the PDF worked example to the digit, the platform (non-root, read-only, limits, probes, HPA, 38 NetworkPolicies, cronjobs, rate limits, input rail) is in better shape than most course projects, and the tests and gates are green. The **product as a user meets it is not yet working**: on 61 valid labelled runs **not one idea had all six dimensions scored**, and the engine voids the verdict if any dimension abstains, so, with that rule, GO and PIVOT could only come from a fully scored idea (see the F1 correction: this is **not** the main blocker); the cards then tell the student that evidence is "missing" even when the cause was a rate limit or a removed claim; and both free LLM tiers are exhausted after two or three validations, so Discover (U2) failed outright and concurrent validations stall. A student today gets "INSUFFICIENT EVIDENCE" for almost everything, with the wrong explanation.
 
 ## 2. Findings, ranked
 
-### F1 (critical, design) One abstained dimension voids the verdict, so GO and PIVOT cannot happen
-- Code: `services/verdict/src/svc_verdict/services/engine.py`, `run_core`, "3. abstention": `if abstained: return result("INSUFFICIENT_EVIDENCE", ...)` after the gates.
-- Probe (`engine_probe_output.txt`): five dimensions scored 3 to 4.5 and one abstained gives INSUFFICIENT_EVIDENCE.
-- Data (`eval/results/rerun`, 61 valid items, gemini-2.5-flash): scored dimensions per item: 0 scored 21 items, 1 scored 14, 2 scored 13, 3 scored 8, 4 scored 4, 5 scored 1, **6 scored 0**. The verdicts were 44 INSUFFICIENT_EVIDENCE and 17 NO-GO (gate), never GO or PIVOT.
-- PDF: Figure 4 and section 5.3 abstain only on low overall confidence (`0.7 x mean confidence + 0.3 x min(1, sources/5) < 0.5`). A scorer without evidence abstains (M9), but the PDF does not say one abstention voids the whole verdict. This is a team design choice, so it is the team's to defend or change.
-- Consequence: even a perfect corpus would give INSUFFICIENT whenever any one dimension is unscorable (for example Risk on an idea with no risk evidence). My earlier statement on #259, that the missing scores are "mostly a corpus problem", is **incomplete**: corpus coverage lowers the scored share, but this rule turns any single gap into a total failure.
-- Proposal for Bilal's decision (a verdict-logic change needs his written yes): score on the available dimensions with the weights renormalised, let the existing confidence rule (add a coverage factor, for example `scored/6`) and the evidence gate decide, and state on the card which dimensions were left out. Needs a replay on `eval/dev` and a labelled-set effect check before adoption.
+### F1 (medium after re-test, design) One abstained dimension voids the verdict
+- Code: `services/verdict/src/svc_verdict/services/engine.py`, `run_core`, "3. abstention": any abstained dimension returns INSUFFICIENT_EVIDENCE after the gates. Probe (`engine_probe_output.txt`): five dimensions scored and one abstained gives INSUFFICIENT_EVIDENCE.
+- Data (rerun, 61 valid items): scored dimensions per item 0:21, 1:14, 2:13, 3:8, 4:4, 5:1, **6:0**.
+- PDF: Figure 4 and section 5.3 abstain only on low overall confidence; the PDF does not say one abstention voids the verdict. This is a team design choice.
+- **Correction after replaying it (follow-up PR, `eval/dev/abstention_replay.py`, `eval/results/abstention-replay-2026-12-03.json`):** I first wrote that this rule makes GO and PIVOT unreachable and that removing it was the fix. The replay does not support that. Under two alternatives (A: renormalise the weights over scored dimensions and let the PDF's own confidence formula decide; B: A plus at least 4 of 6 scored) **only 1 of 61 cards changes (INSUFFICIENT_EVIDENCE to PIVOT)**, agreement stays 0.295, false GO 0. Reason: the scored dimensions carry very low confidence (13 items have 3 or more scored dimensions, with confidences of 0.13 to 0.5, for example L009, L027, L045), and abstained dimensions count as confidence 0 in the PDF's mean, so the confidence rule would still return INSUFFICIENT_EVIDENCE. The real blockers are therefore low scored share (23%), the claim checker removing most scores, and confidence collapsing on thin evidence (#273). The all-six rule is a secondary design question; I do not propose changing it from this data.
 
 ### F2 (critical, user experience, PDF U10) The card says "missing evidence" for causes that are not missing evidence
 - Code: `verdict_builder.py` builds `reasons` and `missing` from null scores only (`items += [f"evidence for {d}" ... if v is None]`). M11 cannot know why a score is null.
@@ -117,20 +115,20 @@ Legend: **OK** = shown today by something I ran or read; **PARTIAL**; **FAIL**; 
 
 | Claim | Second check | Result |
 |---|---|---|
-| F1 abstention voids verdict | re-read `run_core`; ran 5-scored + 1-abstained probe; recounted rerun rows | confirmed three ways |
+| F1 abstention voids verdict | re-read `run_core`; ran a probe; recounted rows; **replayed alternatives on 61 cards** | the rule exists (confirmed), but the claim that it makes GO/PIVOT unreachable is **retracted**: removing it moves 1 of 61 cards |
 | F2 mislabelled causes | re-read `verdict_builder.py`; compared t1 and t2 cards | confirmed; t1 is partly my own misconfiguration, but the labelling flaw is independent of the cause |
 | F3 quota collapse | Discover failed twice; logs show 429 from `hosted-default`; three runs stuck | confirmed, but it is a snapshot of one afternoon and I contributed token use (my probes and runs): treat as "free tier cannot carry a demo", not as a measured failure rate |
 | F4 irrelevant card | read the stored `reason` and cited id | confirmed for one run; **not a rate** |
 | F5 Recall target | re-read PRD and baseline | confirmed; the report prints the number |
 | "gitleaks found a leak" | read the commit line, measured the value shape | **retracted**: false positive |
 | "branch protection missing" | API 404 and no rulesets | **not concluded**: permissions hide it; evidence points to protection existing |
-| My #259 claim "mostly a corpus problem" | F1 | **qualified**: corpus lowers the share, the all-six rule converts it into total failure |
+| My #259 claim "mostly a corpus problem" | F1 replay | **partly restored**: thin evidence lowers both the scored share and the confidence; the all-six rule is not the main cause |
 | Live results describe main | cluster is `eccb458` | **qualified**: three fixes (#282, #286, #284) are not deployed, so F4's evidence quality could differ on main |
 | Tests green means done | 5693 passed, but F1 to F3 pass every test | the tests prove the code does what it was written to do; they do not prove the product answers a student's question |
 
 ## 6. What I would do, in order (for the 2-day window)
 
-1. **F1**: write the proposal with numbers (replay of `eval/dev` and the 74 on the recorded cards), get Bilal's yes, implement behind the same version bump rules. Without this, no other fix can produce a GO.
+1. **Confidence and scored share (#273, #271, #270)**: the replay shows these, not the abstention rule, decide the verdict; measure them first. F1 stays a documented design choice.
 2. **F2/A7 (#274)**: carry the abstention bucket from the scorer rows into the card (`model_no_evidence`, `claim_removed`, `scoring_failed`, `gate`) and render it; screenshots of three causes.
 3. **F3/#285**: fallback chain and an admission queue so five concurrent validations end in a card or an honest "busy"; keys from Taimoor.
 4. Deploy current main on one frozen tag, then re-run this audit's live section (U2 to U8, trace, cache hit, replay).
