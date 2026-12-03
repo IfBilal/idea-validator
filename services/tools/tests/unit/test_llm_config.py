@@ -26,7 +26,5 @@ def test_the_gemini_alias_exists_and_its_key_is_a_secret_of_the_tool_layer() -> 
     assert str(gemini["base_url"]).startswith("https://generativelanguage.googleapis.com/")
     assert gemini["api_key_env"] == "GEMINI_API_KEY"
     generator = (ROOT / "scripts" / "gen_k8s.py").read_text()
-    tools_line = next(
-        line for line in generator.splitlines() if line.strip().startswith('"tools":')
-    )
-    assert '"GEMINI_API_KEY"' in tools_line
+    block = generator.split('"tools": {', 1)[1].split("},", 1)[0]
+    assert '"GEMINI_API_KEY"' in block and '"ZAI_API_KEY"' in block
