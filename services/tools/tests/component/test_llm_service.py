@@ -802,3 +802,25 @@ async def test_an_alias_with_a_concurrency_limit_serves_one_call_at_a_time() -> 
     service = build(Gate(), config=limited_config, clock=[100.0])
     await aio.gather(*(service.complete(request()) for _ in range(4)))
     assert peak == 1
+
+
+async def test_the_preflight_prices_the_completion_cap_that_is_really_sent() -> None:
+    """A reasoning alias sends 4096 even when the caller asked for 800 (#298 review)."""
+    cfg = chain_config(min_completion_tokens=4096, price_out_per_mtok=1000.0)
+    tight = LlmBudget(max_tokens=60_000, max_cost_usd=Decimal("0.003"))
+    # 800 tokens at 1000 USD per million = 0.0008 would pass; 4096 = 0.0041 must be refused
+    service = build(FakePoster(reply()), config=cfg, budget=tight, clock=[100.0])
+    with pytest.raises(BudgetExceeded):
+        await service.complete(request(model="hosted-cheap", max_tokens=800))
+
+
+def test_six_dimensions_answered_by_the_fallback_stay_inside_the_validate_budget() -> None:
+    """Arithmetic behind the 60k validate budget (config/budgets.yaml), measured sizes 2026-12-03:
+    prompt about 2,000 tokens, Z.ai reply 1.2k to 2.7k (cap 4,096). Six dimensions, one attempt
+    each, at the cap: 6 x (2,000 + 4,096) = 36.6k. With M10's one retry on every dimension and the
+    cap hit each time it is 73k: over the budget, so that worst case is a refused call, not a
+    silent overspend."""
+    prompt, cap, dims, budget = 2000, 4096, 6, 60_000
+    assert dims * (prompt + cap) <= budget  # one attempt each at the cap
+    assert dims * (prompt + 2700) <= budget / 2  # typical replies, even with every retry
+    assert 2 * dims * (prompt + cap) > budget  # the documented worst case
