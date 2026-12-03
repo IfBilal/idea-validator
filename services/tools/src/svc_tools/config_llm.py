@@ -25,6 +25,8 @@ class Alias(BaseModel):
     timeout_s: float = Field(default=30.0, gt=0, le=120)
     # the provider's token-per-minute cap (free tiers have one); calls are paced to fit under it
     tokens_per_minute: int | None = Field(default=None, ge=1000)
+    # the provider's request-per-minute cap (some free tiers have a low one); calls queue under it
+    requests_per_minute: int | None = Field(default=None, ge=1)
     # reasoning models spend most of max_tokens thinking; 'low' keeps a score call short and cheap
     reasoning_effort: Literal["low", "medium", "high"] | None = None
 

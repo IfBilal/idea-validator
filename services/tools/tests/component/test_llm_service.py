@@ -539,3 +539,45 @@ async def test_a_provider_error_code_is_reported_but_never_its_message() -> None
     with pytest.raises(UpstreamError) as caught2:
         await build(FakePoster(reply(status=400, raw=odd))).complete(request())
     assert caught2.value.details == {"status": 400}  # anything that is not a short enum is dropped
+
+
+async def test_a_request_per_minute_cap_makes_the_third_call_wait_instead_of_meeting_a_429() -> (
+    None
+):
+    """Gemini's free tier allows a few requests a minute: six scorers firing at once met 429 and every
+    dimension abstained. With the cap set, the calls queue in M5."""
+    config = parse_llm_config(
+        {
+            "aliases": {
+                "hosted-default": {
+                    "provider": "groq",
+                    "base_url": "https://api.groq.com/openai/v1",
+                    "model": "m",
+                    "api_key_env": "GROQ_API_KEY",
+                    "price_in_per_mtok": 0.5,
+                    "price_out_per_mtok": 1.5,
+                    "requests_per_minute": 2,
+                }
+            }
+        },
+        ALLOW,
+    )
+    now = [100.0]
+    slept: list[float] = []
+
+    async def sleep(seconds: float) -> None:
+        slept.append(seconds)
+        now[0] += seconds
+
+    service = LlmService(
+        config=config,
+        policy=UrlPolicy(ALLOW, Resolver()),
+        poster=FakePoster(reply(), reply(), reply()),
+        keys={"GROQ_API_KEY": KEY},
+        budget=LlmBudget(max_tokens=60_000, max_cost_usd=Decimal("0.25")),
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    for _ in range(3):
+        await service.complete(request())
+    assert len(slept) >= 1 and sum(slept) >= 59  # the third call waited for the minute window
