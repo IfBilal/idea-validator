@@ -1,5 +1,6 @@
 """Pure builders: evidence handling, score parsing, verdict requests, claims, unknowns."""
 
+from datetime import date
 from typing import Any
 
 import pytest
@@ -89,10 +90,6 @@ def test_evidence_stats_count_distinct_cards_and_platforms(
 )
 def test_thin_evidence_boundaries(sources: int, platforms: int, thin: bool) -> None:
     assert builders.is_thin(sources, platforms) is thin
-
-
-def test_scorer_evidence_payload_has_only_id_and_quote() -> None:
-    assert builders.scorer_evidence([evidence(E1)]) == [{"evidence_id": E1, "quote": f"quote {E1}"}]
 
 
 # ---- parsing scores: evidence or abstain ---------------------------------------------------
@@ -575,3 +572,31 @@ def test_replay_record_keeps_absent_gate_text_absent() -> None:
     gates = builders.replay_record(request, {})[0]["gate_inputs"]
     assert not gates["risk_blocker"]
     assert not gates["duplicate_of"]
+
+
+def test_scorer_evidence_carries_name_source_and_month_and_validates_as_a_score_evidence() -> None:
+    from common.schemas import ScoreEvidence
+
+    item = evidence(E1, "github").model_copy(
+        update={"card_name": "xwmx/nb", "published_at": date(2016, 1, 12)}
+    )
+    [sent] = builders.scorer_evidence([item])
+    assert sent == {
+        "evidence_id": E1,
+        "quote": f"quote {E1}",
+        "card_name": "xwmx/nb",
+        "source": "github",
+        "published": "2016-01",
+    }
+    ScoreEvidence.model_validate(sent)  # the wire shape is the schema's
+    [bare] = builders.scorer_evidence([evidence(E1)])
+    assert bare["card_name"] is None and bare["published"] is None
+
+
+def test_a_very_long_card_name_is_cut_so_the_scorer_request_stays_valid() -> None:
+    from common.schemas import ScoreEvidence
+
+    item = evidence(E1).model_copy(update={"card_name": "n" * 5000})
+    [sent] = builders.scorer_evidence([item])
+    assert len(sent["card_name"] or "") == 200
+    ScoreEvidence.model_validate(sent)

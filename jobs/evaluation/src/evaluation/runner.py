@@ -19,6 +19,7 @@ from typing import Any
 
 from svc_verdict.services.engine_config import EngineConfig
 
+from evaluation.abstention import abstention_reasons
 from evaluation.behaviour import finite_number, run_checks, trace_stats
 from evaluation.cases import build_case
 from evaluation.gateway import MAX_TRACE_BYTES, Gateway, GatewayError, NotFoundError, Sleep
@@ -328,6 +329,7 @@ async def _finish(
         "score": card["score"],
         "confidence": card["confidence"],
         "scorer_models": _model_counts(card),
+        "abstentions": abstention_reasons(card),
         "versions": card["versions"] if isinstance(card.get("versions"), dict) else None,
         "scored_dimensions": sum(
             1 for s in card.get("scores", []) if isinstance(s, dict) and s.get("score") is not None
