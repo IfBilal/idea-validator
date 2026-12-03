@@ -21,6 +21,8 @@ class LlmRequest(Message):
     max_tokens: Annotated[int, Field(ge=1, le=4096)] = 800
     temperature: Annotated[float, Field(ge=0, le=2)] = 0
     response_format: Literal["json", "text"] | None = None
+    # False pins the call to the requested alias: an evaluation run must not mix models silently
+    allow_fallback: bool = True
 
 
 class LlmResponse(Message):
@@ -31,6 +33,7 @@ class LlmResponse(Message):
     latency_ms: int
     provider: str
     model: str
+    alias: str | None = None  # the alias that answered (the requested one unless a fallback did)
     fallback_from: str | None = None  # the requested alias, when another one answered
 
     @field_serializer("cost_usd")

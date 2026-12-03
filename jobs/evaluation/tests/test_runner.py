@@ -316,3 +316,16 @@ async def test_a_row_says_why_each_abstained_dimension_has_no_score() -> None:
         "demand_pain": "model_or_gate_no_evidence",
         "competition": "claim_removed",
     }
+
+
+async def test_an_item_answered_by_another_model_than_the_pinned_one_is_an_error_row() -> None:
+    scores = [
+        {"dimension": "risk", "score": 3.0, "reason": "ok", "model": "hosted-zai"},
+        {"dimension": "learning", "score": 2.0, "reason": "ok", "model": "hosted-default"},
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("GO", scores=scores)}})
+    pinned = RunConfig(**{**CFG.__dict__, "expected_model": "hosted-default"})
+    row = await run_one(fake, make_item(), pinned)
+    assert row["status"] == "error" and row["error"] == "other_model"
+    ok = await run_one(FakeGateway({"eval L1": {"card": good_card("GO")}}), make_item(), pinned)
+    assert ok["status"] == "ok"  # the default card has no model field: nothing to contradict

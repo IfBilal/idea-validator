@@ -695,3 +695,58 @@ def test_a_fallback_must_exist_and_may_not_repeat_or_chain() -> None:
     ):
         with pytest.raises(ValueError, match=text):
             parse_llm_config({"aliases": bad}, ALLOW)
+
+
+async def test_pinning_a_call_with_allow_fallback_false_never_uses_the_fallback() -> None:
+    poster = FakePoster(limited("90"), reply())
+    with pytest.raises(RateLimited):
+        await build(poster, config=chain_config(), clock=[100.0]).complete(
+            request(allow_fallback=False)
+        )
+    assert len(poster.calls) == 1
+
+
+async def test_the_answer_names_the_alias_that_gave_it() -> None:
+    plain = await build(FakePoster(reply()), config=chain_config()).complete(request())
+    assert (plain.alias, plain.fallback_from) == ("hosted-default", None)
+    fell = await build(
+        FakePoster(limited("90"), reply()), config=chain_config(), clock=[100.0]
+    ).complete(request())
+    assert (fell.alias, fell.fallback_from) == ("hosted-cheap", "hosted-default")
+
+
+async def test_the_whole_chain_ends_inside_the_budget_the_caller_waits_for() -> None:
+    """Primary times out on every attempt; the fallback must still get a call that fits."""
+    from svc_tools.services.llm import CHAIN_BUDGET_S
+
+    now = [0.0]
+    used: list[float] = []
+
+    class SlowPoster:
+        def __init__(self) -> None:
+            self.calls: list[float] = []
+
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            self.calls.append(timeout_s)
+            if "api.groq.com" in str(checked):
+                now[0] += timeout_s  # the primary hangs until its timeout
+                raise UpstreamTimeout("slow")
+            used.append(timeout_s)
+            return reply()
+
+    async def sleep(seconds: float) -> None:
+        now[0] += seconds
+
+    service = LlmService(
+        config=chain_config(timeout_s=90),
+        policy=UrlPolicy(ALLOW, Resolver()),
+        poster=SlowPoster(),
+        keys={"GROQ_API_KEY": KEY, "OPENAI_API_KEY": "sk-other"},
+        budget=LlmBudget(max_tokens=60_000, max_cost_usd=Decimal("0.25")),
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    out = await service.complete(request())
+    assert out.alias == "hosted-cheap"
+    assert now[0] <= CHAIN_BUDGET_S  # nothing ran past the budget
+    assert all(t <= CHAIN_BUDGET_S for t in used)

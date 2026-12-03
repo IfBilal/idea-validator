@@ -32,6 +32,10 @@ from .url_policy import CheckedUrl, UrlPolicy
 
 MAX_RETRIES = 2
 BACKOFF_S = 0.5
+# the whole chain (every entry, every in-entry retry) must end before the caller gives up: M10 waits
+# 180 s for M5 (scorer LLM_TIMEOUT_S), so a fallback answer after that would be thrown away
+CHAIN_BUDGET_S = 150.0
+MIN_ATTEMPT_S = 10.0
 FAILURE_COOLDOWN_S = 20.0  # a failing provider is skipped for this long (not a rate limit)
 RETRY_STATUSES = frozenset({500, 502, 503, 504})
 # A provider 429 with a short retry-after is waited out (a free tier's token-per-minute limit is hit
@@ -242,14 +246,18 @@ class LlmService:
         alias = self._config.aliases.get(req.model)
         if alias is None:
             raise ValidationFailed("unknown model alias", {"alias": req.model})
-        chain = [req.model, *alias.fallback]
+        chain = [req.model, *(alias.fallback if req.allow_fallback else [])]
+        # a chain of one has no one to fall back to: no deadline, the in-entry timeouts apply
+        deadline = self._clock() + CHAIN_BUDGET_S if len(chain) > 1 else None
         last: DomainError | None = None
         for position, name in enumerate(chain):
             if self._cooling(name) > 0 and position < len(chain) - 1:
                 log.info("llm_skip_cooling", alias=name, wait_s=round(self._cooling(name), 1))
                 continue  # known to be refusing: do not spend a call on it
             try:
-                out = await self._complete(req.model_copy(update={"model": name}))
+                if position and deadline is not None and self._clock() >= deadline - MIN_ATTEMPT_S:
+                    break  # not enough time left for another attempt: do not start one
+                out = await self._complete(req.model_copy(update={"model": name}), deadline)
             except (RateLimited, UpstreamError, UpstreamTimeout) as exc:
                 if _our_fault(exc):
                     raise  # another provider would refuse the same request: keep the quota
@@ -263,10 +271,12 @@ class LlmService:
                 if self._metrics is not None and hasattr(self._metrics, "fallback"):
                     self._metrics.fallback(name, type(exc).__name__)
                 continue
-            if name != req.model:
-                out = out.model_copy(update={"fallback_from": req.model})
+            out = out.model_copy(
+                update={"alias": name, "fallback_from": req.model if name != req.model else None}
+            )
             return out
-        assert last is not None  # the loop only ends here after a failure
+        if last is None:
+            raise UpstreamTimeout("the model providers did not answer within the chain budget")
         raise last
 
     async def complete(self, req: LlmRequest) -> LlmResponse:
@@ -282,7 +292,7 @@ class LlmService:
             )
             return out
 
-    async def _complete(self, req: LlmRequest) -> LlmResponse:
+    async def _complete(self, req: LlmRequest, deadline: float | None = None) -> LlmResponse:
         alias = self._config.aliases.get(req.model)
         if alias is None:
             raise ValidationFailed("unknown model alias", {"alias": req.model})
@@ -304,7 +314,7 @@ class LlmService:
             reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
             reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
         started = self._clock()
-        raw = await self._send_with_retries(checked, headers, body, alias, req.model)
+        raw = await self._send_with_retries(checked, headers, body, alias, req.model, deadline)
         latency_ms = int((self._clock() - started) * 1000)
 
         content, usage = self._parse(raw)
@@ -340,17 +350,27 @@ class LlmService:
         return body
 
     async def _send_with_retries(
-        self, checked: CheckedUrl, headers: dict[str, str], body: bytes, alias: Alias, name: str
+        self,
+        checked: CheckedUrl,
+        headers: dict[str, str],
+        body: bytes,
+        alias: Alias,
+        name: str,
+        deadline: float | None = None,
     ) -> RawResponse:
         attempt = rate_waits = 0
         while attempt <= MAX_RETRIES:
             last = attempt == MAX_RETRIES
             if rpm := self._rpm_pacer(name, alias):
                 await rpm.acquire(1)  # every provider request counts, retries included
+            timeout = alias.timeout_s
+            if deadline is not None:
+                remaining = deadline - self._clock()
+                if remaining <= 0:
+                    raise UpstreamTimeout("the chain budget is used up")
+                timeout = min(timeout, remaining)
             try:
-                raw = await self._poster.post(
-                    checked, headers, body, alias.timeout_s, MAX_REPLY_BYTES
-                )
+                raw = await self._poster.post(checked, headers, body, timeout, MAX_REPLY_BYTES)
             except (UpstreamTimeout, UpstreamError):
                 if last:
                     raise
