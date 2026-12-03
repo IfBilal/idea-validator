@@ -1,0 +1,19 @@
+PDF 5.4 worked example (70.5 GO?)          GO                     BORDERLINE score=70.5 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+  sensitivity: [Flip(change='weight competition +20%', verdict='PIVOT', score=69.4235), Flip(change='weight feasibility -20%', verdict='PIVOT', score=69.8667), Flip(change='weight learning -20%', verdict='PIVOT', score=69.525)]
+what-if Competition 3.0 (73.5 stable?)     GO                     STABLE     score=73.5 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+same input twice (determinism)             GO                     BORDERLINE score=70.5 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+evidence gate: 2 sources                   INSUFFICIENT_EVIDENCE  STABLE     score=None conf=None weakest=None gates={'evidence': 'fail', 'feasibility': 'not_evaluated', 'risk': 'not_evaluated', 'duplicate': 'not_evaluated'}
+evidence gate: 1 platform                  INSUFFICIENT_EVIDENCE  STABLE     score=None conf=None weakest=None gates={'evidence': 'fail', 'feasibility': 'not_evaluated', 'risk': 'not_evaluated', 'duplicate': 'not_evaluated'}
+feasibility gate: 300h vs 240h             NO-GO                  STABLE     score=None conf=None weakest=None gates={'evidence': 'pass', 'feasibility': 'fail', 'risk': 'not_evaluated', 'duplicate': 'not_evaluated'}
+risk blocker                               NO-GO                  STABLE     score=None conf=None weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'fail', 'duplicate': 'not_evaluated'}
+duplicate, diff 3.0 (passes)               GO                     BORDERLINE score=70.5 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+duplicate, diff 2.0 (NO-GO)                NO-GO                  STABLE     score=None conf=None weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'fail'}
+floor breach 1.0 demand                    PIVOT                  BORDERLINE score=71.0 conf=0.86 weakest=demand_pain gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+learning below floor (exempt)              PIVOT                  STABLE     score=66.0 conf=0.86 weakest=learning gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+low confidence 0.3                         INSUFFICIENT_EVIDENCE  STABLE     score=70.5 conf=0.39 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+all 5 scores GO high                       GO                     STABLE     score=100.0 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+score ~ 45 -> NO-GO                        NO-GO                  STABLE     score=40.0 conf=0.86 weakest=feasibility gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+one abstained dimension                    INSUFFICIENT_EVIDENCE  STABLE     score=None conf=None weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+startup goal weights                       PIVOT                  STABLE     score=64.5 conf=0.86 weakest=competition gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
+course_project solo 20h (NO-GO)            NO-GO                  STABLE     score=None conf=None weakest=None gates={'evidence': 'pass', 'feasibility': 'fail', 'risk': 'not_evaluated', 'duplicate': 'not_evaluated'}
+same idea, 200 free hours (passes gate)    GO                     STABLE     score=73.0 conf=0.86 weakest=None gates={'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass', 'duplicate': 'pass'}
