@@ -761,7 +761,7 @@ async def test_a_reasoning_alias_gets_room_to_think_before_it_answers() -> None:
             sent.append(json.loads(body))
             return await super().post(checked, headers, body, timeout_s, max_bytes)
 
-    config = chain_config(min_completion_tokens=3000)
+    config = chain_config(min_completion_tokens=4096)
     await build(Capture(limited("90"), reply()), config=config, clock=[100.0]).complete(
         request(max_tokens=800)
     )

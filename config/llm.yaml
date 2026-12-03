@@ -42,7 +42,7 @@ aliases:
     tokens_per_minute: 60000
     requests_per_minute: 10
     timeout_s: 90
-    min_completion_tokens: 3000  # it thinks first: at 800 the thinking used 799 and the answer was empty
+    min_completion_tokens: 4096  # it thinks first: 800 was all thinking; 2.7k of 3k seen
   # Groq free tier: each model has its own daily token cap (gpt-oss ones are 200k/day and both ran out
   # during testing); this one has its own and answers JSON mode. Prices are estimates (free tier: 0 spent).
   hosted-qwen:
