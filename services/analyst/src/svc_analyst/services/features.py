@@ -341,6 +341,40 @@ _SCOPE_S_MAX = 3
 _SCOPE_M_MAX = 8
 
 
+# Ideas no student team can build in a semester, whatever the clause count says (issue #272).
+# The effort scale S/M/L tops out near 900 h; these are an order of magnitude beyond it.
+HUGE_EFFORT_HOURS = 4000.0
+_HUGE = _phrases(
+    [
+        "operating system",
+        "kernel",
+        "from scratch",
+        "self-driving",
+        "autonomous vehicles?",
+        "search engine",
+        "social network",
+        "social media platform",
+        "web browser",
+        "compiler",
+        "game engine",
+        "electronic health records?",
+        "ehr",
+        "erp",
+        "ride[- ]?sharing platform",
+        "in \\d+ countries",
+        "all benchmarks",
+        "large language model",
+        "foundation model",
+        "operating systems",
+    ]
+)
+
+
+def is_huge(text: str) -> bool:
+    """True when the idea names something far beyond one student team's hours."""
+    return bool(_HUGE.search(text))
+
+
 def infer_scope(text: str) -> str:
     """Scope from the idea text: ``points = clauses + 2 * complexity keywords``.
 

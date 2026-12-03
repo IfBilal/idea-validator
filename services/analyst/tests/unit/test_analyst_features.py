@@ -560,3 +560,34 @@ def test_same_user_is_lenient_when_a_side_is_unknown() -> None:
     assert same_user(frozenset({"teacher"}), frozenset()) is True
     assert same_user(frozenset({"teacher"}), frozenset({"teacher", "tutor"})) is True
     assert same_user(frozenset({"teacher"}), frozenset({"nurse"})) is False
+
+
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "Build a new operating system with its own kernel, file system and app store for phones.",
+        "Train a large language model from scratch that beats the best open models on all benchmarks.",
+        "A global ride sharing platform with drivers, payments, maps and live tracking in 50 countries.",
+        "A full electronic health record system for hospitals with billing and lab integration.",
+        "A self-driving car stack for city streets.",
+    ],
+)
+def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
+    from svc_analyst.services.features import is_huge
+
+    assert is_huge(idea)
+
+
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "A to-do list app with reminders and tags.",
+        "A browser extension that shows the real price history of a product.",
+        "A tool that converts a PDF timetable into a calendar file.",
+        "A weather app that shows the forecast for seven days.",
+    ],
+)
+def test_ordinary_ideas_are_not_flagged_huge(idea: str) -> None:
+    from svc_analyst.services.features import is_huge
+
+    assert not is_huge(idea)
