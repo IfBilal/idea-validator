@@ -767,5 +767,5 @@ async def test_a_reasoning_alias_gets_room_to_think_before_it_answers() -> None:
     )
     assert [b["max_tokens"] for b in sent] == [
         800,
-        3000,
-    ]  # the primary keeps 800, the fallback 3000
+        4096,
+    ]  # the primary keeps 800, the fallback 4096

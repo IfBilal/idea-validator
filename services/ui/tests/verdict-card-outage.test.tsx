@@ -44,4 +44,16 @@ describe("INSUFFICIENT_EVIDENCE says why (PDF U10)", () => {
     );
     expect(screen.queryByText(/scoring model was unavailable/i)).not.toBeInTheDocument();
   });
+
+  it("an outage with a failed gate does not say it is not a verdict about the idea", () => {
+    render(
+      <VerdictCard
+        raw={{
+          ...withCauses({ risk: { cause: "scoring_failed", detail: "x" } }),
+          gates: { evidence: "fail", feasibility: "not_evaluated", risk: "not_evaluated", duplicate: "not_evaluated" },
+        }}
+      />,
+    );
+    expect(screen.queryByText(/not a verdict about your idea/i)).not.toBeInTheDocument();
+  });
 });

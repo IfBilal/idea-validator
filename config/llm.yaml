@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l11"
+version: "l12"
 aliases:
   hosted-default:
     provider: groq
