@@ -55,6 +55,9 @@ _COMMON = _words(
     trend trends adoption interest evidence data results result reports report studies study
     several every none one two three four five six seven eight nine ten first second third
     go pivot insufficient verdict score scores
+    however additionally moreover furthermore therefore thus hence overall similarly meanwhile
+    instead otherwise consequently nevertheless nonetheless besides finally firstly secondly
+    skills skill existing current several various multiple additional another others
     january february march april may june july august september october november december
     monday tuesday wednesday thursday friday saturday sunday
     """
