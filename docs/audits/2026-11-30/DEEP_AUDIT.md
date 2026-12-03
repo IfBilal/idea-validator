@@ -57,7 +57,7 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [x] T5: replay run on a real stored run (G7).
 - [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
 - [ ] T7 (partly done, #259): full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13; it recommended keeping them).
-- [ ] T8 (done), T9 (done), T10: training data published and the real model exported and served (G2, G11, G15 done); the comparison table is filled but measured on training rows for the fine-tuned model (G12 partly done).
+- [x] T8, T9, T10: training data published, the real model exported and served, the comparison table filled on held-out rows (G2, G11, G12, G15 done).
 - [x] T11: clean-clone run on a second machine (G10): reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository).
 - [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
 - [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
@@ -87,8 +87,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 162 of 167 matrix rows are
-done and 5 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 163 of 167 matrix rows are
+done and 4 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
 
 ## 3. Findings, with status
 
@@ -109,7 +109,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G9 | Reranked search p95 was 2.7 s against a 500 ms target. | matrix NFR-05 | **PARTLY DONE (2026-12-01)**: p95 is now about 0.66 s (`eval/results/search-latency-2026-12-01.json`): the query embedders run on one thread so their thread pools do not spend the CPU quota. Still above 500 ms; a higher CPU limit did not help. Open: fewer rerank candidates (needs a retrieval re-baseline) or a smaller reranker. |
 | G10 | The fresh-clone run existed only from Bilal's laptop. | Project 1.3, Guide 4.3: README starts the system | **DONE (2026-12-03)**: the independent fresh-clone run on another machine is reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository). |
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only, not on the Kaggle-trained adapter. | Guide 6.2 | **DONE (2026-12-02)**: the Kaggle adapter was merged on the CPU, quantised to Q4_K_M (935 MiB), sha256 b2ee8ee4..., attached to the release `scorer-lora-v1-provisional`; `jobs/finetune/runs/real_serving.json`. |
-| G12 | The fine-tune comparison was against the AI teacher only. | Guide 6.3 | **PARTLY DONE (2026-12-02)**: base, fine-tuned and hosted were run on the 60 hand-checked rows (`jobs/finetune/runs/comparison-2026-12-02.json`), but all 60 are training rows of the fine-tuned model (found in review), so its figures are not an evaluation. Left: retrain without those 44 ideas and rerun, or hand-check held-out rows. |
+| G12 | The fine-tune comparison was against the AI teacher only. | Guide 6.3 | **DONE (2026-12-03)**: base, fine-tuned and hosted were scored on 60 held-out rows with no training ideas (`jobs/finetune/runs/comparison-heldout-2026-12-03.json`, screenshot 22c); labels are the teacher's drafts accepted unchanged by Taimoor (an attestation). The first comparison, on 60 rows that turned out to be training rows, stays as a record. |
 | G13 | Verdict tuning is a PROXY run (ADR-013). | Guide 10, Project 6 (report) | **PARTLY DONE (2026-12-03, issue #259)**: the real Validate flow ran on all 74 ideas (`eval/results/20261202T192928Z.json`, `20261203T043158Z.json`), but the Gemini free tier allows only 20 requests a day per model, so no dimension got a score (444 of 444 null) and the tuner had nothing to tune; the earlier reading that the corpus lacks complaint evidence is confirmed for demand and competition on the default model (3-item probe) but is not proven for these runs. Report section 3 says so. Done when the 74 items are rerun on a model with enough quota and the matrices are replaced. |
 | G14 | The 60 hand-checks were first all accepts from both members while the AI check disagreed on 39. Bilal then gave his verdict on all 60 (Qwen kept on 36, 24 changed, PR #230) and Taimoor accepted those 24 (PR #245). | Guide 6.1 item 2 | **DONE (2026-12-02)**: the repo's merge check shows 0 conflicts and 60 hand-checked. The 60 remain the members' own attestation, not independent verification, so matrix M10-03 stays partial; the 24 changed records on each side were written by Claude Code from the member's decision in chat and say so (`applied_by`). |
 | G15 | Local llama.cpp serving of the real model was untested. | Guide 6.2 | **DONE (2026-12-02)**: served in the llm-local pod; `/score` answered from it (33 s) and from the hosted fallback with the pod stopped. On CPU a score takes 25.6 s p50 and 33.8 s p95 with real prompts, so it is not the Validate path. |
@@ -120,15 +120,15 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 14** (G1, G2, G3, G4, G5, G6, G7, G8, G10, G11, G14, G15, G16, G18). **PARTLY DONE 3** (G9, G12, G13). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
-**OPEN 0**. Done or documented: 16 of 19; G9, G12 and G13 are partly done.
+19 findings. **DONE 15** (G1, G2, G3, G4, G5, G6, G7, G8, G10, G11, G12, G14, G15, G16, G18). **PARTLY DONE 2** (G9, G13). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
+**OPEN 0**. Done or documented: 17 of 19; G9 and G13 are partly done.
 
 | Who | Findings |
 |---|---|
-| **Taimoor** (all the remaining work) | G9 (rest of T6), G10, G12 (rest of T10) (steps T6, T10, T11 in section 0; T1, T2, T3, T4, T5, T7, T8 and T9 are done) |
+| **Taimoor** (all the remaining work) | G9 (rest of T6) (step T6 in section 0; every other step is done) |
 | Bilal (only what cannot be handed over: PR reviews, the oral, the GCR submission) | G18 (the GCR submission), matrix R-03 |
 
-Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G9 is T6, G12 is T10 (the held-out hand check, then the rerun),
+Taimoor has the cluster laptop and the Kaggle account, so each open finding is one of his steps: G9 is T6, 
 G10 is T11 (G2, G3, G6, G7, G8, G11, G13 and G15 were T8, T2, T3, T5, T4, T9, T7 and T9, now done).
 
 ### What was tried from the audit laptop and why the rest could not be done
@@ -165,7 +165,7 @@ Done by hand on 2026-11-30 against `docs/harness/26_REQUIREMENTS_TRACEABILITY_MA
 | M10-03 (60 checked by hand) | G14 (T1 done: 0 conflicts) |
 | M10-07 (merge and export) | G11 (done) |
 | M10-08 (local serving) | G15 (done) |
-| M10-11 (comparison table) | G12 (partly done: training rows) |
+| M10-11 (comparison table) | G12 (done: held-out rows) |
 | M14-06 (Jenkins nightly evaluation) | G5 (documented as opt-in) and G13 (the full run) |
 | NFR-05 (search p95) | G9 |
 | NFR-10 (fresh clone) | G10 |
