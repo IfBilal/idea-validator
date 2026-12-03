@@ -169,6 +169,11 @@ def _our_fault(exc: DomainError) -> bool:
     return isinstance(status, int) and 400 <= status < 500 and status not in FALLBACK_STATUSES
 
 
+def _sent_max_tokens(alias: Alias, req: LlmRequest) -> int:
+    """The completion cap the provider is sent: a reasoning alias raises the caller's cap."""
+    return max(req.max_tokens, alias.min_completion_tokens or 0)
+
+
 def _count(value: Any, fallback: int) -> int:
     ok = isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= MAX_COUNT
     return int(value) if ok else fallback
@@ -303,7 +308,10 @@ class LlmService:
             raise UpstreamError("model alias is not configured", {"alias": req.model})
 
         est_in = _estimate(sum(len(m.content.encode()) for m in req.messages))
-        self._budget.preflight(req.run_id, _cost(alias, est_in, req.max_tokens))
+        sent = _sent_max_tokens(
+            alias, req
+        )  # what the call really asks for, not what the caller did
+        self._budget.preflight(req.run_id, _cost(alias, est_in, sent))
 
         checked = await self._policy.check(f"{alias.base_url.rstrip('/')}/chat/completions")
         body = json.dumps(self._body(alias, req)).encode()
@@ -313,8 +321,8 @@ class LlmService:
         if pacer:
             # English is ~4 bytes per token; with reasoning_effort set the reply stays far below the
             # cap, so reserve a typical reply, not the cap. The real usage replaces it afterwards.
-            reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
-            reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
+            reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else sent
+            reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, sent))
         started = self._clock()
         if alias.max_concurrency:
             sem = self._sems.setdefault(req.model, asyncio.Semaphore(alias.max_concurrency))
@@ -349,7 +357,7 @@ class LlmService:
         body: dict[str, Any] = {
             "model": alias.model,
             "messages": [m.model_dump() for m in req.messages],
-            "max_tokens": max(req.max_tokens, alias.min_completion_tokens or 0),
+            "max_tokens": _sent_max_tokens(alias, req),
             "temperature": req.temperature,
         }
         if alias.reasoning_effort:
