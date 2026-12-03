@@ -29,6 +29,13 @@ class Alias(BaseModel):
     requests_per_minute: int | None = Field(default=None, ge=1)
     # reasoning models spend most of max_tokens thinking; 'low' keeps a score call short and cheap
     reasoning_effort: Literal["low", "medium", "high"] | None = None
+    # a reasoning model that thinks before it answers needs room: the answer is empty when the
+    # thinking uses the whole max_tokens (glm-4.5-flash: 799 of 800 in a probe). The call gets at
+    # least this many.
+    min_completion_tokens: int | None = Field(default=None, ge=1, le=4096)
+    # concurrent requests the provider allows at once (Z.ai's free model answers HTTP 429 code 1302
+    # to the second parallel call); further calls wait their turn inside M5
+    max_concurrency: int | None = Field(default=None, ge=1, le=16)
     # aliases tried in order when this one is rate limited, over its daily cap or failing (#285)
     fallback: list[str] = Field(default_factory=list, max_length=3)
 
