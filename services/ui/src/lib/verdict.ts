@@ -123,6 +123,11 @@ const Settled = z
       .nullable()
       .optional(),
     reasons: z.array(z.string()).nullable().optional(),
+    // why each unscored dimension has no number: no_evidence, claim_removed or scoring_failed
+    abstention_causes: z
+      .record(z.string(), z.object({ cause: z.string(), detail: z.string() }))
+      .nullable()
+      .optional(),
     missing: z.array(z.string()).nullable().optional(),
     versions: z.record(z.string(), z.string()).nullable().optional(),
     // M3 additions to a validate result

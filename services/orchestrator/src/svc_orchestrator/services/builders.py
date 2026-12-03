@@ -510,3 +510,56 @@ def build_diff(base: Mapping[str, Any], new: Mapping[str, Any]) -> dict[str, Any
         "score_to": new.get("score"),
         "dimensions": rows,
     }
+
+
+# ---- why a dimension has no score (PDF U10: say what was missing, do not guess) ---
+CAUSE_NO_EVIDENCE = "no_evidence"
+CAUSE_CLAIM_REMOVED = "claim_removed"
+CAUSE_SCORING_FAILED = "scoring_failed"
+
+
+def abstention_causes(
+    scores: list[dict[str, Any]], claim_results: list[dict[str, Any]]
+) -> dict[str, dict[str, str]]:
+    """dimension -> {cause, detail} for every dimension without a number.
+
+    The engine only sees a null score, so it cannot tell a missing passage from a rate limit or a
+    claim the critic removed. The orchestrator can: it has the scorer's reason and the critic's.
+    """
+    critic = {r.get("claim_id"): str(r.get("reason", "")) for r in claim_results}
+    out: dict[str, dict[str, str]] = {}
+    for s in scores:
+        if s.get("score") is not None:
+            continue
+        dim, reason = str(s.get("dimension")), str(s.get("reason", ""))
+        if reason.startswith(("scorer error", "abstained: scorers unavailable")):
+            out[dim] = {"cause": CAUSE_SCORING_FAILED, "detail": reason}
+        elif "claim not supported" in reason:
+            out[dim] = {
+                "cause": CAUSE_CLAIM_REMOVED,
+                "detail": critic.get(f"cl_{dim}", "its reason was not supported by the cited text"),
+            }
+        else:
+            out[dim] = {"cause": CAUSE_NO_EVIDENCE, "detail": reason or "no evidence"}
+    return out
+
+
+def explain_abstentions(causes: dict[str, dict[str, str]]) -> tuple[list[str], list[str]]:
+    """(reasons, missing) in words a student can act on, one line per dimension."""
+    label = {
+        CAUSE_NO_EVIDENCE: "found nothing in the knowledge base that bears on it",
+        CAUSE_CLAIM_REMOVED: "a score was proposed but removed, because its reason was not "
+        "backed by the text it cited",
+        CAUSE_SCORING_FAILED: "the scoring model failed (limit or outage), which is not a lack "
+        "of evidence: run it again later",
+    }
+    missing = [
+        f"{d.replace('_', ' ')}: {label[c['cause']]}"
+        + (f" ({c['detail'][:120]})" if c["cause"] == CAUSE_CLAIM_REMOVED else "")
+        for d, c in causes.items()
+    ]
+    counts = {k: sum(1 for c in causes.values() if c["cause"] == k) for k in label}
+    reasons = [
+        f"{n} of {len(causes)} unscored dimensions: {label[k]}" for k, n in counts.items() if n
+    ]
+    return reasons, missing

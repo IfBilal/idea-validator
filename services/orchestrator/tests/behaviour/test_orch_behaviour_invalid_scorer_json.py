@@ -147,3 +147,35 @@ async def test_scorer_errors_reported_by_m9_degrade_the_card_and_it_is_not_cache
     assert state.card is not None and state.card["degraded"] is True
     assert any("scoring failed" in n and "demand_pain" in n for n in state.card["notes"])
     assert world.cache == {}
+
+
+async def test_an_insufficient_card_says_why_each_dimension_has_no_score() -> None:
+    world = FakeWorld()
+
+    def scorer(body: dict[str, Any]) -> Any:
+        scores = world._scores(body)
+        scores[0] = {
+            **scores[0],
+            "score": None,
+            "confidence": 0.0,
+            "evidence_ids": [],
+            "reason": "no evidence",
+        }
+        errors = [{"scorer": "x", "dimension": "competition", "error": "RATE_LIMITED"}]
+        scores[1] = {**scores[1], "score": None, "confidence": 0.0, "evidence_ids": [],
+                     "reason": "scorer error: RATE_LIMITED: 429"}  # fmt: skip
+        return {"scores": scores, "extra": world.extra, "errors": errors}
+
+    world.score_fn = scorer
+    world.verdict_fn = lambda req: fake_verdict(
+        req, "INSUFFICIENT_EVIDENCE", score=None, confidence=0.0
+    )
+    state = await run(Harness(world))
+    card = state.card
+    assert card is not None and card["verdict"] == "INSUFFICIENT_EVIDENCE"
+    assert card["abstention_causes"]["demand_pain"]["cause"] == "no_evidence"
+    assert card["abstention_causes"]["competition"]["cause"] == "scoring_failed"
+    assert any(
+        m.startswith("competition") and "not a lack of evidence" in m for m in card["missing"]
+    )
+    assert "engine_reasons" in card

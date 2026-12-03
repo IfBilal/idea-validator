@@ -639,3 +639,30 @@ def test_a_very_long_card_name_is_cut_so_the_scorer_request_stays_valid() -> Non
     [sent] = builders.scorer_evidence([item])
     assert len(sent["card_name"] or "") == 200
     ScoreEvidence.model_validate(sent)
+
+
+# ---- #274 / PDF U10: say why a dimension has no score ----------------------------------------
+def test_each_cause_of_a_missing_score_is_named_for_what_it_is() -> None:
+    scores = [
+        {"dimension": "demand_pain", "score": None, "reason": "no evidence"},
+        {
+            "dimension": "competition",
+            "score": None,
+            "reason": "abstained: claim not supported by its evidence",
+        },
+        {"dimension": "risk", "score": None, "reason": "scorer error: RATE_LIMITED: 429"},
+        {"dimension": "learning", "score": 3.0, "reason": "ok"},
+    ]
+    results = [{"claim_id": "cl_competition", "reason": "quote does not support"}]
+    causes = builders.abstention_causes(scores, results)
+    assert set(causes) == {"demand_pain", "competition", "risk"}  # a scored dimension is not listed
+    assert causes["demand_pain"]["cause"] == "no_evidence"
+    assert causes["competition"] == {"cause": "claim_removed", "detail": "quote does not support"}
+    assert causes["risk"]["cause"] == "scoring_failed"
+    reasons, missing = builders.explain_abstentions(causes)
+    assert len(missing) == 3 and any(
+        "run it again later" in m and m.startswith("risk") for m in missing
+    )
+    assert any("removed" in m and "quote does not support" in m for m in missing)
+    assert not any("missing" in m.lower() and "evidence for" in m for m in missing)
+    assert len(reasons) == 3

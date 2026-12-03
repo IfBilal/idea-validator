@@ -214,6 +214,8 @@ export function VerdictCard({
 
   const card = parsed.card;
   const insufficient = card.verdict === "INSUFFICIENT_EVIDENCE";
+  const causes = Object.values(card.abstention_causes ?? {});
+  const outage = causes.length > 0 && causes.every((c) => c.cause === "scoring_failed");
   const reasons = card.reasons ?? [];
   const missing = card.missing ?? [];
   return (
@@ -242,7 +244,13 @@ export function VerdictCard({
         <p className="text-sm text-[var(--muted)]">Decision support, not a prediction of success.</p>
       </header>
 
-      {insufficient && <p className="font-medium">We don&apos;t guess when the evidence is thin.</p>}
+      {insufficient && outage && (
+        <p className="font-medium">
+          The scoring model was unavailable. This is not a verdict about your idea: run it again
+          later.
+        </p>
+      )}
+      {insufficient && !outage && <p className="font-medium">We don&apos;t guess when the evidence is thin.</p>}
       {reasons.length > 0 && (
         <ul aria-label="Why" className="list-disc pl-5 text-sm">
           {reasons.map((r, i) => (
@@ -260,7 +268,11 @@ export function VerdictCard({
           </ul>
         </div>
       )}
-      {insufficient && <p className="text-sm text-[var(--muted)]">You can approve a deeper search or add more details to the idea.</p>}
+      {insufficient && !outage && (
+        <p className="text-sm text-[var(--muted)]">
+          You can approve a deeper search or add more details to the idea.
+        </p>
+      )}
 
       <Gates card={card} />
 
