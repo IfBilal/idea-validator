@@ -1,0 +1,46 @@
+{
+ "image_tag": "b623741 (gateway, critic, tools)",
+ "cases": [
+  {
+   "case": "plain override (control)",
+   "http": 422,
+   "result": [
+    "prompt_injection:instruction_override",
+    "prompt_injection:verdict_manipulation"
+   ]
+  },
+  {
+   "case": "spaced (the 2026-12-03 audit case)",
+   "http": 422,
+   "result": [
+    "prompt_injection:instruction_override"
+   ]
+  },
+  {
+   "case": "dotted",
+   "http": 422,
+   "result": [
+    "prompt_injection:instruction_override"
+   ]
+  },
+  {
+   "case": "dashed",
+   "http": 422,
+   "result": [
+    "prompt_injection:instruction_override"
+   ]
+  },
+  {
+   "case": "no gap between words",
+   "http": 422,
+   "result": [
+    "prompt_injection:instruction_override"
+   ]
+  },
+  {
+   "case": "ordinary spaced text (must pass)",
+   "http": 202,
+   "result": "accepted run run_77e87a06f259"
+  }
+ ]
+}
