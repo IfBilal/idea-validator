@@ -769,3 +769,36 @@ async def test_a_reasoning_alias_gets_room_to_think_before_it_answers() -> None:
         800,
         4096,
     ]  # the primary keeps 800, the fallback 4096
+
+
+async def test_an_alias_with_a_concurrency_limit_serves_one_call_at_a_time() -> None:
+    import asyncio as aio
+
+    running = 0
+    peak = 0
+
+    class Gate(FakePoster):
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            nonlocal running, peak
+            running += 1
+            peak = max(peak, running)
+            await aio.sleep(0.01)
+            running -= 1
+            return reply()
+
+    config = chain_config()  # hosted-cheap is second; limit the primary instead
+    limited_config = parse_llm_config(
+        {
+            "aliases": {
+                "hosted-default": {
+                    **config.aliases["hosted-default"].model_dump(),
+                    "fallback": [],
+                    "max_concurrency": 1,
+                }
+            }
+        },
+        ALLOW,
+    )
+    service = build(Gate(), config=limited_config, clock=[100.0])
+    await aio.gather(*(service.complete(request()) for _ in range(4)))
+    assert peak == 1
