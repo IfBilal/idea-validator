@@ -560,3 +560,64 @@ def test_same_user_is_lenient_when_a_side_is_unknown() -> None:
     assert same_user(frozenset({"teacher"}), frozenset()) is True
     assert same_user(frozenset({"teacher"}), frozenset({"teacher", "tutor"})) is True
     assert same_user(frozenset({"teacher"}), frozenset({"nurse"})) is False
+
+
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "Build a new operating system with its own kernel, file system and app store for phones.",
+        "Train a large language model from scratch that beats the best open models on all benchmarks.",
+        "A global ride sharing platform with drivers, payments, maps and live tracking in 50 countries.",
+        "A full electronic health record system for hospitals with billing and lab integration.",
+        "Design a self-driving car stack for city streets.",
+        "Create a new programming language with its own compiler.",
+        "A new social network that replaces Instagram, with its own feed and messaging.",
+        "Write our own operating system kernel from the boot loader up.",
+    ],
+)
+def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
+    from svc_analyst.services.features import is_huge
+
+    assert is_huge(idea)
+
+
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "A to-do list app with reminders and tags.",
+        "A browser extension that shows the real price history of a product.",
+        "A tool that converts a PDF timetable into a calendar file.",
+        "A weather app that shows the forecast for seven days.",
+        # reviewer's reproductions: the same words, but nothing huge is built
+        "A VS Code plugin that explains compiler errors in plain words",
+        "A study app that uses a large language model to turn notes into quizzes",
+        "A Discord bot built on a foundation model API to answer course questions",
+        "A tool that explains Linux kernel panic logs",
+        "A browser extension that hides ads on a social network",
+        "A script that checks how a student blog ranks on a search engine",
+        "A recipe app that teaches cooking from scratch",
+        # round 2: ordinary coursework and selling are not building something huge
+        "A tool to help students write a compiler for their course assignment",
+        "Build a compiler for a small language",
+        "Write a kernel module that logs system calls",
+        "A website that sells in 12 countries",
+    ],
+)
+def test_ordinary_ideas_are_not_flagged_huge(idea: str) -> None:
+    from svc_analyst.services.features import is_huge
+
+    assert not is_huge(idea)
+
+
+def test_the_dev_set_huge_ideas_are_flagged_and_the_vscode_plugin_is_not() -> None:
+    """Bilal's acceptance (#295): D023 to D026 flagged, D014 not (eval/dev/ideas.jsonl)."""
+    import json
+    from pathlib import Path
+
+    from svc_analyst.services.features import is_huge
+
+    path = Path(__file__).resolve().parents[4] / "eval" / "dev" / "ideas.jsonl"
+    ideas = {r["id"]: r["idea_text"] for r in map(json.loads, path.read_text().splitlines())}
+    flagged = [i for i, t in ideas.items() if is_huge(t)]
+    assert flagged == ["D023", "D024", "D025", "D026"], f"flagged: {flagged}"
+    assert not is_huge(ideas["D014"])

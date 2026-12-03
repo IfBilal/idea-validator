@@ -393,7 +393,12 @@ class AnalystService:
                 profile.hours_per_week, profile.weeks_available, profile.team_size
             ),
             estimated_effort_hours=round(
-                feat.estimated_effort_hours(scope, overlap, feat.needs_gpu(text), profile.compute),
+                max(
+                    feat.estimated_effort_hours(
+                        scope, overlap, feat.needs_gpu(text), profile.compute
+                    ),
+                    feat.HUGE_EFFORT_HOURS if feat.is_huge(text) else 0.0,
+                ),
                 2,
             ),
             compute_fit=feat.compute_fit(feat.required_compute(text), profile.compute),
