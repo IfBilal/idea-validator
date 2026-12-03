@@ -1,5 +1,13 @@
 {
-  "without_idea": {
+  "before_stoplist": {
+    "kept": 29,
+    "removed_by_reason": {
+      "competitor not in knowledge base": 277,
+      "name not in cited evidence": 319,
+      "quote does not support": 651
+    }
+  },
+  "after_stoplist": {
     "kept": 29,
     "removed_by_reason": {
       "competitor not in knowledge base": 277,
@@ -7,13 +15,6 @@
       "quote does not support": 752
     }
   },
-  "with_idea": {
-    "kept": 29,
-    "removed_by_reason": {
-      "competitor not in knowledge base": 277,
-      "name not in cited evidence": 193,
-      "quote does not support": 777
-    }
-  },
-  "rows_scored": 1276
+  "rows_scored": 1276,
+  "note": "lexical judge, no model call; before = services/critic entities.py of main, after = this branch (discourse-word stoplist); script eval/dev/replay_claims.py"
 }

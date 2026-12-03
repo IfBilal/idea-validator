@@ -21,7 +21,6 @@ from svc_critic.services.entailment import LexicalOverlapJudge
 from common.schemas import Claim, ClaimCheckRequest
 
 BLOCK = re.compile(r'<evidence id="([^"]+)">(.*?)</evidence>', re.S)
-IDEA = re.compile(r"^IDEA: (.*)$", re.M)
 
 
 class Source:
@@ -32,7 +31,7 @@ class Source:
         return {i: self.records[i] for i in ids if i in self.records}
 
 
-async def run(rows: list[dict], with_idea: bool) -> tuple[int, collections.Counter]:
+async def run(rows: list[dict]) -> tuple[int, collections.Counter]:
     kept, why = 0, collections.Counter()
     for r in rows:
         t = r["teacher"]
@@ -46,15 +45,10 @@ async def run(rows: list[dict], with_idea: bool) -> tuple[int, collections.Count
         if not ids:
             why["no valid evidence id"] += 1
             continue
-        idea = IDEA.search(r["user"])
         claim = Claim(
             claim_id="c", text=str(t.get("reason", ""))[:600], evidence_ids=ids, dimension=r["dim"]
         )
-        req = ClaimCheckRequest(
-            run_id="replay",
-            claims=[claim],
-            idea_text=idea.group(1) if (idea and with_idea) else None,
-        )
+        req = ClaimCheckRequest(run_id="replay", claims=[claim])
         (res,) = (await ClaimChecker(Source(ev), LexicalOverlapJudge()).check(req)).results
         if res.supported:
             kept += 1
@@ -69,13 +63,17 @@ async def main() -> None:
     args = ap.parse_args()
     with gzip.open("jobs/finetune/data/teacher_labels.jsonl.gz", "rt") as f:
         rows = [json.loads(line) for line in f]
-    out = {}
-    for name, flag in (("without_idea", False), ("with_idea", True)):
-        kept, why = await run(rows, flag)
-        out[name] = {"kept": kept, "removed_by_reason": dict(why)}
-    out["rows_scored"] = sum(
-        1 for r in rows if isinstance(r["teacher"], dict) and r["teacher"].get("score") is not None
-    )
+    kept, why = await run(rows)
+    out = {
+        "kept": kept,
+        "removed_by_reason": dict(why),
+        "rows_scored": sum(
+            1
+            for r in rows
+            if isinstance(r["teacher"], dict) and r["teacher"].get("score") is not None
+        ),
+        "note": "lexical judge, no model call; run on a checkout to compare code versions",
+    }
     args.out.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
 
