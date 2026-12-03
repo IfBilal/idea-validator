@@ -571,6 +571,8 @@ def test_same_user_is_lenient_when_a_side_is_unknown() -> None:
         "A full electronic health record system for hospitals with billing and lab integration.",
         "Design a self-driving car stack for city streets.",
         "Create a new programming language with its own compiler.",
+        "A new social network that replaces Instagram, with its own feed and messaging.",
+        "Write our own operating system kernel from the boot loader up.",
     ],
 )
 def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
@@ -594,6 +596,11 @@ def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
         "A browser extension that hides ads on a social network",
         "A script that checks how a student blog ranks on a search engine",
         "A recipe app that teaches cooking from scratch",
+        # round 2: ordinary coursework and selling are not building something huge
+        "A tool to help students write a compiler for their course assignment",
+        "Build a compiler for a small language",
+        "Write a kernel module that logs system calls",
+        "A website that sells in 12 countries",
     ],
 )
 def test_ordinary_ideas_are_not_flagged_huge(idea: str) -> None:

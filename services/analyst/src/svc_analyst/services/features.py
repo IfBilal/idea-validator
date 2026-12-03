@@ -353,7 +353,8 @@ _FILL = (
     r"{0,4}"
 )
 _OBJECT = (
-    r"(?:operating systems?|kernel|compiler|web browser|browser engine|search engine|game engine"
+    r"(?:operating systems?|(?:operating system |os |own |new )kernel|web browser|browser engine"
+    r"|search engine|game engine"
     r"|social network|social media platform|self-driving\s+\w+(?:\s+\w+)?|autonomous vehicles?"
     r"|electronic health records?(?:\s+system)?|ehr system|erp(?:\s+system)?"
     r"|ride[- ]?sharing platform|(?:large language|foundation) model"
@@ -361,7 +362,8 @@ _OBJECT = (
 )
 _HUGE = re.compile(
     rf"\b{_BUILD}{_FILL}\s+{_OBJECT}\b"
-    rf"|\b(?:full|complete|entire|global|brand[- ]new)\s+{_OBJECT}\b",
+    rf"|\b(?:full|complete|entire|global|brand[- ]new)\s+{_OBJECT}\b"
+    rf"|^\s*(?:an?\s+)?new\s+{_OBJECT}\b",
     re.IGNORECASE,
 )
 # 'train a model from scratch', 'beats the best open models on all benchmarks'
@@ -370,8 +372,12 @@ _HUGE_TRAIN = re.compile(
     r"|\bbeats?\s+(?:the\s+)?best\b[^.]{0,40}\ball benchmarks\b",
     re.IGNORECASE,
 )
+# 'in 50 countries' only counts for something being built or run worldwide: a build verb or
+# 'global' before a platform, network or service, not 'a website that sells in 12 countries'
 _HUGE_SCALE = re.compile(
-    r"\b(?:in|across)\s+(?:\d{2,}|dozens of|hundreds of)\s+countries\b", re.IGNORECASE
+    rf"\b(?:{_BUILD}|global|worldwide)\b[^.]{{0,80}}\b(?:platform|network|marketplace|service|system)\b"
+    r"[^.]{0,80}\b(?:in|across)\s+(?:\d{2,}|dozens of|hundreds of)\s+countries\b",
+    re.IGNORECASE,
 )
 
 
