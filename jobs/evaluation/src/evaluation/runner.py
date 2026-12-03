@@ -235,6 +235,15 @@ def _scorer_errors(card: Mapping[str, Any]) -> list[str]:
     ]
 
 
+def _model_counts(card: Mapping[str, Any]) -> dict[str, int]:
+    """The model that answered each dimension (the card names it), kept so a run is reproducible."""
+    counts: dict[str, int] = {}
+    for s in card.get("scores", []):
+        if isinstance(s, dict) and isinstance(s.get("model"), str):
+            counts[s["model"]] = counts.get(s["model"], 0) + 1
+    return dict(sorted(counts.items()))
+
+
 def _card(view: Mapping[str, Any]) -> dict[str, Any]:
     state = view["state"]
     if state == "budget_stopped":
@@ -318,6 +327,7 @@ async def _finish(
         "stability": card["stability"],
         "score": card["score"],
         "confidence": card["confidence"],
+        "scorer_models": _model_counts(card),
         "scored_dimensions": sum(
             1 for s in card.get("scores", []) if isinstance(s, dict) and s.get("score") is not None
         ),
