@@ -1,0 +1,85 @@
+{
+ "verdict": "INSUFFICIENT_EVIDENCE",
+ "score": null,
+ "confidence": null,
+ "stability": "STABLE",
+ "degraded": true,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "reasons": [
+  "abstained (no evidence): demand_pain, competition, differentiation, risk, learning"
+ ],
+ "missing": [
+  "evidence for demand_pain",
+  "evidence for competition",
+  "evidence for differentiation",
+  "evidence for risk",
+  "evidence for learning"
+ ],
+ "notes": [
+  "abstained: demand_pain, competition, differentiation, risk, learning",
+  "scoring failed for competition, demand_pain, differentiation, learning, risk; those dimensions are not evidence-based",
+  "skeptic step failed (an internal service returned HTTP 429); no objections applied"
+ ],
+ "what_would_make_go": [],
+ "versions": {
+  "engine": "m11@v1",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "competition",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "feasibility",
+   "score": 4.0,
+   "model": "hosted-default",
+   "reason": "SetScout is an existing browser\u2011based price tracker that verifies whether a sale is a real discount (card_a32aba98#c0). [model 5.0, prior 3.0, alpha 0.6]",
+   "abstained": false
+  },
+  {
+   "dimension": "risk",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "learning",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  }
+ ],
+ "spent": {
+  "cost_usd": 0.00036585,
+  "tokens": 2103,
+  "pages": 0,
+  "steps": 13
+ },
+ "run_id": "run_be4108d9233f"
+}

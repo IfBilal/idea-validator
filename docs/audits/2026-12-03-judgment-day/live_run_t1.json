@@ -1,0 +1,85 @@
+{
+ "verdict": "INSUFFICIENT_EVIDENCE",
+ "score": null,
+ "confidence": null,
+ "stability": "STABLE",
+ "degraded": true,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "reasons": [
+  "abstained (no evidence): demand_pain, competition, differentiation, feasibility, risk, learning"
+ ],
+ "missing": [
+  "evidence for demand_pain",
+  "evidence for competition",
+  "evidence for differentiation",
+  "evidence for feasibility",
+  "evidence for risk",
+  "evidence for learning"
+ ],
+ "notes": [
+  "abstained: demand_pain, competition, differentiation, feasibility, risk, learning",
+  "scoring failed for competition, demand_pain, differentiation, feasibility, learning, risk; those dimensions are not evidence-based"
+ ],
+ "what_would_make_go": [],
+ "versions": {
+  "engine": "m11@v1",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "competition",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "feasibility",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "risk",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  },
+  {
+   "dimension": "learning",
+   "score": null,
+   "model": "unavailable",
+   "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429",
+   "abstained": true
+  }
+ ],
+ "spent": {
+  "cost_usd": 0.0,
+  "tokens": 0,
+  "pages": 0,
+  "steps": 11
+ },
+ "run_id": "run_4490d8d7ac47"
+}
