@@ -267,3 +267,34 @@ async def test_a_no_go_from_a_failed_gate_has_no_score_but_a_threshold_no_go_mus
     )
     bad = await run_one(FakeGateway({"eval L1": {"card": open_gates}}), make_item())
     assert bad["status"] == "error" and bad["error"] == "malformed_card"
+
+
+async def test_an_item_whose_scorers_errored_is_an_error_row_not_ok() -> None:
+    errored = [
+        {"dimension": "risk", "score": None, "reason": "scorer error: RATE_LIMITED: 429"},
+        {"dimension": "learning", "score": 3.0, "reason": "grounded"},
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("INSUFFICIENT_EVIDENCE", scores=errored)}})
+    row = await run_one(fake, make_item())
+    assert row["status"] == "error" and row["error"] == "scorer_error"
+
+
+async def test_a_row_records_how_many_dimensions_were_scored() -> None:
+    fake = FakeGateway({"eval L1": {"card": good_card("GO")}})
+    row = await run_one(fake, make_item())
+    assert row["scored_dimensions"] == 6
+
+
+async def test_a_row_records_which_model_answered_each_dimension() -> None:
+    scores = [
+        {"dimension": d, "score": 3.0, "reason": "ok", "model": "hosted-default"} for d in "ab"
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("GO", scores=scores)}})
+    row = await run_one(fake, make_item())
+    assert row["scorer_models"] == {"hosted-default": 2}
+
+
+async def test_a_row_keeps_the_rule_versions_of_its_card() -> None:
+    fake = FakeGateway({"eval L1": {"card": good_card("GO", versions={"engine": "m11@v1"})}})
+    row = await run_one(fake, make_item())
+    assert row["versions"] == {"engine": "m11@v1"}

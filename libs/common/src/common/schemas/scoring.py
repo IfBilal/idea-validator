@@ -6,6 +6,10 @@ from .base import Message
 from .profile import StudentProfile
 from .types import Dimension, EvidenceId, RubricVersion
 
+# M10 answers this (score None, fallback True) when the model gave no usable JSON twice; M9 turns it
+# into a scorer error, not an abstention, so the run is degraded and never cached (issue #259)
+INVALID_OUTPUT_REASON = "model output invalid after retry"
+
 
 class DimensionScore(Message):
     """M9/M10 output. ``score=None`` means the scorer abstained (no valid evidence)."""

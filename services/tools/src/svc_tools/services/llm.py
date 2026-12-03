@@ -230,9 +230,6 @@ class LlmService:
         checked = await self._policy.check(f"{alias.base_url.rstrip('/')}/chat/completions")
         body = json.dumps(self._body(alias, req)).encode()
         headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
-        rpm = self._rpm_pacer(req.model, alias)
-        if rpm:
-            await rpm.acquire(1)
         pacer = self._pacer(req.model, alias)
         reservation = None
         if pacer:
@@ -241,7 +238,7 @@ class LlmService:
             reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
             reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
         started = self._clock()
-        raw = await self._send_with_retries(checked, headers, body, alias)
+        raw = await self._send_with_retries(checked, headers, body, alias, req.model)
         latency_ms = int((self._clock() - started) * 1000)
 
         content, usage = self._parse(raw)
@@ -277,11 +274,13 @@ class LlmService:
         return body
 
     async def _send_with_retries(
-        self, checked: CheckedUrl, headers: dict[str, str], body: bytes, alias: Alias
+        self, checked: CheckedUrl, headers: dict[str, str], body: bytes, alias: Alias, name: str
     ) -> RawResponse:
         attempt = rate_waits = 0
         while attempt <= MAX_RETRIES:
             last = attempt == MAX_RETRIES
+            if rpm := self._rpm_pacer(name, alias):
+                await rpm.acquire(1)  # every provider request counts, retries included
             try:
                 raw = await self._poster.post(
                     checked, headers, body, alias.timeout_s, MAX_REPLY_BYTES
@@ -298,6 +297,12 @@ class LlmService:
                 await self._sleep(BACKOFF_S * 2**attempt)
                 attempt += 1
                 continue
+            if raw.status == 429 and b"PerDay" in raw.body:
+                # a daily cap does not clear by waiting: stop at once so a batch can stop too
+                raise RateLimited(
+                    "the model provider's daily request cap is used up",
+                    {"retry_after": 86400, "daily_cap": True},
+                )
             if raw.status == 429:
                 after = raw.headers.get("retry-after", "")
                 if (

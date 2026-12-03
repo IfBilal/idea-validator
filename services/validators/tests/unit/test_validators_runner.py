@@ -10,6 +10,7 @@ import pytest
 
 from common.errors import UpstreamError, UpstreamTimeout
 from common.schemas import DimensionScore, ScoreEvidence, ScoreRequest, StudentProfile
+from common.schemas.scoring import INVALID_OUTPUT_REASON
 from svc_validators.models.api import ScoreAllRequest
 from svc_validators.services.rubrics import load_rubrics
 from svc_validators.services.runner import SCORERS, ValidationRunner
@@ -356,3 +357,32 @@ async def test_failure_note_does_not_leak_exception_internals() -> None:
     response = await runner(FakeScorer(handler)).score_all(make_request())
     assert "postgres" not in response.errors[0].error
     assert "postgres" not in by_dim(response.scores)["risk"].reason
+
+
+async def test_an_unparsable_model_reply_is_a_scorer_error_not_an_abstention() -> None:
+    """M10 answers score null + fallback true + 'model output invalid after retry' (HTTP 200)."""
+
+    def handler(request: ScoreRequest) -> Any:
+        if request.rubric_id.startswith("risk"):
+            return model_score(
+                request,
+                score=None,
+                ids=[],
+                reason=INVALID_OUTPUT_REASON,
+                fallback=True,
+            )
+        return model_score(request)
+
+    response = await runner(FakeScorer(handler)).score_all(make_request())
+    assert [e.scorer for e in response.errors] == ["risk"]
+    assert "scorer error" in by_dim(response.scores)["risk"].reason
+
+
+async def test_a_model_given_abstention_with_fallback_is_still_an_abstention() -> None:
+    def handler(request: ScoreRequest) -> Any:
+        if request.rubric_id.startswith("risk"):
+            return model_score(request, score=None, ids=[], reason="no evidence", fallback=True)
+        return model_score(request)
+
+    response = await runner(FakeScorer(handler)).score_all(make_request())
+    assert response.errors == [] and response.abstained == ["risk"]
