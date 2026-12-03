@@ -237,7 +237,15 @@ def test_scrubbing_twice_gives_the_same_text_as_once(text: str) -> None:
     assert "removed] removed]" not in once
 
 
-@pytest.mark.parametrize("text", ["/home/[user removed]alice/x", "/home/[user removed]bob"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "/home/[user removed]alice/x",
+        "/home/[user removed]bob",
+        "C:\\Users\\[user removed] Alice\\x",
+        "/home/@jo alice/x",
+    ],
+)
 def test_a_mask_followed_by_more_name_does_not_hide_the_rest_of_the_name(text: str) -> None:
     from ingestion.mappers import _clean
 

@@ -38,8 +38,8 @@ _NAME_END = r"[/\\\s\"'<>:*]"
 _MASK = r"\[user removed\]"
 _HOME_PATH = re.compile(
     rf"({_HOME_PREFIX})(?:"
-    # a mask glued to more name characters: the rest of the name is removed too ...
-    rf"{_MASK}[^/\\\s\"'<>:*]+"
+    # a mask followed by more name (glued, or spaced up to a separator): all of it is removed ...
+    rf"{_MASK}(?:[^/\\\n\"'<>:*]{{1,128}}(?=[/\\])|[^/\\\s\"'<>:*]+)"
     # ... an exactly masked name is left alone (scrubbing twice equals once) ...
     rf"|(?!{_MASK}(?:{_NAME_END}|$))"
     rf"(?:[^/\\\n\"'<>:*]{{1,128}}(?=[/\\])|[^/\\\s\"'<>:*]+))"
