@@ -235,3 +235,11 @@ def test_scrubbing_twice_gives_the_same_text_as_once(text: str) -> None:
     assert "alice" not in once.lower() and "bob" not in once.lower()
     assert _clean(once) == once
     assert "removed] removed]" not in once
+
+
+@pytest.mark.parametrize("text", ["/home/[user removed]alice/x", "/home/[user removed]bob"])
+def test_a_mask_followed_by_more_name_does_not_hide_the_rest_of_the_name(text: str) -> None:
+    from ingestion.mappers import _clean
+
+    out = _clean(text)
+    assert "alice" not in out and "bob" not in out
