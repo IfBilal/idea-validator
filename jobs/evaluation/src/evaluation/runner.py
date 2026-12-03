@@ -222,6 +222,19 @@ def _no_score_by_design(card: Mapping[str, Any]) -> bool:
     return card["verdict"] == "NO-GO" and failed
 
 
+def _scorer_errors(card: Mapping[str, Any]) -> list[str]:
+    """Dimensions that abstained because a scorer failed (an outage, not missing evidence)."""
+    scores = card.get("scores")
+    if not isinstance(scores, list):
+        return []
+    bad = ("abstained: scorers unavailable", "scorer error")
+    return [
+        str(s.get("dimension"))
+        for s in scores
+        if isinstance(s, dict) and str(s.get("reason", "")).startswith(bad)
+    ]
+
+
 def _card(view: Mapping[str, Any]) -> dict[str, Any]:
     state = view["state"]
     if state == "budget_stopped":
@@ -283,6 +296,8 @@ async def _finish(
             ) from None
         finished = True
         card = _card(view)
+        if _scorer_errors(card):
+            raise ItemError("scorer_error")  # an outage, not a result: never counted as ok
         system = str(card["verdict"])
         trace = await _fetch_trace(gateway, session, run_id, cfg, sleep)
     except GatewayError as exc:
@@ -303,6 +318,9 @@ async def _finish(
         "stability": card["stability"],
         "score": card["score"],
         "confidence": card["confidence"],
+        "scored_dimensions": sum(
+            1 for s in card.get("scores", []) if isinstance(s, dict) and s.get("score") is not None
+        ),
         "run_id": run_id,
         "cost_usd": cost if cost is not None else stats["trace_cost_usd"],
         "cache_hit": bool(card.get("cache_hit", False)),

@@ -87,6 +87,13 @@ def _scores(state: ValidateState) -> list[DimensionScore]:
     return [DimensionScore.model_validate(s) for s in state.scores]
 
 
+def _failed_dimensions(errors: Any) -> list[str]:
+    if not isinstance(errors, list):
+        return []
+    dims = [str(e.get("dimension") or e.get("scorer")) for e in errors if isinstance(e, dict)]
+    return sorted(set(dims))
+
+
 class ValidateNodes:
     def __init__(self, ctx: RunContext) -> None:
         self.ctx = ctx
@@ -492,7 +499,7 @@ class ValidateNodes:
                 evidence=builders.scorer_evidence(items),
                 features=state.features,
             )
-            return {"scores": result.scores, "extra": result.extra}
+            return {"scores": result.scores, "extra": result.extra, "errors": result.errors}
 
         try:
             out = await self._step(
@@ -532,6 +539,12 @@ class ValidateNodes:
             "memo": out.memo_update,
             "notes": notes,
         }
+        if failed := _failed_dimensions(out.value.get("errors")):
+            # a scorer error is a model outage, not missing evidence: say so and never cache it
+            notes.append(
+                f"scoring failed for {', '.join(failed)}; those dimensions are not evidence-based"
+            )
+            update["degraded"] = True
         return update
 
     # ---- CLARIFY -----------------------------------------------------------------------------

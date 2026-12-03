@@ -267,3 +267,21 @@ async def test_a_no_go_from_a_failed_gate_has_no_score_but_a_threshold_no_go_mus
     )
     bad = await run_one(FakeGateway({"eval L1": {"card": open_gates}}), make_item())
     assert bad["status"] == "error" and bad["error"] == "malformed_card"
+
+
+async def test_an_item_whose_scorers_errored_is_an_error_row_not_ok() -> None:
+    errored = [
+        {"dimension": "risk", "score": None, "reason": "scorer error: RATE_LIMITED: 429"},
+        {"dimension": "learning", "score": 3.0, "reason": "grounded"},
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("INSUFFICIENT_EVIDENCE", scores=errored)}})
+    row = await run_one(fake, make_item())
+    assert row["status"] == "error" and row["error"] == "scorer_error"
+    assert (
+    )  # not retried
+
+
+async def test_a_row_records_how_many_dimensions_were_scored() -> None:
+    fake = FakeGateway({"eval L1": {"card": good_card("GO")}})
+    row = await run_one(fake, make_item())
+    assert row["scored_dimensions"] == 6
