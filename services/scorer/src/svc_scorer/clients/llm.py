@@ -1,5 +1,6 @@
 """Typed client for M5 ``POST /llm/v1/chat/completions``: the only way out to a hosted model."""
 
+from dataclasses import dataclass
 from typing import Any
 
 import httpx
@@ -8,6 +9,13 @@ from common.errors import DomainError, UpstreamError
 from common.http import ServiceClient
 
 LLM_PATH = "/llm/v1/chat/completions"
+
+
+@dataclass(frozen=True)
+class LlmAnswer:
+    content: str
+    alias: str | None = None  # the M5 alias that answered
+    fallback_from: str | None = None  # the requested alias, when another one answered
 
 
 class LlmClient:
@@ -20,8 +28,10 @@ class LlmClient:
         max_retries: int = 2,
         internal_token: str | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        allow_fallback: bool = True,
     ) -> None:
         self._model = model
+        self._allow_fallback = allow_fallback
         self._http = ServiceClient(
             base_url,
             timeout_s=timeout_s,
@@ -35,6 +45,16 @@ class LlmClient:
         await self._http.aclose()
 
     async def complete(self, *, run_id: str, system: str, user: str, max_tokens: int) -> str:
+        return (
+            await self.complete_detailed(
+                run_id=run_id, system=system, user=user, max_tokens=max_tokens
+            )
+        ).content
+
+    async def complete_detailed(
+        self, *, run_id: str, system: str, user: str, max_tokens: int
+    ) -> "LlmAnswer":
+        """The reply and the alias that answered (M5 may have used a fallback alias)."""
         body = {
             "run_id": run_id,
             "agent": "scorer",
@@ -46,6 +66,7 @@ class LlmClient:
             "max_tokens": max_tokens,
             "temperature": 0,
             "response_format": "json",
+            "allow_fallback": self._allow_fallback,
         }
         response = await self._http.request("POST", LLM_PATH, json=body)
         try:
@@ -55,7 +76,13 @@ class LlmClient:
         content = _content(payload)
         if content is None:
             raise UpstreamError("M5 /llm returned an unexpected response shape")
-        return content
+        alias = payload.get("alias") if isinstance(payload, dict) else None
+        fell = payload.get("fallback_from") if isinstance(payload, dict) else None
+        return LlmAnswer(
+            content=content,
+            alias=alias if isinstance(alias, str) else None,
+            fallback_from=fell if isinstance(fell, str) else None,
+        )
 
     async def ping(self) -> bool:
         try:

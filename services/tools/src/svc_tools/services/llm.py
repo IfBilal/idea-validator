@@ -16,6 +16,7 @@ from typing import Any, Protocol
 
 from common.errors import (
     BudgetExceeded,
+    DomainError,
     RateLimited,
     UpstreamError,
     UpstreamTimeout,
@@ -31,6 +32,11 @@ from .url_policy import CheckedUrl, UrlPolicy
 
 MAX_RETRIES = 2
 BACKOFF_S = 0.5
+# the whole chain (every entry, every in-entry retry) must end before the caller gives up: M10 waits
+# 180 s for M5 (scorer LLM_TIMEOUT_S), so a fallback answer after that would be thrown away
+CHAIN_BUDGET_S = 150.0
+MIN_ATTEMPT_S = 10.0
+FAILURE_COOLDOWN_S = 20.0  # a failing provider is skipped for this long (not a rate limit)
 RETRY_STATUSES = frozenset({500, 502, 503, 504})
 # A provider 429 with a short retry-after is waited out (a free tier's token-per-minute limit is hit
 # when several scorers run at once); a longer one is the caller's call and is passed on at once.
@@ -152,6 +158,16 @@ def _estimate(text_bytes: int) -> int:
     return max(1, text_bytes)
 
 
+# provider answers that a different provider can fix: bad key, retired model, timeout, rate limit
+FALLBACK_STATUSES = frozenset({401, 403, 404, 408, 429})
+
+
+def _our_fault(exc: DomainError) -> bool:
+    """A 4xx other than those above says our request is wrong (400, 413, 422)."""
+    status = (exc.details or {}).get("status") if isinstance(exc, UpstreamError) else None
+    return isinstance(status, int) and 400 <= status < 500 and status not in FALLBACK_STATUSES
+
+
 def _count(value: Any, fallback: int) -> int:
     ok = isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= MAX_COUNT
     return int(value) if ok else fallback
@@ -184,6 +200,7 @@ class LlmService:
         self._tracer = tracer
         self._pacers: dict[str, TokenPacer] = {}
         self._rpm_pacers: dict[str, TokenPacer] = {}
+        self._cooldown: dict[str, float] = {}  # alias -> clock time before which it is skipped
 
     def _pacer(self, name: str, alias: Alias) -> TokenPacer | None:
         if alias.tokens_per_minute is None:
@@ -203,20 +220,79 @@ class LlmService:
     def spend(self, run_id: str) -> tuple[int, Decimal]:
         return self._budget.used(run_id)
 
+    def _cooling(self, name: str) -> float:
+        """Seconds until an alias may be tried again (0: now)."""
+        if name not in self._cooldown:
+            return 0.0
+        return max(0.0, self._cooldown[name] - self._clock())
+
+    def _cool(self, name: str, exc: DomainError) -> None:
+        if isinstance(exc, RateLimited):
+            details = exc.details or {}
+            wait = float(details.get("retry_after") or 30)
+            if details.get("daily_cap"):
+                wait = max(wait, 86400.0)  # a daily cap does not clear by waiting a minute
+        else:
+            wait = FAILURE_COOLDOWN_S
+        self._cooldown[name] = self._clock() + wait
+
+    async def _chain(self, req: LlmRequest) -> LlmResponse:
+        """Try the alias, then its fallbacks in order, one attempt each (issue #285).
+
+        A fallback is used when the provider rate-limits us, is over its daily cap, times out,
+        fails or is not configured. A refusal caused by our own request (validation, budget)
+        is final: another provider would refuse it too, and walking on would spend quota.
+        """
+        alias = self._config.aliases.get(req.model)
+        if alias is None:
+            raise ValidationFailed("unknown model alias", {"alias": req.model})
+        chain = [req.model, *(alias.fallback if req.allow_fallback else [])]
+        # a chain of one has no one to fall back to: no deadline, the in-entry timeouts apply
+        deadline = self._clock() + CHAIN_BUDGET_S if len(chain) > 1 else None
+        last: DomainError | None = None
+        for position, name in enumerate(chain):
+            if self._cooling(name) > 0 and position < len(chain) - 1:
+                log.info("llm_skip_cooling", alias=name, wait_s=round(self._cooling(name), 1))
+                continue  # known to be refusing: do not spend a call on it
+            try:
+                if position and deadline is not None and self._clock() >= deadline - MIN_ATTEMPT_S:
+                    break  # not enough time left for another attempt: do not start one
+                out = await self._complete(req.model_copy(update={"model": name}), deadline)
+            except (RateLimited, UpstreamError, UpstreamTimeout) as exc:
+                if _our_fault(exc):
+                    raise  # another provider would refuse the same request: keep the quota
+                last = exc
+                self._cool(name, exc)
+                nxt = chain[position + 1] if position + 1 < len(chain) else None
+                log.warning(
+                    "llm_fallback", alias=name, next=nxt, reason=type(exc).__name__,
+                    agent=req.agent, run_id=req.run_id,
+                )  # fmt: skip
+                if self._metrics is not None and hasattr(self._metrics, "fallback"):
+                    self._metrics.fallback(name, type(exc).__name__)
+                continue
+            out = out.model_copy(
+                update={"alias": name, "fallback_from": req.model if name != req.model else None}
+            )
+            return out
+        if last is None:
+            raise UpstreamTimeout("the model providers did not answer within the chain budget")
+        raise last
+
     async def complete(self, req: LlmRequest) -> LlmResponse:
         if self._tracer is None:
-            return await self._complete(req)
+            return await self._chain(req)
         # the record keeps sizes and cost only: prompts and completions never go into a trace
         summary = {"alias": req.model, "messages": len(req.messages), "output_cap": req.max_tokens}
         with self._tracer.span(req.agent, "llm_call", run_id=req.run_id, input=summary) as span:
-            out = await self._complete(req)
+            out = await self._chain(req)
             span.model = out.model
             span.set_usage(
                 tokens_in=out.tokens_in, tokens_out=out.tokens_out, cost_usd=float(out.cost_usd)
             )
             return out
 
-    async def _complete(self, req: LlmRequest) -> LlmResponse:
+    async def _complete(self, req: LlmRequest, deadline: float | None = None) -> LlmResponse:
         alias = self._config.aliases.get(req.model)
         if alias is None:
             raise ValidationFailed("unknown model alias", {"alias": req.model})
@@ -238,7 +314,7 @@ class LlmService:
             reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
             reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
         started = self._clock()
-        raw = await self._send_with_retries(checked, headers, body, alias, req.model)
+        raw = await self._send_with_retries(checked, headers, body, alias, req.model, deadline)
         latency_ms = int((self._clock() - started) * 1000)
 
         content, usage = self._parse(raw)
@@ -274,17 +350,27 @@ class LlmService:
         return body
 
     async def _send_with_retries(
-        self, checked: CheckedUrl, headers: dict[str, str], body: bytes, alias: Alias, name: str
+        self,
+        checked: CheckedUrl,
+        headers: dict[str, str],
+        body: bytes,
+        alias: Alias,
+        name: str,
+        deadline: float | None = None,
     ) -> RawResponse:
         attempt = rate_waits = 0
         while attempt <= MAX_RETRIES:
             last = attempt == MAX_RETRIES
             if rpm := self._rpm_pacer(name, alias):
                 await rpm.acquire(1)  # every provider request counts, retries included
+            timeout = alias.timeout_s
+            if deadline is not None:
+                remaining = deadline - self._clock()
+                if remaining <= 0:
+                    raise UpstreamTimeout("the chain budget is used up")
+                timeout = min(timeout, remaining)
             try:
-                raw = await self._poster.post(
-                    checked, headers, body, alias.timeout_s, MAX_REPLY_BYTES
-                )
+                raw = await self._poster.post(checked, headers, body, timeout, MAX_REPLY_BYTES)
             except (UpstreamTimeout, UpstreamError):
                 if last:
                     raise

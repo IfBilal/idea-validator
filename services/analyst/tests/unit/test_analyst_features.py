@@ -560,3 +560,20 @@ def test_same_user_is_lenient_when_a_side_is_unknown() -> None:
     assert same_user(frozenset({"teacher"}), frozenset()) is True
     assert same_user(frozenset({"teacher"}), frozenset({"teacher", "tutor"})) is True
     assert same_user(frozenset({"teacher"}), frozenset({"nurse"})) is False
+
+
+def test_the_dev_set_huge_ideas_are_flagged_and_the_vscode_plugin_is_not() -> None:
+    """Bilal's acceptance (#295): D023 to D026 flagged, D014 not (eval/dev/ideas.jsonl)."""
+    import json
+    from pathlib import Path
+
+    from svc_analyst.services.features import is_huge
+
+    path = Path(__file__).resolve().parents[4] / "eval" / "dev" / "ideas.jsonl"
+    ideas = {r["id"]: r["idea_text"] for r in map(json.loads, path.read_text().splitlines())}
+    assert all(is_huge(ideas[f"D{n:03d}"]) for n in (23, 24, 25, 26)), "D023 to D026"
+    assert not is_huge(ideas["D014"])
+    flagged = [i for i, t in ideas.items() if is_huge(t)]
+    assert flagged == ["D023", "D024", "D025", "D026"], (
+        f"no other dev idea may be flagged: {flagged}"
+    )

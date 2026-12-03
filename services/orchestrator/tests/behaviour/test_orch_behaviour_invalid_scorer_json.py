@@ -179,3 +179,23 @@ async def test_an_insufficient_card_says_why_each_dimension_has_no_score() -> No
         m.startswith("competition") and "not a lack of evidence" in m for m in card["missing"]
     )
     assert "engine_reasons" in card
+
+
+async def test_a_card_answered_by_a_fallback_model_is_not_cached_under_the_configured_key() -> None:
+    world = FakeWorld()
+
+    def scorer(body: dict[str, Any]) -> Any:
+        scores = world._scores(body)
+        scores[0] = {**scores[0], "model": "hosted-zai", "fallback": True}
+        return {"scores": scores, "extra": world.extra}
+
+    world.score_fn = scorer
+    h = Harness(world)
+    await h.start()
+    state = await h.state()
+    assert state.card is not None
+    assert any("fallback model answered" in n for n in state.card["notes"])
+    assert world.cache == {}  # a fallback answer is never served as the configured model's result
+    control = FakeWorld()
+    await Harness(control).start()
+    assert len(control.cache) == 1  # a normal run is cached

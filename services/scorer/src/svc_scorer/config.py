@@ -16,6 +16,8 @@ class Settings(ServiceSettings):
     llm_url: str | None = None
     llm_timeout_s: float = 60.0  # config/budgets.yaml timeouts_s.llm
     llm_max_retries: int = 2  # config/budgets.yaml max_retries
+    # False pins every call to model_name (an evaluation run must not mix models silently)
+    allow_fallback: bool = True
     model_name: str = "hosted-default"  # recorded in DimensionScore.model for hosted answers
     # llama.cpp server (same pod, loopback) with the fine-tuned model; unset = hosted-only mode
     local_llm_url: str | None = None

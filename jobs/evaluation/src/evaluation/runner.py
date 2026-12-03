@@ -45,6 +45,8 @@ class RunConfig:
     trace_wait_s: float = 1.0
     run_tag: str = "eval"
     engine: EngineConfig | None = None  # when set, every card also becomes a tuning case
+    # when set, an item answered by any other model is an error row, never mixed into the run
+    expected_model: str | None = None
 
 
 class ItemError(Exception):
@@ -245,6 +247,19 @@ def _model_counts(card: Mapping[str, Any]) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
+def _other_models(card: Mapping[str, Any], expected: str) -> list[str]:
+    """Models other than ``expected`` that answered a dimension of the card."""
+    return sorted(
+        {
+            str(s["model"])
+            for s in card.get("scores", [])
+            if isinstance(s, dict)
+            and isinstance(s.get("model"), str)
+            and s["model"] not in (expected, "none", "unavailable")
+        }
+    )
+
+
 def _card(view: Mapping[str, Any]) -> dict[str, Any]:
     state = view["state"]
     if state == "budget_stopped":
@@ -308,6 +323,8 @@ async def _finish(
         card = _card(view)
         if _scorer_errors(card):
             raise ItemError("scorer_error")  # an outage, not a result: never counted as ok
+        if cfg.expected_model and _other_models(card, cfg.expected_model):
+            raise ItemError("other_model")  # a fallback answered: the run would mix models
         system = str(card["verdict"])
         trace = await _fetch_trace(gateway, session, run_id, cfg, sleep)
     except GatewayError as exc:
