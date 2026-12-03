@@ -12,13 +12,14 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from common.context import run_id_var
+from common.grounding import content_words
 from common.injection import find_injections
 from common.logging import get_logger
 
 from ..clients.llm import LlmClient
 from ..models.evidence import EvidenceRecord
 from .budget import RequestBudget, current_budget
-from .entailment import REASON_NO_SUPPORT, EntailmentJudge, JudgeVerdict, content_words
+from .entailment import REASON_NO_SUPPORT, EntailmentJudge, JudgeVerdict
 
 REASON_UNAVAILABLE = "judge unavailable"
 PROMPT_FILE = "critic@v2.md"  # the version config/prompts.yaml marks active
