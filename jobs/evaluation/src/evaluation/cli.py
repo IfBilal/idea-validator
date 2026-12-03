@@ -30,8 +30,9 @@ def main(argv: list[str]) -> int:
     if len(argv) >= 2 and argv[0] == "tune":
         config_path = Path(argv[2]) if len(argv) > 2 else Path("config/verdict.yaml")
         cfg = parse_engine_config(yaml.safe_load(config_path.read_text()))
-        print(json.dumps(propose(load_cases(Path(argv[1])), cfg), indent=2))
-        return 0
+        proposal = propose(load_cases(Path(argv[1])), cfg)
+        print(json.dumps(proposal, indent=2))
+        return 1 if proposal.get("invalid_run") else 0
     print(
         "usage: gate BASELINE.json CURRENT.json | tune CASES.jsonl [verdict.yaml]", file=sys.stderr
     )

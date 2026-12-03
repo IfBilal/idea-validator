@@ -25,6 +25,9 @@ Verdict = Literal["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"]
 
 FALSE_GO_COST = 5.0
 MIN_CASES = 12  # below this a proposal is noise
+MIN_SCORED_SHARE = (
+    0.5  # below this share of numeric dimension scores the run measured an outage (#259)
+)
 MIN_GOAL_CASES = 10  # per goal, before its weights are touched
 MIN_GAIN = 0.05  # relative held-out cost reduction required to recommend a change
 BOUNDS: dict[str, tuple[float, float]] = {
@@ -222,6 +225,12 @@ def _report(cases: Sequence[TuningCase], cfg: EngineConfig) -> dict[str, Any]:
     return build_report([c.human_verdict for c in cases], evaluate_cases(cases, cfg)).to_dict()
 
 
+def scored_share(cases: Sequence[TuningCase]) -> float:
+    """The share of dimension scores that are numbers (the rest abstained)."""
+    scores = [sc for c in cases for sc in c.input.scores]
+    return sum(1 for sc in scores if sc.score is not None) / len(scores) if scores else 0.0
+
+
 def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[str, Any]:
     """A proposal for ``config/verdict.yaml``; applying it is a reviewed step."""
     t = cfg.thresholds
@@ -233,6 +242,12 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         "thresholds_version": cfg.thresholds_version,
         "cv": None,
     }
+    if cases and (share := scored_share(cases)) < MIN_SCORED_SHARE:
+        reason = (
+            f"invalid run: only {share:.0%} of dimension scores are numeric (floor "
+            f"{MIN_SCORED_SHARE:.0%}); the scorers did not answer, so nothing can be tuned"
+        )
+        return {**keep, "invalid_run": True, "scored_share": share, "reason": reason}
     unreviewed = sum(1 for c in cases if not c.human_reviewed)
     if unreviewed:
         report = _report(cases, cfg) if cases else None

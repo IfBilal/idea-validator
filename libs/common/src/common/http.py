@@ -38,7 +38,9 @@ from .errors import (
     ValidationFailed,
 )
 
-RETRY_STATUS = frozenset({429, 502, 503, 504})
+# 429 is not retried here: a provider rate limit is waited out in one place only (M5), so retries
+# at M3, M9 and M10 do not multiply into dozens of provider requests (issue #259, D3)
+RETRY_STATUS = frozenset({502, 503, 504})
 
 _STATUS_ERRORS: dict[int, type[DomainError]] = {
     400: ValidationFailed,

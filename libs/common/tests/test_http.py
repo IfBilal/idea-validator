@@ -41,10 +41,11 @@ async def test_timeouts_are_retried_then_raise_upstream_timeout() -> None:
 
 
 @respx.mock
-async def test_429_is_retried_then_rate_limited() -> None:
-    respx.get(f"{BASE}/x").mock(return_value=httpx.Response(429))
+async def test_429_is_not_retried_so_retries_do_not_multiply_across_layers() -> None:
+    route = respx.get(f"{BASE}/x").mock(return_value=httpx.Response(429))
     with pytest.raises(RateLimited):
         await client().request("GET", "/x")
+    assert route.call_count == 1
 
 
 @respx.mock
