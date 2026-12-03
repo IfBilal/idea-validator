@@ -49,24 +49,56 @@ REASON_MAX = 600
 
 
 # ---- evidence ------------------------------------------------------------------------------
+EVIDENCE_PLAN = "q2"  # part of the verdict cache key: a new query plan can change the verdict
+CORE_CHARS = 120
+_RATIONALE = re.compile(
+    r",?\s+(?:because|since|so that|so they|so people|which|that lose|to avoid|while|as )\b.*$",
+    re.IGNORECASE,
+)
+
+
+def core_phrase(idea_text: str) -> str:
+    """The idea without its because-clause, cut at a word boundary: what a search should match."""
+    text = " ".join(idea_text.split())
+    core = _RATIONALE.sub("", text).strip(" .,;") or text
+    if len(core) > CORE_CHARS:
+        core = core[:CORE_CHARS].rsplit(" ", 1)[0]
+    return core
+
+
 def evidence_queries(idea_text: str) -> list[str]:
+    """One query per purpose, so every scorer has evidence aimed at it (issue #269).
+
+    The full sentence is kept as one query; the rest use the short core phrase, which matches
+    short card titles better than a long sentence does.
+    """
     base = " ".join(idea_text.split())[:QUERY_CHARS]
+    core = core_phrase(idea_text)
     return [
         f"problem: {base}",
-        f"competitors and alternatives to {base}",
-        f"complaints and frustrations about {base}",
-        f"demand: people looking for {base}",
+        core,
+        f"competitors and alternatives to {core}",
+        f"complaints and frustrations about {core}",
+        f"demand: people looking for {core}",
+        f"how to build {core}: technology, libraries and skills needed",
+        f"{core} terms of service, privacy and platform dependency",
     ]
 
 
 def merge_evidence(batches: Iterable[Iterable[EvidenceItem]]) -> list[EvidenceItem]:
+    """Merge by rank across the batches (rank 1 of each query first), dropping repeats.
+
+    The caller keeps only the first MAX_EVIDENCE items, so a plain concatenation would let the
+    first queries use the whole budget and drop the last purposes entirely.
+    """
+    lists = [list(b) for b in batches]
     seen: set[str] = set()
     merged: list[EvidenceItem] = []
-    for batch in batches:
-        for item in batch:
-            if item.evidence_id not in seen:
-                seen.add(item.evidence_id)
-                merged.append(item)
+    for rank in range(max((len(b) for b in lists), default=0)):
+        for batch in lists:
+            if rank < len(batch) and batch[rank].evidence_id not in seen:
+                seen.add(batch[rank].evidence_id)
+                merged.append(batch[rank])
     return merged
 
 

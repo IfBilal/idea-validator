@@ -43,19 +43,42 @@ def full_raw() -> list[dict[str, Any]]:
 
 
 # ---- queries and evidence ------------------------------------------------------------------
-def test_four_queries_cover_problem_competitors_complaints_and_demand() -> None:
-    queries = builders.evidence_queries("A CLI that lints Dockerfiles")
-    assert len(queries) == 4
+def test_one_query_per_purpose_and_the_core_phrase_is_short() -> None:
+    idea = (
+        "A command-line tool that exports Notion and Obsidian notes to clean, portable Markdown "
+        "with working links and images, because built-in exports are slow and lose structure."
+    )
+    queries = builders.evidence_queries(idea)
+    assert len(queries) == len(set(queries)) == 7
     lowered = [q.lower() for q in queries]
     assert any("competitor" in q or "alternative" in q for q in lowered)
     assert any("complain" in q or "frustrat" in q for q in lowered)
     assert any("demand" in q or "looking for" in q for q in lowered)
-    assert all("A CLI that lints Dockerfiles" in q for q in queries)
+    assert any("technology" in q or "libraries" in q for q in lowered)  # feasibility, learning
+    assert any("terms of service" in q for q in lowered)  # risk
+    assert any(q.startswith("problem: ") and "because" in q for q in queries)  # the full sentence
+    core = builders.core_phrase(idea)
+    assert core in queries  # the bare core is a query of its own
+    assert core.startswith("A command-line tool that exports Notion") and "because" not in core
+    assert "slow and lose structure" not in core
+
+
+def test_core_phrase_cuts_the_rationale_and_long_text_at_a_word() -> None:
+    assert builders.core_phrase("A to-do app, since people forget tasks.") == "A to-do app"
+    assert builders.core_phrase("Plain idea with no reason") == "Plain idea with no reason"
+    long = builders.core_phrase("word " * 100)
+    assert len(long) <= builders.CORE_CHARS and not long.endswith(" ")
 
 
 def test_long_ideas_are_truncated_in_queries() -> None:
     queries = builders.evidence_queries("x" * 4000)
     assert all(len(q) <= 340 for q in queries)
+
+
+def test_merge_takes_rank_one_of_every_query_before_rank_two_of_any() -> None:
+    a, b, c = (evidence(E1), evidence(E2), evidence(E3))
+    merged = builders.merge_evidence([[a, b], [c]])
+    assert [e.evidence_id for e in merged] == [E1, E3, E2]  # so a cap keeps every purpose
 
 
 def test_merge_evidence_dedupes_by_id_keeping_first_occurrence_order() -> None:

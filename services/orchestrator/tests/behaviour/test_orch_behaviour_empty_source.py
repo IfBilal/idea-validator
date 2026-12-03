@@ -102,7 +102,9 @@ async def test_an_empty_source_scouts_once_then_gives_up_without_looping() -> No
     world = empty_world()
     state = await run(Harness(world))
     assert world.count(*SCOUT) == 3  # one pass over the three sources
-    assert world.count("kb", "POST /search") == 8  # before and after the scouting, never more
+    assert (
+        world.count("kb", "POST /search") == 14
+    )  # 7 queries before and 7 after the scouting, never more
     assert state.status is RunStatus.SUCCEEDED
 
 

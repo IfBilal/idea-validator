@@ -210,7 +210,7 @@ class ValidateNodes:
             idea_version=state.idea_version,
             idea_text=state.idea_text,
             profile_version=profile_version,
-            rubrics_version=cfg["rubrics"],
+            rubrics_version=f"{cfg['rubrics']}.{builders.EVIDENCE_PLAN}",
             weights_version=cfg["weights"],
             engine_version=cfg["engine"],
         )
