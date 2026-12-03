@@ -76,7 +76,7 @@ async def test_when_every_search_times_out_the_run_fails_with_a_typed_error() ->
     world.hang.add(SEARCH)
     h = Harness(world)
     state = await run(h)
-    assert world.count(*SEARCH) == 4 * ATTEMPTS  # four angles, each bounded
+    assert world.count(*SEARCH) == 7 * ATTEMPTS  # seven queries, each bounded
     assert state.status is RunStatus.FAILED
     assert state.error is not None and "EVIDENCE" in state.error
     assert world.count("validators", "POST /score-all") == 0  # nothing paid after the failure
@@ -115,7 +115,7 @@ async def test_a_timeout_then_recovery_is_invisible_to_the_card() -> None:
     state = await run(Harness(world))
     assert state.status is RunStatus.SUCCEEDED
     assert state.degraded is False
-    assert world.count(*SEARCH) == 4 + 2  # four angles plus the two retried attempts
+    assert world.count(*SEARCH) == 7 + 2  # seven queries plus the two retried attempts
 
 
 @pytest.mark.parametrize("max_retries", [0, 1, 2])

@@ -1,5 +1,6 @@
 """Pure builders: evidence handling, score parsing, verdict requests, claims, unknowns."""
 
+from datetime import date
 from typing import Any
 
 import pytest
@@ -43,19 +44,58 @@ def full_raw() -> list[dict[str, Any]]:
 
 
 # ---- queries and evidence ------------------------------------------------------------------
-def test_four_queries_cover_problem_competitors_complaints_and_demand() -> None:
-    queries = builders.evidence_queries("A CLI that lints Dockerfiles")
-    assert len(queries) == 4
+def test_one_query_per_purpose_and_the_core_phrase_is_short() -> None:
+    idea = (
+        "A command-line tool that exports Notion and Obsidian notes to clean, portable Markdown "
+        "with working links and images, because built-in exports are slow and lose structure."
+    )
+    queries = builders.evidence_queries(idea)
+    assert len(queries) == len(set(queries)) == 7
     lowered = [q.lower() for q in queries]
     assert any("competitor" in q or "alternative" in q for q in lowered)
     assert any("complain" in q or "frustrat" in q for q in lowered)
     assert any("demand" in q or "looking for" in q for q in lowered)
-    assert all("A CLI that lints Dockerfiles" in q for q in queries)
+    assert any("technology" in q or "libraries" in q for q in lowered)  # feasibility, learning
+    assert any("terms of service" in q for q in lowered)  # risk
+    assert any(q.startswith("problem: ") and "because" in q for q in queries)  # the full sentence
+    core = builders.core_phrase(idea)
+    assert core in queries  # the bare core is a query of its own
+    assert core.startswith("A command-line tool that exports Notion") and "because" not in core
+    assert "slow and lose structure" not in core
+
+
+def test_core_phrase_cuts_the_rationale_and_long_text_at_a_word() -> None:
+    assert builders.core_phrase("A to-do app, since people forget tasks.") == "A to-do app"
+    assert builders.core_phrase("Plain idea with no reason") == "Plain idea with no reason"
+    long = builders.core_phrase("word " * 100)
+    assert len(long) <= builders.CORE_CHARS and not long.endswith(" ")
+
+
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "A tool which turns lecture recordings into revision quizzes",
+        "An app that shows students which courses clash while they plan a timetable",
+        "A site that works as a shared calendar for flatmates",
+    ],
+)
+def test_ordinary_grammar_is_not_cut_as_a_rationale(idea: str) -> None:
+    assert builders.core_phrase(idea) == idea
+
+
+def test_a_core_of_fewer_than_three_words_falls_back_to_the_whole_sentence() -> None:
+    assert builders.core_phrase("Todo app because I forget") == "Todo app because I forget"
 
 
 def test_long_ideas_are_truncated_in_queries() -> None:
     queries = builders.evidence_queries("x" * 4000)
     assert all(len(q) <= 340 for q in queries)
+
+
+def test_merge_takes_rank_one_of_every_query_before_rank_two_of_any() -> None:
+    a, b, c = (evidence(E1), evidence(E2), evidence(E3))
+    merged = builders.merge_evidence([[a, b], [c]])
+    assert [e.evidence_id for e in merged] == [E1, E3, E2]  # so a cap keeps every purpose
 
 
 def test_merge_evidence_dedupes_by_id_keeping_first_occurrence_order() -> None:
@@ -89,10 +129,6 @@ def test_evidence_stats_count_distinct_cards_and_platforms(
 )
 def test_thin_evidence_boundaries(sources: int, platforms: int, thin: bool) -> None:
     assert builders.is_thin(sources, platforms) is thin
-
-
-def test_scorer_evidence_payload_has_only_id_and_quote() -> None:
-    assert builders.scorer_evidence([evidence(E1)]) == [{"evidence_id": E1, "quote": f"quote {E1}"}]
 
 
 # ---- parsing scores: evidence or abstain ---------------------------------------------------
@@ -575,3 +611,31 @@ def test_replay_record_keeps_absent_gate_text_absent() -> None:
     gates = builders.replay_record(request, {})[0]["gate_inputs"]
     assert not gates["risk_blocker"]
     assert not gates["duplicate_of"]
+
+
+def test_scorer_evidence_carries_name_source_and_month_and_validates_as_a_score_evidence() -> None:
+    from common.schemas import ScoreEvidence
+
+    item = evidence(E1, "github").model_copy(
+        update={"card_name": "xwmx/nb", "published_at": date(2016, 1, 12)}
+    )
+    [sent] = builders.scorer_evidence([item])
+    assert sent == {
+        "evidence_id": E1,
+        "quote": f"quote {E1}",
+        "card_name": "xwmx/nb",
+        "source": "github",
+        "published": "2016-01",
+    }
+    ScoreEvidence.model_validate(sent)  # the wire shape is the schema's
+    [bare] = builders.scorer_evidence([evidence(E1)])
+    assert bare["card_name"] is None and bare["published"] is None
+
+
+def test_a_very_long_card_name_is_cut_so_the_scorer_request_stays_valid() -> None:
+    from common.schemas import ScoreEvidence
+
+    item = evidence(E1).model_copy(update={"card_name": "n" * 5000})
+    [sent] = builders.scorer_evidence([item])
+    assert len(sent["card_name"] or "") == 200
+    ScoreEvidence.model_validate(sent)

@@ -4,7 +4,7 @@ from pydantic import Field, StringConstraints
 
 from .base import Message
 from .profile import StudentProfile
-from .types import Dimension, EvidenceId, RubricVersion
+from .types import Dimension, EvidenceId, RubricVersion, Source
 
 # M10 answers this (score None, fallback True) when the model gave no usable JSON twice; M9 turns it
 # into a scorer error, not an abstention, so the run is degraded and never cached (issue #259)
@@ -28,8 +28,13 @@ class DimensionScore(Message):
 
 
 class ScoreEvidence(Message):
+    """One cited passage. The metadata lets a scorer tell sources, products and dates apart."""
+
     evidence_id: EvidenceId
     quote: str
+    card_name: str | None = Field(default=None, max_length=200)
+    source: Source | None = None
+    published: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}$")  # year and month
 
 
 class ScoreRequest(Message):

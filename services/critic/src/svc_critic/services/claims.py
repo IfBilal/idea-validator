@@ -16,7 +16,7 @@ from ..models.evidence import EvidenceRecord
 from .budget import request_scope
 from .competitors import matches_any, names_competitors
 from .entailment import REASON_NO_SUPPORT, EntailmentJudge
-from .entities import find_unsupported_entities, idea_names
+from .entities import find_unsupported_entities
 
 # exactly what the validators runner appends: " [model 4.0; prior unavailable: <why>]" or
 # " [model 4.0, prior 3.0, alpha 0.5]"; any other bracket is claim content
@@ -67,7 +67,7 @@ class ClaimChecker:
         wanted = list(dict.fromkeys(e for c in claims for e in c.evidence_ids))
         found = await self._source.fetch_evidence(wanted) if wanted else {}
         with request_scope():  # one LLM-judge budget for the whole request, shared by every claim
-            results = [await self._check_one(c, found, idea_names(idea_text)) for c in claims]
+            results = [await self._check_one(c, found, idea_text) for c in claims]
         log.info(
             "claims_checked",
             total=len(results),
@@ -77,7 +77,7 @@ class ClaimChecker:
         return results
 
     async def _check_one(
-        self, claim: Claim, found: dict[str, EvidenceRecord], own: frozenset[str] = frozenset()
+        self, claim: Claim, found: dict[str, EvidenceRecord], idea_text: str | None = None
     ) -> ClaimResult:
         cited = list(dict.fromkeys(claim.evidence_ids))
 
@@ -104,7 +104,11 @@ class ClaimChecker:
             return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}")
 
         unnamed = find_unsupported_entities(
-            text, (r.body for r in records), kb_names, dimension=claim.dimension, allowed=own
+            text,
+            (r.body for r in records),
+            kb_names,
+            dimension=claim.dimension,
+            idea_text=idea_text,
         )
         if unnamed:
             return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}")

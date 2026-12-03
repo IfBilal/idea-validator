@@ -298,3 +298,21 @@ async def test_a_row_keeps_the_rule_versions_of_its_card() -> None:
     fake = FakeGateway({"eval L1": {"card": good_card("GO", versions={"engine": "m11@v1"})}})
     row = await run_one(fake, make_item())
     assert row["versions"] == {"engine": "m11@v1"}
+
+
+async def test_a_row_says_why_each_abstained_dimension_has_no_score() -> None:
+    scores = [
+        {"dimension": "demand_pain", "score": None, "reason": "no evidence"},
+        {
+            "dimension": "competition",
+            "score": None,
+            "reason": "abstained: claim not supported by its evidence",
+        },
+        {"dimension": "risk", "score": 3.0, "reason": "ok"},
+    ]
+    fake = FakeGateway({"eval L1": {"card": good_card("INSUFFICIENT_EVIDENCE", scores=scores)}})
+    row = await run_one(fake, make_item())
+    assert row["abstentions"] == {
+        "demand_pain": "model_or_gate_no_evidence",
+        "competition": "claim_removed",
+    }
