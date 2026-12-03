@@ -346,3 +346,34 @@ def test_a_stack_tool_named_in_a_profile_claim_is_not_a_competitor(dimension: st
 def test_the_same_stack_tool_in_a_market_claim_still_needs_evidence() -> None:
     claim = "Users prefer docker over spreadsheets."
     assert find_unsupported_entities(claim, ["x"], [], "demand_pain") != []
+
+
+# ---- #271: discourse words are not names; invented facts about a named product stay removed
+@pytest.mark.parametrize("word", ["However", "Additionally", "Moreover", "Therefore"])
+def test_discourse_words_that_start_a_sentence_are_not_product_names(word: str) -> None:
+    from svc_critic.services.entities import extract_entities
+
+    assert extract_entities(f"A tool exists. {word}, it charges ten dollars.") == []
+
+
+TAIL = ", and a tool converts notes into clean markdown files for students"
+
+
+@pytest.mark.parametrize(
+    ("claim", "dimension"),
+    [
+        ("Students hate Notion because it deleted their files", "demand_pain"),
+        ("Notion lacks any export", "demand_pain"),
+        ("Notion shut down last year", "demand_pain"),
+        ("Asana bans third party tools", "risk"),
+        ("Notion charges twenty dollars per seat", "demand_pain"),
+        ("Developers hate that Notion exports pages to broken Markdown", "demand_pain"),
+        ("Notion exports pages to Markdown badly for developers", "demand_pain"),
+        ("Notion leaked user data in a breach", "risk"),
+    ],
+)
+async def test_planted_invented_facts_about_a_named_product_are_removed(
+    claim: str, dimension: str
+) -> None:
+    supported, _ = await check(claim + TAIL, dimension, body="A tool that converts notes.")
+    assert supported is False, claim
