@@ -13,7 +13,7 @@ from .base import Payload, as_dict, as_list, parse_rows
 
 SEARCH = "https://api.github.com/search/repositories"
 ISSUES = "https://api.github.com/repos/{repo}/issues"
-REPO = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
+REPO = re.compile(r"(?!\.+/)[A-Za-z0-9_.-]{1,100}/(?!\.+$)[A-Za-z0-9_.-]{1,100}")
 ISSUE_LABELS = ("bug", "enhancement", "feature request")  # complaints and requests (issue #268)
 
 

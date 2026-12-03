@@ -550,7 +550,19 @@ async def test_github_issue_repo_names_are_validated_before_any_request() -> Non
     ctx = make_ctx(
         "github",
         f,
-        options={"topics": [], "issue_repos": ["../../etc/passwd", "a b/c", "ok/repo?x=1", 7]},
+        options={
+            "topics": [],
+            "issue_repos": [
+                "../../etc/passwd",
+                "../x",
+                "x/..",
+                "./x",
+                "x/.",
+                "a b/c",
+                "ok/repo?x=1",
+                7,
+            ],
+        },
     )
     await GitHub().collect(ctx)
-    assert f.calls == [] and ctx.dropped == 4
+    assert f.calls == [] and ctx.dropped == 8
