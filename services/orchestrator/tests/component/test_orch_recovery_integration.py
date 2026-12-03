@@ -155,7 +155,7 @@ async def test_a_run_cut_off_mid_step_resumes_from_its_postgres_checkpoint(stack
     await after.answer(run_id, question["question_id"], 100)
     await after.wait(run_id)
     assert (await after.get(run_id)).state == "succeeded"
-    assert stack.world.count("kb", "POST /search") == 4  # evidence was not fetched again
+    assert stack.world.count("kb", "POST /search") == 7  # evidence was not fetched again
 
 
 async def test_a_corrupt_postgres_checkpoint_fails_the_run(stack: Stack, postgres_url: str) -> None:

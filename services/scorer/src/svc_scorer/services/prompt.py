@@ -1,4 +1,4 @@
-"""Build the scoring prompt from ``prompts/scorer@v2.md`` and the rubric anchors.
+"""Build the scoring prompt from ``prompts/scorer@v3.md`` and the rubric anchors.
 
 Evidence is untrusted text copied from the internet. It is HTML-escaped (so it cannot close or
 open a delimiter) and wrapped in ``<evidence id=...>`` tags (docs/harness/09 §1, CLAUDE.md rule 5).
@@ -13,9 +13,9 @@ from pathlib import Path
 import yaml
 
 from common.errors import NotFound, ValidationFailed
-from common.schemas import DIMENSIONS, ScoreRequest
+from common.schemas import DIMENSIONS, ScoreEvidence, ScoreRequest
 
-PROMPT_FILE = "scorer@v2.md"
+PROMPT_FILE = "scorer@v3.md"
 PROFILE_DIMENSIONS = frozenset({"feasibility", "learning"})
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -57,6 +57,15 @@ def _fill(template: str, values: dict[str, str]) -> str:
     return _PLACEHOLDER.sub(lambda m: values.get(m.group(1), m.group(0)), template)
 
 
+def _evidence_block(e: ScoreEvidence) -> str:
+    """One untrusted passage. The metadata attributes are escaped like the text (rule 5)."""
+    attrs = f'id="{html.escape(e.evidence_id)}"'
+    for name, value in (("name", e.card_name), ("source", e.source), ("published", e.published)):
+        if value:
+            attrs += f' {name}="{html.escape(value)}"'
+    return f"<evidence {attrs}>{html.escape(e.quote, quote=False)}</evidence>"
+
+
 class PromptBuilder:
     def __init__(self, rubrics_dir: Path, prompts_dir: Path) -> None:
         self._rubrics_dir = rubrics_dir
@@ -73,11 +82,7 @@ class PromptBuilder:
             self._system,
             {"dimension": rubric.dimension, "rubric_id": rubric.rubric_id, "anchors": anchors},
         )
-        blocks = "\n".join(
-            f'<evidence id="{html.escape(e.evidence_id)}">'
-            f"{html.escape(e.quote, quote=False)}</evidence>"
-            for e in request.evidence
-        )
+        blocks = "\n".join(_evidence_block(e) for e in request.evidence)
         profile_block = ""
         if request.profile is not None and rubric.dimension in PROFILE_DIMENSIONS:
             profile_json = request.profile.model_dump_json(exclude={"user_id", "version"})
