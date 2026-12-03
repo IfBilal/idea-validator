@@ -15,8 +15,8 @@ from pathlib import Path
 sys.path.insert(0, "libs/common/src")
 from common import injection as new
 
-source = subprocess.run(
-    ["git", "show", "origin/main:libs/common/src/common/injection.py"],
+source = subprocess.run(  # noqa: S603
+    ["git", "show", "origin/main:libs/common/src/common/injection.py"],  # noqa: S607
     capture_output=True,
     text=True,
     check=True,
