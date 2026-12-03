@@ -215,7 +215,10 @@ export function VerdictCard({
   const card = parsed.card;
   const insufficient = card.verdict === "INSUFFICIENT_EVIDENCE";
   const causes = Object.values(card.abstention_causes ?? {});
-  const outage = causes.length > 0 && causes.every((c) => c.cause === "scoring_failed");
+  const gateFailed = Object.values(card.gates).some((g) => g === "fail");
+  // an outage is not a verdict about the idea, unless a gate already failed on its own merits
+  const outage =
+    causes.length > 0 && causes.every((c) => c.cause === "scoring_failed") && !gateFailed;
   const reasons = card.reasons ?? [];
   const missing = card.missing ?? [];
   return (

@@ -7,6 +7,7 @@ are never logged. Spend is capped per run: a pre-flight check refuses calls that
 actual cost is charged afterwards, and a run that went over is stopped.
 """
 
+import asyncio
 import json
 import re
 from collections import deque
@@ -200,6 +201,7 @@ class LlmService:
         self._tracer = tracer
         self._pacers: dict[str, TokenPacer] = {}
         self._rpm_pacers: dict[str, TokenPacer] = {}
+        self._sems: dict[str, asyncio.Semaphore] = {}
         self._cooldown: dict[str, float] = {}  # alias -> clock time before which it is skipped
 
     def _pacer(self, name: str, alias: Alias) -> TokenPacer | None:
@@ -314,7 +316,14 @@ class LlmService:
             reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else req.max_tokens
             reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, req.max_tokens))
         started = self._clock()
-        raw = await self._send_with_retries(checked, headers, body, alias, req.model, deadline)
+        if alias.max_concurrency:
+            sem = self._sems.setdefault(req.model, asyncio.Semaphore(alias.max_concurrency))
+            async with sem:
+                raw = await self._send_with_retries(
+                    checked, headers, body, alias, req.model, deadline
+                )
+        else:
+            raw = await self._send_with_retries(checked, headers, body, alias, req.model, deadline)
         latency_ms = int((self._clock() - started) * 1000)
 
         content, usage = self._parse(raw)
@@ -340,7 +349,7 @@ class LlmService:
         body: dict[str, Any] = {
             "model": alias.model,
             "messages": [m.model_dump() for m in req.messages],
-            "max_tokens": req.max_tokens,
+            "max_tokens": max(req.max_tokens, alias.min_completion_tokens or 0),
             "temperature": req.temperature,
         }
         if alias.reasoning_effort:

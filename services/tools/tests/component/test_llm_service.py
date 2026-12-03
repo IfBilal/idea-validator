@@ -750,3 +750,55 @@ async def test_the_whole_chain_ends_inside_the_budget_the_caller_waits_for() -> 
     assert out.alias == "hosted-cheap"
     assert now[0] <= CHAIN_BUDGET_S  # nothing ran past the budget
     assert all(t <= CHAIN_BUDGET_S for t in used)
+
+
+async def test_a_reasoning_alias_gets_room_to_think_before_it_answers() -> None:
+    """glm-4.5-flash used 799 of 800 tokens thinking and answered nothing (2026-12-03 probe)."""
+    sent: list[dict[str, Any]] = []
+
+    class Capture(FakePoster):
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            sent.append(json.loads(body))
+            return await super().post(checked, headers, body, timeout_s, max_bytes)
+
+    config = chain_config(min_completion_tokens=4096)
+    await build(Capture(limited("90"), reply()), config=config, clock=[100.0]).complete(
+        request(max_tokens=800)
+    )
+    assert [b["max_tokens"] for b in sent] == [
+        800,
+        4096,
+    ]  # the primary keeps 800, the fallback 4096
+
+
+async def test_an_alias_with_a_concurrency_limit_serves_one_call_at_a_time() -> None:
+    import asyncio as aio
+
+    running = 0
+    peak = 0
+
+    class Gate(FakePoster):
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            nonlocal running, peak
+            running += 1
+            peak = max(peak, running)
+            await aio.sleep(0.01)
+            running -= 1
+            return reply()
+
+    config = chain_config()  # hosted-cheap is second; limit the primary instead
+    limited_config = parse_llm_config(
+        {
+            "aliases": {
+                "hosted-default": {
+                    **config.aliases["hosted-default"].model_dump(),
+                    "fallback": [],
+                    "max_concurrency": 1,
+                }
+            }
+        },
+        ALLOW,
+    )
+    service = build(Gate(), config=limited_config, clock=[100.0])
+    await aio.gather(*(service.complete(request()) for _ in range(4)))
+    assert peak == 1
