@@ -25,3 +25,29 @@ def test_numbers_and_abstentions_are_scored_separately() -> None:
     assert abs(got["within_1_on_numbers"] - 1 / 3) < 1e-9
     assert got["no_number_given_where_label_has_one"] == 2
     assert got["abstain_agreement_all_rows"] == 2 / 5
+
+
+def test_two_parts_with_different_models_combine_and_a_repeated_model_is_refused() -> None:
+    import pytest
+    from combine_comparison import combine
+
+    a = {
+        "n_test": 2,
+        "max_tokens": 800,
+        "models": {"base": {"per_dimension": {}}},
+        "raw_outputs": {"base": ["x"]},
+    }
+    b = {
+        "n_test": 2,
+        "max_tokens": 800,
+        "models": {"hosted": {"per_dimension": {}}},
+        "raw_outputs": {"hosted": ["y"]},
+        "hosted_model": "m",
+        "hosted_errors": [],
+    }
+    got = combine([a, b])
+    assert set(got["models"]) == {"base", "hosted"} and got["hosted_model"] == "m"
+    with pytest.raises(ValueError, match="two parts"):
+        combine([a, a])
+    with pytest.raises(ValueError, match="different test sets"):
+        combine([a, {**b, "n_test": 3}])

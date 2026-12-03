@@ -1,0 +1,376 @@
+{
+  "failure_case": {
+    "compared_with": "hosted",
+    "dimension": "demand_pain",
+    "finetuned_mae": 1.5714285714285714,
+    "found": true,
+    "hosted_mae": 0.8333333333333334,
+    "n": 10,
+    "train_examples_per_level": {}
+  },
+  "hosted_errors": [],
+  "hosted_model": "hosted-cheap",
+  "max_tokens": 800,
+  "models": {
+    "base": {
+      "abstain_rate": 0.11666666666666667,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.6333333333333333,
+        "mae_on_numbers": 1.03125,
+        "no_number_given_where_label_has_one": 1,
+        "rows_with_abstain_label": 27,
+        "rows_with_number": 33,
+        "within_1_on_numbers": 0.7575757575757576
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 22.814909796000165,
+        "p95": 39.829584578100025
+      },
+      "mae": 2.102272727272727,
+      "mae_ci95": [
+        1.6136363636363635,
+        2.602272727272727
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 1.8,
+          "n": 10,
+          "within_1": 0.6
+        },
+        "demand_pain": {
+          "mae": 3.5714285714285716,
+          "n": 10,
+          "within_1": 0.14285714285714285
+        },
+        "differentiation": {
+          "mae": 3.0,
+          "n": 10,
+          "within_1": 0.0
+        },
+        "feasibility": {
+          "mae": 0.75,
+          "n": 10,
+          "within_1": 0.8
+        },
+        "learning": {
+          "mae": 1.375,
+          "n": 10,
+          "within_1": 0.75
+        },
+        "risk": {
+          "mae": 2.75,
+          "n": 10,
+          "within_1": 0.375
+        }
+      },
+      "real_evidence_rate": 0.9090909090909091,
+      "valid_json_rate": 0.85,
+      "within_1": 0.4772727272727273
+    },
+    "finetuned": {
+      "abstain_rate": 0.1,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.6166666666666667,
+        "mae_on_numbers": 0.5,
+        "no_number_given_where_label_has_one": 1,
+        "rows_with_abstain_label": 27,
+        "rows_with_number": 33,
+        "within_1_on_numbers": 0.8787878787878788
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 14.991857254500246,
+        "p95": 33.18385298195026
+      },
+      "mae": 1.3703703703703705,
+      "mae_ci95": [
+        1.037037037037037,
+        1.7222222222222223
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 0.8,
+          "n": 10,
+          "within_1": 0.7
+        },
+        "demand_pain": {
+          "mae": 1.5714285714285714,
+          "n": 10,
+          "within_1": 0.42857142857142855
+        },
+        "differentiation": {
+          "mae": 1.5555555555555556,
+          "n": 10,
+          "within_1": 0.2222222222222222
+        },
+        "feasibility": {
+          "mae": 0.65,
+          "n": 10,
+          "within_1": 0.8
+        },
+        "learning": {
+          "mae": 1.05,
+          "n": 10,
+          "within_1": 0.7
+        },
+        "risk": {
+          "mae": 3.0,
+          "n": 10,
+          "within_1": 0.25
+        }
+      },
+      "real_evidence_rate": 1.0,
+      "valid_json_rate": 1.0,
+      "within_1": 0.5370370370370371
+    },
+    "hosted": {
+      "abstain_rate": 0.38333333333333336,
+      "by_label_kind": {
+        "abstain_agreement_all_rows": 0.7666666666666667,
+        "mae_on_numbers": 0.8571428571428571,
+        "no_number_given_where_label_has_one": 5,
+        "rows_with_abstain_label": 27,
+        "rows_with_number": 33,
+        "within_1_on_numbers": 0.6666666666666666
+      },
+      "cost_per_score_usd": 0.0,
+      "latency_s": {
+        "p50": 1.2368647364996832,
+        "p95": 35.19941714955003
+      },
+      "mae": 1.1891891891891893,
+      "mae_ci95": [
+        0.8378378378378378,
+        1.635135135135135
+      ],
+      "n": 60,
+      "per_dimension": {
+        "competition": {
+          "mae": 1.25,
+          "n": 10,
+          "within_1": 0.75
+        },
+        "demand_pain": {
+          "mae": 0.8333333333333334,
+          "n": 10,
+          "within_1": 0.8333333333333334
+        },
+        "differentiation": {
+          "mae": 1.25,
+          "n": 10,
+          "within_1": 0.5
+        },
+        "feasibility": {
+          "mae": 0.9285714285714286,
+          "n": 10,
+          "within_1": 0.7142857142857143
+        },
+        "learning": {
+          "mae": 0.6875,
+          "n": 10,
+          "within_1": 0.875
+        },
+        "risk": {
+          "mae": 3.0,
+          "n": 10,
+          "within_1": 0.5
+        }
+      },
+      "real_evidence_rate": 0.8648648648648649,
+      "valid_json_rate": 1.0,
+      "within_1": 0.7297297297297297
+    }
+  },
+  "n_test": 60,
+  "raw_outputs": {
+    "base": [
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_2795006c#c0\", \"card_1c9c5cdc#c0\", \"card_807ed834#c0\"], \"reason\": \"The evidence shows multiple independent sources on 2+ platforms discussing the need for a video conferencing integration in open-source tools. The growth of these discussions over the last six months is evident, with at least one source mentioning 'Keyshade' as an example.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_a18608e8#c0\", \"card_5a93bd1e#c0\", \"card_f7a81519#c0\", \"card_b041c20c#c0\"], \"reason\": \"The evidence shows that the user is facing a recurring problem of standardizing API responses for analysis. The service mentioned in the idea can normalize data from different APIs into a uniform format, making it easier to process and analyze.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_20bc67ce#c0\", \"card_d23891e0#c0\", \"card_b64aea15#c0\", \"card_e9f43a12#c0\"], \"reason\": \"The evidence shows that Skykeep is an open-source tool for managing secrets, which aligns with the idea of automated medication reminders synced with prescription schedules. The company outsourced testing and encourages programmers to stop relying on testers, indicating a need for better communication between developers and testers. The question about agile approaches suggests that Bob's company may benefit from adopting more flexible project management methods. Finally, the best practices for retrofitting legacy code with automated tests indicate that Bob's company may struggle with large, un\" }",
+      "{\"score\": null, \"confidence\": 1, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_7d333973#c0\", \"card_30510700#c0\", \"card_47e397aa#c0\"], \"reason\": \"The evidence shows that there are multiple independent sources on 2+ platforms discussing the problem of scheduling meetings with remote team members, and it is growing in recent months.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_a67663f6#c0\", \"card_ee3fe7a8#c0\", \"card_0a9cc9c0#c0\"], \"reason\": \"The evidence shows that there are multiple sources discussing the problem of finding reliable ride-sharing services, and it is growing in popularity. The features mentioned match the core feature of a personalized ride-sharing platform based on real-time availability and ratings.\"}",
+      "{\"score\": 4, \"confidence\": 1.5, \"evidence_ids\": [\"card_b9ff80e3#c0\", \"card_ee527dbd#c0\"], \"reason\": \"The evidence shows that the teacher is managing attendance issues by automatically marking students present or absent based on their device check-in, which aligns with the idea of a system for tracking student presence. The text mentions code reviews and Lean proof of GRH in a textbook, but these are not directly related to the concept of automatic attendance management.\"}",
+      "{\"score\": 5, \"confidence\": 1.0, \"evidence_ids\": [\"card_084bdb82#c0\", \"card_2d1c3ee6#c0\", \"card_4d0fa39f#c0\", \"ivoronin/TomatoBar#c0\"], \"reason\": \"The evidence shows multiple independent sources discussing the Pomodoro technique and its integration with a timer, indicating recurring problems. The growth in recent mentions is noted, showing consistent interest.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_9caa83e9#c0\", \"card_db5e57fe#c0\", \"card_c381fe8e#c0\", \"card_5e7c787e#c0\"], \"reason\": \"The evidence shows that there are multiple sources on 2+ platforms discussing Git and its functionalities, including how to roll back a repository. The tool mentioned in the evidence is described as a Git replay tool for the terminal, which aligns with the idea of tracking developer productivity by analyzing commit patterns.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_9242af03#c0\", \"card_62809464#c0\", \"card_e798c672#c0\"], \"reason\": \"The evidence shows multiple independent sources discussing the same recurring problem of real-time collaboration and co-editing in project management tools. The growth is evident as it has been around for a year, with new features added since then.\"}",
+      "{\"score\": 4, \"confidence\": 1.2, \"evidence_ids\": [\"card_6908013b#c0\", \"card_e9803525#c0\"], \"reason\": \"The evidence shows that there are multiple sources on two platforms (HN and GitHub) discussing the Outloud Reader application, which is a native text-to-speech app for iOS and Android. The application aims to help students or language learners by turning any book page into audio with natural voice highlighting phrases in karaoke style. This indicates growth in the last 6 months as there are multiple mentions of this idea.\"}",
+      "{\"score\": 3, \"confidence\": 4.5, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_78658f98#c0\", \"card_aec1e9eb#c0\", \"card_8d6755e0#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the market, including Keyshade and other similar tools. However, it does not provide a clear indication of which one is dominant or if the niche is saturated.\"}",
+      "{\"score\": 3, \"confidence\": 1.5, \"evidence_ids\": [\"card_563562ef#c0\", \"card_a5c2c963#c0\", \"card_0ecf2600#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the expense tracking and budget management space, with Ever-Gauzy being one of them. This indicates a niche market for Diana's idea.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_20bc67ce#c0\", \"card_dd92e50a#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the market for scheduling interviews efficiently. The AI job-hunting co-pilot, Skykeep, and Nemos both offer similar features such as reminders, notes, and syncing with other devices. This indicates a crowded niche, which aligns with the score of 2.\"}",
+      "{\"score\": 4, \"confidence\": 1.5, \"evidence_ids\": [\"card_dd49ace6#c0\", \"card_42206beb#c0\", \"card_cc0c9dc6#c0\", \"card_882ebb2b#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the spaced repetition flashcard system niche, with Olumino being inspired by Mochi and Anki. This indicates a clear room for growth within this segment.\"}",
+      "{\"score\": 3, \"confidence\": 0.85, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_9242af03#c0\", \"card_e798c672#c0\"], \"reason\": \"Hubris is a competitor with real-time collaboration features similar to Charlie's idea. It has 4 competitors, but none are dominant in the niche of real-time co-editing of notes.\"}",
+      "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"card_80dfdd4c#c0\", \"card_bc4ed7ce#c0\", \"card_638c5112#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the Java annotation space and a wedding seating planner. However, the idea of an Eve meal planner with customizable features is unique and not yet saturated.\"}",
+      "{\"score\": 3, \"confidence\": 4, \"evidence_ids\": [\"card_2833b085#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence suggests that the student's app is competing with other similar apps in the market. The first evidence shows a web application framework for ASP.NET Core, which could be seen as a competitor to the student's app. The second evidence mentions Django views and long methods, which are not directly related but suggest that there may be competition from other frameworks or tools used by developers.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_9caa83e9#c0\", \"card_db5e57fe#c0\", \"card_c381fe8e#c0\", \"card_5e7c787e#c0\"], \"reason\": \"The evidence suggests that the idea of a project manager, tracking developer productivity, and analyzing commit patterns to predict and optimize development timelines is not unique. There are multiple competitors in this niche, including GitLogue, which provides a visual representation of Git history, and other productivity tools like FlowTime and Pomodoro Timer. The lack of evidence supporting the uniqueness of this idea leads to a score of 2.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_5079b500#c0\", \"card_8fc39495#c0\", \"card_2a029c8c#c0\", \"card_6a2281cc#c0\"], \"reason\": \"The evidence suggests that there are multiple competitors in the social platform category, with Sqrin and FMRL being two notable examples. However, these platforms do not directly compete with Ella's idea of a social platform for sharing recipes and cooking experiences. The RecipeUI/RecipeUI evidence also does not align with Ella's core feature as it is related to APIs rather than recipe sharing.\"}",
+      "{\"score\": 4, \"confidence\": 5, \"evidence_ids\": [\"card_dd49ace6\", \"card_9242af03\", \"card_e798c672\"], \"reason\": \"The evidence indicates that Olumino is inspired by Mochi and Anki but has a more minimalist interface. It also adds Japanese flashcard support, which suggests it caters to a niche market of language learners.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_20bc67ce#c0\", \"card_dd92e50a#c0\", \"card_d1b22711#c0\"], \"reason\": \"The evidence does not provide any specific information about scheduling interviews or managing interview slots. The idea of using a tool to schedule and manage interview slots is not supported by the provided evidence.\"}",
+      "{\"score\": 2, \"confidence\": 0.95, \"evidence_ids\": [\"card_c2a24ae9#c0\", \"card_c5751501#c0\", \"card_536cd6cc#c0\", \"card_d364a71b#c0\"], \"reason\": \"The evidence suggests that the idea of creating a playbook for onboarding new team members is not widely adopted or supported, as evidenced by the lack of similar products and platforms. The user's experience with their current setup indicates that they are facing challenges in troubleshooting and testing code due to hardware limitations, which aligns with the idea of automating the setup process.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_20bc67ce#c0\", \"card_d23891e0#c0\", \"card_b64aea15#c0\", \"card_e9f43a12#c0\"], \"reason\": \"Skykeep is an open-source tool for managing secrets, which aligns with the idea of automated medication reminders synced with prescription schedules. Skykeep's features and functionality are not directly addressed by Bob's need to remember his medications.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_2833b085#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence supports the idea by highlighting that both the app and the framework are open-source tools for building software solutions, which aligns with the student's goal of creating a mobile app to educate users on recycling methods.\"}",
+      "{\"score\": null, \"confidence\": 0.25, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_7d333973#c0\"], \"reason\": \"The evidence does not support any score; it is a mix of unrelated open-source tools and CSS demos.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_1c9c5cdc#c0\", \"card_48d61748#c0\", \"card_520a4b1d#c0\"], \"reason\": \"The evidence suggests that the idea of a real-time database activity monitoring and alerting system is unaddressed by existing KB products. The features described in the evidence, such as debugging dashboard for FastAPI applications and 3D explorer of the Solar System, do not overlap with any existing product.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_9961f0c8#c0\", \"card_dd49ace6#c0\", \"card_4d0fa39f#c0\", \"card_d8f35464#c0\"], \"reason\": \"The idea of tracking anxiety levels over time with a simple app interface is not directly addressed by any existing product, but it targets the gap in managing anxiety through visualization and logging. The evidence shows that there are multiple products addressing similar needs (e.g., SVN for source control, CruiseControl for CI), which suggests overlap with nearest products.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_2d984f07#c0\", \"card_c292bca5#c0\"], \"reason\": \"The evidence suggests that Glassveil is a step-by-step guide to setting up WPA3 encryption, which directly addresses Bob's need for a secure Wi-Fi network. The other sources also support this idea by mentioning similar guides and manuals.\"}",
+      "{\n  \"score\": null,\n  \"confidence\": 0.287,\n  \"evidence_ids\": [\"card_c2f516d8#c0\", \"card_188fdcc9#c0\"],\n  \"reason\": \"The evidence does not provide specific details about the idea or its features, focusing instead on general concepts and programming languages.\"\n}",
+      "{\n  \"score\": null,\n  \"confidence\": 0,\n  \"evidence_ids\": [\"card_868029f2#c0\", \"card_b19befc6#c0\", \"card_8c57348e#c0\", \"card_c510e5a3#c0\"],\n  \"reason\": \"The evidence does not provide a clear gap or unaddressed feature that the idea targets.\"\n}",
+      "{\"score\": 4, \"confidence\": 1, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_7d333973#c0\", \"card_30510700#c0\"], \"reason\": \"The evidence supports the idea of a real-time meeting scheduling and availability checking feature, which is crucial for Charlie's goal. The open-source nature of the tools mentioned suggests that they are feasible to implement with Python or React.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_78658f98#c0\", \"card_d76c3a44#c0\", \"card_4fa1941f#c0\"], \"reason\": \"The evidence suggests that the user wants to manage multiple versions of their resume and compare them for job applications. The Python, React, SQL skills mentioned in the profile align with the need to manage different versions of a resume. The available hours (240) are sufficient for this task, and there is no overlap between the required skills and existing ones, indicating that all necessary skills are present.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_4d0fa39f#c0\", \"card_5e059fdf#c0\", \"card_b049b690#c0\", \"card_2833b085#c0\"], \"reason\": \"The evidence supports the feasibility of Carol's idea by providing a web application (operational-co/operational.co) and an open-source tool for managing secrets (Keyshade). The skills required are JavaScript, which can be learned within the available hours. Additionally, the compute is a laptop, fitting the requirements.\"}",
+      "{\"score\": 5,\"confidence\": 1.0,\"evidence_ids\": [\"card_b120f199#c0\",\"card_11136c19#c0\",\"card_5e059fdf#c0\",\"card_139f2443#c0\"],\"reason\": \"The evidence supports the feasibility of Bob's idea by providing details about the skills, compute availability, and features. The available hours match the goal (840 hours), the compute fit is true, there are 2 platforms and 4 sources, and the skill overlap is 1.0, indicating a high degree of compatibility with the target audience.\"}",
+      "{\"score\": 4, \"confidence\": 0.85, \"evidence_ids\": [\"card_dd49ace6\", \"card_9242af03\", \"card_e798c672\"], \"reason\": \"The evidence suggests that Olumino is a Markdown notes and spaced repetition app inspired by Mochi and Anki. It includes Japanese flashcard support, which aligns with the idea of Bob struggling with remembering key concepts from readings.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_a5c2c963#c0\", \"card_563562ef#c0\", \"card_e8298ea5#c0\", \"DoliCloud/SellYourSaas#c0\"], \"reason\": \"The evidence supports the idea of a real-time payment tracking and invoicing management feature, which is crucial for managing payments. The skills listed (python, react, docker, ml) are relevant to building such a system.\"}",
+      "{\"score\": 4, \"confidence\": 0.85, \"evidence_ids\": [\"card_1c9c5cdc#c0\", \"card_bb87ba46#c0\", \"Rating.so \u2013 Domain Rating monitor that pings you on every change\", \"neur0map/glazepkg\"], \"reason\": \"The evidence supports the idea of creating an inventory tracking system, which is feasible given the available hours and compute resources. The skills required (Python, React, Docker, ML) are present, and there is a reasonable overlap in skills with the profile's interests.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_0b0ac8c8#c0\", \"card_c5e0d08c#c0\", \"card_aa1dfcff#c0\"], \"reason\": \"The evidence suggests the student has experience with pandas and is familiar with large data workflows using Python. The evidence also indicates that the student lacks an out-of-core workflow for large datasets, which aligns with their goal of improving urban green spaces by creating a sensor network to monitor plant health.\"}",
+      "{\"score\": 4, \"confidence\": 1.0, \"evidence_ids\": [\"card_6908013b#c0\", \"card_e9803525#c0\"], \"reason\": \"The evidence supports the idea of an audio-based comprehension quiz with native speaker dialogues by providing details about Outloud Reader and Voxa. The compute fit is also supported as it mentions a free GPU, which aligns with the 'free_gpu' requirement.\"}",
+      "{\"score\": 4, \"confidence\": 0.95, \"evidence_ids\": [\"card_1c9c5cdc#c0\", \"card_48d61748#c0\", \"card_520a4b1d#c0\"], \"reason\": \"The evidence suggests that the security officer needs a real-time database activity monitoring and alerting system, which aligns with the idea of using Python, React, SQL, and other skills mentioned in the profile. The features available hours match the 10 hours per week, and the compute fit is true as it matches the laptop requirement.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_6908013b#c0\", \"card_3e6e0ab5#c0\", \"card_238155c3#c0\", \"card_706fd7e5#c0\"], \"reason\": \"The evidence provided discusses applications that read text, highlight phrases in karaoke style, and turn notifications into audio. These features align with Diana's goal of discovering new artists and genres based on her listening history and mood.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_5cc04ad0#c0\", \"card_924a4b8a#c0\", \"card_336a48dc#c0\", \"card_423061d1#c0\"], \"reason\": \"The evidence suggests that the project is based on open-source tools and resources, which indicates a low risk of legal, privacy, safety, or platform-dependency concerns.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_2c3c60c2#c0\", \"card_903e5bba#c0\", \"card_4a26e090#c0\"], \"reason\": \"The evidence indicates that the idea of a plugin for popular IDEs to enforce coding standards is well-supported by existing tools and plugins. The features include support for multiple platforms (n_platforms: 2), multiple sources (n_sources: 4), and no risk flags, indicating a low risk level.\"}",
+      "{\"score\": 2, \"confidence\": 0.8, \"evidence_ids\": [\"card_2833b085#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence suggests that the abpframework/abp is an open-source web application framework for ASP.NET Core, which aligns with the idea of a mobile app. The WebLidar platform is described as built with Python/Django and offers features like finding company sites, grading them on key categories, and creating fixes using AI, which could be relevant to the core feature of the app.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [\"card_61c52eff#c0\", \"card_d4fc0c93#c0\", \"card_6b7c3993#c0\", \"card_238155c3#c0\"], \"reason\": \"The evidence does not provide any information about the risk associated with the idea.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_20bc67ce#c0\", \"card_d23891e0#c0\", \"card_b64aea15#c0\", \"card_e9f43a12#c0\"], \"reason\": \"Skykeep is an open-source tool for managing secrets, which aligns with the idea of automated medication reminders. The evidence suggests that Skykeep syncs across multiple platforms and devices, including iOS and Linux, indicating a low risk of platform dependency.\"}",
+      "{\"score\": 1, \"confidence\": 0.5, \"evidence_ids\": [\"card_2d984f07#c0\", \"card_c292bca5#c0\"], \"reason\": \"The evidence suggests that the project may handle sensitive personal data (Wi-Fi encryption) and requires scraping logged-in pages.\"}",
+      "{\"score\": 2, \"confidence\": 0.85, \"evidence_ids\": [\"card_dcd14d47#c0\", \"card_33a0fe68#c0\", \"card_c91f65e5#c0\", \"card_7de46a57#c0\"], \"reason\": \"The evidence suggests that the student is struggling with programming concepts and finding it difficult to understand how to use a language, which could lead to frustration. However, there are no clear risks mentioned in the evidence.\"}",
+      "{\"score\": 5, \"confidence\": 1, \"evidence_ids\": [\"card_84f55766#c0\", \"card_e3d93f2e#c0\", \"card_156a4e84#c0\", \"card_7de46a57#c0\"], \"reason\": \"The evidence provided does not indicate any legal, privacy, safety, or platform-dependency concerns. The idea of Charlie using bedtime stories and soothing sounds tailored to help him relax is presented as a positive enhancement for improving sleep quality without any apparent risks.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [\"card_39da9c5b#c0\", \"card_73d9c793#c0\", \"card_42497a7b#c0\", \"card_931c0d9e#c0\"], \"reason\": \"The evidence does not provide any information about legal, privacy, safety or platform-dependency concerns.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_d23891e0#c0\", \"card_2ffc0ced#c0\", \"card_b9edc06d#c0\", \"card_90b61978#c0\"], \"reason\": \"The evidence suggests that the company is facing challenges with automated testing, including over-reliance on testers and a lack of motivation to continue using it. The friend's experience indicates that introducing an automated testing platform could help encourage programmers to stop relying on testers and start automating their tests.\"}",
+      "{\"score\": 4, \"confidence\": 1.0, \"evidence_ids\": [\"card_e798c672#c0\", \"card_4d0fa39f#c0\"], \"reason\": \"The evidence shows that Alice's interest in web development and the need for a tool to track daily water intake are both relevant skills that can be taught. The evidence also indicates that the project is focused on tracking focus hours, which aligns with her goal of building a portfolio.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_1f336605#c0\", \"card_a40b2bdc#c0\", \"card_dbc44342#c0\", \"card_3d02f01f#c0\"], \"reason\": \"The evidence supports the idea of implementing a static code analysis tool by mentioning the challenges in maintaining consistency across images and the benefits of using Github's fork and pull request model. The discussion on defining elegant code also suggests that introducing a spare variable or bitwise operators can be used to swap two values, which aligns with the goal of ensuring consistent code quality.\"}",
+      "{\"score\": 4, \"confidence\": 1.5, \"evidence_ids\": [\"card_084bdb82#c0\", \"card_2d1c3ee6#c0\", \"card_4d0fa39f#c0\", \"ivoronin/TomatoBar#c0\"], \"reason\": \"The evidence supports the idea of a Pomodoro timer with integration for breaks, which is Charlie's core feature. The features and skills match his profile and interests.\"}",
+      "{\"score\": 3, \"confidence\": 0.9, \"evidence_ids\": [\"card_67cc9def#c0\", \"card_eb095480#c0\", \"card_e318364b#c0\"], \"reason\": \"The evidence suggests that the student is practicing public speaking in a virtual reality platform, which aligns with their goal of becoming involved in a startup and having an interest in AI. The features indicate they have experience with Python, React, Docker, and ML, which are skills in demand for startups.\"}",
+      "{\"score\": 3, \"confidence\": 0.85, \"evidence_ids\": [\"card_0a7b8586#c0\", \"card_e8298ea5#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The evidence suggests that the student is learning JavaScript and web development skills by building a portfolio piece related to household management. The features indicate an interest in open-source tools, which aligns with the goal of creating a CV for a job application.\"}",
+      "{\"score\": 3, \"confidence\": 0.85, \"evidence_ids\": [\"card_ee3fe7a8#c0\", \"card_a67663f6#c0\", \"card_486f2dc3#c0\", \"card_9242af03#c0\"], \"reason\": \"The evidence shows that Bob can learn about open-source tools for managing secrets, which is a skill in demand and fits well with his interests of web development. The portfolio piece demonstrates how these skills can be applied to secure file sharing among team members.\"}",
+      "{\"score\": 3, \"confidence\": 1.0, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_9a64aab8#c0\", \"card_84a31db7#c0\", \"card_62809464#c0\"], \"reason\": \"The evidence suggests that Eve is interested in real-time collaboration and document management, which aligns with the idea of a platform for group projects. The features mention two platforms (Hubris and Anytype) and one feature about time zone coordination, indicating a growing niche interest.\"}",
+      "{\"score\": 3, \"confidence\": 0.95, \"evidence_ids\": [\"card_5079b500#c0\", \"card_8fc39495#c0\", \"card_2a029c8c#c0\", \"card_6a2281cc#c0\"], \"reason\": \"The evidence shows that Ella is interested in web development and has experience with open-source projects. The features of the platforms mentioned suggest a strong interest in creating social networking sites, which aligns well with her goal to build a portfolio. Additionally, the evidence supports the idea of sharing recipes and cooking experiences, which could be relevant for her future career as a chef.\"}",
+      "{\"score\": 3, \"confidence\": 1.2, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_78658f98#c0\", \"card_aec1e9eb#c0\"], \"reason\": \"The evidence suggests that the AI is optimizing projects and customizing resumes for job seekers. It also mentions a website offering interview preparation, which aligns with Bob's goal of course_project.\"}"
+    ],
+    "finetuned": [
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_807ed834#c0\"], \"reason\": \"mirotalkwebrtc provides a video meeting platform with scheduling features but does not mention code review integration. graftcode is related to calling methods across languages and runtimes, which could potentially help in integrating different tools but does not specifically address the need for a video conferencing integration.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b041c20c#c0\"], \"reason\": \"samber/invoice-as-a-service provides a REST API for invoicing services, which can help standardize data from different APIs into a uniform format.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_7d333973#c0\", \"card_30510700#c0\", \"card_47e397aa#c0\"], \"reason\": \"No evidence directly addresses the need for real-time meeting scheduling and availability checking among remote team members.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [\"card_a67663f6#c0\", \"card_486f2dc3#c0\", \"card_ee3fe7a8#c0\", \"card_0a9cc9c0#c0\"], \"reason\": \"No evidence of a recurring problem related to finding reliable ride-sharing services.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_b9ff80e3#c0\", \"card_ee527dbd#c0\"], \"reason\": \"The evidence suggests that there is a need for better tools to manage attendance issues, but it does not provide specific details or sources indicating the problem's prevalence or growth.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_084bdb82#c0\", \"card_2d1c3ee6#c0\", \"card_4d0fa39f#c0\", \"card_0dd933ef#c0\"], \"reason\": \"Four sources across two platforms clearly indicate the need for a Pomodoro timer with breaks, showing growth in demand.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_9caa83e9#c0\", \"card_c381fe8e#c0\"], \"reason\": \"Two sources mention issues with Git history management and project timelines, but do not specifically address tracking developer productivity.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_9242af03#c0\", \"card_62809464#c0\", \"card_e798c672#c0\"], \"reason\": \"There are mentions of note-taking and collaboration tools, but none specifically highlight real-time co-editing for projects. The evidence does not strongly support the need for a solution to this problem.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_6908013b#c0\", \"card_e9803525#c0\"], \"reason\": \"There are mentions of applications that can read text aloud but no direct evidence of a need for audio-based comprehension quizzes with native speaker dialogues.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_8d6755e0#c0\"], \"reason\": \"Several competitors exist in the market for resume optimization and career development tools (E1, E2). Mettlespark is one of many well-funded leaders in this space.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_563562ef#c0\", \"card_a5c2c963#c0\"], \"reason\": \"Several competitors exist in the market for expense tracking and budget management (E1, E2). The niche is not clearly defined or dominated by a single player.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_dd92e50a#c0\"], \"reason\": \"Several competitors exist in the market for scheduling and managing interviews, including Eve (E1). The evidence suggests a crowded niche with multiple players.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_dd49ace6#c0\"], \"reason\": \"Several competitors exist in the spaced repetition flashcard space, including Olumino (E1).\"}",
+      "{\"score\": 2.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_9242af03#c0\", \"card_62809464#c0\", \"card_e798c672#c0\"], \"reason\": \"Several competitors exist in the market, including Hubris and other tools like Anytype and Kaju. These tools offer similar features but do not specifically mention real-time co-editing.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_84418cce#c0\"], \"reason\": \"Several competitors exist in the market for customizable tools and platforms.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_2833b085#c0\", \"card_a9f4d814#c0\"], \"reason\": \"Several competitors exist in the market for mobile apps and tools related to web development and file management.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9caa83e9#c0\", \"card_db5e57fe#c0\", \"card_c381fe8e#c0\", \"card_5e7c787e#c0\"], \"reason\": \"Several competitors exist in the market, including tools for productivity and time tracking. The niche is not clearly defined or dominated by a single player.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_5079b500#c0\", \"card_8fc39495#c0\", \"card_6a2281cc#c0\"], \"reason\": \"Several competitors exist in the space, including Sqrin and Potluck. RecipeUI is another platform for sharing recipes but does not specifically target a social network.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_dd49ace6#c0\", \"card_9242af03#c0\"], \"reason\": \"Several competitors exist in the market, including Olumino and Notesnook, indicating a crowded niche.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_dd92e50a#c0\"], \"reason\": \"Eve offers scheduling and reminders for interviews but does not provide notes or a note-taking feature.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_c2a24ae9#c0\", \"card_c5751501#c0\"], \"reason\": \"Diana provides a playbook for automating the setup of development environments, which is similar to existing tools but does not address specific pain points such as hardware setup or process improvement.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_20bc67ce#c0\"], \"reason\": \"Skykeep integrates various services but does not specifically mention medication reminders or automated scheduling.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_7e23b3f8#c0\", \"card_a9f4d814#c0\"], \"reason\": \"The app offers educational content and rewards for correct sorting, but does not address the need for consistent recycling practices among residents.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_1c9c5cdc#c0\", \"card_48d61748#c0\"], \"reason\": \"The idea of a real-time database activity monitoring and alerting system is minor compared to existing tools like FastAPI Radar that focus on debugging rather than security.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_4d0fa39f#c0\"], \"reason\": \"The idea for tracking anxiety levels is minorly different from existing tools that focus on productivity and focus hours.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_868029f2#c0\"], \"reason\": \"regent-vcs/re_gent provides version control for AI agents but does not offer a step-by-step guide to setting up WPA3 encryption.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_61c52eff#c0\"], \"reason\": \"Alice is not specifically mentioned as struggling with algebra concepts or interactive tutorials; the evidence discusses game development languages but does not address Alice's needs.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_868029f2#c0\", \"card_b19befc6#c0\", \"card_8c57348e#c0\"], \"reason\": \"The idea suggests a tool for suggesting merge conflict resolutions based on code similarity, but the provided evidence does not directly support this. The evidence discusses version control features and tools but does not highlight specific needs or gaps in merging conflicts.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_0a9cc9c0#c0\", \"card_7d333973#c0\"], \"reason\": \"The project fits within the available hours and compute resources. There is one skill to learn (meeting scheduling), which aligns with the student's interests.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_d76c3a44#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (resume management tools); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_4d0fa39f#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (expense tracking); the compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_11136c19#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (real-time language translation); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_dd49ace6#c0\"], \"reason\": \"The project fits within the available hours and compute resources. Olumino is an existing tool that could be adapted for flashcard generation from notes.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_e8298ea5#c0\", \"card_affeb78c#c0\"], \"reason\": \"The project fits within the available hours and compute resources. There is one skill to learn (payment tracking), but it can be managed with existing skills.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_bb87ba46#c0\", \"card_1281c488#c0\"], \"reason\": \"Effort is within available hours; some skills to learn (React and Docker); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_0b0ac8c8#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (sensor network development); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_6908013b#c0\"], \"reason\": \"The project fits within the available hours and compute resources. The effort is estimated to be less than 70% of available hours; some skills to learn are needed.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_1c9c5cdc#c0\"], \"reason\": \"The effort is estimated to be less than 70% of available hours; there is one skill to learn (real-time database monitoring); compute fits.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_238155c3#c0\"], \"reason\": \"Clary reads iOS notifications in the sender's voice and keeps a history (E3).\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_5cc04ad0#c0\", \"card_924a4b8a#c0\"], \"reason\": \"The project involves tracking water usage, which is a practical application of programming concepts (E1). However, the evidence does not provide specific details about the feasibility or potential impact on student learning.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_2c3c60c2#c0\", \"card_903e5bba#c0\"], \"reason\": \"The plugin supports multiple IDEs and includes autofixes for coding standards (E1). However, it does not specify the source of the linters or how they enforce coding standards.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_2833b085#c0\"], \"reason\": \"The app uses an open-source framework for building web applications, which aligns with the idea of promoting recycling education through a mobile app.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_20bc67ce#c0\"], \"reason\": \"Skykeep integrates various services such as reminders, calendar, contacts, iCloud Drive, and Photos across different platforms.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_2d984f07#c0\", \"card_c292bca5#c0\"], \"reason\": \"The idea involves creating a step-by-step guide for setting up WPA3 encryption, which is a stable public API with clear terms (E1). However, the evidence does not provide specific details about the feasibility or potential risks.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_dcd14d47#c0\", \"card_33a0fe68#c0\"], \"reason\": \"The project involves organizing textbooks and resources, which is a manageable concern as it uses stable public APIs with clear terms.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_156a4e84#c0\"], \"reason\": \"Woodada uses a microVM to simulate CPU usage, which could potentially help with sleep quality by simulating background tasks.\"}",
+      "{\"score\": null, \"confidence\": 0.0, \"evidence_ids\": [\"card_39da9c5b#c0\", \"card_73d9c793#c0\", \"card_42497a7b#c0\"], \"reason\": \"no evidence\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_d23891e0#c0\", \"card_2ffc0ced#c0\"], \"reason\": \"The app developer can benefit from an automated testing platform that simulates various device environments for API testing (E1). However, the evidence suggests that existing tools struggle with adoption and effectiveness.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_4d0fa39f#c0\"], \"reason\": \"The evidence shows a website for tracking focus hours, which could potentially help Alice track her water intake by logging working hours.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_dbc44342#c0\"], \"reason\": \"The project introduces a static code analysis tool that runs automatically on pull requests (E1). This aligns with the goal of improving code quality and can be relevant to the student's interests in web development.\"}",
+      "{\"score\": 4.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_084bdb82#c0\", \"card_2d1c3ee6#c0\", \"card_4d0fa39f#c0\", \"card_0dd933ef#c0\"], \"reason\": \"The Pomodoro technique is a well-known productivity method, and integrating it into a timer can help students manage their focus. The evidence shows multiple tools supporting the Pomodoro approach.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_67cc9def#c0\", \"card_eb095480#c0\"], \"reason\": \"Diana can practice public speaking in a virtual reality platform (E1). However, the evidence does not strongly support her learning new skills or being exposed to a rising niche.\"}",
+      "{\"score\": 2.0, \"confidence\": 0.5, \"evidence_ids\": [\"card_e8298ea5#c0\"], \"reason\": \"Condo is an Open Source property management SaaS that allows users to manage tickets, resident contacts, properties, payment tracking, create invoices, and oversee a service marketplace, all while offering an extension system for mini-apps. This suggests some exposure to web development but does not directly relate to managing household expenses.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_ee3fe7a8#c0\", \"card_a67663f6#c0\", \"card_486f2dc3#c0\"], \"reason\": \"ShareX and InukaAsith/TwinDesk both offer file sharing features but do not specifically mention encryption. Blur focuses on hiding credentials during screen sharing, which is related to Bob's need for secure file sharing.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_b6b7019a#c0\", \"card_84a31db7#c0\"], \"reason\": \"Eve's project teaches basic collaboration skills and introduces a new domain (document management) to her interests.\"}",
+      "{\"score\": 3.5, \"confidence\": 0.75, \"evidence_ids\": [\"card_8fc39495#c0\", \"card_6a2281cc#c0\"], \"reason\": \"The project allows hosting a website and content from an open browser window (E2). It also provides APIs for sharing recipes quickly (E3). These features could help Ella build a social platform for sharing recipes and cooking experiences.\"}",
+      "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_d76c3a44#c0\", \"card_8d6755e0#c0\"], \"reason\": \"The AI provides tailored suggestions for resume optimization and job matching (E1). It also offers a free learning website focused on interview preparation (E2), which aligns with Bob's interests.\"}"
+    ],
+    "hosted": [
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_0a9cc9c0#c0\"],\"reason\":\"Open\u2011source, self\u2011hosted WebRTC SaaS platform provides video\u2011conferencing for real\u2011time communication (E0).\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_30510700\"],\"reason\":\"AnywhereRoles shows remote jobs with link checks and time zone overlap.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":4,\"confidence\":0.9,\"evidence_ids\":[\"card_084bdb82#c0\",\"card_2d1c3ee6#c0\",\"card_4d0fa39f#c0\",\"card_0dd933ef#c0\"],\"reason\":\"Multiple independent sources (four) on at least two platforms (GitHub repos and a macOS app) describe Pomodoro timers used to help users focus during study sessions.\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_9caa83e9#c0\",\"card_db5e57fe#c0\",\"card_c381fe8e#c0\",\"card_5e7c787e#c0\"],\"reason\":\"The evidence shows developers discussing Git commit rollback issues and tools for visualizing commit history, indicating a concern with tracking development progress.\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_b6b7019a#c0\"],\"reason\":\"Hubris offers real\u2011time collaboration on notes, similar to Figma (card_b6b7019a#c0).\"}",
+      "{\"score\":1,\"confidence\":0.3,\"evidence_ids\":[\"card_6908013b#c0\"],\"reason\":\"Outloud Reader is a native text\u2011to\u2011speech app that reads any page aloud in a natural voice, useful for language learners.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_d76c3a44#c0\",\"card_78658f98#c0\",\"card_8d6755e0#c0\"],\"reason\":\"Several AI\u2011based resume optimization tools exist, but none dominate the market, leaving room for a new entrant.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_563562ef#c0\",\"card_9467a7b4#c0\"],\"reason\":\"Gauzy offers accounting and expense tracking features, and Expense Canary focuses on expense management, indicating several competitors in the expense tracking niche.\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_d76c3a44#c0\",\"card_20bc67ce#c0\",\"card_d1b22711#c0\",\"card_dd92e50a#c0\"],\"reason\":\"Your AI job\u2011hunting co\u2011pilot helps you prepare for interviews (E1).\"}",
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_dd49ace6#c0\"],\"reason\":\"Olumino is a Markdown notes and spaced repetition app that combines features of Mochi and Anki, indicating a small early competitor in the spaced repetition flashcard space.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_b6b7019a#c0\"],\"reason\":\"Hubris is a local\u2011like note app that adds real\u2011time collaboration, similar to the core feature of the idea.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_db5e57fe#c0\",\"card_5e7c787e#c0\"],\"reason\":\"The evidence cites gitlogue and super-productivity, which are small or early tools with limited features compared to the proposed project manager for developer productivity.\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_5079b500#c0\",\"card_8fc39495#c0\",\"card_2a029c8c#c0\",\"card_6a2281cc#c0\"],\"reason\":\"The evidence lists several existing platforms (Sqrin, FMRL, Potluck, RecipeUI) that provide similar social sharing or recipe features, indicating a competitive landscape.\"}",
+      "{\"score\":2,\"confidence\":0.7,\"evidence_ids\":[\"card_dd49ace6#c0\"],\"reason\":\"Olumino is described as a mix of Mochi and Anki, indicating the presence of multiple competitors in the flashcard space.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_536cd6cc#c0\"],\"reason\":\"The evidence shows a need for automating project deployment and environment setup, which the proposed playbook addresses.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":0,\"confidence\":0.6,\"evidence_ids\":[\"card_0a9cc9c0#c0\"],\"reason\":\"Open\u2011source video meeting scheduler provides scheduling and availability features (card_0a9cc9c0#c0).\"}",
+      "{\"score\":2,\"confidence\":0.4,\"evidence_ids\":[\"card_1c9c5cdc#c0\"],\"reason\":\"FastAPI\u2011Radar provides real\u2011time monitoring of SQL queries and HTTP requests, which is a core feature of the proposed system.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":0,\"confidence\":0.6,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_0a9cc9c0#c0\"],\"reason\":\"Open\u2011source, self\u2011hosted WebRTC SaaS platform provides real\u2011time meeting scheduling and availability checking (card_0a9cc9c0).\"}",
+      "{\"score\":4,\"confidence\":0.9,\"evidence_ids\":[\"card_78658f98#c0\",\"card_d76c3a44#c0\"],\"reason\":\"The evidence shows existing tools for matching resumes to job postings and AI\u2011driven resume optimization, indicating that the required compute and skills are available.\"}",
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_4d0fa39f#c0\"],\"reason\":\"The evidence shows the student has built a web-based tracker that logs and summarizes time, demonstrating relevant experience with building a tracking application.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":4,\"confidence\":0.9,\"evidence_ids\":[\"card_dd49ace6#c0\"],\"reason\":\"Olumino is a Markdown notes and spaced repetition app built by a CS student in free time, showing that a similar project is achievable with Python and limited compute.\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_563562ef#c0\",\"card_e8298ea5#c0\",\"card_affeb78c#c0\"],\"reason\":\"Open-source platforms such as Ever Gauzy, Condo, and SellYourSaas provide real-time payment tracking and invoicing management features (E2, E3, E4).\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":null,\"confidence\":0,\"evidence_ids\":[],\"reason\":\"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_6908013b#c0\"],\"reason\":\"Outloud Reader demonstrates a native text\u2011to\u2011speech app that reads text aloud in a natural voice, showing that a similar audio\u2011based learning tool is feasible (E1).\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_1c9c5cdc#c0\"],\"reason\":\"FastAPI\u2011Radar provides real\u2011time monitoring of SQL queries and a React UI, matching the core feature of real\u2011time database activity monitoring (E1).\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":0.95,\"evidence_ids\":[\"card_2c3c60c2#c0\"],\"reason\":\"The evidence describes a plugin for major IDEs that enforces coding standards and includes autofixes, with no indication of legal, privacy, or safety concerns.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":1,\"evidence_ids\":[],\"reason\":\"No legal, privacy, safety or platform-dependency concern found.\"}",
+      "{\"score\":5,\"confidence\":1,\"evidence_ids\":[],\"reason\":\"No legal, privacy, safety or platform-dependency concern found.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":5,\"confidence\":1,\"evidence_ids\":[],\"reason\":\"No legal, privacy, safety or platform-dependency concern found.\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_d23891e0#c0\",\"card_2ffc0ced#c0\"],\"reason\":\"The evidence discusses challenges with automated testing in companies, indicating a need for better testing solutions.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":2,\"confidence\":0.4,\"evidence_ids\":[\"card_a40b2bdc#c0\"],\"reason\":\"The evidence discusses using GitHub\u2019s fork and pull request model for team development, implying the need for code review processes that could be automated with a static analysis tool.\"}",
+      "{\"score\":3,\"confidence\":0.7,\"evidence_ids\":[\"card_084bdb82#c0\",\"card_2d1c3ee6#c0\",\"card_4d0fa39f#c0\"],\"reason\":\"The idea involves creating a Pomodoro timer web application, a new domain for a JavaScript developer, and the evidence shows existing projects that implement similar timers.\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_67cc9def#c0\"],\"reason\":\"The idea provides a platform for practicing public speaking, which is a new skill for the student.\"}",
+      "{\"score\": null, \"confidence\": 0, \"evidence_ids\": [], \"reason\": \"no evidence\"}",
+      "{\"score\":1,\"confidence\":0.6,\"evidence_ids\":[\"card_9242af03#c0\"],\"reason\":\"Notesnook is a fully open source & end-to-end encrypted note taking alternative (E4).\"}",
+      "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_b6b7019a#c0\",\"card_62809464#c0\"],\"reason\":\"Hubris is a real\u2011time collaboration platform that grew into a peer\u2011to\u2011peer workspace (E1). Kaju annotates, comments and collaborates with Claude Code (E3).\"}",
+      "{\"score\":4,\"confidence\":0.7,\"evidence_ids\":[\"card_8fc39495#c0\",\"card_6a2281cc#c0\"],\"reason\":\"The project allows hosting a website and streaming content from a browser using WebRTC (E2) and includes a RecipeUI for discovering and sharing APIs (E4).\"}",
+      "{\"score\":2,\"confidence\":0.6,\"evidence_ids\":[\"card_d76c3a44#c0\"],\"reason\":\"Your AI job-hunting co-pilot, optimizing your projects, customizing your resume, matching you with jobs, and helping you prepare for interviews.\"}"
+    ]
+  }
+}

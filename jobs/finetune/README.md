@@ -19,7 +19,7 @@ Decisions and deviations: `docs/decisions/ADR-010-finetune-on-local-8gb-gpu.md`.
 | Train (P8-T05) | `python -m finetune.train --run-id scorer-lora-v1` | GPU venv |
 | Export (P8-T06) | `python -m finetune.export --run scorer-lora-v1 --llama-src ... --quantize-bin ...` | GPU venv, llama.cpp |
 | Serve benchmark | `python -m finetune.bench --gguf ... --server llama-server --prompts data/val.jsonl` | llama.cpp CPU build |
-| Compare (P8-T08) | `finetune.compare.compare_models` on `data/test.jsonl` | hand-checked test set |
+| Compare (P8-T08) | `finetune.compare.compare_models` on `data/test.jsonl` | hand-checked test set (it must not contain training ideas: the first 60 checked rows do, see runs/comparison-2026-12-02.json) |
 
 ## Rules the code enforces (each has a test)
 * Targets cite only evidence ids present in their own prompt; no evidence means abstain; no verdict wording or extra keys.

@@ -22,7 +22,7 @@
 | 19 | The dashboard | 19-dashboard.png | P9 | ☑ 2026-11-29 (agentops.dashboard on 92 real runs; the "probe" agent rows are my own diagnostic calls) |
 | 20 | A drift report | 20-drift-report.png | P9 | ☑ 2026-11-29 (drift CronJob run once on the cluster; flags verdict_shift, TVD 0.60) |
 | 21 | The retrieval result | 21-retrieval-result.png | P3 | ☑ 2026-11-29 (27 queries, four modes, gate pass, 18 tests) |
-| 22 | The fine-tuning comparison | 22-finetune-comparison.png | P8 | ☑ 2026-11-29 (Kaggle run, PROVISIONAL, AI teacher; vs teacher not human) |
+| 22 | The fine-tuning comparison | 22-finetune-comparison.png, 22b-finetune-comparison-3way.png | P8 | ☑ 2026-11-29 (Kaggle run, PROVISIONAL, vs teacher); 22b ☑ 2026-12-02 (base, fine-tuned and hosted on the 60 hand-checked rows, which are training rows of the fine-tuned model) |
 Extra (nice for report): approval dialog, live run panel (done: extra-live-run-panel.png, extra-clarifying-question.png, extra-validate-form.png), HPA scaling (done: 25-hpa-scaling.png), Grafana cost panel.
 Blur any token/secret before committing.
 

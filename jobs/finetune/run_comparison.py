@@ -59,6 +59,7 @@ class HostedViaScorerPod:
         payload = json.dumps(
             {
                 "run_id": f"run_cmp{self._n:05d}",
+                "model": self.model,
                 "system": system,
                 "user": user,
                 "max_tokens": max_tokens,
