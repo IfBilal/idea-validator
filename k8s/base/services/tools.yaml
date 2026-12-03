@@ -66,6 +66,13 @@ spec:
             secretKeyRef:
               name: app-secrets
               key: GEMINI_API_KEY
+              optional: true
+        - name: ZAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: ZAI_API_KEY
+              optional: true
         readinessProbe:
           httpGet:
             path: /ready

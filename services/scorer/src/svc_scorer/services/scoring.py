@@ -41,6 +41,18 @@ class Outcome:
     parsed: ParsedReply | None = None
     evidence_ids: tuple[str, ...] = ()
     reason: str = ""
+    answered: str | None = None  # the M5 alias that really answered (a fallback may have)
+    fell_back: bool = False  # M5 used a fallback alias instead of the requested one
+
+
+async def _ask(llm: LlmPort, run_id: str, system: str, user: str) -> tuple[str, str | None, bool]:
+    """One model call; also says which alias answered, when the client can tell."""
+    detailed = getattr(llm, "complete_detailed", None)
+    if detailed is None:
+        text = await llm.complete(run_id=run_id, system=system, user=user, max_tokens=MAX_TOKENS)
+        return text, None, False
+    answer = await detailed(run_id=run_id, system=system, user=user, max_tokens=MAX_TOKENS)
+    return answer.content, answer.alias, answer.fallback_from is not None
 
 
 class ScoringService:
@@ -69,7 +81,11 @@ class ScoringService:
         model: str,
         fallback: bool,
         reason: str = "",
+        answer: Outcome | None = None,
     ) -> DimensionScore:
+        if answer is not None and answer.answered:
+            model = answer.answered  # never record the requested alias for another model's answer
+            fallback = fallback or answer.fell_back
         parsed = outcome.parsed if outcome is not None else None
         scored = outcome is not None and outcome.kind == "score" and parsed is not None
         score = parsed.score if scored and parsed is not None else None
@@ -102,9 +118,7 @@ class ScoringService:
         provided = {e.evidence_id for e in request.evidence}
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
-                text = await llm.complete(
-                    run_id=request.run_id, system=system, user=user, max_tokens=MAX_TOKENS
-                )
+                text, answered, fell = await _ask(llm, request.run_id, system, user)
             except DomainError as exc:
                 if not catch_transport:
                     raise
@@ -122,7 +136,10 @@ class ScoringService:
                 )
                 continue
             if parsed.score is None:
-                return Outcome("abstain", parsed, reason=parsed.reason or "no evidence")
+                return Outcome(
+                    "abstain", parsed, reason=parsed.reason or "no evidence",
+                    answered=answered, fell_back=fell,
+                )  # fmt: skip
             valid = resolve_evidence(parsed.evidence_ids, provided)
             if not valid:
                 if strict:
@@ -133,8 +150,10 @@ class ScoringService:
                         problem="no valid evidence ids",
                     )
                     continue
-                return Outcome("abstain", reason="no valid evidence ids")
-            return Outcome("score", parsed, tuple(valid))
+                return Outcome(
+                    "abstain", reason="no valid evidence ids", answered=answered, fell_back=fell
+                )
+            return Outcome("score", parsed, tuple(valid), answered=answered, fell_back=fell)
         return Outcome("invalid")
 
     async def score(self, request: ScoreRequest) -> DimensionScore:
@@ -169,6 +188,7 @@ class ScoringService:
                 model=self._fallback_model if hosted.kind == "score" else self._model,
                 fallback=True,
                 reason=hosted.reason,
+                answer=hosted,
             )
         return self._result(
             request,
@@ -182,9 +202,11 @@ class ScoringService:
         self, request: ScoreRequest, outcome: Outcome, *, model: str, count_invalid: bool
     ) -> DimensionScore:
         if outcome.kind == "score":
-            return self._result(request, outcome, model=model, fallback=False)
+            return self._result(request, outcome, model=model, fallback=False, answer=outcome)
         if outcome.kind == "abstain":
-            return self._result(request, None, model=model, fallback=False, reason=outcome.reason)
+            return self._result(
+                request, None, model=model, fallback=False, reason=outcome.reason, answer=outcome
+            )
         if count_invalid and self._on_fallback is not None:
             self._on_fallback("invalid_output")
         return self._result(request, None, model=model, fallback=True, reason=INVALID_OUTPUT_REASON)
