@@ -36,12 +36,11 @@ aliases:
     price_in_per_mtok: 0.30
     price_out_per_mtok: 0.60
     tokens_per_minute: 7500
-  # Gemini through its OpenAI-compatible endpoint (the host is on the allow-list). The free tier has a far
-  # higher token-per-minute cap than Groq's (about 250,000 against 8,000) but a low request cap (from
-  # memory: flash-lite 15 per minute and 1,000 per day, flash 10 and 250). A full tuning run needs about
-  # 450 scorer calls, so the lite model is the one that fits a day; it is the model the 2026-12-03 tuning
-  # run used (l6 named gemini-2.5-flash, which was never used for a run). Not the default: selected per run
-  # with MODEL_NAME / LLM_JUDGE_MODEL.
+  # Gemini through its OpenAI-compatible endpoint (the host is on the allow-list). The free tier has a high
+  # token-per-minute cap but a very low request cap: measured on 2026-12-03, flash-lite allows 20 requests
+  # per DAY per project (Google's own 429), so it cannot run a 450-call tuning run; it was the model of the
+  # 2026-12-02/03 runs, which is why they hold no scores (#259). Not the default: selected per run with
+  # MODEL_NAME / LLM_JUDGE_MODEL.
   hosted-gemini:
     provider: gemini
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
@@ -50,5 +49,5 @@ aliases:
     price_in_per_mtok: 0.10   # estimates from memory; the free tier costs 0
     price_out_per_mtok: 0.40
     tokens_per_minute: 200000
-    requests_per_minute: 12   # flash-lite free tier allows about 15; six parallel scorers met 429 without it
+    requests_per_minute: 12   # per-minute cap (about 15); the per-day cap is the real limit, see above
     reasoning_effort: low
