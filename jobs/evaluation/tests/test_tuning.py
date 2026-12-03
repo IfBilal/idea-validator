@@ -337,3 +337,27 @@ def test_a_run_with_no_numeric_scores_is_refused_not_tuned(cfg: EngineConfig) ->
     p = propose(empty, cfg, k=4)
     assert p["invalid_run"] is True and p["scored_share"] == 0.0
     assert p["recommend"] == "keep_defaults" and "invalid run" in p["reason"]
+
+
+def test_a_low_but_real_scored_share_is_reported_with_a_warning_not_refused(
+    cfg: EngineConfig,
+) -> None:
+    cases = dataset()
+    thin = [
+        c.model_copy(
+            update={
+                "input": c.input.model_copy(
+                    update={
+                        "scores": [
+                            s.model_copy(update={"score": None, "confidence": 0.0}) if i else s
+                            for i, s in enumerate(c.input.scores)
+                        ]
+                    }
+                )
+            }
+        )
+        for c in cases
+    ]
+    p = propose(thin, cfg, k=4)
+    assert "invalid_run" not in p
+    assert 0 < p["scored_share"] < 0.5 and "thin evidence" in p["warning"]

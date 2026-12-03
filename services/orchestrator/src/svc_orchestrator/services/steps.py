@@ -16,6 +16,7 @@ from common.budget import BudgetLedger, Spend
 from common.errors import (
     BudgetExceeded,
     DomainError,
+    RateLimited,
     UpstreamError,
     UpstreamTimeout,
 )
@@ -77,8 +78,8 @@ class StepOutcome:
 
 
 def _retries_after_failure(exc: BaseException, max_retries: int) -> int:
-    """ServiceClient retries only timeouts, transport errors, 502/503/504 (never 4xx, never 429)."""
-    if isinstance(exc, UpstreamTimeout):
+    """ServiceClient retries only timeouts, transport errors, 429/502/503/504 (never 4xx)."""
+    if isinstance(exc, UpstreamTimeout | RateLimited):
         return max_retries
     if isinstance(exc, UpstreamError):
         status = exc.details.get("status")

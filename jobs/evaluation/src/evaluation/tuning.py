@@ -242,12 +242,16 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         "thresholds_version": cfg.thresholds_version,
         "cv": None,
     }
-    if cases and (share := scored_share(cases)) < MIN_SCORED_SHARE:
-        reason = (
-            f"invalid run: only {share:.0%} of dimension scores are numeric (floor "
-            f"{MIN_SCORED_SHARE:.0%}); the scorers did not answer, so nothing can be tuned"
-        )
+    share = scored_share(cases) if cases else None
+    if share == 0.0:
+        reason = "invalid run: not one dimension has a numeric score, so there is nothing to tune"
         return {**keep, "invalid_run": True, "scored_share": share, "reason": reason}
+    if share is not None:
+        # a low share can be genuine (thin evidence): report it, do not refuse; items whose
+        # scorers errored never get here, the harness marks them as error rows
+        keep["scored_share"] = share
+        if share < MIN_SCORED_SHARE:
+            keep["warning"] = f"only {share:.0%} of dimension scores are numeric (thin evidence)"
     unreviewed = sum(1 for c in cases if not c.human_reviewed)
     if unreviewed:
         report = _report(cases, cfg) if cases else None
@@ -261,12 +265,14 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         return {**keep, "reason": reason, "before": report, "after": report}
     cv = cross_validate(cases, cfg, k)
     before = _report(cases, cfg)
+    extra: dict[str, Any] = {k: keep[k] for k in ("scored_share", "warning") if k in keep}
     if cv["gain"] < MIN_GAIN or cv["tuned_false_go"] > cv["default_false_go"]:
         return {**keep, "cv": cv, "before": before, "after": before,
                 "reason": "no held-out gain: the current values stay"}  # fmt: skip
     tuned = tune_all(cases, cfg)
     nt = tuned.thresholds
     return {
+        **extra,
         "recommend": "apply",
         "reason": f"held-out cost fell {cv['gain']:.0%} with no extra false GO",
         "thresholds": {"T_go": nt.T_go, "T_no": nt.T_no, "floor": nt.floor},

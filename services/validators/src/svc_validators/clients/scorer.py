@@ -23,6 +23,7 @@ class ScorerClient:
             max_retries=max_retries,
             internal_token=internal_token,
             transport=transport,
+            retry_rate_limit=False,
         )
 
     async def aclose(self) -> None:

@@ -20,6 +20,7 @@ from typing import Literal, Protocol, cast
 from common.errors import DomainError
 from common.logging import get_logger
 from common.schemas import DimensionScore, ScoreRequest
+from common.schemas.scoring import INVALID_OUTPUT_REASON
 from common.schemas.types import Dimension
 
 from .prompt import PromptBuilder, dimension_of
@@ -174,7 +175,7 @@ class ScoringService:
             None,
             model=self._model,
             fallback=True,
-            reason="model output invalid after retry",
+            reason=INVALID_OUTPUT_REASON,
         )
 
     def _finish(
@@ -186,6 +187,4 @@ class ScoringService:
             return self._result(request, None, model=model, fallback=False, reason=outcome.reason)
         if count_invalid and self._on_fallback is not None:
             self._on_fallback("invalid_output")
-        return self._result(
-            request, None, model=model, fallback=True, reason="model output invalid after retry"
-        )
+        return self._result(request, None, model=model, fallback=True, reason=INVALID_OUTPUT_REASON)

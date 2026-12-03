@@ -14,6 +14,7 @@ from typing import Any, Protocol, cast
 from common.errors import DomainError, NotFound, UpstreamError
 from common.logging import get_logger
 from common.schemas import DIMENSIONS, DimensionScore, ScoreRequest
+from common.schemas.scoring import INVALID_OUTPUT_REASON
 from common.schemas.types import Dimension
 
 from ..models.api import ExtraOutputs, ScoreAllRequest, ScoreAllResponse, ScorerError
@@ -142,6 +143,9 @@ class ValidationRunner:
         )
         if result.dimension != dimension or result.rubric_version != rubric.id:
             raise UpstreamError(f"M10 answered {result.dimension}/{result.rubric_version}")
+
+        if result.score is None and result.fallback and result.reason == INVALID_OUTPUT_REASON:
+            raise UpstreamError("the model gave no usable reply")  # a scoring failure, not evidence
 
         valid = [i for i in result.evidence_ids if i in provided]
         if result.score is None or not valid:
