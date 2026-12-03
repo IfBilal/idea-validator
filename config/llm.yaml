@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l8"
+version: "l9"
 aliases:
   hosted-default:
     provider: groq
@@ -50,4 +50,18 @@ aliases:
     price_out_per_mtok: 0.40
     tokens_per_minute: 200000
     requests_per_minute: 12   # per-minute cap (about 15); the per-day cap is the real limit, see above
+    reasoning_effort: low
+  # gemini-2.5-flash (not lite) on the free tier: on 2026-12-03 it answered 45 requests in a row without a 429
+  # while 2.5-flash-lite refused at 20 per day, so it is the Gemini alias that can carry a tuning batch. The
+  # daily cap is not published in the 429 until it is hit, so a batch stops by hand when scorer_error rows
+  # repeat. The per-minute cap is about 10; 8 keeps below it.
+  hosted-gemini-flash:
+    provider: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model: gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+    price_in_per_mtok: 0.30   # estimates; the free tier costs 0
+    price_out_per_mtok: 2.50
+    tokens_per_minute: 200000
+    requests_per_minute: 8
     reasoning_effort: low
