@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from typing import Any
 
 import httpx
 import pytest
@@ -10,7 +11,7 @@ from common.errors import UpstreamError, UpstreamTimeout
 from svc_scorer.clients.llm import LlmClient
 
 
-def _client(handler: Callable[[httpx.Request], httpx.Response], **kw: object) -> LlmClient:
+def _client(handler: Callable[[httpx.Request], httpx.Response], **kw: Any) -> LlmClient:
     return LlmClient(
         "http://tools.test",
         model="hosted-default",
@@ -93,3 +94,21 @@ async def test_server_error_maps_to_upstream_error() -> None:
 async def test_ping_true_when_healthy_false_when_down() -> None:
     assert await _client(lambda _: httpx.Response(200, json={"status": "ok"})).ping() is True
     assert await _client(lambda _: httpx.Response(503)).ping() is False
+
+
+async def test_the_answer_names_the_alias_that_answered_and_the_pin_is_sent() -> None:
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        import json as _json
+
+        seen.append(_json.loads(request.content))
+        return httpx.Response(
+            200, json={"content": "{}", "alias": "hosted-zai", "fallback_from": "hosted-default"}
+        )
+
+    answer = await _client(handler, allow_fallback=False).complete_detailed(
+        run_id="r", system="s", user="u", max_tokens=10
+    )
+    assert (answer.alias, answer.fallback_from) == ("hosted-zai", "hosted-default")
+    assert seen[0]["allow_fallback"] is False

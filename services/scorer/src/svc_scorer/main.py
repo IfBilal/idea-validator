@@ -26,6 +26,7 @@ def build_app(
         llm = LlmClient(
             settings.llm_url,
             model=settings.model_name,
+            allow_fallback=settings.allow_fallback,
             timeout_s=settings.llm_timeout_s,
             max_retries=settings.llm_max_retries,
             internal_token=(

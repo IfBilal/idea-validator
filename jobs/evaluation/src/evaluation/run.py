@@ -169,6 +169,7 @@ async def _execute(
         item_retries=min(args.retries, 2),
         max_cost_usd=args.max_cost_usd,
         run_tag=now().strftime("%m%d%H%M%S"),
+        expected_model=env.get("EVAL_SCORER_MODEL") or None,
     )
     started = now()
     user, password = env["EVAL_USER"], env["EVAL_PASSWORD"]
