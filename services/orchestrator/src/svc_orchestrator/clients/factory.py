@@ -71,8 +71,8 @@ def build_clients(
         scouts=ScoutsClient(make("scouts", t.scout)),
         validators=ValidatorsClient(make("validators", t.scorer, retry_rate_limit=False)),
         verdict=VerdictClient(make("verdict", t.verdict)),
-        critic=CriticClient(make("critic", max(t.critic, t.approval))),
-        ideation=IdeationClient(make("ideation", t.llm)),
+        critic=CriticClient(make("critic", max(t.critic, t.approval), retry_rate_limit=False)),
+        ideation=IdeationClient(make("ideation", t.llm, retry_rate_limit=False)),
         _http=tuple(created),
         spend=SpendClient(make("tools", t.cache)) if "tools" in urls else None,
     )
