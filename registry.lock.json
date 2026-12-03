@@ -8,6 +8,7 @@
     "config:llm@l5": "8a0446ff4411ff4c429005c686034794870cca628d5d64a6ba3b41e2ee81f6c1",
     "config:llm@l6": "b54d1293bbca617908f170f5afe9be77fdacf0741c5a94dcf6a28c1027d8ce6c",
     "config:llm@l7": "f2a73dbbc4e7111e53cfbf8516a37e273167cdc7114b846f7cf15b6dcfceca72",
+    "config:llm@l8": "322f685567f0ce483cef9c6dd271217cf5584060edb0e2cbee4b71857c02cd44",
     "config:prompts@p1": "2bf350c3041839ab3947a5ffb4febbba12da2d7fc33b4718f01616c6d60f05b6",
     "config:prompts@p2": "a84dacfe9a7b6b0e3c4d38b2782f664aff4abd57b68c06047dc34f1396eaaa04",
     "config:prompts@p3": "5a6ff619045e38d20719c09d891649e1d871516c5b4f00958d5808d816910fd9",

@@ -183,6 +183,7 @@ class LlmService:
         self._budget, self._sleep, self._clock, self._metrics = budget, sleep, clock, metrics
         self._tracer = tracer
         self._pacers: dict[str, TokenPacer] = {}
+        self._rpm_pacers: dict[str, TokenPacer] = {}
 
     def _pacer(self, name: str, alias: Alias) -> TokenPacer | None:
         if alias.tokens_per_minute is None:
@@ -190,6 +191,14 @@ class LlmService:
         if name not in self._pacers:
             self._pacers[name] = TokenPacer(alias.tokens_per_minute, self._sleep, self._clock)
         return self._pacers[name]
+
+    def _rpm_pacer(self, name: str, alias: Alias) -> TokenPacer | None:
+        """The same sliding window, counting one unit per request."""
+        if alias.requests_per_minute is None:
+            return None
+        if name not in self._rpm_pacers:
+            self._rpm_pacers[name] = TokenPacer(alias.requests_per_minute, self._sleep, self._clock)
+        return self._rpm_pacers[name]
 
     def spend(self, run_id: str) -> tuple[int, Decimal]:
         return self._budget.used(run_id)
@@ -221,6 +230,9 @@ class LlmService:
         checked = await self._policy.check(f"{alias.base_url.rstrip('/')}/chat/completions")
         body = json.dumps(self._body(alias, req)).encode()
         headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
+        rpm = self._rpm_pacer(req.model, alias)
+        if rpm:
+            await rpm.acquire(1)
         pacer = self._pacer(req.model, alias)
         reservation = None
         if pacer:
