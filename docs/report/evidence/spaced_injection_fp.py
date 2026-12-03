@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, "libs/common/src")
-from common import injection as new  # noqa: E402
+from common import injection as new
 
 source = subprocess.run(
     ["git", "show", "origin/main:libs/common/src/common/injection.py"],
