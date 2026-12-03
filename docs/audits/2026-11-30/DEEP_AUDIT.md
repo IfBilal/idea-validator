@@ -6,6 +6,8 @@ are folded in here. Earlier audits are in `docs/audits/2026-11-29/`.
 
 ## 0. Handover: what is left, in order, and when the project is done
 
+> **2026-12-03:** this list is not the whole of what is left. A later live audit (`docs/audits/2026-12-03-judgment-day/AUDIT.md`) found product failures that this audit did not; current work, order and proof are in issue #279. The ticks below cover only T1 to T11.
+
 All the remaining work is Taimoor's (T1 to T11 below). Bilal's part is three things that cannot be handed over: reviewing
 Taimoor's pull requests (the branch rule needs the other member), the oral, and the GCR submission. Do the steps in order; each
 says what to run, what proves it is done, and which files to update. When every box in "Definition of done" at the end of this section is ticked, nothing in this audit is open and the project is
