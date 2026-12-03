@@ -29,9 +29,8 @@ WEAK = re.compile(
 
 
 def flagged(card: dict) -> bool:
-    text = ((card.get("name") or "") + " . " + (card.get("summary") or card.get("text") or ""))[
-        :700
-    ]
+    body = card.get("text") or card.get("summary") or ""  # the text field holds the full body
+    text = f"{card.get('name') or ''} . {body}"[:1500]
     strong = {m.group(0).lower() for m in STRONG.finditer(text)}
     weak = {m.group(0).lower() for m in WEAK.finditer(text)}
     return len(strong) >= 1 or len(weak) >= 2

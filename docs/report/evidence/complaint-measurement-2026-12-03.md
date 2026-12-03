@@ -1,27 +1,31 @@
-# Complaint measurement on the existing snapshot (issue #268, step 1)
+# Complaint measurement on the existing snapshot (issue #268, step 1; corrected)
 
-Snapshot `cards-20261201` (2,836 cards). Rule (`complaint_measurement.py`): name plus the first 1,500
-characters of the full `text` (p50 284, p90 2,138 characters), one strong pain phrase or two weak ones.
-Result: **14 of 2,836 cards flagged** (hackernews/product 6, stackexchange/request 5,
-stackexchange/complaint 2, github/repo 1).
+**Correction.** The first version of this note and script measured the 300-character summary, not the
+body, although the note said "full text" (found by Bilal's review of #303). The script now reads
+`text` (the full body, p50 284, p90 2,138 characters): name plus the first 1,500 characters.
 
-Hand judgment of all 14 (is it a complaint a student could use as demand evidence for a product?):
+Snapshot `cards-20261201` (2,836 cards). Rule (`complaint_measurement.py`): one strong pain phrase or two
+weak ones. Result: **70 of 2,836 flagged** (stackexchange/request 47, hackernews/product 19,
+stackexchange/complaint 3, github/repo 1). All 70 were read and judged by me alone.
 
-| Card | Source and kind now | Complaint evidence? |
-|---|---|---|
-| VS Code update prompt | stackexchange, complaint | yes (already complaint) |
-| Why is every new AI IDE forcing a minimalist chat-first UI | stackexchange, complaint | yes (already complaint) |
-| React Native Expo + Firebase auth error | stackexchange, request | no: a support question |
-| Flutter "Could not create an instance" | stackexchange, request | no: a support question |
-| macOS passkey popup in Selenium | stackexchange, request | no: a support question |
-| npm install version trouble | stackexchange, request | no: a support question |
-| memory management "terrible things" | stackexchange, request | no: false match |
-| Grind (office suite), Gpython, Claudia, Hubris, Scolast, GPT Plays Civilization | hackernews, product | no for kind complaint: a maker's motivation inside a Show HN post (a pain signal, but the card is a product) |
-| yarlson/lnk "doesn't suck" | github, repo | no: marketing text |
+Criterion: the card states a problem with an existing tool or process that a product could address
+(not a support question, not a how-to, not a maker's motivation inside a Show HN product post).
 
-**Precision as complaint: 2 of 14 (14 percent), and both are already classified complaint.** A body-aware
-`classify_kind` would add 0 true complaints and relabel 12 products and support questions wrongly.
+| Group | n | Judged a complaint | Precision |
+|---|---|---|---|
+| stackexchange, already `complaint` (VS Code update prompt, Android Drawable Importer broken, AI IDE chat-first UI) | 3 | 3 | 100% |
+| stackexchange, now `request` | 47 | 9 | 19% |
+| hackernews, `product` | 19 | 0 (pain is the maker's motivation inside a product post) | 0% |
+| github, `repo` ("doesn't suck") | 1 | 0 | 0% |
+| **all** | **70** | **12** | **17%** |
 
-**Decision: `classify_kind` is not changed.** The existing sources hold almost no complaints; the lever is a
-source that contains them (step 2 of the decision on #268: GitHub issues through the official REST API).
-Not measured: recall (no human-labelled complaint set exists), and a precision estimate from 14 items is rough.
+The 9 request cards judged real complaints (indices in the rule's order): Chrome tab focus behaviour,
+Chrome localhost site data not retained, Overleaf Git backend with online editors, Azure Automation
+outdated PowerShell, CI/CD pipeline maintainability, PhpStorm spamming /tmp over SFTP, local SQL Server
+schemas out of sync across branches, LaTeX source highlighting limits, WCF service reference recreated
+on every reopen. Borderline calls are mine and could go either way.
+
+**Decision: `classify_kind` is not changed.** A body-aware relabel of the stackexchange requests would
+turn 9 true complaints into the right kind and 38 support questions and how-tos into the wrong one (19%
+precision); the existing sources hold about a dozen complaint-like cards in 2,836. Not measured: recall
+(no human-labelled complaint set), and judgments are from one reader.
