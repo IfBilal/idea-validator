@@ -344,35 +344,40 @@ _SCOPE_M_MAX = 8
 # Ideas no student team can build in a semester, whatever the clause count says (issue #272).
 # The effort scale S/M/L tops out near 900 h; these are an order of magnitude beyond it.
 HUGE_EFFORT_HOURS = 4000.0
-_HUGE = _phrases(
-    [
-        "operating system",
-        "kernel",
-        "from scratch",
-        "self-driving",
-        "autonomous vehicles?",
-        "search engine",
-        "social network",
-        "social media platform",
-        "web browser",
-        "compiler",
-        "game engine",
-        "electronic health records?",
-        "ehr",
-        "erp",
-        "ride[- ]?sharing platform",
-        "in \\d+ countries",
-        "all benchmarks",
-        "large language model",
-        "foundation model",
-        "operating systems",
-    ]
+# Only when the student proposes to BUILD the thing: a build verb, a few filler words, then the
+# object. 'explains compiler errors', 'uses a large language model', 'hides ads on a social network'
+# and 'teaches cooking from scratch' name the same words but build none of them.
+_BUILD = r"(?:build|create|develop|make|write|design|implement|train|launch)(?:ing)?"
+_FILL = (
+    r"(?:\s+(?:an?|the|our|my|own|new|custom|full|complete|entire|global|whole|open[- ]source))"
+    r"{0,4}"
+)
+_OBJECT = (
+    r"(?:operating systems?|kernel|compiler|web browser|browser engine|search engine|game engine"
+    r"|social network|social media platform|self-driving\s+\w+(?:\s+\w+)?|autonomous vehicles?"
+    r"|electronic health records?(?:\s+system)?|ehr system|erp(?:\s+system)?"
+    r"|ride[- ]?sharing platform|(?:large language|foundation) model"
+    r"|(?:programming|database) (?:language|engine))"
+)
+_HUGE = re.compile(
+    rf"\b{_BUILD}{_FILL}\s+{_OBJECT}\b"
+    rf"|\b(?:full|complete|entire|global|brand[- ]new)\s+{_OBJECT}\b",
+    re.IGNORECASE,
+)
+# 'train a model from scratch', 'beats the best open models on all benchmarks'
+_HUGE_TRAIN = re.compile(
+    r"\btrain(?:ing)?\s+(?:an?\s+)?(?:\w+\s+){0,3}models?\s+from scratch\b"
+    r"|\bbeats?\s+(?:the\s+)?best\b[^.]{0,40}\ball benchmarks\b",
+    re.IGNORECASE,
+)
+_HUGE_SCALE = re.compile(
+    r"\b(?:in|across)\s+(?:\d{2,}|dozens of|hundreds of)\s+countries\b", re.IGNORECASE
 )
 
 
 def is_huge(text: str) -> bool:
-    """True when the idea names something far beyond one student team's hours."""
-    return bool(_HUGE.search(text))
+    """True when the idea proposes to build something far beyond one student team's hours."""
+    return bool(_HUGE.search(text) or _HUGE_TRAIN.search(text) or _HUGE_SCALE.search(text))
 
 
 def infer_scope(text: str) -> str:

@@ -569,7 +569,8 @@ def test_same_user_is_lenient_when_a_side_is_unknown() -> None:
         "Train a large language model from scratch that beats the best open models on all benchmarks.",
         "A global ride sharing platform with drivers, payments, maps and live tracking in 50 countries.",
         "A full electronic health record system for hospitals with billing and lab integration.",
-        "A self-driving car stack for city streets.",
+        "Design a self-driving car stack for city streets.",
+        "Create a new programming language with its own compiler.",
     ],
 )
 def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
@@ -585,6 +586,14 @@ def test_ideas_far_beyond_a_semester_are_flagged_huge(idea: str) -> None:
         "A browser extension that shows the real price history of a product.",
         "A tool that converts a PDF timetable into a calendar file.",
         "A weather app that shows the forecast for seven days.",
+        # reviewer's reproductions: the same words, but nothing huge is built
+        "A VS Code plugin that explains compiler errors in plain words",
+        "A study app that uses a large language model to turn notes into quizzes",
+        "A Discord bot built on a foundation model API to answer course questions",
+        "A tool that explains Linux kernel panic logs",
+        "A browser extension that hides ads on a social network",
+        "A script that checks how a student blog ranks on a search engine",
+        "A recipe app that teaches cooking from scratch",
     ],
 )
 def test_ordinary_ideas_are_not_flagged_huge(idea: str) -> None:

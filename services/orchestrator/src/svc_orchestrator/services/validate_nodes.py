@@ -942,6 +942,12 @@ class ValidateNodes:
                 note = f"verdict not cached: {reason}"
                 card["notes"].append(note)
                 extra["notes"] = [*extra.get("notes", []), note]
+            elif any(isinstance(sc, dict) and sc.get("fallback") for sc in state.scores):
+                # the cache key names the configured scorer: another model's answer must not be
+                # served as its result (issue #285)
+                note = "verdict not cached: a fallback model answered, not the configured one"
+                card["notes"].append(note)
+                extra["notes"] = [*extra.get("notes", []), note]
             else:
                 await self._store_in_cache(state, card)
         return {**await self._finish(state, card, status), **extra}

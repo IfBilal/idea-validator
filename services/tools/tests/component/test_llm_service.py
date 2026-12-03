@@ -591,3 +591,162 @@ async def test_a_daily_cap_429_is_not_waited_out_or_retried() -> None:
         await build(poster, sleeps=sleeps).complete(request())
     assert caught.value.details["daily_cap"] is True
     assert len(poster.calls) == 1 and sleeps == []
+
+
+# ---- the fallback chain (issue #285) ---------------------------------------------------------
+def chain_config(**second: Any) -> LlmConfig:
+    return parse_llm_config(
+        {
+            "aliases": {
+                "hosted-default": {
+                    "provider": "groq",
+                    "base_url": "https://api.groq.com/openai/v1",
+                    "model": "primary",
+                    "api_key_env": "GROQ_API_KEY",
+                    "price_in_per_mtok": 0.5,
+                    "price_out_per_mtok": 1.5,
+                    "fallback": ["hosted-cheap"],
+                },
+                "hosted-cheap": {
+                    "provider": "openai",
+                    "base_url": "https://api.openai.com/v1",
+                    "model": "second",
+                    "api_key_env": "OPENAI_API_KEY",
+                    "price_in_per_mtok": 0.1,
+                    "price_out_per_mtok": 0.4,
+                    **second,
+                },
+            }
+        },
+        ALLOW,
+    )
+
+
+def limited(after: str = "3", body: bytes = b"") -> RawResponse:
+    return RawResponse(429, {"retry-after": after}, body, False)
+
+
+async def test_a_rate_limited_primary_is_answered_by_its_fallback_and_says_so() -> None:
+    poster = FakePoster(limited("90"), reply('{"score": 2}'))
+    out = await build(poster, config=chain_config(), clock=[100.0]).complete(request())
+    assert out.content == '{"score": 2}'
+    assert (out.model, out.fallback_from) == ("second", "hosted-default")
+    assert len(poster.calls) == 2  # one attempt on each entry, never more
+
+
+async def test_a_cooling_primary_is_skipped_by_the_next_call_not_tried_again() -> None:
+    poster = FakePoster(limited("90"), reply(), reply())
+    service = build(poster, config=chain_config(), clock=[100.0])
+    await service.complete(request())
+    await service.complete(request())
+    assert len(poster.calls) == 3  # call 1: primary then second; call 2: second only
+
+
+async def test_a_daily_cap_keeps_the_primary_out_for_a_day() -> None:
+    capped = limited("1", b'{"error":{"details":[{"quotaId":"GenerateRequestsPerDayPerProject"}]}}')
+    poster = FakePoster(capped, reply(), reply())
+    now = [100.0]
+    service = build(poster, config=chain_config(), clock=now)
+    await service.complete(request())
+    now[0] = 100.0 + 3600  # an hour later it is still out
+    await service.complete(request())
+    assert len(poster.calls) == 3
+
+
+async def test_a_refusal_caused_by_our_own_request_does_not_walk_the_chain() -> None:
+    poster = FakePoster(reply(status=400, raw=b'{"error":{"message":"bad request"}}'), reply())
+    with pytest.raises(UpstreamError):
+        await build(poster, config=chain_config(), clock=[100.0]).complete(request())
+    assert len(poster.calls) == 1  # a 400 is raised as UpstreamError by the poster: no second try
+
+
+async def test_when_every_entry_fails_the_last_error_is_raised() -> None:
+    poster = FakePoster(limited("90"), limited("40"))
+    with pytest.raises(RateLimited) as caught:
+        await build(poster, config=chain_config(), clock=[100.0]).complete(request())
+    assert caught.value.details["retry_after"] == 40
+    assert len(poster.calls) == 2
+
+
+async def test_an_entry_without_a_key_is_skipped_to_the_next_one() -> None:
+    poster = FakePoster(reply('{"score": 4}'))
+    out = await build(
+        poster, keys={"OPENAI_API_KEY": "sk-other"}, config=chain_config(), clock=[100.0]
+    ).complete(request())
+    assert out.fallback_from == "hosted-default" and len(poster.calls) == 1
+
+
+def test_a_fallback_must_exist_and_may_not_repeat_or_chain() -> None:
+    base = {
+        "provider": "groq",
+        "base_url": "https://api.groq.com/openai/v1",
+        "model": "m",
+        "api_key_env": "GROQ_API_KEY",
+        "price_in_per_mtok": 0,
+        "price_out_per_mtok": 0,
+    }
+    for bad, text in (
+        ({"a": {**base, "fallback": ["zzz"]}}, "not an alias"),
+        ({"a": {**base, "fallback": ["a"]}}, "repeats"),
+        (
+            {"a": {**base, "fallback": ["b"]}, "b": {**base, "fallback": ["a"]}},
+            "fallback of its own",
+        ),
+    ):
+        with pytest.raises(ValueError, match=text):
+            parse_llm_config({"aliases": bad}, ALLOW)
+
+
+async def test_pinning_a_call_with_allow_fallback_false_never_uses_the_fallback() -> None:
+    poster = FakePoster(limited("90"), reply())
+    with pytest.raises(RateLimited):
+        await build(poster, config=chain_config(), clock=[100.0]).complete(
+            request(allow_fallback=False)
+        )
+    assert len(poster.calls) == 1
+
+
+async def test_the_answer_names_the_alias_that_gave_it() -> None:
+    plain = await build(FakePoster(reply()), config=chain_config()).complete(request())
+    assert (plain.alias, plain.fallback_from) == ("hosted-default", None)
+    fell = await build(
+        FakePoster(limited("90"), reply()), config=chain_config(), clock=[100.0]
+    ).complete(request())
+    assert (fell.alias, fell.fallback_from) == ("hosted-cheap", "hosted-default")
+
+
+async def test_the_whole_chain_ends_inside_the_budget_the_caller_waits_for() -> None:
+    """Primary times out on every attempt; the fallback must still get a call that fits."""
+    from svc_tools.services.llm import CHAIN_BUDGET_S
+
+    now = [0.0]
+    used: list[float] = []
+
+    class SlowPoster:
+        def __init__(self) -> None:
+            self.calls: list[float] = []
+
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            self.calls.append(timeout_s)
+            if "api.groq.com" in str(checked):
+                now[0] += timeout_s  # the primary hangs until its timeout
+                raise UpstreamTimeout("slow")
+            used.append(timeout_s)
+            return reply()
+
+    async def sleep(seconds: float) -> None:
+        now[0] += seconds
+
+    service = LlmService(
+        config=chain_config(timeout_s=90),
+        policy=UrlPolicy(ALLOW, Resolver()),
+        poster=SlowPoster(),
+        keys={"GROQ_API_KEY": KEY, "OPENAI_API_KEY": "sk-other"},
+        budget=LlmBudget(max_tokens=60_000, max_cost_usd=Decimal("0.25")),
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    out = await service.complete(request())
+    assert out.alias == "hosted-cheap"
+    assert now[0] <= CHAIN_BUDGET_S  # nothing ran past the budget
+    assert all(t <= CHAIN_BUDGET_S for t in used)

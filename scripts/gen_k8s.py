@@ -48,7 +48,11 @@ SERVICES: dict[str, dict[str, Any]] = {
     },
     "orchestrator": {"module": "m3", "replicas": 2, "secrets": ["DATABASE_URL"]},
     "scouts": {"module": "m4", "replicas": 1, "secrets": ["DATABASE_URL"]},
-    "tools": {"module": "m5", "replicas": 2, "secrets": ["GROQ_API_KEY", "GEMINI_API_KEY"]},
+    "tools": {
+        "module": "m5",
+        "replicas": 2,
+        "secrets": ["GROQ_API_KEY", "GEMINI_API_KEY", "ZAI_API_KEY"],
+    },
     "kb": {
         "module": "m6",
         "replicas": 2,
@@ -375,10 +379,14 @@ def _env(name: str) -> list[dict[str, Any]]:
     if pvc := SERVICES[name].get("pvc"):
         env.append({"name": "TRACE_DIR", "value": pvc["mount"]})
     for key in ["INTERNAL_TOKEN", *SERVICES[name]["secrets"]]:
-        env.append(
-            {"name": key, "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": key}}}
-        )
+        ref: dict[str, Any] = {"name": "app-secrets", "key": key}
+        if key in OPTIONAL_SECRET_KEYS:
+            ref["optional"] = True  # a missing optional key disables its provider, not the pod
+        env.append({"name": key, "valueFrom": {"secretKeyRef": ref}})
     return env
+
+
+OPTIONAL_SECRET_KEYS = frozenset({"GEMINI_API_KEY", "ZAI_API_KEY"})
 
 
 def _meta(name: str, module: str | None = None) -> dict[str, Any]:

@@ -1,0 +1,325 @@
+{
+  "summary": {
+    "ideas_planned": 5,
+    "ideas_run": 5,
+    "ideas_ok": 5,
+    "ideas_not_run": 0,
+    "errors": {},
+    "error_rows": [],
+    "dimensions_scored": 5,
+    "dimensions_possible": 30,
+    "share_scored": 0.1667,
+    "scored_by_dimension": {
+      "demand_pain": 0,
+      "competition": 1,
+      "differentiation": 1,
+      "feasibility": 1,
+      "risk": 1,
+      "learning": 1
+    },
+    "abstentions_by_reason": {
+      "model_or_gate_no_evidence": 18,
+      "claim_removed": 5,
+      "invalid_evidence_ids": 2
+    },
+    "claims_removed_by_rule": {
+      "competitor not in knowledge base": 2,
+      "quote does not support": 3
+    },
+    "claims_total": 10,
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 3,
+      "NO-GO": 2
+    },
+    "seconds_mean": 197.4,
+    "tokens_mean": 20438,
+    "cost_usd_total": 0.01743,
+    "scorer_models": {
+      "hosted-default": 30
+    },
+    "ideas_sha256": "36c61bdec9cfd34a0118b4821309ba0992c030d6f577a244644057d3aab83ea9",
+    "image_tag": "9eea57f",
+    "scorer_model": "hosted-default",
+    "date": "2026-12-03"
+  },
+  "rows": [
+    {
+      "id": "D001",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_e94ee41406fc",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [
+        "competitor not in knowledge base"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 194.4,
+      "tokens": 19680,
+      "cost_usd": 0.00320625
+    },
+    {
+      "id": "D002",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_d8b199f8eb92",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "competition": {
+          "score": 4.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "SetScout is a price\u2011tracker that checks whether a sale is a real deal (card_a32aba98#c0). [model 4.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": 2.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "SetScout is a Lego price tracker that checks if a \"sale\" is a real deal (card_a32aba98#c0) and mimik is a browser extension that captures user interactions to generate step\u2011by\u2011step guides (card_7a4785"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "quote does not support",
+        "quote does not support"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 194.3,
+      "tokens": 20601,
+      "cost_usd": 0.00367065
+    },
+    {
+      "id": "D003",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_3957f3c59a73",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 0,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 178.0,
+      "tokens": 19019,
+      "cost_usd": 0.003126
+    },
+    {
+      "id": "D004",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_687838c49895",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Fattura parses credit card PDF statements and splits family bills (card_3bd11b09#c0). [model 2.0, prior 5.0, alpha 0.6]"
+        },
+        "feasibility": {
+          "score": 1.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Fattura parses credit\u2011card statements and splits family bills (card_3bd11b09#c0) and Thrupage provides a shared to\u2011do page for multiple agents (card_76941db2#c0). [model 1.0, prior 1.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "competitor not in knowledge base",
+        "quote does not support"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 226.4,
+      "tokens": 22602,
+      "cost_usd": 0.0040656
+    },
+    {
+      "id": "D005",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_0da109c44120",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "risk": {
+          "score": 5.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The evidence shows a collection of small websites and directories without indicating legal or privacy concerns (card_c63f3b0c#c0). [model 5.0, prior 5.0, alpha 0.6]"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 193.7,
+      "tokens": 20286,
+      "cost_usd": 0.0033618
+    }
+  ]
+}

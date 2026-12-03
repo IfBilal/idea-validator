@@ -14,6 +14,7 @@ robots_exempt:
   - api.anthropic.com
   - generativelanguage.googleapis.com
   - api.groq.com
+  - api.z.ai
 allow_list:
   - hacker-news.firebaseio.com
   - hn.algolia.com
@@ -28,6 +29,7 @@ allow_list:
   - api.anthropic.com
   - generativelanguage.googleapis.com
   - api.groq.com
+  - api.z.ai
   # model weights download (model-import Job, via M5)
   - github.com
   - objects.githubusercontent.com
