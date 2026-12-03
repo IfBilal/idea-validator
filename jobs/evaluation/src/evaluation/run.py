@@ -221,6 +221,11 @@ async def _execute(
         "resumed": len(previous),
     }
     meta["tuning_cases"] = len(cases)
+    meta["scorer_calls_by_model"] = _sum_counts(r.get("scorer_models") for r in rows)
+    meta["rule_versions"] = sorted(
+        {json.dumps(r["versions"], sort_keys=True) for r in rows if r.get("versions")}
+    )
+    meta["scored_dimensions"] = sum(int(r.get("scored_dimensions") or 0) for r in rows)
     results = build_results(rows, meta)
     document = json.dumps(results, indent=2) + "\n"
     target = args.out / f"{finished.strftime('%Y%m%dT%H%M%SZ')}.json"
@@ -268,6 +273,14 @@ def _write_cases(target: Path, cases: list[dict[str, Any]]) -> None:
         _say(f"wrote {path} ({len(cases)} cases)")
     except FileExistsError:
         _say(f"{path} already exists: not overwritten")
+
+
+def _sum_counts(parts: Any) -> dict[str, int]:
+    total: dict[str, int] = {}
+    for part in parts:
+        for k, v in (part or {}).items():
+            total[k] = total.get(k, 0) + int(v)
+    return dict(sorted(total.items()))
 
 
 def main(

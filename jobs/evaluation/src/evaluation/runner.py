@@ -328,6 +328,7 @@ async def _finish(
         "score": card["score"],
         "confidence": card["confidence"],
         "scorer_models": _model_counts(card),
+        "versions": card["versions"] if isinstance(card.get("versions"), dict) else None,
         "scored_dimensions": sum(
             1 for s in card.get("scores", []) if isinstance(s, dict) and s.get("score") is not None
         ),
