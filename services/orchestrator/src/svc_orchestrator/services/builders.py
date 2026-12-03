@@ -51,8 +51,12 @@ REASON_MAX = 600
 # ---- evidence ------------------------------------------------------------------------------
 EVIDENCE_PLAN = "q2"  # part of the verdict cache key: a new query plan can change the verdict
 CORE_CHARS = 120
+MIN_CORE_WORDS = 3  # a core shorter than this is not a search phrase: the full text is used
+# Only clear rationale markers cut the sentence. A bare 'which', 'while' or 'as' is ordinary
+# grammar ("an app that shows students which courses clash") and would destroy the phrase.
 _RATIONALE = re.compile(
-    r",?\s+(?:because|since|so that|so they|so people|which|that lose|to avoid|while|as )\b.*$",
+    r",?\s+(?:because|since|so that|so they|so people|in order to|which lose|that lose"
+    r"|to avoid)\b.*$",
     re.IGNORECASE,
 )
 
@@ -60,7 +64,9 @@ _RATIONALE = re.compile(
 def core_phrase(idea_text: str) -> str:
     """The idea without its because-clause, cut at a word boundary: what a search should match."""
     text = " ".join(idea_text.split())
-    core = _RATIONALE.sub("", text).strip(" .,;") or text
+    core = _RATIONALE.sub("", text).strip(" .,;")
+    if len(core.split()) < MIN_CORE_WORDS:
+        core = text.strip(" .,;")  # too little left: keep the whole sentence
     if len(core) > CORE_CHARS:
         core = core[:CORE_CHARS].rsplit(" ", 1)[0]
     return core

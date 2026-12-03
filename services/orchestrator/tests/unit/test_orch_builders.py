@@ -70,6 +70,22 @@ def test_core_phrase_cuts_the_rationale_and_long_text_at_a_word() -> None:
     assert len(long) <= builders.CORE_CHARS and not long.endswith(" ")
 
 
+@pytest.mark.parametrize(
+    "idea",
+    [
+        "A tool which turns lecture recordings into revision quizzes",
+        "An app that shows students which courses clash while they plan a timetable",
+        "A site that works as a shared calendar for flatmates",
+    ],
+)
+def test_ordinary_grammar_is_not_cut_as_a_rationale(idea: str) -> None:
+    assert builders.core_phrase(idea) == idea
+
+
+def test_a_core_of_fewer_than_three_words_falls_back_to_the_whole_sentence() -> None:
+    assert builders.core_phrase("Todo app because I forget") == "Todo app because I forget"
+
+
 def test_long_ideas_are_truncated_in_queries() -> None:
     queries = builders.evidence_queries("x" * 4000)
     assert all(len(q) <= 340 for q in queries)
