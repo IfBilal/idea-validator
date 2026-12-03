@@ -1,4 +1,7 @@
-import gzip, json, sys, importlib.util
+import gzip
+import importlib.util
+import json
+import sys
 
 sys.path.insert(0, "libs/common/src")
 spec = importlib.util.spec_from_file_location("inj_old", "/tmp/jd/injection_old.py")
