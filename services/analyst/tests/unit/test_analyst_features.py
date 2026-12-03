@@ -600,3 +600,17 @@ def test_ordinary_ideas_are_not_flagged_huge(idea: str) -> None:
     from svc_analyst.services.features import is_huge
 
     assert not is_huge(idea)
+
+
+def test_the_dev_set_huge_ideas_are_flagged_and_the_vscode_plugin_is_not() -> None:
+    """Bilal's acceptance (#295): D023 to D026 flagged, D014 not (eval/dev/ideas.jsonl)."""
+    import json
+    from pathlib import Path
+
+    from svc_analyst.services.features import is_huge
+
+    path = Path(__file__).resolve().parents[4] / "eval" / "dev" / "ideas.jsonl"
+    ideas = {r["id"]: r["idea_text"] for r in map(json.loads, path.read_text().splitlines())}
+    flagged = [i for i, t in ideas.items() if is_huge(t)]
+    assert flagged == ["D023", "D024", "D025", "D026"], f"flagged: {flagged}"
+    assert not is_huge(ideas["D014"])
