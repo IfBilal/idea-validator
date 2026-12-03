@@ -292,3 +292,9 @@ async def test_a_row_records_which_model_answered_each_dimension() -> None:
     fake = FakeGateway({"eval L1": {"card": good_card("GO", scores=scores)}})
     row = await run_one(fake, make_item())
     assert row["scorer_models"] == {"hosted-default": 2}
+
+
+async def test_a_row_keeps_the_rule_versions_of_its_card() -> None:
+    fake = FakeGateway({"eval L1": {"card": good_card("GO", versions={"engine": "m11@v1"})}})
+    row = await run_one(fake, make_item())
+    assert row["versions"] == {"engine": "m11@v1"}
