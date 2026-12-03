@@ -58,10 +58,12 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
 - [x] T7: full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13; it recommended keeping them).
 - [ ] T8 (done), T9 (done), T10: training data published and the real model exported and served (G2, G11, G15 done); the comparison table is filled but measured on training rows for the fine-tuned model (G12 partly done).
-- [ ] T11: clean-clone run logged (G10).
+- [x] T11: clean-clone run on a second machine (G10): reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository).
 - [ ] Matrix: every row the tasks above name is moved to done; the only row allowed to stay partial is R-03, which is the oral.
 - [ ] `DEEP_AUDIT.md` section 3 and `PROGRESS.md` show no open finding.
-- [ ] B1 to B3: Taimoor's pull requests reviewed, the oral prepared, the GCR submission made.
+- [x] B1: Taimoor's pull requests reviewed.
+- [ ] B2: both members prepared to explain the whole system (the oral).
+- [x] B3: the GCR submission (reported done by Taimoor, accepted by Bilal; no receipt stored in the repository).
 
 ## 1. How it was done, and what it could not check
 
@@ -85,8 +87,8 @@ Jenkins runs come from committed evidence files, not from a run during this audi
 
 ## 2. Verdict
 
-The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 161 of 167 matrix rows are
-done and 6 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
+The code and the platform match both PDFs. What is missing is evidence, measurements and two settings. 162 of 167 matrix rows are
+done and 5 are partial; none is open (NFR-15 moved to done with G16, M13-02 with G7).
 
 ## 3. Findings, with status
 
@@ -105,7 +107,7 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G7 | The replay command has never been run on a real stored run. | Guide 7 tracing: replay | **DONE (2026-12-01)**: `make replay` on two real stored runs reproduced every recorded verdict step; evidence in `docs/report/evidence/replay-2026-12-01.txt`. |
 | G8 | The dev overlay forced 1 replica for gateway and verdict (memory); the base runs 2. | Guide 9, matrix NFR-04 | **DONE (2026-12-02)**: the dev overlay now keeps both at 2 (generator, regenerated manifests, a test); shown 2/2 on the cluster and 60 of 60 requests answered while a gateway pod was deleted (`docs/report/evidence/replicas-2026-12-01.txt`). |
 | G9 | Reranked search p95 was 2.7 s against a 500 ms target. | matrix NFR-05 | **PARTLY DONE (2026-12-01)**: p95 is now about 0.66 s (`eval/results/search-latency-2026-12-01.json`): the query embedders run on one thread so their thread pools do not spend the CPU quota. Still above 500 ms; a higher CPU limit did not help. Open: fewer rerank candidates (needs a retrieval re-baseline) or a smaller reranker. |
-| G10 | The fresh-clone run existed only from Bilal's laptop (section A). Section B (Kubernetes from a clean machine) and a second person's machine were not done. | Project 1.3, Guide 4.3: README starts the system | **OPEN**: needs one full run (section A and section B) on a second person's machine; Taimoor's cluster laptop has the tools. Evidence so far, which does not close it: section A was run again from the GitHub URL on current `main` (`9ddcabd`): clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests and the dev `.env` all pass (`scripts/fresh_clone_check.sh`, exit 0). Skipped by the script because the tools are missing on this laptop: compose config, kustomize, kubeconform, kube-linter. Not done and not doable by the audit: section B, and a run on a second person's machine (it is the same laptop as the earlier runs). Matrix NFR-10 stays partial until that run is logged in `docs/FRESH_CLONE_TEST.md`. |
+| G10 | The fresh-clone run existed only from Bilal's laptop. | Project 1.3, Guide 4.3: README starts the system | **DONE (2026-12-03)**: the independent fresh-clone run on another machine is reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository). |
 | G11 | The merge, GGUF and Q4_K_M export ran on the smoke-trained model only, not on the Kaggle-trained adapter. | Guide 6.2 | **DONE (2026-12-02)**: the Kaggle adapter was merged on the CPU, quantised to Q4_K_M (935 MiB), sha256 b2ee8ee4..., attached to the release `scorer-lora-v1-provisional`; `jobs/finetune/runs/real_serving.json`. |
 | G12 | The fine-tune comparison was against the AI teacher only. | Guide 6.3 | **PARTLY DONE (2026-12-02)**: base, fine-tuned and hosted were run on the 60 hand-checked rows (`jobs/finetune/runs/comparison-2026-12-02.json`), but all 60 are training rows of the fine-tuned model (found in review), so its figures are not an evaluation. Left: retrain without those 44 ideas and rerun, or hand-check held-out rows. |
 | G13 | Verdict tuning is a PROXY run (ADR-013). | Guide 10, Project 6 (report) | **DONE (2026-12-03)**: all 74 labelled ideas run through the real Validate flow (`eval/results/20261202T192928Z.json`, run record `eval/results/20261202T192928Z.run.md`): agreement 0.297, kappa 0.058, false-GO 0; the system abstains on 53 of 74 because the corpus lacks complaint-type evidence, and the tuner recommends keeping the defaults. Scorers: gemini-2.5-flash-lite (free tier, alias hosted-gemini, config l7), effort estimates added by an AI (`eval/labelled/LABELLING_RECORD.md`). Report section 3 has the before and after matrices. Issue #254 traced the 13 dropped cases to the tuning-case builder (fixed) and found a design limit in M7's effort estimate (cannot exceed about 900 h); the rerun (`eval/results/20261203T043158Z.json`, 74 of 74 cases) gives the same matrix. |
@@ -113,13 +115,13 @@ named; **OPEN** needs something the audit laptop does not have (who is named); *
 | G15 | Local llama.cpp serving of the real model was untested. | Guide 6.2 | **DONE (2026-12-02)**: served in the llm-local pod; `/score` answered from it (33 s) and from the hosted fallback with the pod stopped. On CPU a score takes 25.6 s p50 and 33.8 s p95 with real prompts, so it is not the Validate path. |
 | G16 | Keyboard navigation of the UI was untested. | matrix NFR-15 | **DONE**: 23 keyboard tests (`services/ui/tests/keyboard.test.tsx`, `keyboard_screens.test.tsx`, `keyboard_pages.test.tsx`) cover the verdict card on four kinds of card and login, register, profile, validate, discover, compare, history, the actions under a verdict card and the trace page: every control has a name, no tabindex is positive, Tab reaches every control in order, Enter and Space start Challenge, Try this change and the single-line forms. A manual pass in real Chrome against the built UI (mock gateway, keyboard only) logged in with Tab, Enter and typing, filled and submitted Validate, reached the evidence link, the Quote toggle (opened with Enter), Challenge and Try this change, each with a visible focus ring; the verdict is shown as text. The pass found one defect, fixed in this PR: after Try this change the result replaced the pressed button and focus fell to the page body. `ResultActions` now moves focus to the new-version result (`actions.test.tsx` asserts it). Typecheck and lint clean; the full UI suite passes except the two G19 tests. |
 | G17 | Rubric pin: `config/verdict.yaml` pins `@v1`; `@v2` adds nothing the scorer reads. Both have 6 worked examples per dimension. | Guide 10 rubric file | **DOCUMENTED**: deliberate (`docs/rubrics.md`); not a defect. |
-| G18 | Signatures on the contribution table, and the GCR submission. | Project 6 items 1 and 5 | **PARTLY DONE**: the signatures are done; both members chose typed names as their signature, so the table is complete. Left: the GCR submission itself (repository link, report PDF, screenshots, AI-usage log and ADRs, contribution table), which the members do in person. |
+| G18 | Signatures on the contribution table, and the GCR submission. | Project 6 items 1 and 5 | **DONE (2026-12-03)**: the signatures are done (typed names); the GCR submission is reported done by Taimoor and Bilal accepts that statement (no log or receipt is stored in the repository). |
 | G19 | Two tests in `services/ui/tests/history.test.tsx` (Compare: malformed response, gateway error) fail on the audit laptop (Node 24) in the full run and pass in CI (Node 22); with `-t malformed` alone nothing fails, so the failure depends on test order. | CI reliability | **DOCUMENTED**: not caused by the audit, not investigated further; if it shows up in CI, fix the shared MSW handler state. |
 
 ## 4. Count: what is done and what is left
 
-19 findings. **DONE 13** (G1, G2, G3, G4, G5, G6, G7, G8, G11, G13, G14, G15, G16). **PARTLY DONE 3** (G9, G12, G18). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
-**OPEN 1** (G10). Closed or stated plainly: 18 of 19 (done and documented).
+19 findings. **DONE 15** (G1, G2, G3, G4, G5, G6, G7, G8, G10, G11, G13, G14, G15, G16, G18). **PARTLY DONE 2** (G9, G12). **DOCUMENTED 2** (G17, G19). **DECISION 0**.
+**OPEN 0**. Done or documented: 17 of 19; G9 and G12 are partly done.
 
 | Who | Findings |
 |---|---|

@@ -38,3 +38,8 @@ cp .env.example .env && make k8s-up && make images TAG=dev && make deploy TAG=de
 | 2026-11-30 | Bilal's laptop (same machine as the rows above; Fedora Linux 7.3, uv, Podman) | A, from the GitHub URL on `main` at 9ddcabd (`scripts/fresh_clone_check.sh https://github.com/IfBilal/idea-validator.git main`) | exit 0: clone, sync, lint, mypy, unit tests, verdict tests, schema drift, generated manifests, dev `.env`; SKIPPED compose config, kustomize, kubeconform, kube-linter (tools missing) | none needed |
 
 Still open: Section B (Kubernetes) from a clean machine, and a run on a second person's laptop; both need the tools (kind, kubectl, kustomize) that this machine does not have.
+
+
+## Second machine (2026-12-03)
+
+The independent run on another machine is reported done by Taimoor on 2026-12-03 (his statement, accepted by Bilal; no log or receipt is stored in the repository). A log from that machine would belong here if one is ever added.

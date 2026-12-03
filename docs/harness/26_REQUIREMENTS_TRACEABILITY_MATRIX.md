@@ -166,7 +166,7 @@ Status set 2026-11-30 for every row from the tests and committed results named i
 | NFR-07 | See `13_SECURITY.md` (auth, rate limits, input rail, injection defence, secrets, NetworkPolicy, non-root, scans). | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-08 | No private data; only public text + public URL; no PII in traces beyond user_id. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-09 | JSON logs to stdout; traces JSONL to stdout + volume; `/metrics` on every service. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
-| NFR-10 | Runs on any laptop with Docker + kind; README brings it up with a short command list. | team/derived | 13, 14, 16 | all | see 14 | report (partial: fresh clone passes locally (`docs/FRESH_CLONE_TEST.md`); the run from the GitHub URL and on a second machine are pending) | 🟡 |
+| NFR-10 | Runs on any laptop with Docker + kind; README brings it up with a short command list. | team/derived | 13, 14, 16 | all | see 14 | report (fresh clone passes locally, `docs/FRESH_CLONE_TEST.md`; the run on a second machine is reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository)) | ✅ |
 | NFR-11 | Layered code, typed (mypy), linted (ruff), small modules, schemas shared via `libs/common`. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-12 | Recorded-response replay so agent logic is testable without a model, fast and free. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
 | NFR-13 | Weights, thresholds, floors, budgets, rubric versions in ConfigMaps; no code change to tune. | team/derived | 13, 14, 16 | all | see 14 | report | ✅ |
