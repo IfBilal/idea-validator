@@ -340,7 +340,7 @@ class LlmService:
         body: dict[str, Any] = {
             "model": alias.model,
             "messages": [m.model_dump() for m in req.messages],
-            "max_tokens": req.max_tokens,
+            "max_tokens": max(req.max_tokens, alias.min_completion_tokens or 0),
             "temperature": req.temperature,
         }
         if alias.reasoning_effort:

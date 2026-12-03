@@ -750,3 +750,22 @@ async def test_the_whole_chain_ends_inside_the_budget_the_caller_waits_for() -> 
     assert out.alias == "hosted-cheap"
     assert now[0] <= CHAIN_BUDGET_S  # nothing ran past the budget
     assert all(t <= CHAIN_BUDGET_S for t in used)
+
+
+async def test_a_reasoning_alias_gets_room_to_think_before_it_answers() -> None:
+    """glm-4.5-flash used 799 of 800 tokens thinking and answered nothing (2026-12-03 probe)."""
+    sent: list[dict[str, Any]] = []
+
+    class Capture(FakePoster):
+        async def post(self, checked, headers, body, timeout_s, max_bytes):  # type: ignore[no-untyped-def]
+            sent.append(json.loads(body))
+            return await super().post(checked, headers, body, timeout_s, max_bytes)
+
+    config = chain_config(min_completion_tokens=3000)
+    await build(Capture(limited("90"), reply()), config=config, clock=[100.0]).complete(
+        request(max_tokens=800)
+    )
+    assert [b["max_tokens"] for b in sent] == [
+        800,
+        3000,
+    ]  # the primary keeps 800, the fallback 3000
