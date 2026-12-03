@@ -187,15 +187,15 @@ Per-dimension MAE (all 60):
 
 Reading it: on ideas it has not seen, the fine-tuned model agrees with the labels far better than the base model (MAE 0.55 against 1.44; on the 52 rows with a number 0.35 against 1.18; valid JSON 100 against 92 percent) and than the hosted model (1.12), and it cites only real evidence ids (100 percent against 72 for hosted). This is what a model trained to imitate a teacher should do when scored against that same teacher's labels, so it shows that the imitation generalises to unseen ideas, **not** that the fine-tuned model is more accurate than a person or than the hosted model. The one dimension where it does not win is learning (hosted 0.40 against 0.55), the case where fine-tuning did not help here. Hosted is the fastest per call at the median (1.4 s) but its p95 (39.0 s) includes the free-tier pacing waits; the fine-tuned model takes about 10 s on this CPU. Limits: 60 rows, intervals overlap in places, labels are an AI teacher's, and the earlier 60-row table above (training rows) stays as the record of what was run first.
 
-**The same outputs against a second AI review (2026-12-03): the lead does not hold.** Two fresh AI agents (no earlier context, 30 rows each, neither wrote the drafts) re-judged the 60 rows; they changed 38 labels, 28 are now abstentions (8 before) and they marked 26 as unsure. This is **AI review, not a hand check** (`jobs/finetune/data/ai_reviews_heldout/`). The saved model outputs, rescored (MAE counts an abstaining label as 0):
+**The same outputs against a second AI review (2026-12-03): the lead does not hold.** Two fresh AI agents (no earlier context, 30 rows each, neither wrote the drafts) re-judged the 60 rows; they changed 38 labels, 28 are now abstentions (8 before) and they marked 26 as unsure. This is **AI review, not a hand check** (`jobs/finetune/data/ai_reviews_heldout/`). The saved model outputs, rescored with `scripts/rescore_heldout_ai.py` (an abstaining label counts as 0; "numbers" = rows where the model gave a number, as in the table above; "all 60" also counts a model abstention or unparsable reply as 0):
 
-| Model | MAE, teacher drafts | MAE, second AI review [95% CI] | numeric pairs only, second review (n) | abstains where the review abstains |
-|---|---|---|---|---|
-| base | 1.44 | 2.24 [1.86, 2.64] | 1.55 (29) | 5 of 28 |
-| fine-tuned | 0.55 | 1.58 [1.28, 1.90] | 0.81 (32) | 5 of 28 |
-| hosted | 1.12 | 1.53 [1.06, 2.03] | 1.00 (26) | 18 of 28 |
+| Model (rows with a number) | MAE numbers, teacher drafts | MAE numbers, second AI review [95% CI] | MAE all 60, teacher / second review | numeric pairs only, second review (n) | abstains where the review abstains |
+|---|---|---|---|---|---|
+| base (49) | 1.44 | 2.24 [1.86, 2.64] | 1.64 / 1.98 | 1.55 (29) | 5 of 28 |
+| fine-tuned (55) | 0.55 | 1.58 [1.28, 1.90] | 0.61 / 1.45 | 0.81 (32) | 5 of 28 |
+| hosted (36) | 1.12 | 1.53 [1.06, 2.03] | 1.48 / 1.13 | 1.00 (26) | 18 of 28 |
 
-The fine-tuned model still beats the base model, but overall it is level with the hosted model (intervals overlap) and it abstains far less often than the review does. The large first-table lead mostly measured imitation of the teacher. The Guide 6.1 requirement that at least 60 examples are checked **by hand** and fixed is not met for this held-out set.
+Against the second review the fine-tuned model's lead over the hosted model is gone: level on rows with a number (intervals overlap) and **behind** it on all 60 rows (1.45 against 1.13), because it scores where the review finds no usable evidence. The large first-table lead mostly measured imitation of the teacher. The Guide 6.1 requirement that at least 60 examples are checked **by hand** and fixed is not met for this held-out set.
 
 **A case where fine-tuning did not help.** The student learned to imitate the teacher, so every figure above measures agreement with an AI, not accuracy. Two measured limits: (1) it generalises worse to the real ideas than to generated ones (MAE vs teacher 0.455 on held-out generated ideas, 0.663 on the 74 labelled ideas; within-0.5 78 % against 66 %), because the training ideas are teacher-written; (2) the teacher is itself unproven: on the labelled ideas the proxy tuning run (section 3) shows teacher-scored verdicts agree with Bilal's human labels only 30 % of the time (kappa 0.14), so a student that matches the teacher faithfully inherits that gap.
 
