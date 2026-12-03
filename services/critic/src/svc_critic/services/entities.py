@@ -211,43 +211,11 @@ def _contains(haystack: str, needle: str) -> bool:
     return re.search(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])", haystack, re.IGNORECASE) is not None
 
 
-MAX_IDEA_NAMES = 20
-RESTATE_OVERLAP = 0.6  # share of a clause's content words that must come from the idea itself
-_NO_FREE_NAMES = frozenset({"competition", "differentiation"})  # these are about other products
-_CLAUSE_SPLIT = re.compile(r";|,\s*(?:and|but|so|while|whereas)\b|\.\s", re.I)
-_CONTENT_WORD = re.compile(r"[a-z]{4,}")
-
-
-def idea_names(idea_text: str | None) -> frozenset[str]:
-    """Names the student's own idea text mentions (capped: the text is user input)."""
-    if not idea_text:
-        return frozenset()
-    return frozenset(extract_entities(idea_text[:4000])[:MAX_IDEA_NAMES])
-
-
-def _restates_idea(clause: str, idea_words: frozenset[str]) -> bool:
-    """True when the clause only repeats the idea (most of its content words come from it).
-
-    A name from the idea may be mentioned when the claim repeats the idea ("people want a tool
-    that exports Notion pages"). A clause that adds anything about the name ("Notion deleted
-    their files", "Notion lacks any export", "Asana bans third party tools") shares few words
-    with the idea, so the name stays an unsupported entity and the claim needs a card.
-    """
-    words = set(_CONTENT_WORD.findall(clause.lower()))
-    return bool(words) and len(words & idea_words) / len(words) >= RESTATE_OVERLAP
-
-
-def _name_is_free(claim: str, name: str, idea_words: frozenset[str]) -> bool:
-    clauses = [c for c in _CLAUSE_SPLIT.split(claim) if c and name in c]
-    return bool(clauses) and all(_restates_idea(c, idea_words) for c in clauses)
-
-
 def find_unsupported_entities(
     claim: str,
     evidence_texts: Iterable[str],
     card_names: Iterable[str | None],
     dimension: str | None = None,
-    idea_text: str | None = None,
 ) -> list[str]:
     """Names in ``claim`` that appear in none of the evidence texts or card names.
 
@@ -256,11 +224,8 @@ def find_unsupported_entities(
     """
     texts = [t for t in evidence_texts if t]
     names = [n for n in card_names if n]
-    free = idea_names(idea_text) if dimension not in _NO_FREE_NAMES else frozenset()
-    idea_words = frozenset(_CONTENT_WORD.findall((idea_text or "").lower()))
     return [
         e
         for e in extract_entities(claim, dimension)
         if not (any(_contains(t, e) for t in texts) or matches_any(e, names))
-        and not (e in free and _name_is_free(claim, e, idea_words))
     ]

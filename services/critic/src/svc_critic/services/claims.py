@@ -52,13 +52,9 @@ class ClaimChecker:
         self._max_quote = max_quote_chars
 
     async def check(self, request: ClaimCheckRequest) -> ClaimCheckResponse:
-        return ClaimCheckResponse(
-            results=await self.check_claims(request.claims, idea_text=request.idea_text)
-        )
+        return ClaimCheckResponse(results=await self.check_claims(request.claims))
 
-    async def check_claims(
-        self, claims: Sequence[Claim], idea_text: str | None = None
-    ) -> list[ClaimResult]:
+    async def check_claims(self, claims: Sequence[Claim]) -> list[ClaimResult]:
         if len(claims) > self._max_claims:
             raise ValidationFailed(f"at most {self._max_claims} claims per request")
         ids = [c.claim_id for c in claims]
@@ -67,7 +63,7 @@ class ClaimChecker:
         wanted = list(dict.fromkeys(e for c in claims for e in c.evidence_ids))
         found = await self._source.fetch_evidence(wanted) if wanted else {}
         with request_scope():  # one LLM-judge budget for the whole request, shared by every claim
-            results = [await self._check_one(c, found, idea_text) for c in claims]
+            results = [await self._check_one(c, found) for c in claims]
         log.info(
             "claims_checked",
             total=len(results),
@@ -76,9 +72,7 @@ class ClaimChecker:
         )
         return results
 
-    async def _check_one(
-        self, claim: Claim, found: dict[str, EvidenceRecord], idea_text: str | None = None
-    ) -> ClaimResult:
+    async def _check_one(self, claim: Claim, found: dict[str, EvidenceRecord]) -> ClaimResult:
         cited = list(dict.fromkeys(claim.evidence_ids))
 
         def fail(reason: str) -> ClaimResult:
@@ -104,11 +98,7 @@ class ClaimChecker:
             return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}")
 
         unnamed = find_unsupported_entities(
-            text,
-            (r.body for r in records),
-            kb_names,
-            dimension=claim.dimension,
-            idea_text=idea_text,
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
         )
         if unnamed:
             return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}")

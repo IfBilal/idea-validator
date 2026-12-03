@@ -14,8 +14,6 @@ class Claim(Message):
 class ClaimCheckRequest(Message):
     run_id: str = Field(min_length=1, max_length=64, pattern=r"\S")
     claims: list[Claim]
-    # the student's idea: names in it may be mentioned as the idea itself (never as a competitor)
-    idea_text: str | None = Field(default=None, max_length=4000)
 
 
 class ClaimResult(Message):
