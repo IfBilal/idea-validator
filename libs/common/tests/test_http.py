@@ -78,3 +78,16 @@ async def test_trace_and_internal_token_headers_are_sent() -> None:
     assert sent["x-run-id"] == "run_1"
     assert sent["x-parent-step"] == "4"
     assert sent["x-internal-token"] == "tok"
+
+
+@respx.mock
+async def test_429_is_retried_by_default_but_not_when_the_caller_opts_out() -> None:
+    route = respx.get(f"{BASE}/x").mock(return_value=httpx.Response(429))
+    with pytest.raises(RateLimited):
+        await client().request("GET", "/x")
+    assert route.call_count == 3  # one try and two retries
+    route.reset()
+    route = respx.get(f"{BASE}/x").mock(return_value=httpx.Response(429))
+    with pytest.raises(RateLimited):
+        await client(retry_rate_limit=False).request("GET", "/x")
+    assert route.call_count == 1

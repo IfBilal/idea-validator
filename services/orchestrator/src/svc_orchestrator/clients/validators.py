@@ -1,6 +1,6 @@
 """M9 Validators client: the four scorers run concurrently behind ``POST /score-all``."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from .base import BaseClient
@@ -10,6 +10,9 @@ from .base import BaseClient
 class ScoreAllResult:
     scores: list[Any]  # raw: validated one by one so a single bad item abstains on its own
     extra: dict[str, Any]
+    errors: list[Any] = field(
+        default_factory=list
+    )  # M9's scorer errors: a failure, not thin evidence
 
 
 class ValidatorsClient(BaseClient):
@@ -36,4 +39,9 @@ class ValidatorsClient(BaseClient):
         if not isinstance(scores, list):
             raise self.bad("M9 validators returned a score-all response without scores")
         extra = data.get("extra")
-        return ScoreAllResult(scores, extra if isinstance(extra, dict) else {})
+        errors = data.get("errors")
+        return ScoreAllResult(
+            scores,
+            extra if isinstance(extra, dict) else {},
+            errors if isinstance(errors, list) else [],
+        )

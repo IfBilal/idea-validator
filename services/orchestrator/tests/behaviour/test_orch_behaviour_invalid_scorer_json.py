@@ -82,7 +82,7 @@ async def test_one_malformed_dimension_abstains_and_the_valid_ones_survive() -> 
     assert_ended_with_m11_card(state, "GO")
 
 
-@pytest.mark.parametrize("fault", ["timeout", 503, 429])
+@pytest.mark.parametrize("fault", ["timeout", 503])
 async def test_a_retry_that_succeeds_gives_real_scores_and_a_clean_card(fault: int | str) -> None:
     world = FakeWorld()
     world.faults[SCORE_ALL] = [fault]
@@ -129,3 +129,21 @@ async def test_retry_boundaries(
     assert all((s["score"] is None) is abstains for s in sent_scores(world))
     assert state.card is not None
     assert state.card["degraded"] is abstains
+
+
+async def test_scorer_errors_reported_by_m9_degrade_the_card_and_it_is_not_cached() -> None:
+    """A model outage (M9 answers 200 with errored abstentions) is not a thin-evidence verdict."""
+    world = FakeWorld()
+
+    def scorer(body: dict[str, Any]) -> Any:
+        scores = world._scores(body)
+        scores[0] = {**scores[0], "score": None, "confidence": 0.0, "evidence_ids": []}
+        errors = [{"scorer": "demand", "dimension": "demand_pain", "error": "RATE_LIMITED: 429"}]
+        return {"scores": scores, "extra": world.extra, "errors": errors}
+
+    world.score_fn = scorer
+    state = await run(Harness(world))
+    assert state.degraded is True
+    assert state.card is not None and state.card["degraded"] is True
+    assert any("scoring failed" in n and "demand_pain" in n for n in state.card["notes"])
+    assert world.cache == {}

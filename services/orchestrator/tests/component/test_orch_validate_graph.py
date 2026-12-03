@@ -562,7 +562,7 @@ async def test_a_scorer_timeout_then_success_uses_the_retry() -> None:
     assert (record.retries, record.error) == (1, None)
 
 
-@pytest.mark.parametrize("status", [429, 502, 503, 504])
+@pytest.mark.parametrize("status", [502, 503, 504])
 async def test_retryable_statuses_are_retried(status: int) -> None:
     world = FakeWorld()
     world.faults[("validators", "POST /score-all")] = [status, status]
@@ -570,7 +570,7 @@ async def test_retryable_statuses_are_retried(status: int) -> None:
     assert world.count("validators", "POST /score-all") == 3
 
 
-@pytest.mark.parametrize("status", [400, 401, 403, 404, 422])
+@pytest.mark.parametrize("status", [400, 401, 403, 404, 422, 429])
 async def test_client_errors_are_never_retried(status: int) -> None:
     world = FakeWorld()
     world.faults[("validators", "POST /score-all")] = [status]

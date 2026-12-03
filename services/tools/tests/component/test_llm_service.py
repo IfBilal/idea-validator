@@ -581,3 +581,13 @@ async def test_a_request_per_minute_cap_makes_the_third_call_wait_instead_of_mee
     for _ in range(3):
         await service.complete(request())
     assert len(slept) >= 1 and sum(slept) >= 59  # the third call waited for the minute window
+
+
+async def test_a_daily_cap_429_is_not_waited_out_or_retried() -> None:
+    body = b'{"error":{"details":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel"}]}}'
+    poster = FakePoster(RawResponse(429, {}, body, False), RawResponse(429, {}, body, False))
+    sleeps: list[float] = []
+    with pytest.raises(RateLimited) as caught:
+        await build(poster, sleeps=sleeps).complete(request())
+    assert caught.value.details["daily_cap"] is True
+    assert len(poster.calls) == 1 and sleeps == []

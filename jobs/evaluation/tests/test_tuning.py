@@ -316,3 +316,48 @@ def test_a_fully_human_set_is_not_marked_provisional(cfg: EngineConfig) -> None:
 
     cases = [case(f"c{i}", "GO" if i % 2 else "NO-GO") for i in range(MIN_CASES + 5)]
     assert propose(cases, cfg).get("provisional", False) is False
+
+
+def test_a_run_with_no_numeric_scores_is_refused_not_tuned(cfg: EngineConfig) -> None:
+    empty = [
+        c.model_copy(
+            update={
+                "input": c.input.model_copy(
+                    update={
+                        "scores": [
+                            s.model_copy(update={"score": None, "confidence": 0.0})
+                            for s in c.input.scores
+                        ]
+                    }
+                )
+            }
+        )
+        for c in dataset()
+    ]
+    p = propose(empty, cfg, k=4)
+    assert p["invalid_run"] is True and p["scored_share"] == 0.0
+    assert p["recommend"] == "keep_defaults" and "invalid run" in p["reason"]
+
+
+def test_a_low_but_real_scored_share_is_reported_with_a_warning_not_refused(
+    cfg: EngineConfig,
+) -> None:
+    cases = dataset()
+    thin = [
+        c.model_copy(
+            update={
+                "input": c.input.model_copy(
+                    update={
+                        "scores": [
+                            s.model_copy(update={"score": None, "confidence": 0.0}) if i else s
+                            for i, s in enumerate(c.input.scores)
+                        ]
+                    }
+                )
+            }
+        )
+        for c in cases
+    ]
+    p = propose(thin, cfg, k=4)
+    assert "invalid_run" not in p
+    assert 0 < p["scored_share"] < 0.5 and "thin evidence" in p["warning"]

@@ -25,6 +25,9 @@ Verdict = Literal["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"]
 
 FALSE_GO_COST = 5.0
 MIN_CASES = 12  # below this a proposal is noise
+MIN_SCORED_SHARE = (
+    0.5  # below this share of numeric dimension scores the run measured an outage (#259)
+)
 MIN_GOAL_CASES = 10  # per goal, before its weights are touched
 MIN_GAIN = 0.05  # relative held-out cost reduction required to recommend a change
 BOUNDS: dict[str, tuple[float, float]] = {
@@ -222,6 +225,12 @@ def _report(cases: Sequence[TuningCase], cfg: EngineConfig) -> dict[str, Any]:
     return build_report([c.human_verdict for c in cases], evaluate_cases(cases, cfg)).to_dict()
 
 
+def scored_share(cases: Sequence[TuningCase]) -> float:
+    """The share of dimension scores that are numbers (the rest abstained)."""
+    scores = [sc for c in cases for sc in c.input.scores]
+    return sum(1 for sc in scores if sc.score is not None) / len(scores) if scores else 0.0
+
+
 def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[str, Any]:
     """A proposal for ``config/verdict.yaml``; applying it is a reviewed step."""
     t = cfg.thresholds
@@ -233,6 +242,16 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         "thresholds_version": cfg.thresholds_version,
         "cv": None,
     }
+    share = scored_share(cases) if cases else None
+    if share == 0.0:
+        reason = "invalid run: not one dimension has a numeric score, so there is nothing to tune"
+        return {**keep, "invalid_run": True, "scored_share": share, "reason": reason}
+    if share is not None:
+        # a low share can be genuine (thin evidence): report it, do not refuse; items whose
+        # scorers errored never get here, the harness marks them as error rows
+        keep["scored_share"] = share
+        if share < MIN_SCORED_SHARE:
+            keep["warning"] = f"only {share:.0%} of dimension scores are numeric (thin evidence)"
     unreviewed = sum(1 for c in cases if not c.human_reviewed)
     if unreviewed:
         report = _report(cases, cfg) if cases else None
@@ -246,12 +265,14 @@ def propose(cases: Sequence[TuningCase], cfg: EngineConfig, k: int = 5) -> dict[
         return {**keep, "reason": reason, "before": report, "after": report}
     cv = cross_validate(cases, cfg, k)
     before = _report(cases, cfg)
+    extra: dict[str, Any] = {k: keep[k] for k in ("scored_share", "warning") if k in keep}
     if cv["gain"] < MIN_GAIN or cv["tuned_false_go"] > cv["default_false_go"]:
         return {**keep, "cv": cv, "before": before, "after": before,
                 "reason": "no held-out gain: the current values stay"}  # fmt: skip
     tuned = tune_all(cases, cfg)
     nt = tuned.thresholds
     return {
+        **extra,
         "recommend": "apply",
         "reason": f"held-out cost fell {cv['gain']:.0%} with no extra false GO",
         "thresholds": {"T_go": nt.T_go, "T_no": nt.T_no, "floor": nt.floor},
