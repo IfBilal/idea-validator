@@ -20,7 +20,7 @@ def raw() -> dict[str, Any]:
 
 def test_committed_config_is_valid(cfg: EngineConfig) -> None:
     assert cfg.thresholds.T_go == 70
-    assert cfg.versions == {"engine": "m11@v1", "rubrics": "r1", "profile_weights": "w1"}
+    assert cfg.versions == {"engine": "m11@v2", "rubrics": "r1", "profile_weights": "w1"}
 
 
 def test_weights_must_add_to_100() -> None:

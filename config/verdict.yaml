@@ -1,7 +1,7 @@
 # M11 Verdict Engine rules -> mounted as ConfigMap `verdict-config` at /etc/idea-validator/verdict.yaml
 # Starting values from Description §5.3. Tuned in Phase 10 (Guide §10). Any change => bump weights_version /
 # thresholds_version, run the evaluation harness, write an ADR, show before/after confusion matrices in the report.
-engine_version: "m11@v1"
+engine_version: "m11@v2"
 weights_version: "w1"
 thresholds_version: "t1"
 rubric_set: "r1"            # maps to rubrics/<dimension>@v1.yaml (see rubric_versions)
@@ -28,6 +28,11 @@ confidence:
   w_dims: 0.7
   w_sources: 0.3
   sources_full: 5           # min(1, sources / 5)
+
+coverage:                   # m11@v2 (plan F1, approved by Bilal 2026-12-03): a verdict needs enough scored dimensions
+  min_scored: 4             # fewer scored dimensions -> INSUFFICIENT_EVIDENCE, naming the unscored ones
+  required_for_go:          # no GO unless all of these are scored (only learning may be missing); else PIVOT
+    [demand_pain, competition, differentiation, feasibility, risk]
 
 gates:
   min_sources: 3
