@@ -87,6 +87,17 @@
     },
     "run_id": {
       "type": "string"
+    },
+    "repair": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 300
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [

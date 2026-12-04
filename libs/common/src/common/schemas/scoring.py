@@ -49,3 +49,5 @@ class ScoreRequest(Message):
     evidence: list[ScoreEvidence]
     features: dict[str, Any]
     run_id: str
+    # set only on the one repeat of a score M12 rejected: why it was rejected (plan v3, step 4)
+    repair: str | None = Field(default=None, max_length=300)
