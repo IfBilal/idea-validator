@@ -178,3 +178,39 @@ async def test_a_hosted_answer_is_not_second_guessed_by_the_grounding_rule() -> 
     local, hosted = FakeLlm(analysis), FakeLlm(analysis)
     score = await _service(local, hosted).score(_request())
     assert score.model == HOSTED and score.score == 3.5  # M12 judges it afterwards
+
+
+def _structured_reply(**over: Any) -> str:
+    body: dict[str, Any] = {
+        "score": 3.0,
+        "confidence": 0.6,
+        "facts": [{"evidence_id": ID1, "quote": "notes export is slow"}],
+        "assessment": "A clear pain in one source.",
+    }
+    body.update(over)
+    return json.dumps(body)
+
+
+async def test_structured_answer_keeps_facts_and_assessment_on_the_score() -> None:
+    local, hosted = FakeLlm(_structured_reply()), FakeLlm()
+    score = await _service(local, hosted).score(_request())
+    assert score.model == LOCAL and score.score == 3.0
+    assert [(f.evidence_id, f.quote) for f in score.facts or []] == [(ID1, "notes export is slow")]
+    assert score.assessment == score.reason == "A clear pain in one source."
+    assert score.evidence_ids == [ID1]
+
+
+async def test_local_facts_that_are_not_in_their_passage_go_to_hosted() -> None:
+    invented = _structured_reply(facts=[{"evidence_id": ID1, "quote": "notes export is fast"}])
+    local, hosted = FakeLlm(invented), FakeLlm(_structured_reply(score=2.0))
+    fallbacks: list[str] = []
+    score = await _service(local, hosted, fallbacks).score(_request())
+    assert score.model == HOSTED and score.score == 2.0
+    assert fallbacks == ["ungrounded"]
+
+
+async def test_a_fact_citing_an_unknown_card_is_dropped_and_none_left_means_invalid() -> None:
+    bad = _structured_reply(facts=[{"evidence_id": "card_deadbeef#c9", "quote": "notes export"}])
+    local, hosted = FakeLlm(bad, bad), FakeLlm(bad, bad)
+    score = await _service(local, hosted).score(_request())
+    assert score.score is None and score.facts is None

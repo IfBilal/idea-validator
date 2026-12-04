@@ -60,6 +60,47 @@
     },
     "fallback": {
       "type": "boolean"
+    },
+    "facts": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "pattern": "^card_[0-9a-f]{8,12}#c\\d+$"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "evidence_id",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 8
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assessment": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 600
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [

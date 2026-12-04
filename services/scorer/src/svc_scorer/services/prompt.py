@@ -1,4 +1,4 @@
-"""Build the scoring prompt from ``prompts/scorer@v3.md`` and the rubric anchors.
+"""Build the scoring prompt from ``prompts/scorer@v4.md`` and the rubric anchors.
 
 Evidence is untrusted text copied from the internet. It is HTML-escaped (so it cannot close or
 open a delimiter) and wrapped in ``<evidence id=...>`` tags (docs/harness/09 §1, CLAUDE.md rule 5).
@@ -15,7 +15,7 @@ import yaml
 from common.errors import NotFound, ValidationFailed
 from common.schemas import DIMENSIONS, ScoreEvidence, ScoreRequest
 
-PROMPT_FILE = "scorer@v3.md"
+PROMPT_FILE = "scorer@v4.md"  # config/prompts.yaml marks it active
 PROFILE_DIMENSIONS = frozenset({"feasibility", "learning"})
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -67,9 +67,11 @@ def _evidence_block(e: ScoreEvidence) -> str:
 
 
 class PromptBuilder:
-    def __init__(self, rubrics_dir: Path, prompts_dir: Path) -> None:
+    def __init__(
+        self, rubrics_dir: Path, prompts_dir: Path, prompt_file: str = PROMPT_FILE
+    ) -> None:
         self._rubrics_dir = rubrics_dir
-        text = (prompts_dir / PROMPT_FILE).read_text()
+        text = (prompts_dir / prompt_file).read_text()
         body = text.split("\n---\n", 1)[1] if text.startswith("---") else text
         system, _, user = body.partition("## USER")
         self._system = system.replace("## SYSTEM", "", 1).strip()

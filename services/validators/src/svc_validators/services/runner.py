@@ -180,6 +180,8 @@ class ValidationRunner:
             model=result.model,
             abstained=False,
             fallback=result.fallback,
+            facts=[f for f in result.facts or [] if f.evidence_id in provided] or None,
+            assessment=result.assessment,
         )
 
     # ---- per scorer ----------------------------------------------------------------------
