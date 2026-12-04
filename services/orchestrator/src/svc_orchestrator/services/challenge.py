@@ -134,12 +134,17 @@ class ChallengeNodes:
 
     async def check(self, state: ChallengeState) -> Update:
         claim = state.claim or {}
-        sent = {
+        sent: dict[str, Any] = {
             "claim_id": claim["claim_id"],
             "text": claim["text"],
             "evidence_ids": claim["evidence_ids"],
             "dimension": claim.get("dimension"),
         }
+        if claim.get("facts"):  # a structured claim is re-checked the same way it was made
+            sent["facts"] = claim["facts"]
+            sent["idea"] = (state.text or "")[:4000]
+            if claim.get("known_numbers"):
+                sent["known_numbers"] = claim["known_numbers"]
 
         async def call() -> Any:
             response = await self.ctx.clients.critic.check(self.ctx.run_id, [sent])

@@ -718,7 +718,9 @@ class ValidateNodes:
     # ---- CHALLENGE (claim check) -----------------------------------------------------------------
     async def claims_check(self, state: ValidateState) -> Update:
         scores = _scores(state)
-        claims = builders.build_claims(scores)
+        claims = builders.build_claims(
+            scores, idea=state.idea_text, features=state.features, profile=state.profile
+        )
         if not claims:
             return {"claim_results": [], "verdict_final": True}  # nothing to challenge
 
@@ -900,7 +902,11 @@ class ValidateNodes:
             **(state.verdict if settled and state.verdict else {"verdict": None}),
             "run_id": self.ctx.run_id,
             "claims": [
-                {**defs.get(r["claim_id"], {}), **r, "removed": r["claim_id"] in removed}
+                {
+                    **{k: v for k, v in defs.get(r["claim_id"], {}).items() if k != "idea"},
+                    **r,
+                    "removed": r["claim_id"] in removed,
+                }
                 for r in state.claim_results
             ],
             "challenge_log": [

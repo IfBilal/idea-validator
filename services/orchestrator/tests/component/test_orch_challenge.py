@@ -94,6 +94,20 @@ async def test_the_claim_is_checked_with_its_own_text_evidence_and_dimension() -
     }
 
 
+async def test_a_structured_claim_is_checked_again_with_its_facts_idea_and_numbers() -> None:
+    world, card = await settled_card()
+    stored = world.versions[("idea_1", 1)]["card"]
+    original = next(c for c in stored["claims"] if c["claim_id"] == "cl_competition")
+    facts = [{"evidence_id": original["evidence_ids"][0], "quote": "hadolint lints Dockerfiles."}]
+    original["facts"] = facts
+    original["known_numbers"] = [75.0, 240.0]
+    world.check_fn = check_says(True)
+    await challenge(ChallengeHarness(world), claim_id="cl_competition")
+    (sent,) = world.bodies(*CHECK)[0]["claims"]
+    assert sent["facts"] == facts and sent["known_numbers"] == [75.0, 240.0]
+    assert sent["idea"] == "A CLI that lints Dockerfiles for slow layers"  # the idea text of M2
+
+
 # ---- removed: M11 first, then one idempotent M2 write with the card ---------------------------------
 async def test_an_unsupported_claim_is_removed_and_m11_recomputes_a_new_version() -> None:
     world, card = await settled_card()
