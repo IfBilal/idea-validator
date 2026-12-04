@@ -28,7 +28,7 @@ One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #32
 | `make replay RUN=<id>` | shown (REPRODUCED) | a92f244 | outputs/replay.txt | |
 | Trace of a run | shown | a92f244 | screens/trace.png | |
 | `kubectl get pods`, rollout history | shown | a92f244 | outputs/kubectl-get-pods.txt, outputs/rollout-history.txt | `rollout undo` not run on this tag |
-| Smoke test | shown (pass) | 6c37b22 | in the PR #279 comment | not repeated on a92f244 |
+| Smoke test | shown (pass) | a92f244 | outputs/smoke-a92f244.txt | |
 | Fresh clone of a branch of the repository | in progress | | outputs/fresh-clone-pr328.txt | |
 | `make eval`, dashboard and drift report, CronJobs, ingestion rerun, resources, load test, Jenkins runs, GitHub Actions runs | not tried | | | |
 
