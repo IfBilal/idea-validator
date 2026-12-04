@@ -737,19 +737,131 @@ class ValidateNodes:
             timeout_s=self.t.critic,
         )
         new_scores, removed = builders.apply_claim_results(scores, out.value)
+        results: list[dict[str, Any]] = out.value
+        notes: list[str] = []
+        if removed:
+            fixed = await self._repair(state, new_scores, claims, results, removed)
+            if fixed is not None:
+                new_scores, claims, results, removed, notes = fixed
         update: Update = {
-            "claim_results": out.value,
+            "claim_results": results,
             "claim_defs": claims,
             "removed_claims": removed,
-            "verdict_final": not removed,  # claims were removed: M11 must recompute first
+            # claims were removed, or a score was replaced by a repeated answer: either way the
+            # scores differ from the ones M11 saw, so M11 must recompute before the card is final
+            "verdict_final": not removed and not notes,
+            "scores_replaced": bool(notes),
             "memo": out.memo_update,
         }
-        if removed:
+        if removed or notes:
             update["scores"] = [s.model_dump(mode="json") for s in new_scores]
-            update["notes"] = [f"claims removed as unsupported: {', '.join(removed)}"]
+            update["notes"] = [
+                *notes,
+                *([f"claims removed as unsupported: {', '.join(removed)}"] if removed else []),
+            ]
         if state.whatif is None and not state.skeptic_done:  # a what-if version is not argued again
             await self._skeptic(state, new_scores, update)
         return update
+
+    async def _repair(
+        self,
+        state: ValidateState,
+        scores: list[DimensionScore],
+        claims: list[dict[str, Any]],
+        results: list[dict[str, Any]],
+        removed: list[str],
+    ) -> (
+        tuple[
+            list[DimensionScore], list[dict[str, Any]], list[dict[str, Any]], list[str], list[str]
+        ]
+        | None
+    ):
+        """One repeat of the scores M12 rejected for a reason the scorer can fix (plan v3, step 4).
+
+        The scorer is told which program check failed and answers once more; the new answer goes
+        through the same M12 check. Whatever still fails stays removed. Reasons that no new answer
+        can change (the relevance judge could not be reached) are not repeated.
+        """
+        reasons = {r["claim_id"]: str(r.get("reason", "")) for r in results}
+        dims = [
+            c[3:]
+            for c in removed
+            if c.startswith("cl_") and builders.repairable(reasons.get(c, ""))
+        ]
+        if not dims:
+            return None
+        items = [EvidenceItem.model_validate(e) for e in state.evidence]
+        allowed = {i.evidence_id for i in items}
+
+        async def rescore() -> Any:
+            result = await self.ctx.clients.validators.score_all(
+                run_id=self.ctx.run_id,
+                idea=state.idea_text,
+                profile=state.profile or {},
+                evidence=builders.scorer_evidence(items),
+                features=state.features,
+                only=dims,
+                repairs={d: reasons[f"cl_{d}"] for d in dims},
+            )
+            return {"scores": result.scores}
+
+        try:
+            again = await self._step(
+                state,
+                "scorers_repair",
+                tool="m9.score_all",
+                inputs={"dimensions": dims, "repairs": {d: reasons[f"cl_{d}"] for d in dims}},
+                call=rescore,
+                timeout_s=self.t.scorer,
+            )
+        except BudgetExceeded:
+            raise
+        except DomainError:
+            return None  # the repeat is an extra: a failure leaves the removals as they were
+        fresh = {
+            s.dimension: s
+            for s in builders.parse_scores(again.value["scores"], allowed, state.rubric_versions)
+            if s.dimension in dims and s.score is not None
+        }
+        repeat = builders.build_claims(
+            list(fresh.values()),
+            idea=state.idea_text,
+            features=state.features,
+            profile=state.profile,
+        )
+        if not repeat:
+            return None
+
+        async def check_again() -> Any:
+            response = await self.ctx.clients.critic.check(self.ctx.run_id, repeat)
+            return [r.model_dump(mode="json") for r in response.results]
+
+        try:
+            verdicts = await self._step(
+                state,
+                "claims_check_repair",
+                tool="m12.check",
+                inputs={"claims": repeat},
+                call=check_again,
+                timeout_s=self.t.critic,
+            )
+        except BudgetExceeded:
+            raise
+        except DomainError:
+            return None
+        ok = {r["claim_id"] for r in verdicts.value if r.get("supported")}
+        by_claim = {r["claim_id"]: r for r in verdicts.value}
+        new_claims = {c["claim_id"]: c for c in repeat}
+        out_scores = [fresh[s.dimension] if f"cl_{s.dimension}" in ok else s for s in scores]
+        out_claims = [new_claims.get(c["claim_id"], c) for c in claims]
+        out_results = [by_claim.get(r["claim_id"], r) for r in results]
+        still = [c for c in removed if c not in ok]
+        notes = (
+            [f"repaired after one more answer from the scorer: {', '.join(sorted(ok))}"]
+            if ok
+            else []
+        )
+        return out_scores, out_claims, out_results, still, notes
 
     async def _skeptic(
         self, state: ValidateState, scores: list[DimensionScore], update: Update
@@ -815,7 +927,7 @@ class ValidateNodes:
             ]
             update["objections"] = [*state.objections, *fresh]
             update["new_objections"] = bool(fresh)
-            update["verdict_final"] = not update["removed_claims"] and not fresh
+            update["verdict_final"] = bool(update["verdict_final"]) and not fresh
             update["notes"].append(f"{len(accepted)} objection(s) accepted by the critic")
 
     # ---- STABILITY -----------------------------------------------------------------------------

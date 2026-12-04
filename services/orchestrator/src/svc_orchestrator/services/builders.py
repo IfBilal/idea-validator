@@ -441,6 +441,26 @@ def _numbers_in(value: Any, out: list[float]) -> None:
             _numbers_in(v, out)
 
 
+# why M12 removed a claim, when a second answer from the scorer can change it: a name, a number or a
+# quote that does not hold. "relevance judge unavailable" is not here: asking again cannot help.
+_REPAIRABLE = (
+    "competitor not in knowledge base",
+    "name not in cited evidence",
+    "number not in",
+    "quote is not in the cited card",
+    "quote contains an instruction",
+    "quote is too short",
+    "quote is not about this idea",
+    "quote does not support",
+    "no fact cited",
+    "evidence id missing",
+)
+
+
+def repairable(reason: str) -> bool:
+    return reason.startswith(_REPAIRABLE)
+
+
 def known_numbers(
     features: Mapping[str, Any] | None, profile: Mapping[str, Any] | None
 ) -> list[float]:

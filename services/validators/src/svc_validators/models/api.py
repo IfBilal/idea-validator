@@ -15,6 +15,9 @@ class ScoreAllRequest(Message):
     profile: StudentProfile | None = None
     evidence: list[ScoreEvidence]
     features: dict[str, Any]
+    # a repeat of rejected scores only (plan v3, step 4): which dimensions, and why each failed
+    only: list[Dimension] | None = Field(default=None, max_length=6)
+    repairs: dict[Dimension, str] | None = None
 
 
 class ExtraOutputs(Message):
