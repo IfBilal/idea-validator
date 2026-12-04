@@ -2,7 +2,7 @@
 
 from .base import Message
 from .cards import EvidenceItem, IdeaCard
-from .claims import Claim, ClaimCheckRequest, ClaimCheckResponse, ClaimResult
+from .claims import Claim, ClaimCheckRequest, ClaimCheckResponse, ClaimResult, Fact, FactResult
 from .fetch import FetchRequest, FetchResponse, SanitiserReport
 from .profile import StudentProfile
 from .scoring import DimensionScore, ScoreEvidence, ScoreRequest
@@ -26,6 +26,8 @@ __all__ = [
     "ClaimResult",
     "DimensionScore",
     "EvidenceItem",
+    "Fact",
+    "FactResult",
     "FetchRequest",
     "FetchResponse",
     "Gates",

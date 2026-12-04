@@ -17,6 +17,7 @@ from .budget import request_scope
 from .competitors import matches_any, names_competitors
 from .entailment import REASON_NO_SUPPORT, EntailmentJudge
 from .entities import find_unsupported_entities
+from .structured import RelevanceJudge, check_structured
 
 # exactly what the validators runner appends: " [model 4.0; prior unavailable: <why>]" or
 # " [model 4.0, prior 3.0, alpha 0.5]"; any other bracket is claim content
@@ -45,9 +46,11 @@ class ClaimChecker:
         *,
         max_claims: int = 50,
         max_quote_chars: int = 200,
+        relevance: RelevanceJudge | None = None,
     ) -> None:
         self._source = source
         self._judge = judge
+        self._relevance = relevance
         self._max_claims = max_claims
         self._max_quote = max_quote_chars
 
@@ -60,7 +63,12 @@ class ClaimChecker:
         ids = [c.claim_id for c in claims]
         if len(set(ids)) != len(ids):
             raise ValidationFailed("claim_id values must be unique within a request")
-        wanted = list(dict.fromkeys(e for c in claims for e in c.evidence_ids))
+        wanted = list(
+            dict.fromkeys(
+                [e for c in claims for e in c.evidence_ids]
+                + [f.evidence_id for c in claims for f in c.facts or []]
+            )
+        )
         found = await self._source.fetch_evidence(wanted) if wanted else {}
         with request_scope():  # one LLM-judge budget for the whole request, shared by every claim
             results = [await self._check_one(c, found) for c in claims]
@@ -73,6 +81,8 @@ class ClaimChecker:
         return results
 
     async def _check_one(self, claim: Claim, found: dict[str, EvidenceRecord]) -> ClaimResult:
+        if claim.facts is not None:
+            return await check_structured(claim, found, self._relevance)
         cited = list(dict.fromkeys(claim.evidence_ids))
 
         def fail(reason: str) -> ClaimResult:
