@@ -1069,7 +1069,9 @@ class ValidateNodes:
         if state.whatif is not None and settled and status is RunStatus.SUCCEEDED:
             await self._save_version(state, card)  # no card is shown unless it is stored
         saved = None
-        if state.whatif is None and settled and status is RunStatus.SUCCEEDED:
+        # a what-if version needs its verdict row too: History and Compare read verdict rows, and
+        # a version with only a card shows "No verdict yet" (found in the browser, 2026-12-05)
+        if settled and status is RunStatus.SUCCEEDED:
             saved = await self._store_verdict(state, card)
         if saved is not None:
             card["notes"].append(saved)
