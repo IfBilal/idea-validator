@@ -36,6 +36,12 @@ _GENERIC_ACRONYMS = frozenset(
 )
 
 
+# what the scorer prompt calls a passage: "E1".."E99", or an evidence id with its '#' dropped
+# ("E8f3e1b92c0" for card_8f3e1b92#c0), and the heading word "EVIDENCE". They label evidence, they
+# are never a product (dev set 2026-12-04: 14 of 34 competitor removals named only these).
+_EVIDENCE_REF = re.compile(r"(?:E\d{1,3}|E(?=[0-9a-f]*\d)[0-9a-f]{6,}(?:c\d{1,2})?|EVIDENCE)", re.I)
+
+
 def _trim(words: list[str]) -> list[str]:
     while words and words[0].lower() in _EDGE_WORDS:
         words = words[1:]
@@ -55,6 +61,8 @@ def extract_names(text: str) -> list[str]:
         if at_sentence_start and len(match.group(0).split(" ")) == 1:
             continue
         phrase = " ".join(words)
+        if _EVIDENCE_REF.fullmatch(phrase):
+            continue
         if phrase.lower() in _IGNORED_PHRASES | _GENERIC_ACRONYMS or len(phrase) < 2:
             continue
         if phrase not in found:

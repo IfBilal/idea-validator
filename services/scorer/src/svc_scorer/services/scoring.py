@@ -9,6 +9,11 @@ model is asked, with the fallback logged and counted; still invalid means abstai
 transport failure skips the retry and goes straight to hosted. The model tag on the result says
 which model produced the score.
 
+A local answer that scores but whose reason is not grounded in the passages it cites (the same
+sentence rule M12 applies afterwards) is asked again on the hosted model at once, instead of being
+removed later by M12 (``on_fallback("ungrounded")``): the fine-tuned model writes analysis, and M12
+would otherwise delete its score.
+
 In every mode the model never produces a verdict: stray keys in its reply are discarded, and the
 cited evidence ids must be a subset of the request's evidence.
 """
@@ -18,6 +23,7 @@ from dataclasses import dataclass
 from typing import Literal, Protocol, cast
 
 from common.errors import DomainError
+from common.grounding import best_sentence
 from common.logging import get_logger
 from common.schemas import DimensionScore, ScoreRequest
 from common.schemas.scoring import INVALID_OUTPUT_REASON
@@ -28,6 +34,7 @@ from .replies import ParsedReply, ReplyError, parse_reply, resolve_evidence
 
 MAX_ATTEMPTS = 2  # first try + one retry
 MAX_TOKENS = 800
+GROUNDED_MIN = 0.5  # share of the reason's content words one cited sentence must contain (M12 rule)
 log = get_logger("scorer")
 
 
@@ -156,6 +163,14 @@ class ScoringService:
             return Outcome("score", parsed, tuple(valid), answered=answered, fell_back=fell)
         return Outcome("invalid")
 
+    @staticmethod
+    def _grounded(request: ScoreRequest, outcome: Outcome) -> bool:
+        """Is the reason found in one sentence of the passages the answer cites?"""
+        cited = set(outcome.evidence_ids)
+        quotes = (e.quote for e in request.evidence if e.evidence_id in cited)
+        reason = outcome.parsed.reason if outcome.parsed is not None else ""
+        return best_sentence(reason, quotes)[0] >= GROUNDED_MIN
+
     async def score(self, request: ScoreRequest) -> DimensionScore:
         system, user = self._prompts.build(request)  # also validates the rubric id
         if not request.evidence:
@@ -172,12 +187,23 @@ class ScoringService:
         local = await self._attempts(
             self._llm, request, system, user, strict=True, catch_transport=True
         )
-        if local.kind in ("score", "abstain"):
+        ungrounded = local.kind == "score" and not self._grounded(request, local)
+        if local.kind in ("score", "abstain") and not ungrounded:
             return self._finish(request, local, model=self._model, count_invalid=False)
 
         if self._on_fallback is not None:
-            self._on_fallback("unavailable" if local.kind == "unavailable" else "invalid_output")
-        log.warning("scorer_fallback_to_hosted", run_id=request.run_id, reason=local.kind)
+            self._on_fallback(
+                "ungrounded"
+                if ungrounded
+                else "unavailable"
+                if local.kind == "unavailable"
+                else "invalid_output"
+            )
+        log.warning(
+            "scorer_fallback_to_hosted",
+            run_id=request.run_id,
+            reason="ungrounded" if ungrounded else local.kind,
+        )
         hosted = await self._attempts(
             self._fallback_llm, request, system, user, strict=False, catch_transport=False
         )
