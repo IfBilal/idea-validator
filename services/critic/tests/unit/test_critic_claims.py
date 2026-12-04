@@ -279,6 +279,7 @@ async def test_the_critic_never_rewrites_the_claim_or_emits_a_verdict() -> None:
         "reason",
         "supporting_quote",
         "checked_evidence_ids",
+        "fact_results",
     }
     assert "GO" not in r.reason
 

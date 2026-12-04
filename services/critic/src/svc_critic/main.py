@@ -17,6 +17,7 @@ from .services.entailment import EntailmentJudge, LexicalOverlapJudge
 from .services.llm_judge import LlmEntailmentJudge
 from .services.objections import ObjectionFilter
 from .services.rail import InputRail, RailLimits
+from .services.relevance_judge import LlmRelevanceJudge
 
 
 def build_app(
@@ -56,8 +57,15 @@ def build_app(
                 max_evidence_chars=settings.llm_judge_max_evidence_chars,
                 max_quote_chars=settings.max_quote_chars,
             )
+    relevance = None
+    if llm is not None:
+        relevance = LlmRelevanceJudge(llm, settings.prompts_dir)
     checker = ClaimChecker(
-        kb, judge, max_claims=settings.max_claims, max_quote_chars=settings.max_quote_chars
+        kb,
+        judge,
+        max_claims=settings.max_claims,
+        max_quote_chars=settings.max_quote_chars,
+        relevance=relevance,
     )
     budgets = BudgetBook(settings.config_dir, Decimal(str(settings.hard_cap_multiplier)))
 
