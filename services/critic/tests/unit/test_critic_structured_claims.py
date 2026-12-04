@@ -311,38 +311,14 @@ async def test_crud_and_hyphenated_ordinary_words_are_not_products() -> None:
     assert not real.supported  # a real product name next to them is still found
 
 
-async def test_a_word_of_a_cited_cards_description_is_not_a_product_but_alone_it_is() -> None:
-    # "SetScout - A Lego price tracker ...": Lego describes the cited card
-    quote = "SetScout - A Lego price tracker."
-    ok = await run(
-        claim(
-            "The idea is close to SetScout, a Lego price tracker.",
-            [(C1, quote)],
-            dimension="differentiation",
-        )
-    )
-    assert ok.supported, ok.reason
-    alone = await run(
-        claim("It seems that Lego already does this.", [(C1, quote)], dimension="competition")
-    )
-    assert not alone.supported and "Lego" in alone.reason
-    other = await run(
-        claim("The product is Asana, a Lego price tracker.", [(C1, quote)], dimension="competition")
-    )
-    assert (
-        not other.supported and "Asana" in other.reason
-    )  # the card's name is not the product named
-
-
-async def test_the_competitor_cue_sentence_from_the_review_is_removed() -> None:
-    # review of #321: the card says "unlike Asana"; Asana has no card of its own
-    from svc_critic.services.entailment import LexicalOverlapJudge  # noqa: F401
-
-    quote = "SetScout - A Lego price tracker."
+async def test_names_beside_a_cited_card_are_still_competitors() -> None:
+    # review of #323: a name in a quote and in a sentence with a cited card is not enough
+    quote = "SetScout - A Lego price tracker, and unlike Asana or Zoho it checks if a sale is real."
     for text in (
+        "SetScout is weak, while the Asana already dominates the market.",
+        "SetScout competes with the Asana product.",
         "Competitors such as Asana and SetScout already do this.",
-        "Tools like SetScout, a Lego price tracker, and Asana already do this.",
-        "Alternatives like a Lego price tracker such as SetScout exist.",
+        "The idea is close to SetScout, a Lego price tracker.",
     ):
         r = await run(claim(text, [(C1, quote)], dimension="competition"))
         assert not r.supported, text
