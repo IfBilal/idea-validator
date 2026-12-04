@@ -1,6 +1,6 @@
 # M4/M5 source configuration. Allow-list is EXACT host match, https only. Read each site's terms + robots.txt first
 # (record in docs/data-sources.md). Official APIs only. No logins, no private data.
-version: "s2"
+version: "s3"
 user_agent: "IdeaValidatorBot/1.0 (+https://github.com/IfBilal/idea-validator; CS4032 student project)"
 # API hosts governed by their API terms instead of robots.txt (their robots.txt is for crawlers).
 robots_exempt:
@@ -118,10 +118,12 @@ sources:
     rate_limit_per_min: 20          # 300 requests/day/IP without a key: a run uses a handful
     cache_ttl_s: 43200
     schedule: "0 4 * * *"
-    sites: [stackoverflow, softwareengineering, academia, workplace, ux]
-    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution", "is there an app", "frustrating workflow"]
-    max_requests_per_run: 30
-    max_items_per_run: 400
+    # law, security and webmasters hold the legal, privacy and platform questions that the risk
+    # dimension needs as evidence (audit of the 26-idea run: risk scored in 0 of 22 cards)
+    sites: [stackoverflow, softwareengineering, academia, workplace, ux, law, security, webmasters]
+    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution", "is there an app", "frustrating workflow", "is it legal to", "terms of service", "gdpr personal data", "privacy policy required", "api access revoked", "account banned"]
+    max_requests_per_run: 120
+    max_items_per_run: 1500
   reddit:
     enabled: false                  # needs REDDIT_CLIENT_ID/SECRET and approval; see docs/data-sources.md
     hosts: [oauth.reddit.com, www.reddit.com]
