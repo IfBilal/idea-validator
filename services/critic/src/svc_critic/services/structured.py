@@ -147,9 +147,12 @@ async def check_structured(
     unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
-    unnamed = find_unsupported_entities(
-        text, (r.body for r in records), kb_names, dimension=claim.dimension
-    )
+    unnamed = [
+        n
+        for n in find_unsupported_entities(
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
+        )
+    ]
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
     profile_dimension = claim.dimension in PROFILE_DIMENSIONS
