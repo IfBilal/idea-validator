@@ -234,3 +234,65 @@ async def test_a_claim_without_facts_field_is_still_checked_the_old_way() -> Non
     old = Claim(claim_id="c", text="A tool exists.", evidence_ids=[C1], dimension="competition")
     result = await run(old)
     assert result.fact_results is None
+
+
+# ---- calibration found on the first live dev run (2026-12-04) ----------------------------------
+async def test_a_word_of_the_idea_is_not_an_invented_product_outside_competition() -> None:
+    idea = "A browser extension that shows the real price history on Pakistani online shops."
+    text = "Price history on Zeta Shop is a known concern for the student."
+    ok = await run(
+        claim(
+            "The risk is small for Pakistani shops (E1).", [(C1, Q1)], dimension="risk", idea=idea
+        )
+    )
+    assert ok.supported, ok.reason
+    # the same word does not excuse a product that is not in the idea: planted
+    bad = await run(claim(text, [(C1, Q1)], dimension="risk", idea=idea))
+    assert not bad.supported and bad.reason.startswith("name not in cited evidence")
+
+
+async def test_a_name_from_the_idea_is_still_a_competitor_claim_in_competition() -> None:
+    idea = "An export of Notion pages to markdown."
+    result = await run(
+        claim("Notion already does this.", [(C2, Q2)], dimension="competition", idea=idea)
+    )
+    assert not result.supported and "Notion" in result.reason  # needs a KB card, rule unchanged
+
+
+async def test_places_and_languages_are_never_competitors() -> None:
+    result = await run(
+        claim(
+            "There is no direct tool for Urdu or English readers in Pakistan (E1).",
+            [(C1, Q1)],
+            dimension="competition",
+        )
+    )
+    assert result.supported, result.reason
+
+
+async def test_profile_dimensions_need_a_real_quote_but_not_a_relevant_one() -> None:
+    judge = Judge(default=False)
+    text = "The work is about 75 hours against 240 available, within 70% of them."
+    ok = await run(claim(text, [(C2, Q2)], dimension="feasibility", known=[75, 240]), judge)
+    assert ok.supported, ok.reason
+    assert judge.seen == 0  # the relevance judge is not asked for feasibility or learning
+    fake = await run(
+        claim(
+            text,
+            [(C2, "Notesnook is a note app that syncs.")],
+            dimension="feasibility",
+            known=[75, 240],
+        ),
+        judge,
+    )
+    assert not fake.supported  # an invented quote still removes it
+    wrong = await run(
+        claim("The work is about 99 hours.", [(C2, Q2)], dimension="feasibility", known=[75]), judge
+    )
+    assert not wrong.supported and wrong.reason.startswith("number not in")
+    percent_elsewhere = await run(
+        claim("Growth of 45% a year.", [(C1, Q1)], dimension="demand_pain")
+    )
+    assert (
+        not percent_elsewhere.supported
+    )  # a percent is a threshold only on the profile dimensions

@@ -24,7 +24,7 @@ from common.schemas import Claim, ClaimResult, Fact, FactResult
 
 from ..models.evidence import EvidenceRecord
 from .competitors import matches_any, names_competitors
-from .entities import find_unsupported_entities
+from .entities import PROFILE_DIMENSIONS, find_unsupported_entities
 
 REASON_NO_FACTS = "no fact cited"
 REASON_MISSING = "evidence id missing"
@@ -60,6 +60,16 @@ class RelevanceJudge(Protocol):
         ...
 
 
+COMPETITION_DIMENSIONS = frozenset({"competition", "differentiation"})
+
+
+def _in_idea(name: str, idea: str | None) -> bool:
+    """Is every word of ``name`` a word of the student's idea text?"""
+    words = set(re.findall(r"[a-z0-9]+", (idea or "").lower()))
+    parts = re.findall(r"[a-z0-9]+", name.lower())
+    return bool(parts) and all(p in words for p in parts)
+
+
 def _squash(text: str) -> str:
     return " ".join(text.split())
 
@@ -72,14 +82,25 @@ def _number_value(token: str) -> float | None:
         return None
 
 
-def ungrounded_numbers(text: str, allowed: Sequence[float], haystacks: Sequence[str]) -> list[str]:
-    """Numbers in ``text`` that are in none of ``allowed`` and in none of the ``haystacks``."""
+def ungrounded_numbers(
+    text: str, allowed: Sequence[float], haystacks: Sequence[str], *, percent_ok: bool = False
+) -> list[str]:
+    """Numbers in ``text`` that are in none of ``allowed`` and in none of the ``haystacks``.
+
+    ``percent_ok``: a share of 100 or less is a threshold the rubric speaks of ("within 70 percent
+    of the hours"), not a fact about the world; allowed on the profile dimensions only."""
     seen = " ".join(haystacks)
     bad: list[str] = []
     for match in _NUMBER.finditer(text):
         token = match.group(1)
         value = _number_value(token)
         if value is None or (len(token) == 1 and 1 <= value <= 9):
+            continue
+        if (
+            percent_ok
+            and value <= 100
+            and re.match(r"\s*(?:%|percent|per cent)", text[match.end() :])
+        ):
             continue
         if any(abs(value - a) <= max(0.01, abs(a) * 0.005) for a in allowed):
             continue
@@ -133,20 +154,47 @@ async def check_structured(
     text = _ANNOTATION.sub("", claim.text)
     records = [found[e] for e in cited]
     kb_names = [r.card_name for r in records if r.card_name]
-    unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
+    # the student's own words are not an invented product: outside the two dimensions that talk
+    # about competitors, a name that the idea text itself contains is a reference to the idea
+    own = claim.dimension not in COMPETITION_DIMENSIONS and bool(claim.idea)
+    unknown = [
+        n
+        for n in names_competitors(text, claim.dimension)
+        if not matches_any(n, kb_names) and not (own and _in_idea(n, claim.idea))
+    ]
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
-    unnamed = find_unsupported_entities(
-        text, (r.body for r in records), kb_names, dimension=claim.dimension
-    )
+    unnamed = [
+        n
+        for n in find_unsupported_entities(
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
+        )
+        if not (own and _in_idea(n, claim.idea))
+    ]
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
+    profile_dimension = claim.dimension in PROFILE_DIMENSIONS
     wrong = ungrounded_numbers(
-        text, claim.known_numbers or [], [f.quote for f in facts] + [claim.idea or ""]
+        text,
+        claim.known_numbers or [],
+        [f.quote for f in facts] + [claim.idea or ""],
+        percent_ok=profile_dimension,
     )
     if wrong:
         return fail(f"{REASON_NUMBER}: {', '.join(wrong)}", results)
 
+    if profile_dimension:
+        # #279 A1(c): a feasibility or learning reason rests on the features and the profile, which
+        # no card can say. It still needs one real quote (checked above) and every name and number
+        # above; it is not asked whether the quote is about the idea.
+        return ClaimResult(
+            claim_id=claim.claim_id,
+            supported=True,
+            reason="ok",
+            supporting_quote=_squash(good[0].quote),
+            checked_evidence_ids=cited,
+            fact_results=results,
+        )
     if relevance is None or not claim.idea:
         return fail(REASON_RELEVANCE_UNAVAILABLE, results)
     shown = [FactForJudge(f.evidence_id, found[f.evidence_id].card_name, f.quote) for f in good]
