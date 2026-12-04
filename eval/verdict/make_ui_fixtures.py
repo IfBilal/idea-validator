@@ -32,7 +32,7 @@ CASES: dict[str, int] = {
     "m11_nogo_gate_risk": 8,
     "m11_nogo_low_score_no_failed_gate": 16,
     "m11_insufficient_two_sources": 2,
-    "m11_insufficient_risk_abstained": 25,  # competition, risk and learning unscored: 3 of 6 (m11@v2)
+    "m11_insufficient_risk_abstained": 25,  # 3 of 6 scored (m11@v2)
     "m11_pivot_risk_unscored": 11,  # 5 of 6 scored, GO needs risk: PIVOT (m11@v2)
     "m11_insufficient_low_confidence": 12,
 }
