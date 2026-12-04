@@ -126,3 +126,12 @@ def test_short_names_must_match_exactly_not_fuzzily(name: str, card: str, ok: bo
 
 def test_longer_names_keep_the_fuzzy_tolerance_for_plurals_and_typos() -> None:
     assert matches_any("Keyshades", ["keyshade-xyz/keyshade"])
+
+
+def test_evidence_labels_and_ids_are_not_competitors_but_a_real_name_next_to_them_is() -> None:
+    # live dev set 2026-12-04: "(E1, E2)", "E8f3e1b92c0" (card_8f3e1b92#c0 without the '#') and the
+    # heading word EVIDENCE were removed as unknown competitors
+    assert extract_names("Several tools exist (E1, E2, E10) and see E8f3e1b92c0 in EVIDENCE.") == []
+    # planted: a name that is not a card is still found, with or without a label next to it
+    assert extract_names("The same is done by Asana (E1).") == ["Asana"]
+    assert extract_names("Competitors such as Asana (E1) and Trello (E2).") == ["Asana", "Trello"]
