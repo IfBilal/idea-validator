@@ -23,7 +23,7 @@ from common.injection import find_injections
 from common.schemas import Claim, ClaimResult, Fact, FactResult
 
 from ..models.evidence import EvidenceRecord
-from .competitors import matches_any, names_competitors
+from .competitors import aliases, matches_any, names_competitors
 from .entities import PROFILE_DIMENSIONS, find_unsupported_entities
 
 REASON_NO_FACTS = "no fact cited"
@@ -58,6 +58,51 @@ class RelevanceJudge(Protocol):
         """One answer per fact, in order: does this quote bear on this idea and dimension?
         None: the judge could not be reached."""
         ...
+
+
+_COMPETITOR_CUE = re.compile(
+    r"\b(?:such as|like|including|versus|vs\.?|instead of|rather than|alternatives?|competitors?"
+    r"|rivals?|incumbents?|similar to)\b",
+    re.IGNORECASE,
+)
+
+
+def _describes_a_cited_card(
+    name: str, text: str, kb_names: Sequence[str], quotes: Sequence[str]
+) -> bool:
+    """Is ``name`` only a descriptor inside the description of a cited KB card?
+
+    All of: a verified quote contains the name; a sentence of the assessment holds the name and a
+    name of a cited card; the name is used as an adjective, directly after "a", "an" or "the" and
+    before an ordinary lower-case noun ("SetScout, a Lego price tracker"); and no competitor cue
+    ("such as", "like", "competitors", "alternatives") comes before it in that sentence and it is
+    not joined to a card name by "and" or "or" (a comma is an apposition: "SetScout, a
+    Lego price tracker"). "Competitors such as Asana and SetScout" is never excused: a competitor
+    needs its own card (CLAUDE.md rule 2).
+    """
+    if not any(_has_word(q, name) for q in quotes):
+        return False
+    heads = [a for card in kb_names for a in aliases(card)]
+    body = r"\s+".join(re.escape(p) for p in name.split())
+    descriptor = re.compile(rf"\b(?:a|an|the)\s+{body}\s+[a-z][a-z-]+", re.IGNORECASE)
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if not (_has_word(sentence, name) and any(_has_word(sentence, h) for h in heads)):
+            continue
+        found = descriptor.search(sentence)
+        if found is None or _COMPETITOR_CUE.search(sentence[: found.start()]):
+            continue
+        before = sentence[: found.start()].rstrip()
+        if re.search(r"(?:\band|\bor|&)$", before) and any(
+            _has_word(before[-60:], h) for h in heads
+        ):
+            continue  # "SetScout and a Lego price tracker": joined to a card name
+        return True
+    return False
+
+
+def _has_word(haystack: str, needle: str) -> bool:
+    body = r"\s+".join(re.escape(p) for p in needle.split())
+    return re.search(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])", haystack, re.IGNORECASE) is not None
 
 
 def _squash(text: str) -> str:
@@ -144,12 +189,21 @@ async def check_structured(
     text = _ANNOTATION.sub("", claim.text)
     records = [found[e] for e in cited]
     kb_names = [r.card_name for r in records if r.card_name]
-    unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
+    quotes = [f.quote for f in good]
+    unknown = [
+        n
+        for n in names_competitors(text, claim.dimension)
+        if not matches_any(n, kb_names) and not _describes_a_cited_card(n, text, kb_names, quotes)
+    ]
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
-    unnamed = find_unsupported_entities(
-        text, (r.body for r in records), kb_names, dimension=claim.dimension
-    )
+    unnamed = [
+        n
+        for n in find_unsupported_entities(
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
+        )
+        if not _describes_a_cited_card(n, text, kb_names, quotes)
+    ]
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
     profile_dimension = claim.dimension in PROFILE_DIMENSIONS

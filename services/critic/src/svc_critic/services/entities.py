@@ -66,7 +66,7 @@ _COMMON = _words(
 )
 _ACRONYMS = _words(
     """
-    ai ml api ui ux cli pdf html css json sql url usd us uk eu cv id it b2b b2c mvp roi hn gpu
+    ai ml api ui ux cli crud pdf html css json sql url usd us uk eu cv id it b2b b2c mvp roi hn gpu
     cpu ram os pr saas sdk ide csv xml http https ok faq qa ci cd vs
     """
 )
@@ -137,6 +137,28 @@ def _ordinary_sentence_word(word: str) -> bool:
     return not _stems(word).isdisjoint(_vocabulary())
 
 
+# words the corpus vocabulary leaves out because products carry them ("Apple Health"), but that
+# are ordinary as the first part of a compound ("health-related"); shortcut: extend when a live
+# run shows another
+_COMPOUND_HEADS = _words(
+    "health real user open data cloud mobile web time self cross multi non low high long short full"
+)
+
+
+def _ordinary_compound(token: str) -> bool:
+    """A hyphenated token whose every part is an ordinary word is not a product name."""
+    parts = token.split("-")
+    return len(parts) > 1 and all(
+        p
+        and (
+            p.lower() in _COMMON
+            or p.lower() in _COMPOUND_HEADS
+            or not _stems(p).isdisjoint(_vocabulary())
+        )
+        for p in parts
+    )
+
+
 def _ordinary(word: str, stack_ok: bool = False) -> bool:
     low = word.lower()
     plural_acronym = low.endswith("s") and low[:-1] in _ACRONYMS  # APIs, PDFs
@@ -187,6 +209,8 @@ def extract_entities(text: str, dimension: str | None = None) -> list[str]:
                 kept  # "Habit Tracker" stays whole: a phrase of ordinary words is a product name
             )
         phrase = " ".join(words)
+        if len(words) == 1 and _ordinary_compound(words[0]):
+            continue  # "Health-related", "Real-time": ordinary words joined by a hyphen
         if _EVIDENCE_LABEL.fullmatch(phrase):
             continue  # "E1": the label of an evidence block in the scorer prompt, not a name
         if words and len(phrase) >= 2:
