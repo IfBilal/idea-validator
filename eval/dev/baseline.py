@@ -173,8 +173,9 @@ async def main(argv: list[str]) -> int:
                 f.write(json.dumps(row) + "\n")
             latest[item.id] = row
             print(item.id, row["status"], row.get("verdict") or row.get("error"), flush=True)
-            if row["status"] != "ok":
-                break  # a failing scorer or quota: stop, do not burn the day's calls
+            answered = [m for m in (row.get("scorer_models") or {}) if m != "unavailable"]
+            if row["status"] != "ok" and row.get("error") == "scorer_error" and not answered:
+                break  # no model answered at all (quota or outage): stop, do not burn the day's calls
     rows = [latest[i.id] for i in items if i.id in latest]
     summary = summarise(rows, planned=len(items))
     summary.update(header)
