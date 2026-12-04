@@ -175,7 +175,7 @@ def run_core(
         )
 
     # 4. weighted score over the scored dimensions (weights renormalised to 100)
-    final = {d: float(scores[d]) for d in scored_dims if scores[d] is not None}
+    final = {d: float(v) for d in scored_dims if (v := scores[d]) is not None}
     total = weighted_score(final, weights)
     score = round_to(total)
     coverage_note = f"score covers {len(scored_dims)} of {len(DIMS)} dimensions"

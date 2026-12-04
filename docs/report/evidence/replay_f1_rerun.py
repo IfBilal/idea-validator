@@ -1,4 +1,4 @@
-"""Replay the 61 valid rerun cases through the engine before (min 6 scored = m11@v1) and after (m11@v2).
+"""Replay the 61 valid rerun cases through the engine: before (min 6 scored = v1) and after (v2).
 
 No model call. Input: eval/results/rerun/20261203T121552Z.cases.jsonl (scores as the live system
 produced them on the labelled set, before the fixes); labels are Bilal's human verdicts. 'Before'
@@ -11,7 +11,6 @@ import json
 from pathlib import Path
 
 import yaml
-
 from svc_verdict.models.inputs import EngineInput
 from svc_verdict.services.engine import run_core
 from svc_verdict.services.engine_config import parse_engine_config
