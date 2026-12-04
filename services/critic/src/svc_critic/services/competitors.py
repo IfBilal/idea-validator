@@ -36,7 +36,7 @@ _IGNORED_PHRASES = frozenset({"hacker news", "product hunt", "y combinator", "yc
 _GENERIC_ACRONYMS = frozenset(
     {
         *("api", "apis", "ui", "ux", "ai", "ml", "ci", "cd", "cli", "sdk", "ide", "os", "pdf"),
-        *("saas", "sql", "css", "html", "json", "url", "http", "https", "csv", "xml"),
+        *("saas", "sql", "css", "html", "json", "url", "http", "https", "csv", "xml", "crud"),
     }
 )
 
@@ -53,6 +53,9 @@ def _trim(words: list[str]) -> list[str]:
     while words and words[-1].lower() in _EDGE_WORDS:
         words = words[:-1]
     return words
+
+
+_ORDINARY_COMPOUND = re.compile(r"^[A-Za-z]+(?:-[a-z]+)+$")
 
 
 def extract_names(text: str) -> list[str]:
@@ -86,7 +89,7 @@ MIN_FUZZY_CHARS = 6  # a shorter name must match exactly: "Gos" is not "Go"
 _OWNER_REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
-def _aliases(card_name: str) -> list[str]:
+def aliases(card_name: str) -> list[str]:
     """How a card is called in prose: GitHub "owner/repo" is "repo"; a Hacker News title
     "Blur - hide secrets in screenshots" is "Blur". The whole name always counts too."""
     names = [card_name]
@@ -102,7 +105,7 @@ def matches_any(name: str, kb_names: Iterable[str]) -> bool:
     """True when ``name`` equals (or is within fuzzy ratio 0.9 of) some KB card name or alias."""
     wanted = _normalise(name)
     for card in kb_names:
-        for candidate in _aliases(card):
+        for candidate in aliases(card):
             other = _normalise(candidate)
             if wanted == other:
                 return True
