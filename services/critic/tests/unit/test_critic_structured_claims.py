@@ -19,7 +19,7 @@ CARDS = {
     C1: EvidenceRecord(
         evidence_id=C1,
         card_name="SetScout - A Lego price tracker",
-        text='SetScout is a price tracker that checks if a "sale" is a real deal.\nIt reads shop pages.',
+        text='SetScout - A Lego price tracker. SetScout is a price tracker that checks if a "sale" is a real deal.\nIt reads shop pages.',
     ),
     C2: EvidenceRecord(
         evidence_id=C2,
@@ -295,3 +295,40 @@ async def test_feasibility_and_learning_keep_the_relevance_judge() -> None:
     assert (
         not percent_elsewhere.supported
     )  # a percent is a threshold only on the profile dimensions
+
+
+# ---- name-rule false positives named in Bilal's review of 2026-12-04 ----------------------------
+async def test_crud_and_hyphenated_ordinary_words_are_not_products() -> None:
+    ok = await run(
+        claim(
+            "Health-related logging is a CRUD task like many apps (E1).",
+            [(C1, Q1)],
+            dimension="learning",
+        )
+    )
+    assert ok.supported, ok.reason
+    real = await run(claim("Asana-style CRUD tools exist.", [(C1, Q1)], dimension="competition"))
+    assert not real.supported  # a real product name next to them is still found
+
+
+async def test_a_word_of_a_cited_cards_description_is_not_a_product_but_alone_it_is() -> None:
+    # "SetScout - A Lego price tracker ...": Lego describes the cited card
+    quote = "SetScout - A Lego price tracker."
+    ok = await run(
+        claim(
+            "The idea is close to SetScout, a Lego price tracker.",
+            [(C1, quote)],
+            dimension="differentiation",
+        )
+    )
+    assert ok.supported, ok.reason
+    alone = await run(
+        claim("It seems that Lego already does this.", [(C1, quote)], dimension="competition")
+    )
+    assert not alone.supported and "Lego" in alone.reason
+    other = await run(
+        claim("The product is Asana, a Lego price tracker.", [(C1, quote)], dimension="competition")
+    )
+    assert (
+        not other.supported and "Asana" in other.reason
+    )  # the card's name is not the product named
