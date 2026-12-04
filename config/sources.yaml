@@ -1,6 +1,6 @@
 # M4/M5 source configuration. Allow-list is EXACT host match, https only. Read each site's terms + robots.txt first
 # (record in docs/data-sources.md). Official APIs only. No logins, no private data.
-version: "s1"
+version: "s2"
 user_agent: "IdeaValidatorBot/1.0 (+https://github.com/IfBilal/idea-validator; CS4032 student project)"
 # API hosts governed by their API terms instead of robots.txt (their robots.txt is for crawlers).
 robots_exempt:
@@ -55,7 +55,49 @@ sources:
     topics: [saas, devtools, productivity, education, edtech, ai, llm, fintech, healthtech, developer-tools, nocode, automation, analytics, chrome-extension, self-hosted, e-commerce, accessibility, mental-health, agriculture, personal-finance, language-learning, note-taking, project-management, crm, open-source-alternative, mobile-app, nonprofit, scheduling]
     min_stars: 50
     pages_per_topic: 2
-    issue_repos: []                 # owner/repo names whose bug and feature-request issues are read (#268); empty = off
+    # owner/repo names whose bug and feature-request issues are read (#268); empty = off.
+    # Chosen by docs/report/evidence/select_issue_repos.py (a rule fixed before any issue was read).
+    issue_repos:
+      - onemnemo/mnemo
+      - xwmx/nb
+      - iwe-org/iwe
+      - massCodeIO/massCode
+      - gsantner/markor
+      - jrnl-org/jrnl
+      - paperboi/kindle2notion
+      - Zettlr/Zettlr
+      - archivy/archivy
+      - plainhub/plain-app
+      - samber/invoice-as-a-service
+      - batnoter/batnoter
+      - beltromatti/get-it
+      - eli64s/readme-ai
+      - ever-co/ever-gauzy
+      - snownico0722/PaperTodo
+      - CaviraOSS/PageLM
+      - LinwoodDev/Butterfly
+      - lindell/multi-gitter
+      - nuttyartist/notes
+      - orgzly/orgzly-android
+      - Sobeston/zig.guide
+      - aardappel/treesheets
+      - abhimanyu003/sttr
+      - agent-sh/agentsys
+      - basicmachines-co/basic-memory
+      - dmoshehun-prog/learn-from-materials
+      - docling-project/docling
+      - emanuele-em/kanzo
+      - fuxicodex/Fuxi
+      - gendotnew/books
+      - iib0011/omni-tools
+      - iridakos/duckrails
+      - jarun/nnn
+      - learnhouse/learnhouse
+      - liyupi/yuindex
+      - nosarthur/gita
+      - opendataloader-project/opendataloader-pdf
+      - particify/arsnova-server
+      - poetaman/arttime
     issues_per_label: 30
     max_requests_per_run: 80
     max_items_per_run: 3000
