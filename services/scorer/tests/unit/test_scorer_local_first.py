@@ -34,7 +34,7 @@ def _reply(**over: Any) -> str:
         "score": 3.5,
         "confidence": 0.7,
         "evidence_ids": [ID1],
-        "reason": "Two sources show the problem.",
+        "reason": "Notes export is slow.",
     }
     body.update(over)
     return json.dumps(body)
@@ -161,3 +161,20 @@ async def test_unknown_rubric_is_rejected_before_any_call() -> None:
     with pytest.raises(ValidationFailed):
         await _service(local, hosted).score(request)
     assert (local.calls, hosted.calls) == (0, 0)
+
+
+async def test_local_analysis_that_the_cited_passages_do_not_say_goes_to_hosted() -> None:
+    analysis = _reply(reason="Feasible within the weekly hours, with moderate skills.")
+    local, hosted = FakeLlm(analysis), FakeLlm(_reply(score=2.5))
+    fallbacks: list[str] = []
+    score = await _service(local, hosted, fallbacks).score(_request())
+    assert score.model == HOSTED and score.fallback is True and score.score == 2.5
+    assert fallbacks == ["ungrounded"]
+    assert (local.calls, hosted.calls) == (1, 1)  # no local retry: the reply was valid
+
+
+async def test_a_hosted_answer_is_not_second_guessed_by_the_grounding_rule() -> None:
+    analysis = _reply(reason="Feasible within the weekly hours.")
+    local, hosted = FakeLlm(analysis), FakeLlm(analysis)
+    score = await _service(local, hosted).score(_request())
+    assert score.model == HOSTED and score.score == 3.5  # M12 judges it afterwards
