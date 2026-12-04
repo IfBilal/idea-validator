@@ -143,7 +143,9 @@ def _ordinary(word: str, stack_ok: bool = False) -> bool:
     return stack_ok and (low in _STACK or (low.endswith("s") and low[:-1] in _STACK))
 
 
-_EVIDENCE_LABEL = re.compile(r"E\d{1,2}")
+_EVIDENCE_LABEL = re.compile(
+    r"(?:E\d{1,3}|E(?=[0-9a-f]*\d)[0-9a-f]{6,}(?:c\d{1,2})?|EVIDENCE)", re.I
+)
 _SENTENCE_START = re.compile(r"(?:^|[.!?:;\n]\s*|\s[-*#]\s+)$")
 
 
