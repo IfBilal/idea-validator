@@ -2,6 +2,21 @@ import { agentLabel, toolLabel } from "@/lib/runLabels";
 import type { RunPhase, RunState, Spend } from "@/lib/runState";
 import type { StreamStatus } from "@/lib/sse";
 
+/** Consecutive steps of the same agent are one line with a count ("Coordinating the run x16"). */
+function stepGroups(steps: RunState["steps"]): Array<{ key: string; agent: string; status: string; count: number }> {
+  const out: Array<{ key: string; agent: string; status: string; count: number }> = [];
+  for (const s of steps) {
+    const last = out[out.length - 1];
+    if (last && last.agent === s.agent) {
+      last.count += 1;
+      last.status = s.status === "done" && last.status === "done" ? "done" : "running";
+    } else {
+      out.push({ key: s.stepId, agent: s.agent, status: s.status, count: 1 });
+    }
+  }
+  return out;
+}
+
 const PHASE_LABEL: Record<RunPhase, string> = {
   starting: "Starting",
   running: "Running",
@@ -67,12 +82,13 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
       <SpendMeter spent={state.spent} budget={state.budget} />
       {state.steps.length > 0 && (
         <ol aria-label="Steps" className="space-y-1 text-sm">
-          {state.steps.map((s) => (
-            <li key={s.stepId} className="flex gap-2">
-              <span aria-hidden>{s.status === "done" ? "✔" : "…"}</span>
+          {stepGroups(state.steps).map((g) => (
+            <li key={g.key} className="flex gap-2">
+              <span aria-hidden>{g.status === "done" ? "✔" : "…"}</span>
               <span>
-                {agentLabel(s.agent)}
-                <span className="sr-only">{s.status === "done" ? " finished" : " in progress"}</span>
+                {agentLabel(g.agent)}
+                {g.count > 1 ? ` ×${g.count}` : ""}
+                <span className="sr-only">{g.status === "done" ? " finished" : " in progress"}</span>
               </span>
             </li>
           ))}

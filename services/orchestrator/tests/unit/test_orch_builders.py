@@ -804,3 +804,10 @@ def test_related_items_cut_long_quotes_and_tolerate_missing_fields() -> None:
         "quote": None,
         "url": None,
     }
+
+
+def test_related_items_unescape_html_entities_of_stack_exchange_titles() -> None:
+    out = builders.related_items(
+        [_ev("a#c0", "a", 1, card_name="It&#39;s a &quot;gap&quot;", quote="a &amp; b")], set()
+    )
+    assert out[0]["card_name"] == 'It\'s a "gap"' and out[0]["quote"] == "a & b"

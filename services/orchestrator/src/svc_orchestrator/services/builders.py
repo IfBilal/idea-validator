@@ -4,6 +4,7 @@ They shape evidence, parse scorer output under the *evidence or abstain* rule, b
 for M11 and decide which questions are worth asking. None of them decides a verdict.
 """
 
+import html
 import math
 import re
 from collections.abc import Iterable, Mapping
@@ -645,10 +646,10 @@ def related_items(evidence: list[dict[str, Any]], cited: set[str]) -> list[dict[
         published = str(e.get("published_at") or "")
         out.append(
             {
-                "card_name": str(e.get("card_name") or "")[:120] or None,
+                "card_name": html.unescape(str(e.get("card_name") or ""))[:120] or None,
                 "platform": str(e.get("source") or "") or None,
                 "month": published[:7] or None,
-                "quote": str(e.get("quote") or "")[:RELATED_QUOTE_CHARS] or None,
+                "quote": html.unescape(str(e.get("quote") or ""))[:RELATED_QUOTE_CHARS] or None,
                 "url": str(e.get("url") or "") or None,
             }
         )
