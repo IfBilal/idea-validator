@@ -746,3 +746,23 @@ def test_a_structured_score_counts_only_the_cards_of_its_facts_as_citations() ->
     only_extra = {**raw, "evidence_ids": [E3]}
     (abstained, *_) = builders.parse_scores([only_extra], {E1, E3}, RUBRICS)
     assert abstained.score is None
+
+
+def test_the_engine_input_carries_no_quotes_or_assessment() -> None:
+    score = _structured_score()
+    assert score.facts and score.assessment  # the score has them ...
+    request = builders.build_verdict_request(
+        idea_id="idea_1",
+        version=1,
+        run_id="run_1",
+        profile={"goal": "portfolio", "hours_per_week": 10, "weeks_available": 12, "team_size": 1},
+        scores=[score],
+        n_sources=3,
+        n_platforms=2,
+        extra={"estimated_effort_hours": 40},
+        overrides={},
+        answers={},
+        objections=[],
+    )
+    (sent,) = request["scores"]
+    assert "facts" not in sent and "assessment" not in sent  # ... M11 never sees them
