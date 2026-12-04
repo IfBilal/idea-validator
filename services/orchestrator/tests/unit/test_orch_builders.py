@@ -679,3 +679,90 @@ def test_the_engines_gate_and_confidence_lines_survive_next_to_the_causes() -> N
         ["2 more independent source(s)", "evidence for risk"], "evidence for "
     ) == ["2 more independent source(s)"]
     assert builders.engine_lines(None, "x") == []
+
+
+# ---- structured claims (scorer@v4, plan v3) ------------------------------------------------
+def _structured_score(dimension: str = "demand_pain") -> DimensionScore:
+    return DimensionScore.model_validate(
+        {
+            **raw_score(dimension),
+            "reason": "One source, a clear pain. [model 3.0, prior 4.0, alpha 0.6]",
+            "assessment": "One source, a clear pain.",
+            "facts": [{"evidence_id": E1, "quote": "Notes export is slow and breaks."}],
+        }
+    )
+
+
+def test_a_score_with_facts_is_sent_as_a_structured_claim() -> None:
+    profile = {"hours_per_week": 10, "weeks_available": 12, "team_size": 2}
+    features = {"estimated_effort_hours": 75, "risk_flags": [], "compute_fit": True}
+    (claim,) = builders.build_claims(
+        [_structured_score()], idea="A study planner", features=features, profile=profile
+    )
+    assert claim["text"] == "One source, a clear pain."  # the assessment, not the annotated reason
+    assert claim["facts"] == [{"evidence_id": E1, "quote": "Notes export is slow and breaks."}]
+    assert claim["idea"] == "A study planner"
+    assert {75.0, 10.0, 12.0, 2.0, 120.0} <= set(claim["known_numbers"])  # 120 h in total
+    assert True not in claim["known_numbers"]  # booleans are not numbers
+
+
+def test_a_plain_score_is_still_sent_the_old_way() -> None:
+    scores = builders.parse_scores(full_raw()[:1], {E1}, RUBRICS)
+    (claim,) = builders.build_claims(scores, idea="x", features={"a": 1}, profile={})
+    assert set(claim) == {"claim_id", "text", "evidence_ids", "dimension"}
+
+
+def test_facts_citing_cards_the_run_does_not_have_are_dropped_on_parse() -> None:
+    raw = {
+        **raw_score("demand_pain"),
+        "evidence_ids": [E1],
+        "facts": [
+            {"evidence_id": E1, "quote": "Notes export is slow and breaks."},
+            {"evidence_id": "card_ffffffff#c0", "quote": "Not in this run at all."},
+        ],
+        "assessment": "ok",
+    }
+    (score, *_) = builders.parse_scores([raw], {E1}, RUBRICS)
+    assert [f.evidence_id for f in score.facts or []] == [E1]
+
+
+def test_known_numbers_ignore_text_and_cap_the_list() -> None:
+    nums = builders.known_numbers({"a": "text", "b": [1, 2, {"c": 3.5}], "d": True}, None)
+    assert nums == [1.0, 2.0, 3.5]
+    assert len(builders.known_numbers({str(i): i for i in range(200)}, None)) == 64
+
+
+def test_a_structured_score_counts_only_the_cards_of_its_facts_as_citations() -> None:
+    # evidence_ids lists E1 and E3 but the only fact quotes E1: E3 was never checked, so it is dropped
+    raw = {
+        **raw_score("demand_pain"),
+        "evidence_ids": [E1, E3],
+        "facts": [{"evidence_id": E1, "quote": "Notes export is slow and breaks."}],
+        "assessment": "ok",
+    }
+    (score, *_) = builders.parse_scores([raw], {E1, E3}, RUBRICS)
+    assert score.evidence_ids == [E1]
+    # a fact citing a card the score does not list does not count either; none left means abstain
+    only_extra = {**raw, "evidence_ids": [E3]}
+    (abstained, *_) = builders.parse_scores([only_extra], {E1, E3}, RUBRICS)
+    assert abstained.score is None
+
+
+def test_the_engine_input_carries_no_quotes_or_assessment() -> None:
+    score = _structured_score()
+    assert score.facts and score.assessment  # the score has them ...
+    request = builders.build_verdict_request(
+        idea_id="idea_1",
+        version=1,
+        run_id="run_1",
+        profile={"goal": "portfolio", "hours_per_week": 10, "weeks_available": 12, "team_size": 1},
+        scores=[score],
+        n_sources=3,
+        n_platforms=2,
+        extra={"estimated_effort_hours": 40},
+        overrides={},
+        answers={},
+        objections=[],
+    )
+    (sent,) = request["scores"]
+    assert "facts" not in sent and "assessment" not in sent  # ... M11 never sees them

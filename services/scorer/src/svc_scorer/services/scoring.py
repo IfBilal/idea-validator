@@ -25,7 +25,7 @@ from typing import Literal, Protocol, cast
 from common.errors import DomainError
 from common.grounding import best_sentence
 from common.logging import get_logger
-from common.schemas import DimensionScore, ScoreRequest
+from common.schemas import DimensionScore, Fact, ScoreRequest
 from common.schemas.scoring import INVALID_OUTPUT_REASON
 from common.schemas.types import Dimension
 
@@ -60,6 +60,18 @@ async def _ask(llm: LlmPort, run_id: str, system: str, user: str) -> tuple[str, 
         return text, None, False
     answer = await detailed(run_id=run_id, system=system, user=user, max_tokens=MAX_TOKENS)
     return answer.content, answer.alias, answer.fallback_from is not None
+
+
+def _facts(parsed: ParsedReply, outcome: "Outcome") -> list[Fact] | None:
+    """The quotes of a structured reply whose evidence id is one the request provided."""
+    if not parsed.facts:
+        return None
+    kept = [Fact(evidence_id=e, quote=q) for e, q in parsed.facts if e in outcome.evidence_ids]
+    return kept or None
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.split())
 
 
 class ScoringService:
@@ -109,6 +121,8 @@ class ScoringService:
             model=model,
             abstained=abstained,
             fallback=fallback,
+            facts=_facts(parsed, outcome) if not abstained and parsed and outcome else None,
+            assessment=parsed.assessment if not abstained and parsed else None,
         )
 
     async def _attempts(
@@ -167,8 +181,15 @@ class ScoringService:
     def _grounded(request: ScoreRequest, outcome: Outcome) -> bool:
         """Is the reason found in one sentence of the passages the answer cites?"""
         cited = set(outcome.evidence_ids)
+        parsed = outcome.parsed
+        if parsed is not None and parsed.facts:
+            # structured reply: at least one quote must be a word for word part of its passage
+            shown = {e.evidence_id: _squash(e.quote) for e in request.evidence}
+            return any(
+                _squash(q) in shown.get(e, "") for e, q in parsed.facts if e in cited and q.strip()
+            )
         quotes = (e.quote for e in request.evidence if e.evidence_id in cited)
-        reason = outcome.parsed.reason if outcome.parsed is not None else ""
+        reason = parsed.reason if parsed is not None else ""
         return best_sentence(reason, quotes)[0] >= GROUNDED_MIN
 
     async def score(self, request: ScoreRequest) -> DimensionScore:

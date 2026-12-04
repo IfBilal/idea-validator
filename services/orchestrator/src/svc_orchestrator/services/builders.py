@@ -174,6 +174,15 @@ def parse_scores(
             )
         elif not valid_ids:
             out.append(_abstention(dim, rubric_versions, "no valid evidence for the score"))
+        elif found.facts:
+            # a structured score is checked on its facts, so the cards it counts as citations are
+            # exactly the cards of its facts: nothing is counted that M12 did not look at
+            facts = [f for f in found.facts if f.evidence_id in valid_ids]
+            if not facts:
+                out.append(_abstention(dim, rubric_versions, "no valid evidence for the score"))
+            else:
+                cited = list(dict.fromkeys(f.evidence_id for f in facts))
+                out.append(found.model_copy(update={"evidence_ids": cited, "facts": facts}))
         else:
             out.append(found.model_copy(update={"evidence_ids": valid_ids}))
     return out
@@ -268,7 +277,8 @@ def build_verdict_request(
     for field in PROFILE_FIELDS:
         if field in values:
             profile_out[field] = values[field]
-    score_dicts = [s.model_dump(mode="json") for s in scores]
+    # M11 reads numbers and ids only: the quotes and the assessment stay out of the engine input
+    score_dicts = [s.model_dump(mode="json", exclude={"facts", "assessment"}) for s in scores]
     return {
         "idea_id": idea_id,
         "version": version,
@@ -417,19 +427,64 @@ def question_payload(
 
 
 # ---- claims --------------------------------------------------------------------------------
-def build_claims(scores: list[DimensionScore]) -> list[dict[str, Any]]:
+def _numbers_in(value: Any, out: list[float]) -> None:
+    if isinstance(value, bool):
+        return
+    if isinstance(value, int | float):
+        if math.isfinite(value):
+            out.append(float(value))
+    elif isinstance(value, Mapping):
+        for v in value.values():
+            _numbers_in(v, out)
+    elif isinstance(value, list | tuple):
+        for v in value:
+            _numbers_in(v, out)
+
+
+def known_numbers(
+    features: Mapping[str, Any] | None, profile: Mapping[str, Any] | None
+) -> list[float]:
+    """Numbers an assessment may quote: every number of the features and the profile, plus the
+    hours the student has in total (weekly hours x weeks)."""
+    found: list[float] = []
+    _numbers_in(dict(features or {}), found)
+    _numbers_in(dict(profile or {}), found)
+    hours, weeks = (profile or {}).get("hours_per_week"), (profile or {}).get("weeks_available")
+    if isinstance(hours, int | float) and isinstance(weeks, int | float):
+        found.append(float(hours) * float(weeks))
+    return list(dict.fromkeys(found))[:64]
+
+
+def build_claims(
+    scores: list[DimensionScore],
+    *,
+    idea: str | None = None,
+    features: Mapping[str, Any] | None = None,
+    profile: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """One claim per scored dimension. A score with facts (scorer@v4) is sent structured: the
+    assessment as text, the verbatim quotes as facts, the idea and the numbers of the features and
+    profile for M12's relevance and number checks. Other scores are sent as before."""
+    numbers = known_numbers(features, profile)
     claims: list[dict[str, Any]] = []
     for s in scores:
         if s.score is None or not s.evidence_ids:
             continue
-        claims.append(
-            {
-                "claim_id": f"cl_{s.dimension}",
-                "text": (s.reason or f"{s.dimension} score {s.score}")[:CLAIM_TEXT_MAX],
-                "evidence_ids": list(s.evidence_ids),
-                "dimension": s.dimension,
-            }
-        )
+        claim: dict[str, Any] = {
+            "claim_id": f"cl_{s.dimension}",
+            "text": (s.reason or f"{s.dimension} score {s.score}")[:CLAIM_TEXT_MAX],
+            "evidence_ids": list(s.evidence_ids),
+            "dimension": s.dimension,
+        }
+        if s.facts:
+            claim["text"] = (s.assessment or s.reason or "")[:CLAIM_TEXT_MAX]
+            claim["facts"] = [{"evidence_id": f.evidence_id, "quote": f.quote} for f in s.facts]
+            claim["evidence_ids"] = list(dict.fromkeys(f.evidence_id for f in s.facts))
+            if idea:
+                claim["idea"] = idea[:4000]
+            if numbers:
+                claim["known_numbers"] = numbers
+        claims.append(claim)
     return claims
 
 

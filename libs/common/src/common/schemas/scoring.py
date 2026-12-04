@@ -3,6 +3,7 @@ from typing import Annotated, Any
 from pydantic import Field, StringConstraints
 
 from .base import Message
+from .claims import Fact
 from .profile import StudentProfile
 from .types import Dimension, EvidenceId, RubricVersion, Source
 
@@ -25,6 +26,10 @@ class DimensionScore(Message):
     abstained: bool | None = None
     adjusted_by_challenge: float | None = None
     fallback: bool | None = None
+    # scorer@v4: ``facts`` are passages copied word for word from the cited cards, ``assessment``
+    # is the scorer's own judgement; ``reason`` repeats the assessment for older readers.
+    facts: list[Fact] | None = Field(default=None, max_length=8)
+    assessment: str | None = Field(default=None, max_length=600)
 
 
 class ScoreEvidence(Message):

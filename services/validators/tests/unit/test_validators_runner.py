@@ -386,3 +386,28 @@ async def test_a_model_given_abstention_with_fallback_is_still_an_abstention() -
 
     response = await runner(FakeScorer(handler)).score_all(make_request())
     assert response.errors == [] and response.abstained == ["risk"]
+
+
+async def test_facts_and_assessment_pass_through_and_blending_changes_only_the_score() -> None:
+    from common.schemas import Fact
+
+    def handler(request: ScoreRequest) -> DimensionScore:
+        return model_score(
+            request,
+            facts=[
+                Fact(evidence_id=ID1, quote="export is slow"),
+                Fact(evidence_id="card_ffffffff#c0", quote="not asked"),
+            ],
+            assessment="One source, a clear pain.",
+        )
+
+    out = await runner(FakeScorer(handler)).score_all(make_request())
+    demand = by_dim(out.scores)["demand_pain"]
+    assert [(f.evidence_id, f.quote) for f in demand.facts or []] == [(ID1, "export is slow")]
+    assert demand.assessment == "One source, a clear pain."
+    assert demand.reason.startswith("model reason") and "[model 3.0" in demand.reason
+
+
+async def test_a_plain_answer_has_no_facts_field() -> None:
+    out = await runner(FakeScorer()).score_all(make_request())
+    assert all(s.facts is None and s.assessment is None for s in out.scores)
