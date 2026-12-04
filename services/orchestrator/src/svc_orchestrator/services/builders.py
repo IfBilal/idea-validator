@@ -174,9 +174,17 @@ def parse_scores(
             )
         elif not valid_ids:
             out.append(_abstention(dim, rubric_versions, "no valid evidence for the score"))
+        elif found.facts:
+            # a structured score is checked on its facts, so the cards it counts as citations are
+            # exactly the cards of its facts: nothing is counted that M12 did not look at
+            facts = [f for f in found.facts if f.evidence_id in valid_ids]
+            if not facts:
+                out.append(_abstention(dim, rubric_versions, "no valid evidence for the score"))
+            else:
+                cited = list(dict.fromkeys(f.evidence_id for f in facts))
+                out.append(found.model_copy(update={"evidence_ids": cited, "facts": facts}))
         else:
-            facts = [f for f in found.facts or [] if f.evidence_id in allowed_evidence_ids]
-            out.append(found.model_copy(update={"evidence_ids": valid_ids, "facts": facts or None}))
+            out.append(found.model_copy(update={"evidence_ids": valid_ids}))
     return out
 
 

@@ -730,3 +730,19 @@ def test_known_numbers_ignore_text_and_cap_the_list() -> None:
     nums = builders.known_numbers({"a": "text", "b": [1, 2, {"c": 3.5}], "d": True}, None)
     assert nums == [1.0, 2.0, 3.5]
     assert len(builders.known_numbers({str(i): i for i in range(200)}, None)) == 64
+
+
+def test_a_structured_score_counts_only_the_cards_of_its_facts_as_citations() -> None:
+    # evidence_ids lists E1 and E3 but the only fact quotes E1: E3 was never checked, so it is dropped
+    raw = {
+        **raw_score("demand_pain"),
+        "evidence_ids": [E1, E3],
+        "facts": [{"evidence_id": E1, "quote": "Notes export is slow and breaks."}],
+        "assessment": "ok",
+    }
+    (score, *_) = builders.parse_scores([raw], {E1, E3}, RUBRICS)
+    assert score.evidence_ids == [E1]
+    # a fact citing a card the score does not list does not count either; none left means abstain
+    only_extra = {**raw, "evidence_ids": [E3]}
+    (abstained, *_) = builders.parse_scores([only_extra], {E1, E3}, RUBRICS)
+    assert abstained.score is None
