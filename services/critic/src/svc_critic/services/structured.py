@@ -60,16 +60,6 @@ class RelevanceJudge(Protocol):
         ...
 
 
-COMPETITION_DIMENSIONS = frozenset({"competition", "differentiation"})
-
-
-def _in_idea(name: str, idea: str | None) -> bool:
-    """Is every word of ``name`` a word of the student's idea text?"""
-    words = set(re.findall(r"[a-z0-9]+", (idea or "").lower()))
-    parts = re.findall(r"[a-z0-9]+", name.lower())
-    return bool(parts) and all(p in words for p in parts)
-
-
 def _squash(text: str) -> str:
     return " ".join(text.split())
 
@@ -154,23 +144,12 @@ async def check_structured(
     text = _ANNOTATION.sub("", claim.text)
     records = [found[e] for e in cited]
     kb_names = [r.card_name for r in records if r.card_name]
-    # the student's own words are not an invented product: outside the two dimensions that talk
-    # about competitors, a name that the idea text itself contains is a reference to the idea
-    own = claim.dimension not in COMPETITION_DIMENSIONS and bool(claim.idea)
-    unknown = [
-        n
-        for n in names_competitors(text, claim.dimension)
-        if not matches_any(n, kb_names) and not (own and _in_idea(n, claim.idea))
-    ]
+    unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
-    unnamed = [
-        n
-        for n in find_unsupported_entities(
-            text, (r.body for r in records), kb_names, dimension=claim.dimension
-        )
-        if not (own and _in_idea(n, claim.idea))
-    ]
+    unnamed = find_unsupported_entities(
+        text, (r.body for r in records), kb_names, dimension=claim.dimension
+    )
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
     profile_dimension = claim.dimension in PROFILE_DIMENSIONS
@@ -183,18 +162,6 @@ async def check_structured(
     if wrong:
         return fail(f"{REASON_NUMBER}: {', '.join(wrong)}", results)
 
-    if profile_dimension:
-        # #279 A1(c): a feasibility or learning reason rests on the features and the profile, which
-        # no card can say. It still needs one real quote (checked above) and every name and number
-        # above; it is not asked whether the quote is about the idea.
-        return ClaimResult(
-            claim_id=claim.claim_id,
-            supported=True,
-            reason="ok",
-            supporting_quote=_squash(good[0].quote),
-            checked_evidence_ids=cited,
-            fact_results=results,
-        )
     if relevance is None or not claim.idea:
         return fail(REASON_RELEVANCE_UNAVAILABLE, results)
     shown = [FactForJudge(f.evidence_id, found[f.evidence_id].card_name, f.quote) for f in good]

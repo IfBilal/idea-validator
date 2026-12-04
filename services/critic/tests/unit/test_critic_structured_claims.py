@@ -237,26 +237,27 @@ async def test_a_claim_without_facts_field_is_still_checked_the_old_way() -> Non
 
 
 # ---- calibration found on the first live dev run (2026-12-04) ----------------------------------
-async def test_a_word_of_the_idea_is_not_an_invented_product_outside_competition() -> None:
+async def test_a_product_named_in_the_idea_is_still_a_product_nobody_has_supported() -> None:
+    # review of #318: the idea mentions Notion and Asana; the only card is a Lego price tracker
+    idea = "A tool that moves notes from Notion to Asana for students."
+    for text, dimension in (
+        ("Students hate Notion because it deleted their files.", "demand_pain"),
+        ("It is clear that Notion shut down last year.", "risk"),
+        ("Notion already does this.", "competition"),
+    ):
+        result = await run(claim(text, [(C1, Q1)], dimension=dimension, idea=idea))
+        assert not result.supported, text
+        assert "Notion" in result.reason
+
+
+async def test_the_word_pakistani_is_a_place_not_a_product_even_in_the_idea() -> None:
     idea = "A browser extension that shows the real price history on Pakistani online shops."
-    text = "Price history on Zeta Shop is a known concern for the student."
     ok = await run(
         claim(
             "The risk is small for Pakistani shops (E1).", [(C1, Q1)], dimension="risk", idea=idea
         )
     )
     assert ok.supported, ok.reason
-    # the same word does not excuse a product that is not in the idea: planted
-    bad = await run(claim(text, [(C1, Q1)], dimension="risk", idea=idea))
-    assert not bad.supported and bad.reason.startswith("name not in cited evidence")
-
-
-async def test_a_name_from_the_idea_is_still_a_competitor_claim_in_competition() -> None:
-    idea = "An export of Notion pages to markdown."
-    result = await run(
-        claim("Notion already does this.", [(C2, Q2)], dimension="competition", idea=idea)
-    )
-    assert not result.supported and "Notion" in result.reason  # needs a KB card, rule unchanged
 
 
 async def test_places_and_languages_are_never_competitors() -> None:
@@ -270,24 +271,22 @@ async def test_places_and_languages_are_never_competitors() -> None:
     assert result.supported, result.reason
 
 
-async def test_profile_dimensions_need_a_real_quote_but_not_a_relevant_one() -> None:
-    judge = Judge(default=False)
+async def test_feasibility_and_learning_keep_the_relevance_judge() -> None:
+    # review of #318: A1(c) lets profile and features support the judgement, not an unrelated card
     text = "The work is about 75 hours against 240 available, within 70% of them."
-    ok = await run(claim(text, [(C2, Q2)], dimension="feasibility", known=[75, 240]), judge)
+    no = Judge(default=False)
+    removed = await run(claim(text, [(C2, Q2)], dimension="feasibility", known=[75, 240]), no)
+    assert not removed.supported and removed.reason == "quote is not about this idea"
+    assert no.seen == 1
+    yes = Judge(default=True)
+    ok = await run(claim(text, [(C3, Q3)], dimension="feasibility", known=[75, 240]), yes)
     assert ok.supported, ok.reason
-    assert judge.seen == 0  # the relevance judge is not asked for feasibility or learning
-    fake = await run(
-        claim(
-            text,
-            [(C2, "Notesnook is a note app that syncs.")],
-            dimension="feasibility",
-            known=[75, 240],
-        ),
-        judge,
+    unreachable = await run(
+        claim(text, [(C3, Q3)], dimension="learning", known=[75, 240]), Judge(None), no_judge=True
     )
-    assert not fake.supported  # an invented quote still removes it
+    assert not unreachable.supported and unreachable.reason == "relevance judge unavailable"
     wrong = await run(
-        claim("The work is about 99 hours.", [(C2, Q2)], dimension="feasibility", known=[75]), judge
+        claim("The work is about 99 hours.", [(C3, Q3)], dimension="feasibility", known=[75]), yes
     )
     assert not wrong.supported and wrong.reason.startswith("number not in")
     percent_elsewhere = await run(
