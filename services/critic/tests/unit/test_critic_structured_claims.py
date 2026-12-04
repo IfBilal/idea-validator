@@ -19,7 +19,7 @@ CARDS = {
     C1: EvidenceRecord(
         evidence_id=C1,
         card_name="SetScout - A Lego price tracker",
-        text='SetScout is a price tracker that checks if a "sale" is a real deal.\nIt reads shop pages.',
+        text='SetScout - A Lego price tracker. SetScout is a price tracker that checks if a "sale" is a real deal.\nIt reads shop pages.',
     ),
     C2: EvidenceRecord(
         evidence_id=C2,
@@ -295,3 +295,30 @@ async def test_feasibility_and_learning_keep_the_relevance_judge() -> None:
     assert (
         not percent_elsewhere.supported
     )  # a percent is a threshold only on the profile dimensions
+
+
+# ---- name-rule false positives named in Bilal's review of 2026-12-04 ----------------------------
+async def test_crud_and_hyphenated_ordinary_words_are_not_products() -> None:
+    ok = await run(
+        claim(
+            "Health-related logging is a CRUD task like many apps (E1).",
+            [(C1, Q1)],
+            dimension="learning",
+        )
+    )
+    assert ok.supported, ok.reason
+    real = await run(claim("Asana-style CRUD tools exist.", [(C1, Q1)], dimension="competition"))
+    assert not real.supported  # a real product name next to them is still found
+
+
+async def test_names_beside_a_cited_card_are_still_competitors() -> None:
+    # review of #323: a name in a quote and in a sentence with a cited card is not enough
+    quote = "SetScout - A Lego price tracker, and unlike Asana or Zoho it checks if a sale is real."
+    for text in (
+        "SetScout is weak, while the Asana already dominates the market.",
+        "SetScout competes with the Asana product.",
+        "Competitors such as Asana and SetScout already do this.",
+        "The idea is close to SetScout, a Lego price tracker.",
+    ):
+        r = await run(claim(text, [(C1, quote)], dimension="competition"))
+        assert not r.supported, text
