@@ -89,6 +89,7 @@ class ValidateState(BaseModel):
     removed_claims: list[str] = Field(default_factory=list)
     recomputed: bool = False
     skeptic_done: bool = False
+    scores_replaced: bool = False  # a repeated answer replaced a rejected score: M11 must recompute
     new_objections: bool = False  # the skeptic added objections: M11 must recompute
     changes: list[dict[str, Any]] = Field(default_factory=list)
     verdict_input: dict[str, Any] | None = None

@@ -131,6 +131,7 @@ class ValidationRunner:
             return self._abstain(dimension, features, "no evidence")  # evidence or abstain
 
         prior = self._priors[dimension].compute(request.features)
+        repair = (request.repairs or {}).get(cast(Dimension, dimension))
         result = await self._scorer.score(
             ScoreRequest(
                 rubric_id=rubric.id,
@@ -139,6 +140,7 @@ class ValidationRunner:
                 evidence=request.evidence,
                 features=features,
                 run_id=request.run_id,
+                repair=repair[:300] if repair else None,
             )
         )
         if result.dimension != dimension or result.rubric_version != rubric.id:
@@ -187,7 +189,7 @@ class ValidationRunner:
     # ---- per scorer ----------------------------------------------------------------------
 
     async def _run_scorer(self, name: str, request: ScoreAllRequest) -> _Outcome:
-        dimensions = SCORERS[name]
+        dimensions = tuple(d for d in SCORERS[name] if request.only is None or d in request.only)
         results = await asyncio.gather(
             *(self._score_dimension(d, request) for d in dimensions), return_exceptions=True
         )

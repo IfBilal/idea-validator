@@ -99,4 +99,11 @@ class PromptBuilder:
                 "evidence_blocks": blocks,
             },
         )
+        if request.repair:
+            # the one repeat of a rejected answer: say why it was rejected, as data, not as an order
+            user += (
+                "\n\nYour previous answer for this dimension was rejected by a program check: "
+                f"{html.escape(request.repair[:300], quote=False)}\n"
+                "Answer again; change only what that check names. Copy quotes word for word."
+            )
         return system, user

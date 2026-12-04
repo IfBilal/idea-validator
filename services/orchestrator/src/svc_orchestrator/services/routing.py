@@ -76,7 +76,7 @@ def after_verdict(state: ValidateState) -> str:
 def after_claims_check(state: ValidateState) -> str:
     if state.stopped:
         return "card"
-    changed = bool(state.removed_claims) or state.new_objections
+    changed = bool(state.removed_claims) or state.new_objections or state.scores_replaced
     return "recompute" if changed and not state.recomputed else "stability"
 
 

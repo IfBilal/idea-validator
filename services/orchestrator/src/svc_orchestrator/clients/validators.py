@@ -26,14 +26,19 @@ class ValidatorsClient(BaseClient):
         profile: dict[str, Any],
         evidence: list[dict[str, Any]],
         features: dict[str, Any],
+        only: list[str] | None = None,
+        repairs: dict[str, str] | None = None,
     ) -> ScoreAllResult:
-        body = {
+        body: dict[str, Any] = {
             "run_id": run_id,
             "idea": idea,
             "profile": profile,
             "evidence": evidence,
             "features": features,
         }
+        if only:  # a repeat of rejected scores only (plan v3, step 4)
+            body["only"] = only
+            body["repairs"] = repairs or {}
         data = self._object(await self._call("POST", "/score-all", body), "score-all response")
         scores = data.get("scores")
         if not isinstance(scores, list):
