@@ -18,7 +18,7 @@ from ..clients.llm import LlmClient
 from .budget import RequestBudget, current_budget
 from .structured import FactForJudge
 
-PROMPT_FILE = "relevance@v1.md"  # config/prompts.yaml marks it active
+PROMPT_FILE = "relevance@v2.md"  # config/prompts.yaml marks it active
 MAX_TOKENS = 600  # hosted reasoning models spend part of it thinking (config/llm.yaml)
 MAX_QUOTE_CHARS = 400
 JSON_HINT = '\n\nReply with one JSON object only: {"relevant": [true or false, one per passage]}.'

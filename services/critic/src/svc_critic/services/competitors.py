@@ -20,6 +20,11 @@ _CUES = re.compile(
     re.IGNORECASE,
 )
 _COMPETITION_DIMENSIONS = frozenset({"competition", "differentiation"})
+# countries, nationalities and languages: a place or a language is never a competitor
+_PLACES = frozenset(
+    "pakistan pakistani urdu english hindi punjabi arabic chinese american european british indian "  # noqa: SIM905
+    "german french spanish japanese korean russian turkish bangladeshi africa asia europe".split()
+)
 _EDGE_WORDS = frozenset(
     "i in on at the a an and or of by for to from with it its this that these those my our "  # noqa: SIM905
     "january february march april may june july august september october november december "
@@ -61,7 +66,7 @@ def extract_names(text: str) -> list[str]:
         if at_sentence_start and len(match.group(0).split(" ")) == 1:
             continue
         phrase = " ".join(words)
-        if _EVIDENCE_REF.fullmatch(phrase):
+        if _EVIDENCE_REF.fullmatch(phrase) or phrase.lower() in _PLACES:
             continue
         if phrase.lower() in _IGNORED_PHRASES | _GENERIC_ACRONYMS or len(phrase) < 2:
             continue

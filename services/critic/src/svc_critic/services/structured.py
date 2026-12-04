@@ -24,7 +24,7 @@ from common.schemas import Claim, ClaimResult, Fact, FactResult
 
 from ..models.evidence import EvidenceRecord
 from .competitors import matches_any, names_competitors
-from .entities import find_unsupported_entities
+from .entities import PROFILE_DIMENSIONS, find_unsupported_entities
 
 REASON_NO_FACTS = "no fact cited"
 REASON_MISSING = "evidence id missing"
@@ -72,14 +72,25 @@ def _number_value(token: str) -> float | None:
         return None
 
 
-def ungrounded_numbers(text: str, allowed: Sequence[float], haystacks: Sequence[str]) -> list[str]:
-    """Numbers in ``text`` that are in none of ``allowed`` and in none of the ``haystacks``."""
+def ungrounded_numbers(
+    text: str, allowed: Sequence[float], haystacks: Sequence[str], *, percent_ok: bool = False
+) -> list[str]:
+    """Numbers in ``text`` that are in none of ``allowed`` and in none of the ``haystacks``.
+
+    ``percent_ok``: a share of 100 or less is a threshold the rubric speaks of ("within 70 percent
+    of the hours"), not a fact about the world; allowed on the profile dimensions only."""
     seen = " ".join(haystacks)
     bad: list[str] = []
     for match in _NUMBER.finditer(text):
         token = match.group(1)
         value = _number_value(token)
         if value is None or (len(token) == 1 and 1 <= value <= 9):
+            continue
+        if (
+            percent_ok
+            and value <= 100
+            and re.match(r"\s*(?:%|percent|per cent)", text[match.end() :])
+        ):
             continue
         if any(abs(value - a) <= max(0.01, abs(a) * 0.005) for a in allowed):
             continue
@@ -141,8 +152,12 @@ async def check_structured(
     )
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
+    profile_dimension = claim.dimension in PROFILE_DIMENSIONS
     wrong = ungrounded_numbers(
-        text, claim.known_numbers or [], [f.quote for f in facts] + [claim.idea or ""]
+        text,
+        claim.known_numbers or [],
+        [f.quote for f in facts] + [claim.idea or ""],
+        percent_ok=profile_dimension,
     )
     if wrong:
         return fail(f"{REASON_NUMBER}: {', '.join(wrong)}", results)

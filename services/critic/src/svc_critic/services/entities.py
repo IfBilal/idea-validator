@@ -60,6 +60,8 @@ _COMMON = _words(
     skills skill existing current several various multiple additional another others
     january february march april may june july august september october november december
     monday tuesday wednesday thursday friday saturday sunday
+    pakistan pakistani urdu english hindi punjabi arabic chinese american european british indian
+    german french spanish japanese korean russian turkish bangladeshi africa asia europe
     """
 )
 _ACRONYMS = _words(

@@ -234,3 +234,64 @@ async def test_a_claim_without_facts_field_is_still_checked_the_old_way() -> Non
     old = Claim(claim_id="c", text="A tool exists.", evidence_ids=[C1], dimension="competition")
     result = await run(old)
     assert result.fact_results is None
+
+
+# ---- calibration found on the first live dev run (2026-12-04) ----------------------------------
+async def test_a_product_named_in_the_idea_is_still_a_product_nobody_has_supported() -> None:
+    # review of #318: the idea mentions Notion and Asana; the only card is a Lego price tracker
+    idea = "A tool that moves notes from Notion to Asana for students."
+    for text, dimension in (
+        ("Students hate Notion because it deleted their files.", "demand_pain"),
+        ("It is clear that Notion shut down last year.", "risk"),
+        ("Notion already does this.", "competition"),
+    ):
+        result = await run(claim(text, [(C1, Q1)], dimension=dimension, idea=idea))
+        assert not result.supported, text
+        assert "Notion" in result.reason
+
+
+async def test_the_word_pakistani_is_a_place_not_a_product_even_in_the_idea() -> None:
+    idea = "A browser extension that shows the real price history on Pakistani online shops."
+    ok = await run(
+        claim(
+            "The risk is small for Pakistani shops (E1).", [(C1, Q1)], dimension="risk", idea=idea
+        )
+    )
+    assert ok.supported, ok.reason
+
+
+async def test_places_and_languages_are_never_competitors() -> None:
+    result = await run(
+        claim(
+            "There is no direct tool for Urdu or English readers in Pakistan (E1).",
+            [(C1, Q1)],
+            dimension="competition",
+        )
+    )
+    assert result.supported, result.reason
+
+
+async def test_feasibility_and_learning_keep_the_relevance_judge() -> None:
+    # review of #318: A1(c) lets profile and features support the judgement, not an unrelated card
+    text = "The work is about 75 hours against 240 available, within 70% of them."
+    no = Judge(default=False)
+    removed = await run(claim(text, [(C2, Q2)], dimension="feasibility", known=[75, 240]), no)
+    assert not removed.supported and removed.reason == "quote is not about this idea"
+    assert no.seen == 1
+    yes = Judge(default=True)
+    ok = await run(claim(text, [(C3, Q3)], dimension="feasibility", known=[75, 240]), yes)
+    assert ok.supported, ok.reason
+    unreachable = await run(
+        claim(text, [(C3, Q3)], dimension="learning", known=[75, 240]), Judge(None), no_judge=True
+    )
+    assert not unreachable.supported and unreachable.reason == "relevance judge unavailable"
+    wrong = await run(
+        claim("The work is about 99 hours.", [(C3, Q3)], dimension="feasibility", known=[75]), yes
+    )
+    assert not wrong.supported and wrong.reason.startswith("number not in")
+    percent_elsewhere = await run(
+        claim("Growth of 45% a year.", [(C1, Q1)], dimension="demand_pain")
+    )
+    assert (
+        not percent_elsewhere.supported
+    )  # a percent is a threshold only on the profile dimensions
