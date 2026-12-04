@@ -95,7 +95,7 @@ async def test_the_claim_is_checked_with_its_own_text_evidence_and_dimension() -
 
 
 async def test_a_structured_claim_is_checked_again_with_its_facts_idea_and_numbers() -> None:
-    world, card = await settled_card()
+    world, _ = await settled_card()
     stored = world.versions[("idea_1", 1)]["card"]
     original = next(c for c in stored["claims"] if c["claim_id"] == "cl_competition")
     facts = [{"evidence_id": original["evidence_ids"][0], "quote": "hadolint lints Dockerfiles."}]
