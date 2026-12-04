@@ -137,6 +137,10 @@ def _cut(text: str, limit: int) -> str:
 def classify_kind(item: RawItem) -> Kind:
     """Deterministic kind from the source and the title (docs/harness/10 section 5)."""
     if item.source == "github":
+        if item.metadata.get("kind") == "issue":
+            tags = [str(t).lower() for t in item.metadata.get("tags", [])]
+            # a bug report is a complaint about an existing product; the rest ask for something
+            return "complaint" if "bug" in tags else "request"
         return "repo"
     if item.source in ("producthunt", "yc"):
         return "product"

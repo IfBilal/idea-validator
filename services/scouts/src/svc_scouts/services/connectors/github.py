@@ -1,5 +1,6 @@
 """GitHub REST search by topic. Keyless; a token only raises GitHub's own limit (never logged)."""
 
+import re
 from datetime import datetime
 from urllib.parse import urlencode
 
@@ -11,6 +12,9 @@ from svc_scouts.services.context import Credentials, ScoutContext
 from .base import Payload, as_dict, as_list, parse_rows
 
 SEARCH = "https://api.github.com/search/repositories"
+ISSUES = "https://api.github.com/repos/{repo}/issues"
+REPO = re.compile(r"(?!\.+/)[A-Za-z0-9_.-]{1,100}/(?!\.+$)[A-Za-z0-9_.-]{1,100}")
+ISSUE_LABELS = ("bug", "enhancement", "feature request")  # complaints and requests (issue #268)
 
 
 class Repo(Payload):
@@ -25,6 +29,16 @@ class Repo(Payload):
     pushed_at: datetime | None = None
     fork: bool = False
     archived: bool = False
+
+
+class Issue(Payload):
+    html_url: str
+    title: str
+    body: str | None = None
+    comments: int = 0
+    created_at: datetime | None = None
+    labels: list[dict[str, object]] = Field(default_factory=list)
+    pull_request: dict[str, object] | None = None  # present on pull requests: not an issue
 
 
 class GitHub:
@@ -79,6 +93,48 @@ class GitHub:
                     break
         # every topic was read: next run only needs repositories pushed since today
         ctx.cursor["pushed_since"] = ctx.now.date().isoformat()
+        await self._issues(ctx)
+
+    async def _issues(self, ctx: ScoutContext) -> None:
+        """Bug and feature-request issues of repositories already in the corpus (issue #268).
+
+        Official REST API, the existing allowed path. No author is read or stored: only the issue
+        title, its body, its labels and its comment count, which is how loud the problem is.
+        """
+        per_page = int(ctx.options.get("issues_per_label", 30))
+        for repo in ctx.options.get("issue_repos", []):
+            if not isinstance(repo, str) or not REPO.fullmatch(repo):
+                ctx.dropped += 1
+                continue
+            for label in ISSUE_LABELS:
+                query = urlencode(
+                    {
+                        "state": "all",
+                        "labels": label,
+                        "sort": "comments",
+                        "direction": "desc",
+                        "per_page": per_page,
+                    }
+                )
+                url = f"{ISSUES.format(repo=repo)}?{query}"
+                rows = as_list(await ctx.call(self._request(ctx, url)), "github issues")
+                for issue in parse_rows(Issue, rows, ctx):
+                    if issue.pull_request is not None or not (issue.body or "").strip():
+                        continue
+                    ctx.emit(
+                        url=issue.html_url,
+                        title=issue.title,
+                        text=(issue.body or "")[:2000],
+                        created_at=issue.created_at,
+                        score=issue.comments,
+                        platform="github",
+                        metadata={
+                            "kind": "issue",
+                            "comments": issue.comments,
+                            "tags": [str(x.get("name", "")) for x in issue.labels][:10],
+                            "query": repo,
+                        },
+                    )
 
     @staticmethod
     def _request(ctx: ScoutContext, url: str) -> ApiRequest:

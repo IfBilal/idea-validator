@@ -55,6 +55,8 @@ sources:
     topics: [saas, devtools, productivity, education, edtech, ai, llm, fintech, healthtech, developer-tools, nocode, automation, analytics, chrome-extension, self-hosted, e-commerce, accessibility, mental-health, agriculture, personal-finance, language-learning, note-taking, project-management, crm, open-source-alternative, mobile-app, nonprofit, scheduling]
     min_stars: 50
     pages_per_topic: 2
+    issue_repos: []                 # owner/repo names whose bug and feature-request issues are read (#268); empty = off
+    issues_per_label: 30
     max_requests_per_run: 80
     max_items_per_run: 3000
   lobsters:
