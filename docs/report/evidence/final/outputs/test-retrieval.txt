@@ -1,0 +1,8 @@
+...................                                                      [100%]
+=============================== warnings summary ===============================
+eval/retrieval/test_retrieval.py::test_hybrid_rerank_does_not_regress_against_the_baseline
+  /home/dns/Desktop/idea-validator-review/services/kb/src/svc_kb/services/search.py:132: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    await self._c.create_payload_index(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+exit code: 0

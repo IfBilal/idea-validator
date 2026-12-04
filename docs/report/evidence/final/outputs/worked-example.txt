@@ -1,0 +1,8 @@
+PDF worked example: 70.5 GO, BORDERLINE (feasibility weight -20% -> ~6
+  -> GO 70.5 BORDERLINE engine m11@v2 expected GO 70.5
+PDF worked example after what-if: competition 3.0 -> 73.5 stable GO
+  -> GO 73.5 STABLE engine m11@v2 expected GO 73.5
+m11@v2: risk unscored (5 of 6) and score 80 -> PIVOT, GO needs risk
+  -> PIVOT 80.0 STABLE engine m11@v2 expected PIVOT 80.0
+m11@v2: exactly four scored, risk and learning unscored -> PIVOT
+  -> PIVOT 80.0 STABLE engine m11@v2 expected PIVOT 80.0
