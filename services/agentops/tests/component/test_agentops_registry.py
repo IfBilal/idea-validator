@@ -41,7 +41,7 @@ async def test_registry_lists_every_version_with_hashes(tmp_path: Path) -> None:
     assert body["active"]["prompts"]["scorer"] == "scorer@v4"
     assert body["active"]["rubrics"]["risk"] == "risk@v1"
     assert body["versions"] == {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "weights": "w1",
         "thresholds": "t1",
         "rubric_set": "r1",
