@@ -732,20 +732,74 @@ def _rejecting(first_reason: str, second_supported: bool) -> Any:
     return check
 
 
-async def test_a_score_rejected_for_a_name_is_asked_again_once_and_can_be_restored() -> None:
+def _engine_by_competition(req: dict[str, Any]) -> Any:
+    """GO only while competition is high: the verdict depends on the repeated score."""
+    comp = {s["dimension"]: s["score"] for s in req["scores"]}["competition"]
+    return fake_verdict(req, "GO" if comp is not None and comp >= 3 else "NO-GO")
+
+
+def _score_fn(world: FakeWorld, repeat_score: float) -> Any:
+    def fn(body: dict[str, Any]) -> Any:
+        ids = [e["evidence_id"] for e in body["evidence"]][:2]
+        only = body.get("only") or list(DIMS)
+        return {
+            "scores": [
+                {
+                    "dimension": d,
+                    "score": repeat_score if (body.get("only") and d == "competition") else 3.5,
+                    "confidence": 0.8,
+                    "evidence_ids": ids,
+                    "reason": f"{d} looks fine",
+                    "rubric_version": f"{d}@v1",
+                    "model": "fake-m10",
+                }
+                for d in only
+            ],
+            "extra": world.extra,
+        }
+
+    return fn
+
+
+async def test_a_repaired_score_makes_m11_recompute_and_the_card_follows_the_new_score() -> None:
     world = FakeWorld()
     check = _rejecting("competitor not in knowledge base: Asana", second_supported=True)
-    world.check_fn = check
+    world.check_fn, world.verdict_fn, world.score_fn = (
+        check,
+        _engine_by_competition,
+        _score_fn(world, 0.0),
+    )
     state = await run(Harness(world))
     assert world.count("validators", "POST /score-all") == 2
     again = world.bodies("validators", "POST /score-all")[1]
     assert again["only"] == ["competition"]
     assert again["repairs"] == {"competition": "competitor not in knowledge base: Asana"}
     assert check.calls[1] == ["cl_competition"]  # only the repeated claim is checked again
-    assert world.count(*VERDICT_ROUTE) == 1  # nothing stayed removed: no recompute
-    assert state.card is not None and state.card["verdict"] == "GO"
+    assert world.count(*VERDICT_ROUTE) == 2  # the first verdict saw the rejected score
+    last = world.bodies(*VERDICT_ROUTE)[-1]["scores"]
+    assert {s["dimension"]: s["score"] for s in last}["competition"] == 0.0
+    assert state.card is not None
+    assert state.card["verdict"] == "NO-GO"  # the repeated score is 0.0, the verdict follows it
+    sent = {s["dimension"]: s["score"] for s in state.card["verdict_input"]["scores"]}
+    assert sent["competition"] == 0.0  # the stored verdict input is the one M11 really got
     assert {c["claim_id"]: c["removed"] for c in state.card["claims"]}["cl_competition"] is False
     assert any("repaired" in n for n in state.card["notes"])
+
+
+async def test_a_repaired_score_with_the_same_value_still_recomputes_and_keeps_the_verdict() -> (
+    None
+):
+    world = FakeWorld()
+    check = _rejecting("name not in cited evidence: Zoho", second_supported=True)
+    world.check_fn, world.verdict_fn, world.score_fn = (
+        check,
+        _engine_by_competition,
+        _score_fn(world, 3.5),
+    )
+    state = await run(Harness(world))
+    assert world.count(*VERDICT_ROUTE) == 2  # recomputed even though nothing changed in value
+    assert state.card is not None and state.card["verdict"] == "GO"
+    assert state.card["partial"] is False
 
 
 async def test_a_score_that_fails_again_stays_removed_and_is_not_asked_a_third_time() -> None:

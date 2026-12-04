@@ -747,7 +747,10 @@ class ValidateNodes:
             "claim_results": results,
             "claim_defs": claims,
             "removed_claims": removed,
-            "verdict_final": not removed,  # claims were removed: M11 must recompute first
+            # claims were removed, or a score was replaced by a repeated answer: either way the
+            # scores differ from the ones M11 saw, so M11 must recompute before the card is final
+            "verdict_final": not removed and not notes,
+            "scores_replaced": bool(notes),
             "memo": out.memo_update,
         }
         if removed or notes:
@@ -924,7 +927,7 @@ class ValidateNodes:
             ]
             update["objections"] = [*state.objections, *fresh]
             update["new_objections"] = bool(fresh)
-            update["verdict_final"] = not update["removed_claims"] and not fresh
+            update["verdict_final"] = bool(update["verdict_final"]) and not fresh
             update["notes"].append(f"{len(accepted)} objection(s) accepted by the critic")
 
     # ---- STABILITY -----------------------------------------------------------------------------
