@@ -29,7 +29,7 @@ One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #32
 | Trace of a run | shown | a92f244 | screens/trace.png | |
 | `kubectl get pods`, rollout history | shown | a92f244 | outputs/kubectl-get-pods.txt, outputs/rollout-history.txt | `rollout undo` not run on this tag |
 | Smoke test | shown (pass) | a92f244 | outputs/smoke-a92f244.txt | |
-| Fresh clone of a branch of the repository | in progress | | outputs/fresh-clone-pr328.txt | |
+| Fresh clone of the PR #330 branch from GitHub (clone, sync, lint, typecheck, unit tests, verdict tests, schema drift, k8s generation, compose config, kustomize, kubeconform) | shown (exit 0) | feat/card-related-items-2 | outputs/fresh-clone-pr330-branch.txt | kube-linter not installed (skipped); a clone of main after the merges, and the README-only walkthrough, are not run |
 | `make eval`, dashboard and drift report, CronJobs, ingestion rerun, resources, load test, Jenkins runs, GitHub Actions runs | not tried | | | |
 
 ## Known limits stated plainly

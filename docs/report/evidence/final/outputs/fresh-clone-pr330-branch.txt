@@ -1,0 +1,345 @@
+
+=== clone https://github.com/IfBilal/idea-validator.git (feat/card-related-items-2) into /tmp/idea-validator-fresh.8hWVTF
+HEAD fd6adbd
+
+=== uv sync --all-packages --frozen
+Using CPython 3.12.3 interpreter at: /home/dns/.local/bin/python
+Creating virtual environment at: .venv
+   Building idea-validator-agentops @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/agentops
+   Building idea-validator-analyst @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/analyst
+   Building idea-validator-common @ file:///tmp/idea-validator-fresh.8hWVTF/repo/libs/common
+   Building idea-validator-critic @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/critic
+   Building idea-validator-evaluation @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/evaluation
+   Building idea-validator-finetune @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/finetune
+   Building idea-validator-gateway @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/gateway
+   Building idea-validator-ideation @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/ideation
+   Building idea-validator-kb @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/kb
+   Building idea-validator-ingestion @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/ingestion
+   Building idea-validator-orchestrator @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/orchestrator
+   Building idea-validator-profile @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/profile
+   Building idea-validator-scorer @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scorer
+   Building idea-validator-tools @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/tools
+   Building idea-validator-scouts @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scouts
+   Building idea-validator-validators @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/validators
+   Building idea-validator-verdict @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/verdict
+      Built idea-validator-orchestrator @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/orchestrator
+      Built idea-validator-agentops @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/agentops
+      Built idea-validator-analyst @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/analyst
+      Built idea-validator-profile @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/profile
+      Built idea-validator-ideation @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/ideation
+      Built idea-validator-finetune @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/finetune
+      Built idea-validator-kb @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/kb
+      Built idea-validator-scorer @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scorer
+      Built idea-validator-critic @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/critic
+      Built idea-validator-validators @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/validators
+      Built idea-validator-tools @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/tools
+      Built idea-validator-gateway @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/gateway
+      Built idea-validator-evaluation @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/evaluation
+      Built idea-validator-common @ file:///tmp/idea-validator-fresh.8hWVTF/repo/libs/common
+      Built idea-validator-scouts @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scouts
+      Built idea-validator-ingestion @ file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/ingestion
+      Built idea-validator-verdict @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/verdict
+Prepared 17 packages in 747ms
+Installed 143 packages in 29ms
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + argon2-cffi==25.1.0
+ + argon2-cffi-bindings==26.2.0
+ + ast-serialize==0.13.1
+ + asyncpg==0.32.0
+ + attrs==26.1.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + cfgv==3.5.0
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + coverage==7.17.5
+ + distlib==0.4.4
+ + distro==1.9.0
+ + dnspython==2.9.2
+ + docker==7.2.0
+ + email-validator==2.4.0
+ + fastapi==0.165.0
+ + fastembed==0.9.1
+ + filelock==4.3.1
+ + flatbuffers==25.12.19
+ + fsspec==2026.9.0
+ + greenlet==3.5.6
+ + grimp==3.20
+ + grpcio==1.85.4
+ + h11==0.16.0
+ + h2==4.4.1
+ + hf-xet==1.8.0
+ + hpack==4.2.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.2
+ + httpx==0.28.1
+ + httpx2==2.16.2
+ + huggingface-hub==1.33.0
+ + hyperframe==6.1.0
+ + hypothesis==6.170.17
+ + idea-validator-agentops==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/agentops)
+ + idea-validator-analyst==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/analyst)
+ + idea-validator-common==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/libs/common)
+ + idea-validator-critic==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/critic)
+ + idea-validator-evaluation==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/evaluation)
+ + idea-validator-finetune==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/finetune)
+ + idea-validator-gateway==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/gateway)
+ + idea-validator-ideation==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/ideation)
+ + idea-validator-ingestion==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/jobs/ingestion)
+ + idea-validator-kb==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/kb)
+ + idea-validator-orchestrator==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/orchestrator)
+ + idea-validator-profile==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/profile)
+ + idea-validator-scorer==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scorer)
+ + idea-validator-scouts==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/scouts)
+ + idea-validator-tools==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/tools)
+ + idea-validator-validators==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/validators)
+ + idea-validator-verdict==0.1.0 (from file:///tmp/idea-validator-fresh.8hWVTF/repo/services/verdict)
+ + identify==2.6.20
+ + idna==3.20
+ + import-linter==2.17
+ + iniconfig==2.3.1
+ + jsonpatch==1.48
+ + jsonpointer==3.12
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + langchain-core==1.8.5
+ + langchain-protocol==0.0.22
+ + langgraph==1.0.10
+ + langgraph-checkpoint==4.3.2
+ + langgraph-checkpoint-postgres==3.2.1
+ + langgraph-prebuilt==1.0.13
+ + langgraph-sdk==0.3.15
+ + langsmith==0.16.2
+ + librt==0.17.0
+ + loguru==0.7.3
+ + mako==1.4.3
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mmh3==5.3.1
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + nodeenv==1.12.0
+ + numpy==2.5.5
+ + onnxruntime==1.32.0
+ + opentelemetry-api==1.45.2
+ + orjson==3.13.0
+ + ormsgpack==1.13.1
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pillow==13.0.0
+ + platformdirs==4.14.8
+ + pluggy==1.7.0
+ + portalocker==4.4.2
+ + pre-commit==4.7.0
+ + prometheus-client==0.26.0
+ + protobuf==7.36.2
+ + psycopg==3.3.9
+ + psycopg-binary==3.3.9
+ + psycopg-pool==3.3.3
+ + py-rust-stemmers==0.1.8
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.3
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pytest==9.2.0
+ + pytest-asyncio==1.5.0
+ + pytest-cov==7.1.0
+ + python-discovery==1.9.7
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.4
+ + qdrant-client==1.20.0
+ + redis==8.2.0
+ + referencing==0.37.0
+ + requests==2.34.2
+ + requests-toolbelt==1.0.0
+ + respx==0.23.1
+ + rich==15.0.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.6
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + sqlalchemy==2.1.9
+ + starlette==1.10.0
+ + structlog==26.1.0
+ + tenacity==9.2.1
+ + testcontainers==4.15.0
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + truststore==0.10.5
+ + types-jsonschema==4.26.0.20261006
+ + types-pyyaml==6.0.12.20261122
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uuid-utils==0.19.0
+ + uvicorn==0.54.0
+ + virtualenv==21.15.13
+ + websockets==17.4
+ + wrapt==2.5.2
+ + xxhash==4.1.0
+ + zstandard==0.25.0
+
+=== lint (ruff, format, import layering)
+All checks passed!
+866 files already formatted
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 79 files, 264 dependencies.
+------------------------------------
+
+profile: routes never touch the database layer KEPT
+profile: services never import the web framework KEPT
+profile: lower layers never import higher ones KEPT
+gateway: routes never call the upstream client's transport directly KEPT
+gateway: services never import the web framework KEPT
+gateway: lower layers never import higher ones KEPT
+
+Contracts: 6 kept, 0 broken.
+
+=== typecheck (mypy)
+Success: no issues found in 672 source files
+
+=== unit tests (not integration)
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+......................................................sss............... [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+services/gateway/tests/unit/test_gateway_security.py::test_another_signing_algorithm_is_refused
+  /tmp/idea-validator-fresh.8hWVTF/repo/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 40 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+services/kb/tests/component/test_kb_api.py::test_every_endpoint_needs_the_internal_token
+  /tmp/idea-validator-fresh.8hWVTF/repo/services/kb/src/svc_kb/services/search.py:132: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    await self._c.create_payload_index(
+
+services/orchestrator/tests/component/test_orch_recovery.py::test_a_state_built_without_validation_is_revalidated_and_refused
+  /tmp/idea-validator-fresh.8hWVTF/repo/.venv/lib/python3.12/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='idea_id', input_value=12345, input_type=int])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+=== verdict engine tests (golden vectors)
+........................................................................ [ 50%]
+.......................................................................  [100%]
+
+=== schema drift
+...................                                                      [100%]
+
+=== generated Kubernetes manifests match the generator
+k8s manifests are up to date
+
+=== make dev-env creates a git-ignored .env without credentials from outside
+uv run python scripts/create_secrets.py --dev-env
+.env: 5 key(s) added (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, DATABASE_URL, REDIS_URL)
+
+=== docker compose config
+
+=== kustomize build + kubeconform + kube-linter
+Summary: 96 resources found in 1 file - Valid: 96, Invalid: 0, Errors: 0, Skipped: 0
+SKIPPED: kube-linter (not installed)
+
+PASSED : clone sync lint typecheck unit-tests verdict-tests schema-drift gen-k8s-check dev-env compose-config kustomize-build kubeconform
+SKIPPED: kube-linter (not installed)
+FRESH CLONE CHECK OK
+exit code: 0
