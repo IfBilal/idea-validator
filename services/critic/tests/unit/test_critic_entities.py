@@ -377,3 +377,10 @@ async def test_planted_invented_facts_about_a_named_product_are_removed(
 ) -> None:
     supported, _ = await check(claim + TAIL, dimension, body="A tool that converts notes.")
     assert supported is False, claim
+
+
+def test_evidence_ids_are_not_names_but_an_invented_product_still_is() -> None:
+    from svc_critic.services.entities import extract_entities
+
+    assert extract_entities("The effort fits (E8f3e1b92c0, E8f3e1b92c1, E3) per EVIDENCE.") == []
+    assert extract_entities("Asana (E8f3e1b92c0) charges $10.") == ["Asana"]
