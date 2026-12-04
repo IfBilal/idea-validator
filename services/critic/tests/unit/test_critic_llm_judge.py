@@ -11,7 +11,7 @@ from svc_critic.clients.llm import LlmClient
 from svc_critic.models.evidence import EvidenceRecord
 from svc_critic.services.claims import ClaimChecker
 from svc_critic.services.entailment import LexicalOverlapJudge
-from svc_critic.services.llm_judge import REASON_UNAVAILABLE, LlmEntailmentJudge
+from svc_critic.services.llm_judge import REASON_NOT_REACHED, REASON_UNAVAILABLE, LlmEntailmentJudge
 
 PROMPTS = Path(__file__).resolve().parents[4] / "prompts"
 E1 = "card_8f21aaaa#c1"
@@ -149,9 +149,10 @@ async def test_transport_error_is_unavailable() -> None:
 async def test_at_most_n_llm_calls_per_request_then_lexical_only() -> None:
     fake = Fake({"supported": False, "supporting_quote": None, "reason": "no"})
     judge = make(fake, max_claims=2)
-    for _ in range(4):
-        await judge.judge(PARAPHRASE, [ev()])
+    verdicts = [await judge.judge(PARAPHRASE, [ev()]) for _ in range(4)]
     assert len(fake.bodies) == 2
+    # the third and fourth were not judged by a model: the reason says so, it is not 'no'
+    assert [v.reason for v in verdicts[2:]] == [REASON_NOT_REACHED, REASON_NOT_REACHED]
 
 
 async def test_prompt_treats_claim_and_evidence_as_data() -> None:
@@ -309,5 +310,5 @@ async def test_an_overall_deadline_stops_further_llm_calls() -> None:
     judge._deadline_s = 0.0
     with request_scope():
         await asyncio.sleep(0.01)
-        await judge.judge(PARAPHRASE, [ev()])
-    assert fake.bodies == []
+        verdict = await judge.judge(PARAPHRASE, [ev()])
+    assert fake.bodies == [] and verdict.reason == REASON_NOT_REACHED
