@@ -57,7 +57,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -190,7 +190,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -314,7 +314,7 @@
       "verdict": "INSUFFICIENT_EVIDENCE",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -438,7 +438,7 @@
       "verdict": "INSUFFICIENT_EVIDENCE",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -561,7 +561,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -685,7 +685,7 @@
       "verdict": "NO-GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -819,7 +819,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -942,7 +942,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1066,7 +1066,7 @@
       "verdict": "NO-GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1190,7 +1190,7 @@
       "verdict": "NO-GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1323,7 +1323,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1411,54 +1411,54 @@
   },
   {
     "expected": {
-      "adjusted_scores": {
-        "competition": 4.0,
-        "demand_pain": 4.0,
-        "differentiation": 4.0,
-        "feasibility": 4.0,
-        "learning": 4.0,
-        "risk": null
-      },
-      "confidence": null,
+      "idea_id": "idea_t",
+      "version": 1,
+      "run_id": "run_t",
+      "verdict": "PIVOT",
+      "stability": "STABLE",
+      "score": 80.0,
+      "confidence": 0.79,
       "gates": {
-        "duplicate": "pass",
         "evidence": "pass",
         "feasibility": "pass",
-        "risk": "pass"
+        "risk": "pass",
+        "duplicate": "pass"
       },
-      "idea_id": "idea_t",
-      "reasons": [
-        "abstained (no evidence): risk"
-      ],
-      "run_id": "run_t",
-      "score": null,
-      "sensitivity": {
-        "flipped": 0,
-        "flips": [],
-        "note": "decided before scoring (gate / abstention / confidence)",
-        "runs": 0
-      },
-      "stability": "STABLE",
-      "thresholds": {
-        "T_go": 70,
-        "T_no": 50,
-        "floor": 1.5
-      },
-      "verdict": "INSUFFICIENT_EVIDENCE",
-      "version": 1,
-      "versions": {
-        "engine": "m11@v1",
-        "profile_weights": "w1",
-        "rubrics": "r1"
-      },
-      "weakest_dimension": null,
       "weights": {
-        "competition": 20.0,
         "demand_pain": 25.0,
+        "competition": 20.0,
         "differentiation": 20.0,
         "feasibility": 15.0,
-        "learning": 5.0,
-        "risk": 15.0
+        "risk": 15.0,
+        "learning": 5.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "weakest_dimension": "demand_pain",
+      "reasons": [
+        "score covers 5 of 6 dimensions; unscored: risk",
+        "score 80.00 would reach GO, but GO needs risk scored; find out risk first; weakest scored dimension: demand_pain"
+      ],
+      "adjusted_scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 4.0,
+        "feasibility": 4.0,
+        "risk": null,
+        "learning": 4.0
+      },
+      "sensitivity": {
+        "runs": 14,
+        "flipped": 0,
+        "flips": []
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
       },
       "what_would_make_go": []
     },
@@ -1529,7 +1529,7 @@
       ],
       "version": 1
     },
-    "name": "risk scorer abstained -> INSUFFICIENT_EVIDENCE (does not guess)"
+    "name": "m11@v2: risk unscored (5 of 6) and score 80 -> PIVOT, GO needs risk"
   },
   {
     "expected": {
@@ -1569,7 +1569,7 @@
       "verdict": "INSUFFICIENT_EVIDENCE",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1692,7 +1692,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1821,7 +1821,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -1978,7 +1978,7 @@
       "verdict": "PIVOT",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2107,7 +2107,7 @@
       "verdict": "NO-GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2258,7 +2258,7 @@
       "verdict": "PIVOT",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2427,7 +2427,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2569,7 +2569,7 @@
       "verdict": "PIVOT",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2711,7 +2711,7 @@
       "verdict": "NO-GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2834,7 +2834,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -2968,7 +2968,7 @@
       "verdict": "GO",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -3114,7 +3114,7 @@
       "verdict": "PIVOT",
       "version": 1,
       "versions": {
-        "engine": "m11@v1",
+        "engine": "m11@v2",
         "profile_weights": "w1",
         "rubrics": "r1"
       },
@@ -3209,5 +3209,365 @@
       "version": 1
     },
     "name": "PIVOT -> what-if proposes smallest change to GO"
+  },
+  {
+    "expected": {
+      "idea_id": "idea_t",
+      "version": 1,
+      "run_id": "run_t",
+      "verdict": "GO",
+      "stability": "STABLE",
+      "score": 80.0,
+      "confidence": 0.79,
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 20.0,
+        "differentiation": 20.0,
+        "feasibility": 15.0,
+        "risk": 15.0,
+        "learning": 5.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "weakest_dimension": null,
+      "reasons": [
+        "score covers 5 of 6 dimensions; unscored: learning",
+        "score 80.00 >= T_go 70 and no dimension below floor 1.5"
+      ],
+      "adjusted_scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 4.0,
+        "feasibility": 4.0,
+        "risk": 4.0,
+        "learning": null
+      },
+      "sensitivity": {
+        "runs": 14,
+        "flipped": 0,
+        "flips": []
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "what_would_make_go": []
+    },
+    "input": {
+      "gate_inputs": {
+        "duplicate_of": null,
+        "estimated_effort_hours": 100,
+        "n_platforms": 2,
+        "n_sources": 5,
+        "risk_blocker": null
+      },
+      "idea_id": "idea_t",
+      "objections_accepted": [],
+      "profile": {
+        "goal": "startup",
+        "hours_per_week": 10,
+        "team_size": 2,
+        "weeks_available": 12
+      },
+      "run_id": "run_t",
+      "scores": [
+        {
+          "confidence": 0.7,
+          "dimension": "demand_pain",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "competition",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "differentiation",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "feasibility",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "risk",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "learning",
+          "evidence_ids": [],
+          "score": null
+        }
+      ],
+      "version": 1
+    },
+    "name": "m11@v2: only learning unscored (5 of 6) -> GO is allowed"
+  },
+  {
+    "expected": {
+      "idea_id": "idea_t",
+      "version": 1,
+      "run_id": "run_t",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "stability": "STABLE",
+      "score": null,
+      "confidence": null,
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 20.0,
+        "differentiation": 20.0,
+        "feasibility": 15.0,
+        "risk": 15.0,
+        "learning": 5.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "weakest_dimension": null,
+      "reasons": [
+        "abstained (no evidence): competition, risk, learning; 3 of 6 scored, at least 4 needed"
+      ],
+      "adjusted_scores": {
+        "demand_pain": 4.0,
+        "competition": null,
+        "differentiation": 4.0,
+        "feasibility": 4.0,
+        "risk": null,
+        "learning": null
+      },
+      "sensitivity": {
+        "runs": 0,
+        "flipped": 0,
+        "flips": [],
+        "note": "decided before scoring (gate / abstention / confidence)"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "what_would_make_go": []
+    },
+    "input": {
+      "gate_inputs": {
+        "duplicate_of": null,
+        "estimated_effort_hours": 100,
+        "n_platforms": 2,
+        "n_sources": 5,
+        "risk_blocker": null
+      },
+      "idea_id": "idea_t",
+      "objections_accepted": [],
+      "profile": {
+        "goal": "startup",
+        "hours_per_week": 10,
+        "team_size": 2,
+        "weeks_available": 12
+      },
+      "run_id": "run_t",
+      "scores": [
+        {
+          "confidence": 0.7,
+          "dimension": "demand_pain",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "competition",
+          "evidence_ids": [],
+          "score": null
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "differentiation",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "feasibility",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "risk",
+          "evidence_ids": [],
+          "score": null
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "learning",
+          "evidence_ids": [],
+          "score": null
+        }
+      ],
+      "version": 1
+    },
+    "name": "m11@v2: three dimensions unscored (3 of 6) -> INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "expected": {
+      "idea_id": "idea_t",
+      "version": 1,
+      "run_id": "run_t",
+      "verdict": "PIVOT",
+      "stability": "STABLE",
+      "score": 80.0,
+      "confidence": 0.79,
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 20.0,
+        "differentiation": 20.0,
+        "feasibility": 15.0,
+        "risk": 15.0,
+        "learning": 5.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "weakest_dimension": "demand_pain",
+      "reasons": [
+        "score covers 4 of 6 dimensions; unscored: risk, learning",
+        "score 80.00 would reach GO, but GO needs risk scored; find out risk first; weakest scored dimension: demand_pain"
+      ],
+      "adjusted_scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 4.0,
+        "feasibility": 4.0,
+        "risk": null,
+        "learning": null
+      },
+      "sensitivity": {
+        "runs": 14,
+        "flipped": 0,
+        "flips": []
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "what_would_make_go": []
+    },
+    "input": {
+      "gate_inputs": {
+        "duplicate_of": null,
+        "estimated_effort_hours": 100,
+        "n_platforms": 2,
+        "n_sources": 5,
+        "risk_blocker": null
+      },
+      "idea_id": "idea_t",
+      "objections_accepted": [],
+      "profile": {
+        "goal": "startup",
+        "hours_per_week": 10,
+        "team_size": 2,
+        "weeks_available": 12
+      },
+      "run_id": "run_t",
+      "scores": [
+        {
+          "confidence": 0.7,
+          "dimension": "demand_pain",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "competition",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "differentiation",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "feasibility",
+          "evidence_ids": [
+            "card_x#c0"
+          ],
+          "score": 4.0
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "risk",
+          "evidence_ids": [],
+          "score": null
+        },
+        {
+          "confidence": 0.7,
+          "dimension": "learning",
+          "evidence_ids": [],
+          "score": null
+        }
+      ],
+      "version": 1
+    },
+    "name": "m11@v2: exactly four scored, risk and learning unscored -> PIVOT"
   }
 ]

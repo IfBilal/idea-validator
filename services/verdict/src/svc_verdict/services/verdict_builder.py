@@ -35,6 +35,13 @@ def missing_items(req: VerdictRequest, cfg: EngineConfig, result: EvaluationResu
     return items or ["more independent sources"]
 
 
+def _lists_missing(result: EvaluationResult) -> bool:
+    """INSUFFICIENT_EVIDENCE always; any verdict that leaves a dimension unscored (m11@v2) too."""
+    return result.verdict == "INSUFFICIENT_EVIDENCE" or any(
+        v is None for v in result.adjusted_scores.values()
+    )
+
+
 def build_verdict(req: VerdictRequest, cfg: EngineConfig, result: EvaluationResult) -> Verdict:
     inp = req.to_engine_input()
     _, confs, _ = adjust_for_challenges(inp, cfg)
@@ -74,9 +81,7 @@ def build_verdict(req: VerdictRequest, cfg: EngineConfig, result: EvaluationResu
         ],
         sensitivity=_sensitivity(result.sensitivity),
         reasons=result.reasons,
-        missing=missing_items(req, cfg, result)
-        if result.verdict == "INSUFFICIENT_EVIDENCE"
-        else None,
+        missing=missing_items(req, cfg, result) if _lists_missing(result) else None,
         versions=VerdictVersions(**result.versions),
     )
 
