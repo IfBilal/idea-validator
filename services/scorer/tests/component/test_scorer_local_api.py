@@ -15,7 +15,7 @@ TOKEN = "test-internal-token"
 ID1 = "card_8f21a3b4#c2"
 HEADERS = {"X-Internal-Token": TOKEN}
 GOOD = json.dumps(
-    {"score": 3, "confidence": 0.6, "evidence_ids": [ID1], "reason": "One source complains."}
+    {"score": 3, "confidence": 0.6, "evidence_ids": [ID1], "reason": "Notes export is slow."}
 )
 BODY = {
     "rubric_id": "demand_pain@v1",

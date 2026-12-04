@@ -1,10 +1,10 @@
 import pytest
 
+from common.grounding import content_words
 from svc_critic.models.evidence import EvidenceRecord
 from svc_critic.services.entailment import (
     EntailmentJudge,
     LexicalOverlapJudge,
-    content_words,
 )
 
 
