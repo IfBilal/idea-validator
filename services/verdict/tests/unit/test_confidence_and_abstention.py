@@ -48,15 +48,22 @@ def test_low_confidence_names_the_weak_dimensions(build: Build, cfg: EngineConfi
     assert core.score is not None  # the score is still reported
 
 
-def test_any_abstention_is_insufficient_evidence_naming_the_dimensions(
+def test_fewer_than_four_scored_is_insufficient_evidence_naming_the_dimensions(
     build: Build, cfg: EngineConfig
 ) -> None:
-    core = run_core(build(scores={**GOOD, "risk": None, "learning": None}), cfg)
+    # m11@v2 (was: any abstention): 3 of 6 scored is below the minimum of 4
+    scores = {**GOOD, "feasibility": None, "risk": None, "learning": None}
+    core = run_core(build(scores=scores), cfg)
     assert core.verdict == "INSUFFICIENT_EVIDENCE"
-    assert core.reasons[-1] == "abstained (no evidence): risk, learning"
+    assert core.reasons[-1] == (
+        "abstained (no evidence): feasibility, risk, learning; 3 of 6 scored, at least 4 needed"
+    )
     assert core.score is None
 
 
-def test_abstention_is_reported_with_zero_sensitivity_runs(build: Build, cfg: EngineConfig) -> None:
-    result = evaluate(build(scores={**GOOD, "risk": None}), cfg)
+def test_a_verdict_below_the_minimum_reports_zero_sensitivity_runs(
+    build: Build, cfg: EngineConfig
+) -> None:
+    scores = {**GOOD, "competition": None, "risk": None, "learning": None}
+    result = evaluate(build(scores=scores), cfg)
     assert result.sensitivity.runs == 0

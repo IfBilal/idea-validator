@@ -8,10 +8,12 @@
   },
   "idea_id": "idea_t",
   "missing": [
-    "evidence for risk"
+    "evidence for competition",
+    "evidence for risk",
+    "evidence for learning"
   ],
   "reasons": [
-    "abstained (no evidence): risk"
+    "abstained (no evidence): competition, risk, learning; 3 of 6 scored, at least 4 needed"
   ],
   "run_id": "run_t",
   "score": null,
@@ -30,17 +32,15 @@
       "score": 4.0
     },
     {
-      "abstained": false,
+      "abstained": true,
       "adjusted_by_challenge": 0.0,
-      "confidence": 0.7,
+      "confidence": 0.0,
       "dimension": "competition",
-      "evidence_ids": [
-        "card_1a2b3c00#c0"
-      ],
+      "evidence_ids": [],
       "model": "fixture",
       "reason": "fixture reason for competition",
       "rubric_version": "competition@v1",
-      "score": 4.0
+      "score": null
     },
     {
       "abstained": false,
@@ -80,17 +80,15 @@
       "score": null
     },
     {
-      "abstained": false,
+      "abstained": true,
       "adjusted_by_challenge": 0.0,
-      "confidence": 0.7,
+      "confidence": 0.0,
       "dimension": "learning",
-      "evidence_ids": [
-        "card_1a2b3c00#c0"
-      ],
+      "evidence_ids": [],
       "model": "fixture",
       "reason": "fixture reason for learning",
       "rubric_version": "learning@v1",
-      "score": 4.0
+      "score": null
     }
   ],
   "sensitivity": {
@@ -108,7 +106,7 @@
   "verdict": "INSUFFICIENT_EVIDENCE",
   "version": 1,
   "versions": {
-    "engine": "m11@v1",
+    "engine": "m11@v2",
     "profile_weights": "w1",
     "rubrics": "r1"
   },

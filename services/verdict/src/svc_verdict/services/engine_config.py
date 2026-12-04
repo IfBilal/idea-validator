@@ -39,6 +39,19 @@ class ConfidenceRules(Message):
         return self
 
 
+class CoverageRules(Message):
+    """How many dimensions must be scored for a verdict, and which ones GO needs (m11@v2)."""
+
+    min_scored: int = Field(ge=1, le=6)
+    required_for_go: list[Dimension]
+
+    @model_validator(mode="after")
+    def _required_are_distinct(self) -> Self:
+        if len(set(self.required_for_go)) != len(self.required_for_go):
+            raise ValueError("coverage.required_for_go must not repeat a dimension")
+        return self
+
+
 class GateRules(Message):
     min_sources: int = Field(ge=1)
     min_platforms: int = Field(ge=0)
@@ -74,6 +87,7 @@ class EngineConfig(Message):
     weights: dict[Goal, dict[Dimension, float]]
     thresholds: Thresholds
     confidence: ConfidenceRules
+    coverage: CoverageRules
     gates: GateRules
     challenge: ChallengeRules
     sensitivity: SensitivityRules
