@@ -22,6 +22,7 @@ from .budget import RequestBudget, current_budget
 from .entailment import REASON_NO_SUPPORT, EntailmentJudge, JudgeVerdict
 
 REASON_UNAVAILABLE = "judge unavailable"
+REASON_NOT_REACHED = "support judge not reached"  # call cap or deadline of the request used up
 PROMPT_FILE = "critic@v2.md"  # the version config/prompts.yaml marks active
 MIN_QUOTE_CHARS = (
     15  # a one-word "quote" proves nothing; a paraphrase may share no word with its quote
@@ -73,7 +74,10 @@ class LlmEntailmentJudge:
         ):  # no run id: no attributable M5 budget, stay lexical
             return verdict
         if not budget.allow(self._max_claims, self._deadline_s):
-            return verdict
+            # not the same as "the judge looked and said no": the lexical answer stands, but the
+            # reason says that no model was asked (#279 plan v3, step 1)
+            log.warning("llm_judge_not_reached", calls=budget.calls)
+            return JudgeVerdict(False, None, REASON_NOT_REACHED)
         shown = [(r.evidence_id, r.body[: self._max_evidence]) for r in evidence]
         blocks = "\n".join(
             f'<evidence id="{html.escape(eid, quote=True)}">'
