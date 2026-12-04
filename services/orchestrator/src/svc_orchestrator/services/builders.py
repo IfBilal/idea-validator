@@ -277,7 +277,8 @@ def build_verdict_request(
     for field in PROFILE_FIELDS:
         if field in values:
             profile_out[field] = values[field]
-    score_dicts = [s.model_dump(mode="json") for s in scores]
+    # M11 reads numbers and ids only: the quotes and the assessment stay out of the engine input
+    score_dicts = [s.model_dump(mode="json", exclude={"facts", "assessment"}) for s in scores]
     return {
         "idea_id": idea_id,
         "version": version,
