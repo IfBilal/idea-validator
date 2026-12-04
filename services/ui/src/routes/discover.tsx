@@ -95,10 +95,20 @@ function Streaming({ state }: { state: RunState }) {
 }
 
 function FinalResult({ runId, state }: { runId: string; state: RunState }) {
-  const query = useQuery({ queryKey: ["run-result", runId], queryFn: () => getRunResult(runId) });
+  // the result is stored a moment after the "completed" event: look again a few times before giving up
+  const [tries, setTries] = useState(0);
+  const query = useQuery({
+    queryKey: ["run-result", runId],
+    queryFn: () => {
+      setTries((n) => n + 1);
+      return getRunResult(runId);
+    },
+    refetchInterval: (q) => (q.state.data == null && state.phase === "done" && tries < 8 ? 1500 : false),
+  });
   if (query.isPending) return <p role="status">Loading your ideas…</p>;
   const streamedDropped = state.dropped.map((d) => ({ title: d.title, round: d.round ?? null, defeated_by_evidence_ids: [] as string[] }));
   if (query.isError) return <Alert>{errorMessage(query.error)}</Alert>;
+  if ((query.data === null || query.data === undefined) && state.phase === "done" && tries < 8) return <p role="status">Loading your ideas…</p>;
   if (query.data === null || query.data === undefined) {
     return (
       <div className="space-y-3">
@@ -121,7 +131,16 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
       )}
       {unvalidated && <Alert tone="info">Some ideas are not fully validated yet and have no verdict.</Alert>}
       {result.ideas.length === 0 ? (
-        <p>No ideas survived the checks this time. Try another niche or a different count.</p>
+        <div className="space-y-1">
+          <p>No ideas this time. Try another niche or a different count.</p>
+          {result.notes.length > 0 && (
+            <ul aria-label="Why there are no ideas" className="list-disc pl-5 text-sm text-[var(--muted)]">
+              {result.notes.map((n, i) => (
+                <li key={`${i}-${n}`}>{n}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : (
         <ol aria-label="Ranked ideas" className="space-y-3">
           {result.ideas.map((idea) => (
