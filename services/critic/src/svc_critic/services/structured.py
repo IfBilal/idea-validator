@@ -23,7 +23,7 @@ from common.injection import find_injections
 from common.schemas import Claim, ClaimResult, Fact, FactResult
 
 from ..models.evidence import EvidenceRecord
-from .competitors import matches_any, names_competitors
+from .competitors import aliases, matches_any, names_competitors
 from .entities import PROFILE_DIMENSIONS, find_unsupported_entities
 
 REASON_NO_FACTS = "no fact cited"
@@ -58,6 +58,29 @@ class RelevanceJudge(Protocol):
         """One answer per fact, in order: does this quote bear on this idea and dimension?
         None: the judge could not be reached."""
         ...
+
+
+def _describes_a_cited_card(
+    name: str, text: str, kb_names: Sequence[str], quotes: Sequence[str]
+) -> bool:
+    """Is ``name`` a word of the description of a cited KB card, not a product of its own?
+
+    True only when a verified quote contains the name AND a sentence of the assessment holds both
+    the name and a name of a cited card ("SetScout is a Lego price tracker"). "Lego already does
+    this" has no cited card in its sentence and stays a claim about an unsupported product.
+    """
+    if not any(_has_word(q, name) for q in quotes):
+        return False
+    heads = [a for card in kb_names for a in aliases(card)]
+    return any(
+        _has_word(sentence, name) and any(_has_word(sentence, head) for head in heads)
+        for sentence in re.split(r"(?<=[.!?])\s+", text)
+    )
+
+
+def _has_word(haystack: str, needle: str) -> bool:
+    body = r"\s+".join(re.escape(p) for p in needle.split())
+    return re.search(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])", haystack, re.IGNORECASE) is not None
 
 
 def _squash(text: str) -> str:
@@ -144,12 +167,21 @@ async def check_structured(
     text = _ANNOTATION.sub("", claim.text)
     records = [found[e] for e in cited]
     kb_names = [r.card_name for r in records if r.card_name]
-    unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
+    quotes = [f.quote for f in good]
+    unknown = [
+        n
+        for n in names_competitors(text, claim.dimension)
+        if not matches_any(n, kb_names) and not _describes_a_cited_card(n, text, kb_names, quotes)
+    ]
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
-    unnamed = find_unsupported_entities(
-        text, (r.body for r in records), kb_names, dimension=claim.dimension
-    )
+    unnamed = [
+        n
+        for n in find_unsupported_entities(
+            text, (r.body for r in records), kb_names, dimension=claim.dimension
+        )
+        if not _describes_a_cited_card(n, text, kb_names, quotes)
+    ]
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
     profile_dimension = claim.dimension in PROFILE_DIMENSIONS
