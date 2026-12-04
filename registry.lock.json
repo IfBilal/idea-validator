@@ -23,6 +23,7 @@
     "config:prompts@p6": "c45935a3193b64112d106d52fb0f304721a1c9f4ca35a5e711be1ec0ac5f4451",
     "config:prompts@p7": "551d7f70e69fd4bed15a6ee29296f9c23bb4bb7ae6e4b3aa1a51eb570955c643",
     "config:verdict.engine@m11@v1": "46664b26dbd0400c648922912d01ae0ad5c2cc57b33a22f64ab5be4aeddc17b3",
+    "config:verdict.engine@m11@v2": "e5b447862d2b1de61bb4affc04ad06938126ad75a62d59c7a9c023075643b6cf",
     "config:verdict.rubric_set@r1": "19c16051bced6f3f930065f35edbd971c956ec9b6b0356e2f53a9733cfaec629",
     "config:verdict.thresholds@t1": "e07f31806305cef678d2da05d1c385dc97e56ddbf62483b982d6e607cd25ae4d",
     "config:verdict.weights@w1": "761e83bd6173b1761dbef219896885307d742f380ebbfdd1bb84d45538ee879f",

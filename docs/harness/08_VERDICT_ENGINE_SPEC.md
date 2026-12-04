@@ -45,15 +45,21 @@ confidences in [0,1], exactly six dimensions, no duplicates.
                                                                else NO-GO  ("needs E h, available A h, gap G h")
    2c Risk:        risk_blocker is null                         else NO-GO  ("blocker: <named>")
    2d Duplicate:   duplicate_of is null OR differentiation ≥ 3  else NO-GO  ("existing product <named>")
-3  ABSTENTION: any dimension with score = null                 → INSUFFICIENT_EVIDENCE ("abstained: <dims>")   (does not guess)
-4  WEIGHTED SCORE: S = Σ_d w_d · s_d / 5          (w from goal preset, Σw = 100 → S ∈ [0,100])
-5  CONFIDENCE:     C = 0.7 · mean_d(conf_d) + 0.3 · min(1, n_sources / 5)
+3  COVERAGE (m11@v2; was: any null → INSUFFICIENT): let K = scored dimensions (score ≠ null after step 1)
+                   |K| < coverage.min_scored (4)                → INSUFFICIENT_EVIDENCE ("abstained (no evidence): <unscored>; n of 6 scored")
+                   (an unscored dimension is never guessed, never counted as 0)
+4  WEIGHTED SCORE: S = Σ_{d∈K} w'_d · s_d / 5     with w'_d = 100 · w_d / Σ_{k∈K} w_k   (weights of K renormalised to 100)
+                   with all six scored w' = w: S is the v1 sum (PDF worked example: 70.5). The reasons say "score covers n of 6; unscored: …"
+5  CONFIDENCE:     C = 0.7 · mean_{d∈K}(conf_d) + 0.3 · min(1, n_sources / 5)        (mean over the scored dimensions only)
                    C < 0.5                                       → INSUFFICIENT_EVIDENCE ("confidence too low", list low dims)
-6  CLASSIFY:       floor_ok = all(s_d ≥ floor for d in first five dimensions)    (learning excluded)
-                   S ≥ T_go AND floor_ok                        → GO
-                   else S ≥ T_no                                → PIVOT  (+ weakest dimension named)
+6  CLASSIFY:       floor_ok = all(s_d ≥ floor for d in the first five dimensions that are in K)    (learning excluded)
+                   S ≥ T_go AND floor_ok AND every dimension of coverage.required_for_go is in K   → GO
+                   S ≥ T_go AND floor_ok BUT a required dimension is unscored → PIVOT, reason names it first ("GO needs <d> scored; find out <d> first")
+                   else S ≥ T_no                                → PIVOT  (+ weakest scored dimension named)
                    else                                         → NO-GO  ("score too low")
-7  SENSITIVITY (only for verdicts decided at step 6): 14 runs
+7  SENSITIVITY (only for verdicts decided at step 6; m11@v2: on the renormalised calculation, still 14 runs,
+                   a perturbed weight of an unscored dimension shifts the others in proportion and renormalisation undoes it: no flip,
+                   no crash; the score perturbation takes the least-confident SCORED dimension; nothing invents a score): 14 runs
                    for each dimension i, for f in {+0.2, −0.2}:
                        w'_i = w_i·(1+f);  diff = w'_i − w_i
                        w'_j = w_j − diff · w_j / Σ_{k≠i} w_k     for j ≠ i      (difference shared in proportion)

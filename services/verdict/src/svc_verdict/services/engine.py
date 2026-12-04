@@ -25,8 +25,15 @@ def round_to(value: float, digits: int = 4) -> float:
 
 
 def weighted_score(scores: dict[str, float], weights: dict[str, float]) -> float:
-    """Sum of weight x score scaled to 0..100 (weights add to 100, scores are 0..5)."""
-    return sum(weights[d] * scores[d] for d in DIMS) / 5.0
+    """Weight x score scaled to 0..100 (scores are 0..5) over the dimensions that have a score.
+
+    m11@v2: the weights of the scored dimensions are renormalised to add to 100, so the score
+    covers n of 6 dimensions and an unscored one counts neither as 0 nor as its weight. With all
+    six scored this is the plain weighted sum of v1 (the PDF worked example, 70.5).
+    """
+    scored = [d for d in DIMS if d in scores]
+    total_weight = sum(weights[d] for d in scored)
+    return sum(100.0 * weights[d] / total_weight * scores[d] for d in scored) / 5.0
 
 
 def shift_weights(weights: dict[str, float], dim: str, factor: float) -> dict[str, float]:
@@ -42,15 +49,16 @@ def shift_weights(weights: dict[str, float], dim: str, factor: float) -> dict[st
 
 
 def overall_confidence(confidences: list[float], n_sources: int, cfg: EngineConfig) -> float:
+    """0.7 x mean confidence of the SCORED dimensions + 0.3 x min(1, sources / 5)."""
     c = cfg.confidence
     mean = sum(confidences) / len(confidences)
     return c.w_dims * mean + c.w_sources * min(1.0, n_sources / c.sources_full)
 
 
 def weakest_dimension(scores: dict[str, float], weights: dict[str, float], floor: float) -> str:
-    """Lowest score among floor breaches (else all six); tie: larger weight, then fixed order."""
-    breached = [d for d in FLOOR_DIMS if scores[d] < floor - EPS]
-    pool = breached or list(DIMS)
+    """Lowest score among floor breaches (else all scored); tie: larger weight, then fixed order."""
+    breached = [d for d in FLOOR_DIMS if d in scores and scores[d] < floor - EPS]
+    pool = breached or [d for d in DIMS if d in scores]
     return sorted(pool, key=lambda d: (scores[d], -weights[d], DIMS.index(d)))[0]
 
 
@@ -100,7 +108,7 @@ def run_core(
         weights = cfg.weights_for(profile.goal)
     elif not math.isclose(sum(weights.values()), 100.0, abs_tol=1e-6):
         raise ValueError("weights must add to 100")
-    scores, confs, abstained = adjust_for_challenges(inp, cfg)
+    scores, confs, _ = adjust_for_challenges(inp, cfg)
     gates = {
         "evidence": "not_evaluated",
         "feasibility": "not_evaluated",
@@ -154,30 +162,51 @@ def run_core(
         )
     gates["duplicate"] = "pass"
 
-    # 3. abstention: a scorer without evidence abstains and we do not guess
-    if abstained:
-        return result("INSUFFICIENT_EVIDENCE", "abstained (no evidence): " + ", ".join(abstained))
+    # 3. coverage (m11@v2): enough dimensions must be scored; the rest stay unscored, not guessed
+    cov = cfg.coverage
+    scored_dims = [d for d in DIMS if scores.get(d) is not None]
+    unscored = [d for d in DIMS if d not in scored_dims]
+    if len(scored_dims) < cov.min_scored:
+        return result(
+            "INSUFFICIENT_EVIDENCE",
+            "abstained (no evidence): "
+            + ", ".join(unscored)
+            + f"; {len(scored_dims)} of {len(DIMS)} scored, at least {cov.min_scored} needed",
+        )
 
-    # 4. weighted score (no dimension is None past this point)
-    final = {d: float(v) for d, v in scores.items() if v is not None}
+    # 4. weighted score over the scored dimensions (weights renormalised to 100)
+    final = {d: float(scores[d]) for d in scored_dims if scores[d] is not None}
     total = weighted_score(final, weights)
     score = round_to(total)
+    coverage_note = f"score covers {len(scored_dims)} of {len(DIMS)} dimensions"
+    if unscored:
+        coverage_note += "; unscored: " + ", ".join(unscored)
+        reasons.append(coverage_note)
 
-    # 5. confidence
-    conf_value = overall_confidence([confs[d] for d in DIMS], gi.n_sources, cfg)
+    # 5. confidence, over the scored dimensions only
+    conf_value = overall_confidence([confs[d] for d in scored_dims], gi.n_sources, cfg)
     confidence = round_to(conf_value, 3)
     if conf_value < cfg.confidence.min - EPS:
-        low = ", ".join(d for d in DIMS if confs[d] < 0.5) or "sources"
+        low = ", ".join(d for d in scored_dims if confs[d] < 0.5) or "sources"
         return result(
             "INSUFFICIENT_EVIDENCE",
             f"confidence {conf_value:.2f} < {cfg.confidence.min:g}; low: {low}",
         )
 
-    # 6. thresholds and floor
-    floor_ok = all(final[d] >= th.floor - EPS for d in FLOOR_DIMS)
+    # 6. thresholds and floor; GO needs every required dimension scored
+    floor_ok = all(final[d] >= th.floor - EPS for d in FLOOR_DIMS if d in final)
+    missing_for_go = [d for d in cov.required_for_go if d not in final]
     if total >= th.T_go - EPS and floor_ok:
+        if not missing_for_go:
+            return result(
+                "GO",
+                f"score {total:.2f} >= T_go {th.T_go:g} and no dimension below floor {th.floor:g}",
+            )
+        weakest = weakest_dimension(final, weights, th.floor)
         return result(
-            "GO", f"score {total:.2f} >= T_go {th.T_go:g} and no dimension below floor {th.floor:g}"
+            "PIVOT",
+            f"score {total:.2f} would reach GO, but GO needs {', '.join(missing_for_go)} scored; "
+            f"find out {', '.join(missing_for_go)} first; weakest scored dimension: {weakest}",
         )
     weakest = weakest_dimension(final, weights, th.floor)
     if total >= th.T_no - EPS:

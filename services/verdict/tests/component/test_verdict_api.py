@@ -83,7 +83,7 @@ def test_verdict_response_is_valid_against_the_published_schema(client: TestClie
     assert list(verdict_validator().iter_errors(body)) == []
     assert (body["verdict"], body["stability"], body["score"]) == ("GO", "BORDERLINE", 70.5)
     assert body["what_would_make_go"][0]["dimension"] == "competition"
-    assert body["versions"] == {"engine": "m11@v1", "rubrics": "r1", "profile_weights": "w1"}
+    assert body["versions"] == {"engine": "m11@v2", "rubrics": "r1", "profile_weights": "w1"}
 
 
 def test_the_caller_cannot_supply_a_verdict(client: TestClient) -> None:
@@ -160,7 +160,7 @@ def test_value_of_information_endpoint(client: TestClient) -> None:
 
 def test_config_endpoint_exposes_rules_and_versions(client: TestClient) -> None:
     body = client.get("/config", headers=HEADERS).json()
-    assert body["versions"]["engine"] == "m11@v1"
+    assert body["versions"]["engine"] == "m11@v2"
     assert body["rules"]["thresholds"]["T_go"] == 70
 
 
