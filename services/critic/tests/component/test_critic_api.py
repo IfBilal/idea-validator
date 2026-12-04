@@ -129,6 +129,7 @@ async def test_check_endpoint() -> None:
         "reason": "evidence id missing",
         "supporting_quote": None,
         "checked_evidence_ids": [MISSING],
+        "fact_results": None,
     }
 
 
