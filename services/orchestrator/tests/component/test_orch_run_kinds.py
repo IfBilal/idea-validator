@@ -221,6 +221,21 @@ async def test_a_whatif_run_rewrites_rescored_and_returns_the_new_card(make: Mak
     assert view["budget"]["max_steps"] == 60  # the whatif budget
 
 
+async def test_a_whatif_version_gets_its_own_verdict_row_for_history_and_compare(
+    make: Make,
+) -> None:
+    world = await seeded_world()
+    before = len(world.stored_verdicts)
+    client, service, _ = make(world)
+    run_id = (await client.post("/runs", json=whatif_body(), headers=TOKEN)).json()["run_id"]
+    await service.wait(run_id)
+    card = (await client.get(f"/runs/{run_id}", headers=TOKEN)).json()["result"]
+    stored = world.stored_verdicts[before:]
+    assert len(stored) == 1
+    assert stored[0]["version"] == 2 and stored[0]["verdict"]["verdict"] == card["verdict"]
+    assert not any("not saved" in n for n in card["notes"])
+
+
 async def test_a_whatif_with_a_custom_change(make: Make) -> None:
     world = await seeded_world()
     client, service, _ = make(world)
