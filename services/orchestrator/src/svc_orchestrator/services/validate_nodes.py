@@ -1032,6 +1032,8 @@ class ValidateNodes:
             "degraded": state.degraded,
             "partial": not settled,
             "needs_input": list(state.missing_inputs),
+            # retrieved but not cited: shown as "what we found", never counted as evidence
+            "related": builders.related_items(state.evidence, cited),
         }
         if state.missing_inputs:
             card["missing"] = list(state.missing_inputs)

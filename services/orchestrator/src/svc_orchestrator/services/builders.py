@@ -619,6 +619,44 @@ def abstention_causes(
     return out
 
 
+RELATED_MAX = 10
+RELATED_PER_CARD = 2
+RELATED_QUOTE_CHARS = 240
+
+
+def related_items(evidence: list[dict[str, Any]], cited: set[str]) -> list[dict[str, str | None]]:
+    """Retrieved passages that no score cites, for the student to look at ("What we found").
+
+    At most ``RELATED_MAX`` items, best rank first, at most ``RELATED_PER_CARD`` per card. This is
+    shown beside the verdict only: it is not evidence, never reaches M11 or M12, and changes no
+    score, citation or verdict.
+    """
+    ranked = sorted(
+        (e for e in evidence if e.get("evidence_id") not in cited),
+        key=lambda e: (e.get("rank") is None, e.get("rank") or 0),
+    )
+    per_card: dict[str, int] = {}
+    out: list[dict[str, str | None]] = []
+    for e in ranked:
+        card = str(e.get("card_id") or e.get("evidence_id"))
+        if per_card.get(card, 0) >= RELATED_PER_CARD:
+            continue
+        per_card[card] = per_card.get(card, 0) + 1
+        published = str(e.get("published_at") or "")
+        out.append(
+            {
+                "card_name": str(e.get("card_name") or "")[:120] or None,
+                "platform": str(e.get("source") or "") or None,
+                "month": published[:7] or None,
+                "quote": str(e.get("quote") or "")[:RELATED_QUOTE_CHARS] or None,
+                "url": str(e.get("url") or "") or None,
+            }
+        )
+        if len(out) >= RELATED_MAX:
+            break
+    return out
+
+
 def explain_abstentions(causes: dict[str, dict[str, str]]) -> tuple[list[str], list[str]]:
     """(reasons, missing) in words a student can act on, one line per dimension."""
     label = {

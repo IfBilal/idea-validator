@@ -766,3 +766,41 @@ def test_the_engine_input_carries_no_quotes_or_assessment() -> None:
     )
     (sent,) = request["scores"]
     assert "facts" not in sent and "assessment" not in sent  # ... M11 never sees them
+
+
+def _ev(eid: str, card: str, rank: int, **extra: object) -> dict[str, object]:
+    return {
+        "evidence_id": eid,
+        "card_id": card,
+        "rank": rank,
+        "quote": "q " + eid,
+        "source": "hackernews",
+        "url": f"https://example.org/{eid}",
+        "card_name": card,
+        "published_at": "2026-11-23",
+        **extra,
+    }
+
+
+def test_related_items_skip_cited_cap_at_ten_and_two_per_card() -> None:
+    evidence = [_ev(f"c{n // 3}#c{n % 3}", f"c{n // 3}", n) for n in range(40)]
+    out = builders.related_items(evidence, {"c0#c0"})
+    assert len(out) == 10
+    assert all(o["quote"] != "q c0#c0" for o in out)
+    names = [o["card_name"] for o in out]
+    assert max(names.count(n) for n in set(names)) <= 2
+    assert out[0]["month"] == "2026-11" and out[0]["platform"] == "hackernews"
+
+
+def test_related_items_cut_long_quotes_and_tolerate_missing_fields() -> None:
+    out = builders.related_items(
+        [_ev("a#c0", "a", 1, quote="x" * 900), {"evidence_id": "b#c0", "rank": 2}], set()
+    )
+    assert len(out[0]["quote"] or "") == builders.RELATED_QUOTE_CHARS
+    assert out[1] == {
+        "card_name": None,
+        "platform": None,
+        "month": None,
+        "quote": None,
+        "url": None,
+    }

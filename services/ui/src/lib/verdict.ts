@@ -72,6 +72,18 @@ const EvidenceItem = z
   })
   .passthrough();
 
+// retrieved but not cited (M3 `related`): shown as "what we found", never counted as evidence
+const RelatedItem = z
+  .object({
+    card_name: z.string().nullable().optional(),
+    platform: z.string().nullable().optional(),
+    month: z.string().nullable().optional(),
+    quote: z.string().nullable().optional(),
+    url: z.string().nullable().optional(),
+  })
+  .passthrough();
+export type RelatedItem = z.infer<typeof RelatedItem>;
+
 const WhatWouldMakeGo = z
   .object({
     change: z.string().nullable().optional(),
@@ -134,6 +146,7 @@ const Settled = z
     changes: z.array(SuggestedChange).default([]),
     claims: z.array(Claim).default([]),
     evidence: z.record(z.string(), EvidenceItem).default({}),
+    related: z.array(RelatedItem).nullable().optional(),
     notes: z.array(z.string()).default([]),
     cache_hit: z.boolean().nullable().optional(),
   })
@@ -206,3 +219,38 @@ export function safeHref(url: string | null | undefined): string | undefined {
 }
 
 export const MISSING_TEXT = (m: string): string => m.replace(/_/g, " ");
+
+/** What a student can do about a dimension that has no score. Fixed text: no model, no score. */
+export const NEXT_STEP: Record<Dimension, string> = {
+  demand_pain: "Ask 5 people in your target group about the problem and write down what they use today.",
+  competition: "Search for 3 tools that do the same job and write down what each one does.",
+  differentiation: "Write the one difference between your idea and the closest tool you found.",
+  feasibility: "Build the riskiest technical part first and time it.",
+  risk: "Read the terms of each platform you depend on and list any personal data you would store.",
+  learning: "Name 2 skills you want to learn from this project.",
+};
+
+export const CAUSE_TEXT: Record<string, string> = {
+  no_evidence: "We found nothing in our sources that bears on this.",
+  claim_removed: "Evidence was found but did not support the score.",
+  scoring_failed: "The scoring model failed (limit or outage), not your idea. Run it again later.",
+};
+
+/** The hours gap of a failed feasibility gate, read from the engine's reason line and its delta. */
+export function hoursGap(card: {
+  reasons?: string[] | null;
+  what_would_make_go: Array<Record<string, unknown>>;
+}): { needed: number; available: number; gap: number; raise?: string; cut?: string } | undefined {
+  for (const r of card.reasons ?? []) {
+    const m = /needs ~(\d+(?:\.\d+)?) h, available (\d+(?:\.\d+)?) h \(gap (\d+(?:\.\d+)?) h\)/.exec(r);
+    if (!m) continue;
+    const gate = card.what_would_make_go.find((w) => w.dimension === "feasibility_gate");
+    const raise =
+      gate && typeof gate.from === "number" && typeof gate.to === "number"
+        ? `raise your hours per week from ${gate.from} to ${gate.to}`
+        : undefined;
+    const cut = typeof gate?.alt === "string" ? gate.alt.replace(/^or /, "") : undefined;
+    return { needed: Number(m[1]), available: Number(m[2]), gap: Number(m[3]), raise, cut };
+  }
+  return undefined;
+}
