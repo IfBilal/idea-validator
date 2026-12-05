@@ -3,7 +3,7 @@
 HEAD fd6adbd
 
 === uv sync --all-packages --frozen
-Using CPython 3.12.3 interpreter at: /home/dns/.local/bin/python
+Using CPython 3.12.3 interpreter at: /home/<user>/.local/bin/python
 Creating virtual environment at: .venv
    Building idea-validator-agentops @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/agentops
    Building idea-validator-analyst @ file:///tmp/idea-validator-fresh.8hWVTF/repo/services/analyst
