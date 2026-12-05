@@ -38,8 +38,10 @@ async def test_posts_openai_format_with_the_json_schema_and_zero_temperature() -
     assert [m["role"] for m in body["messages"]] == ["system", "user"]
 
 
-def test_schema_is_exactly_the_four_keys_and_has_no_verdict() -> None:
-    assert set(SCORE_JSON_SCHEMA["properties"]) == {"score", "confidence", "evidence_ids", "reason"}
+def test_schema_is_the_v5_four_keys_and_has_no_verdict() -> None:
+    # scorer@v5: score, confidence, verbatim facts, assessment; a verdict is not expressible
+    assert set(SCORE_JSON_SCHEMA["properties"]) == {"score", "confidence", "facts", "assessment"}
+    assert SCORE_JSON_SCHEMA["properties"]["facts"]["maxItems"] == 3
     assert SCORE_JSON_SCHEMA["additionalProperties"] is False
 
 
