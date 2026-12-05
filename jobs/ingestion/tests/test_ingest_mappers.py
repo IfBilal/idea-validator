@@ -52,6 +52,73 @@ def test_kind_rules(kw: dict[str, Any], kind: str) -> None:
     assert classify_kind(raw(**kw)) == kind
 
 
+@pytest.mark.parametrize(
+    ("kw", "kind"),
+    [
+        # a complaint stated in the body of a stackexchange question that is not a how-to
+        (
+            {
+                "source": "stackexchange",
+                "title": "PhpStorm keeps spamming files into /tmp via SFTP",
+                "text": "Every upload leaves copies behind. This is really annoying.",
+            },
+            "complaint",
+        ),
+        (
+            {
+                "source": "stackexchange",
+                "title": "Chrome tab focus behaviour change",
+                "text": "Since the latest update the tab no longer keeps focus.",
+            },
+            "complaint",
+        ),
+        # a how-to or a question stays a request even when the body is annoyed
+        (
+            {
+                "source": "stackexchange",
+                "title": "How to disable the popup in Chrome?",
+                "text": "It is so annoying and frustrating.",
+            },
+            "request",
+        ),
+        # an error or a failure in the title is a support question
+        (
+            {
+                "source": "stackexchange",
+                "title": "Error when building the app",
+                "text": "This is a frustrating issue.",
+            },
+            "request",
+        ),
+        # no pain phrase: unchanged
+        (
+            {"source": "stackexchange", "title": "Error when connecting", "text": "Stack trace."},
+            "request",
+        ),
+        # a discussion with a body that states a pain or a wish
+        (
+            {"title": "Thoughts on invoicing", "text": "Honestly it is a nightmare every month."},
+            "complaint",
+        ),
+        (
+            {"title": "Thoughts on invoicing", "text": "I wish there was a tool that did this."},
+            "request",
+        ),
+        ({"title": "Thoughts on invoicing", "text": "I like my cat."}, "discussion"),
+        # products and repos never change on the body
+        ({"title": "Show HN: My thing", "text": "I was frustrated, so I built it."}, "product"),
+        ({"source": "producthunt", "title": "Thing", "text": "frustrating"}, "product"),
+        ({"source": "github", "title": "acme/notes", "text": "so annoying"}, "repo"),
+        # a title match still wins over the body
+        ({"title": "Ask HN: Is there a tool for X?", "text": "it is a nightmare"}, "request"),
+        # only the first 1,500 characters of the body count
+        ({"title": "Thoughts", "text": "x" * 1500 + " nightmare"}, "discussion"),
+    ],
+)
+def test_kind_uses_the_body_too(kw: dict[str, Any], kind: str) -> None:
+    assert classify_kind(raw(**kw)) == kind
+
+
 def test_kind_is_deterministic_and_ignores_case_and_unicode_noise() -> None:
     item = raw(title="ASK HN: IS THERE A TOOL FOR — INVOICES?")
     assert classify_kind(item) == classify_kind(item) == "request"

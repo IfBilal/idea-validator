@@ -67,6 +67,31 @@ _COMPLAINT = re.compile(
     r"|\bwhy is\b|\bfed up\b|\bnightmare\b",
     re.IGNORECASE,
 )
+# The body: pain stated about an existing tool, or a wish. Looked at in the first 1,500 characters
+# only, and never for a how-to or a question title (those stay requests; issue #268).
+_BODY_CHARS = 1500
+_BODY_COMPLAINT = re.compile(
+    r"\bfrustrat|\bannoying\b|\bfed up\b|\bwaste of time\b|\bnightmare\b|\bsucks?\b"
+    r"|\bterrible\b|\bpain ?points?\b|\bpainful\b|\bkeeps? \w+ing\b"
+    r"|\bstopped working\b|\bsince the (?:last|latest|recent) (?:update|upgrade|release)\b"
+    r"|\bregression\b",
+    re.IGNORECASE,
+)
+_BODY_REQUEST = re.compile(
+    r"\bi wish\b|\bwish (?:there|someone)\b|\bis there (?:a|an|any) (?:tool|app|service|way)\b"
+    r"|\blooking for (?:a|an) (?:tool|app|service|alternative)\b|\balternatives? to\b",
+    re.IGNORECASE,
+)
+_QUESTION_TITLE = re.compile(
+    r"^\s*(?:how|what|which|why|where|when|can|could|is|are|does|do|should|would)\b|\?\s*$",
+    re.IGNORECASE,
+)
+# a support question: the title is an error, a failure or a plea for help, not a product problem
+_SUPPORT_TITLE = re.compile(
+    r"\berrors?\b|\bexceptions?\b|\bfail(?:ed|ure|s)?\b|\bcannot\b|\bcan'?t\b|\bwarning\b"
+    r"|\bnot (?:compil|work)\w*|\bproblems? with\b|\btrouble\b|\bstuck\b",
+    re.IGNORECASE,
+)
 _PRODUCT_FLAIRS = frozenset({"show", "show off", "launch", "i made this", "product", "showcase"})
 _STAGES: frozenset[str] = frozenset(get_args(Stage))
 _TAG_KEYS = ("topics", "tags", "labels", "categories", "language", "subreddit", "category")
@@ -135,7 +160,10 @@ def _cut(text: str, limit: int) -> str:
 
 
 def classify_kind(item: RawItem) -> Kind:
-    """Deterministic kind from the source and the title (docs/harness/10 section 5)."""
+    """Deterministic kind from the source, the title and the first 1,500 characters of the body.
+
+    Only the kind changes: ids, text and hashes are untouched (docs/harness/10 section 5).
+    """
     if item.source == "github":
         if item.metadata.get("kind") == "issue":
             tags = [str(t).lower() for t in item.metadata.get("tags", [])]
@@ -152,6 +180,16 @@ def classify_kind(item: RawItem) -> Kind:
         return "request"
     if _COMPLAINT.search(title):
         return "complaint"
+    body = _clean(item.text)[:_BODY_CHARS]
+    if (
+        body
+        and not _QUESTION_TITLE.search(title)
+        and not _SUPPORT_TITLE.search(title)
+        and _BODY_COMPLAINT.search(body)
+    ):
+        return "complaint"
+    if _BODY_REQUEST.search(body):
+        return "request"
     if item.source == "stackexchange" and title:
         return "request"  # a question is a need someone could not meet
     return "discussion"
