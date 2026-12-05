@@ -310,16 +310,25 @@ _GPU = _phrases(
 )
 
 
+# 'train a neural network', 'a language model trained from scratch' (issue #272)
+_GPU_TRAIN = re.compile(
+    r"\btrain(?:ing)?\s+(?:an?\s+)?(?:\w+\s+){0,3}(?:neural networks?|language models?)\b"
+    r"|\b(?:neural networks?|language models?)\s+trained\s+from scratch\b",
+    re.IGNORECASE,
+)
+_PAID_TRAIN = re.compile(r"\blarge language models?\b[^.]{0,30}\bfrom scratch\b", re.IGNORECASE)
+
+
 def needs_gpu(text: str) -> bool:
     """Keyword test for GPU work (training, fine-tuning, CUDA, diffusion...)."""
-    return bool(_GPU.search(text) or _PAID_COMPUTE.search(text))
+    return bool(_GPU.search(text) or _PAID_COMPUTE.search(text) or _GPU_TRAIN.search(text))
 
 
 def required_compute(text: str) -> str:
     """``paid`` for A100/70B/pretraining keywords, ``free_gpu`` for other GPU work, else laptop."""
-    if _PAID_COMPUTE.search(text):
+    if _PAID_COMPUTE.search(text) or _PAID_TRAIN.search(text):
         return "paid"
-    return "free_gpu" if _GPU.search(text) else "laptop"
+    return "free_gpu" if _GPU.search(text) or _GPU_TRAIN.search(text) else "laptop"
 
 
 _COMPLEX = _phrases(
@@ -381,9 +390,24 @@ _HUGE_SCALE = re.compile(
 )
 
 
+# named as the product itself, with no build verb: 'A self-driving car software stack', 'a search
+# engine that indexes the whole web', 'a browser with its own rendering engine' (issue #272)
+_HUGE_NAMED = re.compile(
+    r"\b(?:self-driving|autonomous)\s+(?:\w+\s+){0,2}(?:stack|software|system)\b"
+    r"|\bindex(?:es|ing)?\s+the\s+(?:whole|entire)\s+(?:web|internet)\b"
+    r"|\bits own\s+(?:rendering|browser)\s+engine\b",
+    re.IGNORECASE,
+)
+
+
 def is_huge(text: str) -> bool:
     """True when the idea proposes to build something far beyond one student team's hours."""
-    return bool(_HUGE.search(text) or _HUGE_TRAIN.search(text) or _HUGE_SCALE.search(text))
+    return bool(
+        _HUGE.search(text)
+        or _HUGE_TRAIN.search(text)
+        or _HUGE_SCALE.search(text)
+        or _HUGE_NAMED.search(text)
+    )
 
 
 def infer_scope(text: str) -> str:
