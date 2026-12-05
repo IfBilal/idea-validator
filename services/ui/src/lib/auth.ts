@@ -63,9 +63,21 @@ export function setSession(token: string, expiresInSeconds: number): void {
   emit();
 }
 
+/** Drafts typed by the previous user must not outlive the session (shared computer, next sign-in). */
+function dropDrafts(): void {
+  try {
+    for (const key of Object.keys(window.sessionStorage)) {
+      if (key.startsWith("iv.draft.")) window.sessionStorage.removeItem(key);
+    }
+  } catch {
+    /* storage unavailable: nothing was kept */
+  }
+}
+
 export function clearSession(): void {
   current = null;
   writeStored(null);
+  dropDrafts();
   emit();
 }
 

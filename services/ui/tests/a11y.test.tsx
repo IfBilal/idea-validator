@@ -164,3 +164,12 @@ describe("8: student-facing wording", () => {
     expect(screen.queryByText(/check what you entered/i)).toBeNull();
   });
 });
+
+describe("drafts and the session", () => {
+  it("clearSession removes a typed draft so the next user does not see it", async () => {
+    const { clearSession } = await import("../src/lib/auth");
+    window.sessionStorage.setItem("iv.draft.idea", "a private idea");
+    clearSession();
+    expect(window.sessionStorage.getItem("iv.draft.idea")).toBeNull();
+  });
+});
