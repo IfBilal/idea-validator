@@ -19,12 +19,21 @@ class SearchResult:
 class KbClient(BaseClient):
     name = "M6 kb"
 
-    async def search(self, query: str, *, run_id: str, k: int = 10) -> SearchResult:
+    async def search(
+        self, query: str, *, run_id: str, k: int = 10, sources: tuple[str, ...] | None = None
+    ) -> SearchResult:
         data = self._object(
             await self._call(
                 "POST",
                 "/search",
-                {"query": query, "k": k, "mode": "hybrid", "rerank": True, "run_id": run_id},
+                {
+                    "query": query,
+                    "k": k,
+                    "mode": "hybrid",
+                    "rerank": True,
+                    "run_id": run_id,
+                    **({"filters": {"sources": list(sources)}} if sources else {}),
+                },
             ),
             "search response",
         )

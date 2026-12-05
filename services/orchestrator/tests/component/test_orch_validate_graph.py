@@ -167,7 +167,7 @@ async def test_a_complete_run_is_stored_under_a_key_with_every_version() -> None
     await run(h)
     (key,) = h.world.cache
     assert key.startswith("verdict:idea_1:1:")
-    assert key.endswith(":p3:rr1.q2:ww1:em11@v1")
+    assert key.endswith(":p3:rr1.q3:ww1:em11@v1")
 
 
 async def test_a_cache_hit_short_circuits_every_expensive_step() -> None:

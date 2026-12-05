@@ -1,0 +1,146 @@
+[
+ {
+  "name": "Google: API Services User Data Policy (Google API user data, children)",
+  "url": "https://developers.google.com/terms/api-services-user-data-policy",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "In addition, if you plan to access or use a type of user data that was not originally disclosed in your privacy policy (or in-product disclosures) when a Google user initially authorized access, you must update your privacy policy and prompt the user to consent to any changes before you may access that data.",
+   "You must list the privacy policy URL in your OAuth client configuration when your application is made available to the public. Your Privacy Policy and all in-product privacy notifications should be accurate, comprehensive, and easily accessible . Your privacy policy and in-product privacy notifications must thoroughly disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
+   "If you change the way your application uses Google user data, you must notify users and prompt them to consent to an updated privacy policy before you make use of Google user data in a new way or for a different purpose than originally disclosed. Disclosures about data use should be prominent and timely .",
+   "Be up front with users so that they can make an informed decision to grant authorization. You must disclose all user data that you access, use, store, delete, or share, as well as any actions you take on a user's behalf. You are not permitted to access, aggregate, or analyze Google user data if the data will be displayed, sold, or otherwise distributed to a third party conducting surveillance.",
+   "All other transfers, uses, or sales of user data are prohibited, including: Transferring or selling user data to third parties like advertising platforms, data brokers, or any information resellers. Transferring, selling, or using user data for serving ads, including retargeting, personalized or interest-based advertising."
+  ]
+ },
+ {
+  "name": "YouTube: API Services Terms of Service (YouTube API, children)",
+  "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "YouTube may suspend or terminate your access to, or use of, any aspect of the YouTube API Services (including any credentials assigned to you or your API Client(s)), impose additional requirements and restrictions, or terminate the Agreement between you and YouTube, for any violation of the Agreement by you, your API Client(s) or those acting on your behalf.",
+   "Children's Online Privacy (COPPA) and E.U. See here for more information on determining content as Made for Kids . For users in the European Union, you and your API Client(s) must comply with the EU User Consent Policy currently located at http://www.google.com/about/company/user-consent-policy.html .",
+   "If that is not possible, it will be deemed deleted and the rest of the Agreement will continue in force unaffected. You may grant approvals, permissions and consents to YouTube by email, but any modifications requested by you to the Agreement must be made in writing (not including email) and signed by both YouTube and your authorized representative who has the authority to bind you (and only if YouTube agrees to such modification).",
+   "YouTube will review the completed form and if it is not approved within 45 calendar days after the change of control, your project ID will automatically terminate. YouTube may deny or grant any consents, approvals, or permissions that are expressly contemplated under the Agreement or otherwise requested by you at our discretion.",
+   "For details, see the Google Developers Site Policies . Compliance is mandatory; violations risk access termination. Developers must be of legal age, ensure API Clients have privacy policies, and protect YouTube data. YouTube can monitor usage, modify the Agreement, and terminate access."
+  ]
+ },
+ {
+  "name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
+  "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Please see Section H of our Terms of Service for our API Terms. You may not use information from the Service (whether scraped, collected through our API, or obtained otherwise) for spamming purposes, including for the purposes of sending unsolicited emails to users or selling personal information, such as to recruiters, headhunters, and job boards.",
+   "Your use of information from the Service must comply with the GitHub Privacy Statement . Privacy Misuse of personal information is prohibited. Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement , particularly in regards to the collection of personal information."
+  ]
+ },
+ {
+  "name": "GitHub: Terms of Service, API section (GitHub API, scraping)",
+  "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "A paid Organization may only provide access to as many Personal Accounts as your subscription allows. You may not use GitHub in violation of export control or sanctions laws of the United States or any other applicable jurisdiction. You may not use GitHub if you are or are working on behalf of a Specially Designated National (SDN) or a person subject to similar blocking or denied party prohibitions administered by a U.S.",
+   "Your use of the Website and Service must not violate any applicable laws, including copyright or trademark laws, export control or sanctions laws, or other laws in your jurisdiction. You are responsible for making sure that your use of the Service is in compliance with laws and any applicable regulations.",
+   "Copyright Infringement and DMCA Policy If you believe that content on our website violates your copyright, please contact us in accordance with our Digital Millennium Copyright Act Policy . If you are a copyright owner and you believe that content on GitHub violates your rights, please contact us via our convenient DMCA form or by emailing copyright@github.com .",
+   "You may not use the API to download data or Content from GitHub for spamming purposes, including for the purposes of selling GitHub users' personal information, such as to recruiters, headhunters, and job boards. All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement ."
+  ]
+ },
+ {
+  "name": "Mozilla: Add-on policies (browser extension)",
+  "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Add-ons must be self-contained and not load remote code for execution. Add-ons must not load or redirect to a remote new tab page. The new tab page must be contained within the add-on. Add-ons must not relax web page security headers, such as the Content Security Policy.",
+   "Please refer to our best practices for advice and examples on how to design and implement a data transmission consent prompt. Personal Data (opt-in) Personally identifiable information can be actively provided by the user or obtained through extension APIs. Before an add-on may transmit personal information, it must clearly describe, and the user must affirmatively consent (i.e., explicitly opt-in) to the type of personal data being transmitted.",
+   "If the primary function of the add-on does not work without transmitting personal data, the add-on must provide a choice for the user to either accept the data transmission or uninstall the add-on. Implicit Consent for Self-Evident, Single-Use Extension Implicit consent applies only to add-ons hosted on addons.mozilla.org when all of these conditions are satisfied.",
+   "Additional Privacy Protocols Leaking local or user-specific information to websites or other applications (e.g. Data from private browsing sessions must not be stored. Information that identifies a user across browsing sessions or containers must not be made available to web content."
+  ]
+ },
+ {
+  "name": "Chrome Web Store: User Data FAQ (browser extension, user data)",
+  "url": "https://developer.chrome.com/docs/webstore/program-policies/user-data-faq",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Privacy policies frequently address additional topics, such as information security practices; how users can access, change, or delete their data; and how long users' data is retained. While we can't give legal advice on how to draft a privacy policy, we've suggested some points below to guide your thinking: What information do you collect?",
+   "The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document. To obtain consent, the Product must ask the user to agree to the prominent disclosure in a manner that requires them to take a specific action clearly agreeing to the disclosure before collecting or handling user data.",
+   "The prominent disclosure and consent must occur within the Product's user interface. Disclosures in the Chrome Web Store description or inline installation page do not satisfy this requirement. Can my Product publicly disclose authentication, payment or financial Information?",
+   "The Other Requirements section prohibits publicly disclosing authentication, payment, or financial information; therefore this product would be in violation of our policies. Can my extension collect web browsing activity not necessary for a user-facing feature, such as collecting behavioral ad-targeting data or other monetization purposes?",
+   "This prompt notifies users that something has changed and gives them control over whether or not to accept this new use. Does the \"minimum permission\" policy also apply to optional permissions? The policy applies to both required and optional permissions. What does \"minimum permission\" mean here?"
+  ]
+ },
+ {
+  "name": "Chrome Web Store: program policies (browser extension, payments, health)",
+  "url": "https://developer.chrome.com/docs/webstore/program-policies/policies",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Developers must carefully adhere to strict guidelines regarding the collection, use, and disclosure of user data, and must obtain user consent for any data collection or usage. Apps that access sensitive user data such as financial information, health information, or personal information must comply with additional policies and guidelines.",
+   "The privacy policy must, together with any in-Product disclosures, comprehensively disclose: How your Product collects, uses and shares user data All parties the user data will be shared with. You must make the policy accessible by providing a link in the designated Chrome Web Store Developer Dashboard field.",
+   "Transferring or selling user data to third parties like advertising platforms, data brokers, or other information resellers. Transferring, using, or selling user data to determine credit-worthiness or for lending purposes. If more than one permission could be used to implement a feature, you must request those with the least access to data or functionality.",
+   "Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you must follow these requirements: You must securely collect, store, and transmit all credit card and other sensitive personal information in accordance with privacy and data security laws and payment card industry rules.",
+   "Ads may not simulate or impersonate system notifications or warnings. Forcing the user to click on ads or submit personal information for advertising purposes in order to fully use an app or extension provides a poor user experience and is prohibited. Ads associated with your product may not interfere with any ads on a third-party website or application."
+  ]
+ },
+ {
+  "name": "Android: notification runtime permission (push notifications, mobile apps)",
+  "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app. The time at which the permissions dialog appears is based on your app's target SDK version: If your app targets Android 13 or higher, your app has complete control over when the permission dialog is displayed.",
+   "Media sessions Notifications related to media sessions are exempt from this behavior change. Apps configured to self-manage phone calls If your app configures itself to self-manage phone calls, you don't need the POST_NOTIFICATIONS permission in order for your app to send notifications that use the Notification.CallStyle notification style.",
+   "Use this opportunity to give transparency to your intentions, and users are more likely to grant the notification permission to your app. Check whether your app can send notifications Before your app sends a notification, confirm whether the user has enabled notifications for your app.",
+   "To do so, call areNotificationsEnabled() . Use the permission responsibly After you receive approval to send notifications, remember to use the permission responsibly. Users can see the number of daily notifications that your app sends, and they can revoke the permission at any time."
+  ]
+ },
+ {
+  "name": "US Copyright Office: fair use FAQ (copyright, books, content)",
+  "url": "https://www.copyright.gov/help/faq/faq-fairuse.html",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Accordingly, you cannot claim copyright to another's work, no matter how much you change it, unless you have the owner's consent. See Copyright in Derivative Works and Compilations (Circular 14) (PDF, 1,176 KB) . A party may seek to protect his or her copyrights against unauthorized use by filing a civil lawsuit in federal district court.",
+   "Is it legal to download works from peer-to-peer networks and if not, what is the penalty for doing so? Uploading or downloading works protected by copyright without the authority of the copyright owner is an infringement of the copyright owner's exclusive rights of reproduction and/or distribution.",
+   "Can a school show a movie without obtaining permission from the copyright owner? If the movie is for entertainment purposes, you need to get a clearance or license for its performance. It is not necessary to obtain permission if you show the movie in the course of “face-to-face teaching activities” in a nonprofit educational institution, in a classroom or similar place devoted to instruction, if the copy of the movie being performed is a lawful copy.",
+   "These fears are not unreasonable, because copy shops have been sued for reproducing copyrighted works and have been required to pay substantial damages for infringing copyrighted works. The policy established by a shop is a business decision and risk assessment that the business is entitled to make, because the business may face liability if they reproduce a work even if they did not know the work was copyrighted."
+  ]
+ },
+ {
+  "name": "US Code: COPPA, 15 USC 6502 (children's online privacy, parental consent)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap91-sec6502.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(3) Termination of service The regulations shall permit the operator of a website or an online service to terminate service provided to a child whose parent has refused, under the regulations prescribed under paragraph (1)(B)(ii), to permit the operator's further use or maintenance in retrievable form, or future online collection, of personal information from that child."
+  ]
+ },
+ {
+  "name": "US Code: CAN-SPAM, 15 USC 7704 (commercial email marketing)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap103-sec7704.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(B) Subparagraph (A)(i) does not apply to the transmission of a commercial electronic mail message if the recipient has given prior affirmative consent to receipt of the message."
+  ]
+ },
+ {
+  "name": "US Code: FERPA, 20 USC 1232g (student education records, schools)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap31-subchapIII-part4-sec1232g.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student.",
+   "shall be prohibited from permitting access to information from education records to that third party for a period of not less than five years."
+  ]
+ },
+ {
+  "name": "CDC: HIPAA Privacy Rule (health information)",
+  "url": "https://www.cdc.gov/phlp/php/resources/health-insurance-portability-and-accountability-act-of-1996-hipaa.html",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "The Privacy Rule also contains standards for individuals' rights to understand and control how their health information is used.",
+   "Covered Entities The following types of individuals and organizations are subject to the Privacy Rule and considered covered entities: Healthcare providers : Every healthcare provider, regardless of size of practice, who electronically transmits health information in connection with certain transactions."
+  ]
+ },
+ {
+  "name": "European Commission: EU AI Act regulatory framework (AI, chatbots)",
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "For instance, when using AI systems such as chatbots, humans should be made aware that they are interacting with a machine so they can take an informed decision.",
+   "High risk AI use cases that can pose serious risks to health, safety or fundamental rights are classified as high-risk."
+  ]
+ }
+]

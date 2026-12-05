@@ -1,6 +1,6 @@
 """Pure builders: evidence handling, score parsing, verdict requests, claims, unknowns."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
@@ -56,7 +56,9 @@ def test_one_query_per_purpose_and_the_core_phrase_is_short() -> None:
     assert any("complain" in q or "frustrat" in q for q in lowered)
     assert any("demand" in q or "looking for" in q for q in lowered)
     assert any("technology" in q or "libraries" in q for q in lowered)  # feasibility, learning
-    assert any("terms of service" in q for q in lowered)  # risk
+    assert (
+        queries[-1] != queries[1]
+    )  # a risk query of its own (policy pages only, see evidence_plan)
     assert any(q.startswith("problem: ") and "because" in q for q in queries)  # the full sentence
     core = builders.core_phrase(idea)
     assert core in queries  # the bare core is a query of its own
@@ -811,3 +813,38 @@ def test_related_items_unescape_html_entities_of_stack_exchange_titles() -> None
         [_ev("a#c0", "a", 1, card_name="It&#39;s a &quot;gap&quot;", quote="a &amp; b")], set()
     )
     assert out[0]["card_name"] == 'It\'s a "gap"' and out[0]["quote"] == "a & b"
+
+
+def test_the_risk_query_reads_policy_pages_only_and_the_others_never_do() -> None:
+    plan = builders.evidence_plan("A web app for a school to track student fee payments.")
+    assert len(plan) == 7
+    *market, risk = plan
+    assert risk[1] == ("policy",) and "student" in risk[0]
+    assert all("policy" not in sources for _, sources in market)
+    assert builders.evidence_queries("x") == [q for q, _ in builders.evidence_plan("x")]
+
+
+def test_policy_pages_do_not_count_as_market_sources_for_the_evidence_gate() -> None:
+    def item(card: str, source: str) -> EvidenceItem:
+        return EvidenceItem(
+            evidence_id=f"{card}#c0",
+            card_id=card,
+            quote="q",
+            source=source,
+            url="https://example.com/x",
+            retrieved_at=datetime(2026, 12, 5, tzinfo=UTC),
+        )
+
+    items = [item("card_00000001", "hackernews"), item("card_00000002", "policy")]
+    assert builders.evidence_stats(items) == (1, 1)
+
+
+def test_the_risk_query_names_the_kinds_of_data_the_idea_touches() -> None:
+    health = builders.evidence_plan("A diabetes meal log app that stores blood sugar readings.")[
+        -1
+    ][0]
+    assert health.startswith("health information") and "diabetes" in health
+    money = builders.risk_topics("A web app for a school to track student tuition fee payments.")
+    assert "payments and financial data" in money and "children and student records" in money
+    assert builders.risk_topics("Zzz") == ""
+    assert builders.evidence_plan("Zzz")[-1][0].startswith("terms of service")
