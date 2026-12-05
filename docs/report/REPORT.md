@@ -78,7 +78,7 @@ evidence_rule: "Every score cites evidence ids from the provided EVIDENCE block.
 
 **Evidence or abstain.** Scores carry `evidence_ids` that exist in M6; a scorer without valid evidence returns `score: null`, `confidence: 0` (`services/validators/tests/unit/test_validators_runner.py`). M12 rejects competitor names that are not KB cards. M8 drops ideas that cite unknown gaps or invented evidence ids (`services/ideation/tests/unit/test_ideation_rules.py`).
 
-**Tests.** 24 golden vectors cover every gate, threshold edge, floor rule, challenge cap, sensitivity flip and what-if (`eval/verdict/test_vectors.json`, reference `eval/verdict/reference_engine.py`, production check `services/verdict/tests/unit/test_golden_vectors.py`). The verdict engine has 121 tests and 99 percent line coverage (550 statements, 6 missed; `uv run pytest services/verdict --cov=svc_verdict`, measured 2026-11-30).
+**Tests.** 27 golden vectors cover every gate, threshold edge, floor rule, challenge cap, sensitivity flip and what-if (`eval/verdict/test_vectors.json`, reference `eval/verdict/reference_engine.py`, production check `services/verdict/tests/unit/test_golden_vectors.py`). The verdict engine has 143 tests (`uv run pytest services/verdict -q`, counted 2026-12-05) and had 99 percent line coverage when last measured (550 statements, 6 missed; `uv run pytest services/verdict --cov=svc_verdict`, 2026-11-30; coverage not re-measured since, with 22 tests added).
 
 **Worked example** (the description's portfolio example, reproduced as golden vectors): scores 3.5/2.0/3.0/4.0/3.5/4.5, weights 15/15/15/25/10/20, all gates pass. Weighted score 70.5, no floor breach, so `GO`. Feasibility weight -20% gives about 69.9, so the card reads `GO, BORDERLINE`. **A real run** (a card stored by the live system, kept as `jobs/evaluation/tests/fixtures/live_card_pivot.json`): verdict `PIVOT`, score 53.0, confidence 0.58, stability `STABLE` (14 sensitivity runs, 0 flips), all four gates pass (evidence 15 sources on 3 platforms), weakest dimension feasibility. Six scores, each citing cards of the knowledge base: demand 3.0, competition 3.5, differentiation 3.0, feasibility 2.0, risk 4.5, learning 2.0, with confidences 0.27 to 0.53 and evidence such as `card_7c4031b6#c0` and `card_aa52c6c7#c0`. What would make it GO: raise feasibility from 2.0 to 4.5 (score 70.5, but not stable). Screenshot 14 (`docs/screenshots/14-ui-verdict-card.png`) shows a verdict card in the UI.
 
@@ -289,7 +289,7 @@ Status: built (code and tests), partial, not built.
 | Item | Status | Where |
 |---|---|---|
 | Repository incl. README that starts the system | partial | `README.md`, `docs/FRESH_CLONE_TEST.md`, `scripts/fresh_clone_check.sh`; the repository is public and `docs/screenshots/04-gha-green.png` was captured logged out (the GitHub header shows "Sign in") |
-| Report <= 10 pages | built: `docs/report/REPORT.pdf` is 6 pages (`scripts/build_report_pdf.py`; screenshots are extra) | this file |
+| Report <= 10 pages | built: `docs/report/REPORT.pdf` is 10 pages (`pdfinfo`, built 2026-12-04 with `scripts/build_report_pdf.py`; screenshots are extra); the limit is 10, so there is no room left: any added text means cutting text | this file |
 | Screenshots with captions | see `docs/screenshots/CHECKLIST.md` for the numbered list and what each shows | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | built, one row per AI-assisted change | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
