@@ -3,6 +3,8 @@
 > Agents: read this second (after CLAUDE.md) at the start of every session and update it at the end of every task.
 > Humans: this is the single place to see where the project is.
 
+> **2026-12-05 handover to Bilal:** the full state, blockers, open issues and plans are in `docs/handover/HANDOVER.md`. Where it disagrees with the rows below, the handover is newer.
+
 ## Status
 | Field | Value |
 |---|---|
