@@ -93,13 +93,13 @@ aliases:
   # says what was read that day; none of these has been called with a key yet. Re-check on the provider's page.
   # OpenRouter free models: one shared quota for every ':free' model of the account (read 2026-12-05 on
   # openrouter.ai/docs/api-reference/limits: 20 requests/min and 50 requests/DAY below $10 of purchased credit,
-  # 1000/day above). The model id is in the public /api/v1/models list of 2026-12-05 and supports response_format.
+  # 1000/day above). Model chosen 2026-12-05: gemma-4 free ids answered 429 (shared upstream pool), this one answered a JSON-mode call; it is in the public /api/v1/models list and supports response_format.
   # Free ids come and go: a 404 sends the call on to the next alias. Prompts of a free model may be logged by its
   # provider: see docs/provider-keys.md.
   hosted-openrouter:
     provider: openrouter
     base_url: https://openrouter.ai/api/v1
-    model: google/gemma-4-31b-it:free
+    model: nvidia/nemotron-3.5-super-vl:free
     api_key_env: OPENROUTER_API_KEY
     price_in_per_mtok: 0
     price_out_per_mtok: 0
