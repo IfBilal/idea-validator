@@ -57,7 +57,7 @@ Tick each when it is true on `main`. The project is complete when all are ticked
 - [x] T2: the snapshot has at least 1,500 cards from 3 sources (G3).
 - [x] T3, T4: requests and limits measured for every workload, 2 replicas shown (G6, G8).
 - [x] T5: replay run on a real stored run (G7).
-- [ ] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9).
+- [x] T6: reranked search under 500 ms p95, or the shortfall stated in the report (G9): p95 383 ms on an idle cluster (`eval/results/search-latency-2026-12-05.json`, #349); a search during a validation can exceed 500 ms, as the report says.
 - [ ] T7 (partly done, #259): full tuning run done on all 74 items, before matrix in the report, thresholds changed only if it recommends it (G13; it recommended keeping them).
 - [x] T8, T9, T10: training data published, the real model exported and served, the comparison table filled on held-out rows (G2, G11, G12, G15 done).
 - [x] T11: clean-clone run on a second machine (G10): reported done by Taimoor on 2026-12-03 (his statement; no log or receipt is stored in the repository).
