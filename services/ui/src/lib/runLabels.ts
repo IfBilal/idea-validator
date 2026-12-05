@@ -11,6 +11,8 @@ const TOOLS: Record<string, string> = {
   "m11.value_of_information": "Checking whether a question would change the verdict",
   "m12.check": "Checking every claim against its sources",
   "m8.suggest_changes": "Suggesting changes",
+  "m8.skeptic": "Challenging the idea",
+  "m2.get_idea_version": "Loading the saved idea",
 };
 
 const AGENTS: Record<string, string> = {
@@ -18,10 +20,23 @@ const AGENTS: Record<string, string> = {
   scorer: "Scoring",
   critic: "Checking claims",
   change_suggester: "Suggesting changes",
+  skeptic: "Challenging the idea",
 };
 
-export function toolLabel(tool: string): string {
-  return TOOLS[tool] ?? tool;
+/** A known tool gets its label; an unknown one is named after the agent that called it (raw name only if there is no agent). */
+export function toolLabel(tool: string, agent?: string): string {
+  return TOOLS[tool] ?? (agent ? agentLabel(agent) : tool);
+}
+
+/** Why a run did not finish, in a sentence a student can act on. Never shows the raw reason. */
+export function failureText(reason: string | undefined, phase: "failed" | "stopped"): string {
+  if (/rate.?limit|quota|\b429\b|resource.?exhausted|too many requests/i.test(reason ?? "")) {
+    return "The free model quota is used up for now. Try again in a few minutes.";
+  }
+  if (phase === "stopped" || /budget/i.test(reason ?? "")) {
+    return "The run stopped because it reached its budget. Try again with a smaller request.";
+  }
+  return "The run could not finish. Please try again.";
 }
 
 export function agentLabel(agent: string): string {

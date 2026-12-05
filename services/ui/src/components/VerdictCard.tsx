@@ -7,6 +7,10 @@ import {
   GATES,
   NEXT_STEP,
   GATE_LABEL,
+  GATE_MEANING,
+  plainText,
+  sentence,
+  evidenceLabel,
   MISSING_TEXT,
   hoursGap,
   parseCard,
@@ -37,14 +41,15 @@ function EvidenceLinks({ ids, card }: { ids: string[]; card: SettledCard }) {
         const item = card.evidence[id];
         const href = safeHref(item?.url);
         const quote = item?.quote ?? item?.text;
+        const label = evidenceLabel(item, i);
         return (
           <span key={`${i}-${id}`} className="inline-flex flex-wrap items-center gap-1">
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded border border-[var(--border)] px-1 font-mono text-xs underline">
-                {id}↗
+              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded border border-[var(--border)] px-1 text-xs underline">
+                {label}↗
               </a>
             ) : (
-              <span className="rounded border border-[var(--border)] px-1 font-mono text-xs">{id}</span>
+              <span className="rounded border border-[var(--border)] px-1 text-xs">{label}</span>
             )}
             {quote && (
               <details className="text-xs">
@@ -73,7 +78,7 @@ function ClaimRow({ claim, card, onChallenge }: { claim: Claim; card: SettledCar
         {claim.supported === false && !claim.removed && <span className="text-xs">Not supported by its evidence</span>}
         {claim.removed && <span className="text-xs">Removed after a challenge</span>}
         {onChallenge && claim.claim_id && !claim.removed && (
-          <Button variant="outline" className="px-2 py-0.5 text-xs" onClick={() => onChallenge(claim)}>
+          <Button variant="outline" className="min-h-6 px-2 py-0.5 text-xs" onClick={() => onChallenge(claim)}>
             Challenge
           </Button>
         )}
@@ -220,8 +225,8 @@ function PartialView({ card }: { card: PartialCard }) {
       {(card.stop_reason || card.error || !needsInput) && (
         <p>
           {needsInput ? "The run also stopped early." : "The run stopped before a verdict could be given."}
-          {card.stop_reason ? ` Reason: ${card.stop_reason}.` : ""}
-          {card.error ? ` Problem: ${card.error}.` : ""}
+          {card.stop_reason ? ` Reason: ${plainText(card.stop_reason)}.` : ""}
+          {card.error ? ` Problem: ${plainText(card.error)}.` : ""}
         </p>
       )}
       {missing.length > 0 && (
@@ -238,14 +243,14 @@ function PartialView({ card }: { card: PartialCard }) {
 function Gates({ card }: { card: SettledCard }) {
   return (
     <div>
-      <h3 className="mb-1 font-medium">Gates</h3>
-      <ul aria-label="Gates" className="flex flex-wrap gap-3 text-sm">
+      <h3 className="mb-1 font-medium">Must-pass checks</h3>
+      <ul aria-label="Must-pass checks" className="space-y-1 text-sm">
         {GATES.map((gate) => {
           const state = card.gates[gate];
           return (
             <li key={gate} aria-label={`${GATE_LABEL[gate]}: ${state.replace("_", " ")}`}>
               <span aria-hidden>{state === "pass" ? "✔" : state === "fail" ? "✖" : "–"}</span> {GATE_LABEL[gate]}
-              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state})</span>
+              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state}): {GATE_MEANING[gate]}</span>
             </li>
           );
         })}
@@ -271,11 +276,11 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
               <div className="flex flex-wrap items-center gap-3">
                 <span className="w-40 font-medium">{DIMENSION_LABEL[d]}</span>
                 {!s || s.score === null ? (
-                  <span className="text-[var(--muted)]">no score (abstained)</span>
+                  <span className="text-[var(--muted)]">Not enough evidence to score</span>
                 ) : (
                   <>
                     <span>{String(s.score)} / 5</span>
-                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded bg-[var(--border)]">
+                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded bg-[var(--border-input)]">
                       <div className="h-full bg-[var(--accent)]" style={{ width: `${(s.score / 5) * 100}%` }} />
                     </div>
                   </>
@@ -317,11 +322,14 @@ export function VerdictCard({
   raw,
   onChallenge,
   onApplyChange,
+  onTryText,
 }: {
   raw: unknown;
   onChallenge?: (claim: Claim) => void;
   /** Called with a concrete suggested change (M8 text for one of M11's deltas); shown only when not GO. */
   onApplyChange?: (change: SuggestedChange) => void;
+  /** Called with a plain-English change for a what-if hint that has no suggested-change id (the hours gate). */
+  onTryText?: (text: string) => void;
 }) {
   const parsed = parseCard(raw);
   if (parsed.kind === "invalid") {
@@ -378,7 +386,7 @@ export function VerdictCard({
       {reasons.length > 0 && (
         <ul aria-label="Why" className="list-disc pl-5 text-sm">
           {reasons.map((r, i) => (
-            <li key={`${i}-${r}`}>{r}</li>
+            <li key={`${i}-${r}`}>{sentence(r)}</li>
           ))}
         </ul>
       )}
@@ -387,14 +395,14 @@ export function VerdictCard({
           <h3 className="mb-1 font-medium">What was missing</h3>
           <ul aria-label="What was missing" className="list-disc pl-5">
             {missing.map((m, i) => (
-              <li key={`${i}-${m}`}>{m}</li>
+              <li key={`${i}-${m}`}>{sentence(m)}</li>
             ))}
           </ul>
         </div>
       )}
       {insufficient && !outage && (
         <p className="text-sm text-[var(--muted)]">
-          You can approve a deeper search or add more details to the idea.
+          A deeper search is offered while the run is still going. You can also add more details to the idea and validate again.
         </p>
       )}
 
@@ -445,7 +453,7 @@ export function VerdictCard({
                     <p>{c.text}</p>
                     {c.rationale && <p className="text-xs text-[var(--muted)]">{c.rationale}</p>}
                     {onApplyChange && (
-                      <Button variant="outline" className="px-2 py-0.5 text-xs" onClick={() => onApplyChange(c)}>
+                      <Button variant="outline" className="min-h-6 px-2 py-0.5 text-xs" onClick={() => onApplyChange(c)}>
                         Try this change
                       </Button>
                     )}
@@ -459,25 +467,45 @@ export function VerdictCard({
             <div>
               <h3 className="mb-1 font-medium">What would make this GO?</h3>
               <ul className="space-y-1 text-sm">
-                {card.what_would_make_go.map((w, i) => (
-                  <li key={`${i}-${w.dimension ?? ""}-${w.to ?? ""}`}>
-                    {w.change && <span>{w.change}. </span>}
-                    {w.dimension && (
-                      <span>
-                        {DIMENSION_LABEL[w.dimension as Dimension] ?? w.dimension}
-                        {w.from !== null && w.from !== undefined && w.to !== null && w.to !== undefined
-                          ? ` ${String(w.from)} → ${String(w.to)}`
-                          : ""}
-                        {w.new_score !== null && w.new_score !== undefined ? ` gives ${String(w.new_score)}` : ""}
-                      </span>
-                    )}
-                    <span>
-                      {" "}
-                      ({w.new_verdict}
-                      {w.stable === true ? ", stable" : w.stable === false ? ", borderline" : ""})
-                    </span>
-                  </li>
-                ))}
+                {card.what_would_make_go.map((w, i) => {
+                  const hours = w.dimension === "feasibility_gate" && typeof w.from === "number" && typeof w.to === "number";
+                  const hoursText = hours ? `Raise your hours per week from ${String(w.from)} to ${String(w.to)}` : "";
+                  return (
+                    <li key={`${i}-${w.dimension ?? ""}-${w.to ?? ""}`} className="space-y-1">
+                      {hours ? (
+                        <>
+                          <span>
+                            {hoursText}
+                            {typeof w.alt === "string" ? `, ${w.alt}` : ""}. The verdict is then worked out again.
+                          </span>
+                          {onTryText && (
+                            <Button variant="outline" className="ml-2 min-h-6 px-2 py-0.5 text-xs" onClick={() => onTryText(`${hoursText}.`)}>
+                              Try this change
+                            </Button>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          {w.change && <span>{w.change}. </span>}
+                          {w.dimension && (
+                            <span>
+                              {DIMENSION_LABEL[w.dimension as Dimension] ?? plainText(w.dimension)}
+                              {w.from !== null && w.from !== undefined && w.to !== null && w.to !== undefined
+                                ? ` ${String(w.from)} → ${String(w.to)}`
+                                : ""}
+                              {w.new_score !== null && w.new_score !== undefined ? ` gives ${String(w.new_score)}` : ""}
+                            </span>
+                          )}
+                          <span>
+                            {" "}
+                            ({w.new_verdict === "re-evaluate" ? "worked out again" : w.new_verdict}
+                            {w.stable === true ? ", stable" : w.stable === false ? ", borderline" : ""})
+                          </span>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

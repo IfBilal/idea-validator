@@ -308,8 +308,36 @@ describe("discover page", () => {
     renderAt();
     await run();
     expect(await screen.findByText(/could not finish/i)).toBeInTheDocument();
-    expect(await screen.findByText(/no result was produced/i)).toBeInTheDocument();
+    expect(await screen.findByText(/no ideas were produced/i)).toBeInTheDocument();
+    expect(screen.queryByText(/try another niche/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Ranked ideas" })).not.toBeInTheDocument();
+  });
+
+  it("a quota failure says so in plain words and Retry starts the same request again", async () => {
+    const bodies: unknown[] = [];
+    server.use(
+      http.post(`${API}/discover`, async ({ request }) => {
+        bodies.push(await request.json());
+        return HttpResponse.json({ run_id: "run1" }, { status: 202 });
+      }),
+      finish(frame(2, "run_failed", { reason: "provider rate limit (429)" })),
+      http.get(`${API}/runs/run1`, () => HttpResponse.json({ state: "failed", result: null })),
+    );
+    renderAt();
+    await userEvent.type(await screen.findByLabelText(/niche/i), "edtech");
+    await run();
+    expect(await screen.findByText(/free model quota is used up for now/i)).toBeInTheDocument();
+    expect(screen.queryByText(/try another niche/i)).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies[1]).toEqual(bodies[0]);
+  });
+
+  it("a finished run with zero ideas keeps the niche advice", async () => {
+    server.use(accept(), finish(frame(2, "run_completed", {})), result({ ideas: [], dropped: [] }));
+    renderAt();
+    await run();
+    expect(await screen.findByText(/try another niche or a different count/i)).toBeInTheDocument();
   });
 
   it("a malformed result fails closed: error, no ideas, no verdicts", async () => {

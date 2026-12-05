@@ -1,8 +1,13 @@
 import { ApiError } from "./api";
+import { sentence } from "./verdict";
 
 /** Plain-language text for a failed call. Never shows server internals; keeps the request id for support. */
-export function errorMessage(error: unknown, overrides: { conflict?: string } = {}): string {
+export function errorMessage(error: unknown, overrides: { conflict?: string; lookup?: boolean } = {}): string {
   if (!(error instanceof ApiError)) return "Something went wrong. Please try again.";
+  // a page opened by id (idea, versions, trace): a missing or malformed id is a missing page, not a form mistake
+  if (error.code === "NOT_FOUND" || error.status === 404 || (overrides.lookup && error.code === "VALIDATION_ERROR")) {
+    return "We could not find that page. It may have been removed, or the link is wrong.";
+  }
   switch (error.code) {
     case "NETWORK":
       return error.message;
@@ -15,7 +20,7 @@ export function errorMessage(error: unknown, overrides: { conflict?: string } = 
     case "CONFLICT":
       return overrides.conflict ?? "This idea changed in the meantime. Reload it and try again.";
     case "VALIDATION_ERROR":
-      return `Please check what you entered. ${error.message}`;
+      return `Please check what you entered. ${sentence(error.message)}`;
     default:
       return error.requestId
         ? `Something went wrong on our side (reference ${error.requestId}). Please try again.`

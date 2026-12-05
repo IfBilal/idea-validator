@@ -87,7 +87,7 @@ export function VersionsPage({ ideaId }: { ideaId: string }) {
     <section className="max-w-3xl space-y-4">
       <h1 className="text-2xl font-semibold">Versions</h1>
       {query.isPending && <p role="status">Loading the versions…</p>}
-      {query.isError && <Alert>{errorMessage(query.error)}</Alert>}
+      {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
       {query.isSuccess && query.data.length === 0 && <p>This idea has no versions.</p>}
       {query.isSuccess && query.data.length > 0 && (
         <ul aria-label="Versions" className="space-y-3">

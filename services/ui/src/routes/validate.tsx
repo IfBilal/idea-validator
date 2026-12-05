@@ -7,16 +7,18 @@ import { ResultActions } from "@/components/ResultActions";
 import { VerdictCard } from "@/components/VerdictCard";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/form";
+import { focusFirstInvalid, readDraft, writeDraft } from "@/lib/focus";
 import { getRunResult, startValidate } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
 
 const MAX_IDEA = 4000;
+const DRAFT_KEY = "iv.draft.idea"; // the idea text only; a Discover prefill wins over a stored draft
 
 export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: string } } = {}) {
   const [title, setTitle] = useState(prefill?.title ?? "");
-  const [idea, setIdea] = useState(prefill?.idea ?? "");
+  const [idea, setIdea] = useState(() => prefill?.idea ?? readDraft(DRAFT_KEY));
   const [errors, setErrors] = useState<{ title?: string; idea?: string }>({});
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
   const start = useMutation({ mutationFn: () => startValidate({ title: title.trim(), idea_text: idea.trim(), idea_id: null }, key.current) });
@@ -30,9 +32,11 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
     else if (idea.trim().length > MAX_IDEA) next.idea = `At most ${MAX_IDEA} characters`;
     setErrors(next);
     if (Object.keys(next).length === 0) start.mutate();
+    else focusFirstInvalid();
   }
 
   const runId = start.data?.run_id ?? null;
+  if (runId) writeDraft(DRAFT_KEY, ""); // submitted: the draft is spent
   if (runId && start.data) return <RunView runId={runId} ideaId={start.data.idea_id} version={start.data.version} />;
 
   return (
@@ -52,8 +56,11 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
               aria-describedby={describedBy}
               aria-invalid={invalid}
               value={idea}
-              onChange={(e) => setIdea(e.target.value)}
-              className="w-full rounded-md border border-[var(--border)] bg-transparent px-3 py-2 text-sm aria-[invalid=true]:border-red-500"
+              onChange={(e) => {
+                setIdea(e.target.value);
+                writeDraft(DRAFT_KEY, e.target.value);
+              }}
+              className="w-full rounded-md border border-[var(--border-input)] bg-transparent px-3 py-2 text-sm aria-[invalid=true]:border-red-500"
             />
           )}
         </Field>
@@ -71,7 +78,7 @@ function RunView({ runId, ideaId, version }: { runId: string; ideaId: string; ve
   return (
     <section className="max-w-2xl space-y-4">
       <h1 className="text-2xl font-semibold">Validating your idea</h1>
-      <RunPanel state={state} status={status} />
+      <RunPanel state={state} status={status} collapseWhenDone />
       {state.phase === "waiting_answer" && state.question && <QuestionCard key={state.question.questionId} runId={runId} question={state.question} />}
       {state.phase === "waiting_approval" && state.approval && <ApprovalDialog key={state.approval.approvalId} runId={runId} approval={state.approval} />}
       {isTerminal(state.phase) && <FinalResult runId={runId} ideaId={ideaId} version={version} streamed={state.verdictCard} reason={state.reason} />}
