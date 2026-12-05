@@ -76,12 +76,37 @@ export const GATE_LABEL: Record<string, string> = {
   risk: "Risk",
   duplicate: "Duplicate",
 };
-export const GATE_MEANING: Record<string, string> = {
-  evidence: "enough real sources back the idea",
-  feasibility: "you can build it with your time and skills",
-  risk: "no serious legal, safety or platform problem",
-  duplicate: "it is not a copy of something that already exists",
-};
+/**
+ * What a gate result says, in words that claim only what was checked (issue #353). The risk gate
+ * fails only when the analyst flags a blocker, so a pass is "no automatic blocker was detected", never
+ * "no risk": when the risk dimension has no score the line also says risk itself was not assessed.
+ */
+export function gateMeaning(gate: string, state: GateStateValue, riskScored: boolean): string {
+  if (state === "not_evaluated") return "not checked for this card";
+  const pass = state === "pass";
+  switch (gate) {
+    case "evidence":
+      return pass
+        ? "enough different sources were found (this counts sources, not whether they support the idea)"
+        : "too few different sources were found";
+    case "feasibility":
+      return pass
+        ? "the estimated effort fits your hours (an estimate from the wording of the idea, not a plan)"
+        : "the estimated effort is more than your hours (an estimate from the wording of the idea)";
+    case "risk":
+      return pass
+        ? riskScored
+          ? "no automatic blocker was detected"
+          : "no automatic blocker was detected; risk itself was not assessed"
+        : "a legal, safety or platform blocker was flagged";
+    case "duplicate":
+      return pass
+        ? "no copy of your idea was detected among the cards we hold"
+        : "a copy of your idea was found among the cards we hold";
+    default:
+      return pass ? "passed" : "failed";
+  }
+}
 const GateState = z.enum(["pass", "fail", "not_evaluated"]);
 export type GateStateValue = z.infer<typeof GateState>;
 
