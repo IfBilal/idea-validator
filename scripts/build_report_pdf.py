@@ -114,7 +114,12 @@ def convert(markdown: str) -> str:
                 para.append(lines[i])
                 i += 1
             out.append("<p>" + inline(" ".join(para)) + "</p>")
-    return "<!doctype html><meta charset=utf-8><title>Idea Generator with Go / No-Go: final report</title><style>" + CSS + "</style>" + "\n".join(out)
+    return (
+        "<!doctype html><meta charset=utf-8><title>Idea Generator with Go / No-Go: final report</title><style>"
+        + CSS
+        + "</style>"
+        + "\n".join(out)
+    )
 
 
 def chrome() -> str:
