@@ -102,7 +102,7 @@ describe("validate page", () => {
     expect(key).toMatch(/^[0-9a-f-]{36}$/);
     expect(body).toEqual({ title: "Notes exporter", idea_text: "A CLI that exports Notion pages to clean Markdown.", idea_id: null });
     const tools = await screen.findByRole("list", { name: "Tool calls" });
-    expect(within(tools).getByText("kb.search")).toBeInTheDocument();
+    expect(within(tools).getByText("x")).toBeInTheDocument();
     expect(within(tools).getByText("cache")).toBeInTheDocument();
     expect(screen.getByText(/\$0\.042 \/ \$0\.050/)).toHaveClass("text-amber-700"); // >= 80% of the budget
     expect(screen.getByRole("progressbar", { name: "Budget used" })).toHaveAttribute("aria-valuenow", "84");

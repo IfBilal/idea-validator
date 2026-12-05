@@ -10,6 +10,7 @@ import { getRunResult, startChallenge, startWhatIf } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
+import { bringIntoView } from "@/lib/focus";
 import { DIMENSION_LABEL, parseCard, type Claim, type Dimension, type SuggestedChange } from "@/lib/verdict";
 
 const MAX_CUSTOM = 1000;
@@ -25,7 +26,7 @@ type Active = { kind: "challenge"; runId: string; claimText: string } | { kind: 
 function FocusedStatus({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.focus();
+    bringIntoView(ref.current, true);
   }, []);
   return (
     <div ref={ref} role="status" tabIndex={-1} className="space-y-1 outline-none">
@@ -73,6 +74,7 @@ export function ResultActions({ ideaId, version, raw }: { ideaId: string; versio
       <VerdictCard
         raw={raw}
         onChallenge={busy ? undefined : (claim) => (beginAction(), challenge.mutate(claim))}
+        onTryText={busy ? undefined : (text) => (beginAction(), whatIf.mutate({ custom_change: text }))}
         onApplyChange={busy ? undefined : (change: SuggestedChange) => (beginAction(), whatIf.mutate({ change_id: change.change_id }))}
       />
       {challenge.isError && <Alert>{errorMessage(challenge.error)}</Alert>}
@@ -108,10 +110,16 @@ function ActionRun({ ideaId, version, active, onClose }: { ideaId: string; versi
   const { state, status } = useRun(active.runId);
   const done = isTerminal(state.phase);
   const result = useQuery({ queryKey: ["action-result", active.runId], queryFn: () => getRunResult(active.runId), enabled: done });
+  const panel = useRef<HTMLElement>(null);
+  // the panel is created far below the button that was pressed: bring it into view when it starts and its outcome when it ends
+  useEffect(() => bringIntoView(panel.current, true), []);
+  useEffect(() => {
+    if (done) bringIntoView(panel.current);
+  }, [done]);
   const title = active.kind === "challenge" ? `Challenging: “${active.claimText}”` : `Trying ${active.label}`;
 
   return (
-    <section aria-label={active.kind === "challenge" ? "Challenge" : "What-if"} className="space-y-3 rounded-lg border border-[var(--border)] p-4">
+    <section ref={panel} tabIndex={-1} aria-label={active.kind === "challenge" ? "Challenge" : "What-if"} className="space-y-3 outline-none rounded-lg border border-[var(--border)] p-4">
       <h3 className="font-medium">{title}</h3>
       <RunPanel state={state} status={status} />
       {state.phase === "waiting_answer" && state.question && <QuestionCard key={state.question.questionId} runId={active.runId} question={state.question} />}

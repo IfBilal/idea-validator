@@ -78,7 +78,7 @@ function RunView({ runId, ideaId, version }: { runId: string; ideaId: string; ve
   return (
     <section className="max-w-2xl space-y-4">
       <h1 className="text-2xl font-semibold">Validating your idea</h1>
-      <RunPanel state={state} status={status} />
+      <RunPanel state={state} status={status} collapseWhenDone />
       {state.phase === "waiting_answer" && state.question && <QuestionCard key={state.question.questionId} runId={runId} question={state.question} />}
       {state.phase === "waiting_approval" && state.approval && <ApprovalDialog key={state.approval.approvalId} runId={runId} approval={state.approval} />}
       {isTerminal(state.phase) && <FinalResult runId={runId} ideaId={ideaId} version={version} streamed={state.verdictCard} reason={state.reason} />}

@@ -20,3 +20,11 @@ export function writeDraft(key: string, value: string): void {
     /* storage unavailable: the draft just is not kept */
   }
 }
+
+/** Scroll a panel into the middle of the view (no animation when the user asks for less motion) and optionally focus it. */
+export function bringIntoView(el: HTMLElement | null, focus = false): void {
+  if (!el) return;
+  const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView?.({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  if (focus) el.focus({ preventScroll: true });
+}

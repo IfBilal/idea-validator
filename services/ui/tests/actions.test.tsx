@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ResultActions } from "@/components/ResultActions";
 import { parseChallengeResult, parseWhatIfResult } from "@/lib/actions";
 import { clearSession, resetAuthForTests, setSession } from "@/lib/auth";
@@ -49,6 +49,21 @@ function renderActions(raw: unknown = baseCard, version = 1) {
 }
 
 describe("challenge a claim", () => {
+  it("scrolls the progress panel into view and focuses it when the challenge starts", async () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    server.use(
+      http.post(`${API}/ideas/idea1/challenge`, () => HttpResponse.json({ run_id: "rs1" }, { status: 202 })),
+      http.get(`${API}/runs/rs1/events`, () => sse(frame("rs1", 1, "run_started", {}))),
+    );
+    renderActions();
+    await userEvent.click(screen.getByRole("button", { name: "Challenge" }));
+    const panel = await screen.findByRole("region", { name: "Challenge" });
+    expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ block: "center" }));
+    expect(panel).toHaveFocus();
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+  });
+
   it("posts the claim with an idempotency key and shows 'defended' with the supporting quote", async () => {
     let body: unknown;
     let key: string | null = null;
