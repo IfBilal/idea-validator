@@ -135,3 +135,9 @@ def test_evidence_labels_and_ids_are_not_competitors_but_a_real_name_next_to_the
     # planted: a name that is not a card is still found, with or without a label next to it
     assert extract_names("The same is done by Asana (E1).") == ["Asana"]
     assert extract_names("Competitors such as Asana (E1) and Trello (E2).") == ["Asana", "Trello"]
+
+
+def test_a_repo_named_like_a_domain_is_known_by_its_stem() -> None:
+    # Live run D021: the card was "operational-co/operational.co" and the claim said "Operational"
+    assert matches_any("Operational", ["operational-co/operational.co"])
+    assert not matches_any("Operations", ["operational-co/operational.co"])

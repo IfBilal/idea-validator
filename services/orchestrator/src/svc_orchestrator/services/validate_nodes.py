@@ -253,10 +253,13 @@ class ValidateNodes:
     # ---- EVIDENCE ----------------------------------------------------------------------------
     async def evidence(self, state: ValidateState) -> Update:
         pass_no = 2 if state.deep_search_done else 1
-        queries = builders.evidence_queries(state.idea_text)
+        plan = builders.evidence_plan(state.idea_text)
+        queries = [q for q, _ in plan]
 
-        async def search(query: str) -> Any:
-            result = await self.ctx.clients.kb.search(query, run_id=self.ctx.run_id)
+        async def search(query: str, sources: tuple[str, ...]) -> Any:
+            result = await self.ctx.clients.kb.search(
+                query, run_id=self.ctx.run_id, sources=sources
+            )
             return {
                 "items": [i.model_dump(mode="json") for i in result.items],
                 "skipped": result.skipped,
@@ -269,10 +272,10 @@ class ValidateNodes:
                     "evidence",
                     tool="m6.search",
                     inputs={"query": q, "pass": pass_no},
-                    call=lambda q=q: search(q),
+                    call=lambda q=q, src=src: search(q, src),
                     timeout_s=self.t.kb_search,
                 )
-                for q in queries
+                for q, src in plan
             ),
             return_exceptions=True,
         )

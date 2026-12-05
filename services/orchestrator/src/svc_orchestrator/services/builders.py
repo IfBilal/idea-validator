@@ -50,7 +50,7 @@ REASON_MAX = 600
 
 
 # ---- evidence ------------------------------------------------------------------------------
-EVIDENCE_PLAN = "q2"  # part of the verdict cache key: a new query plan can change the verdict
+EVIDENCE_PLAN = "q3"  # part of the verdict cache key: a new query plan can change the verdict
 CORE_CHARS = 120
 MIN_CORE_WORDS = 3  # a core shorter than this is not a search phrase: the full text is used
 # Only clear rationale markers cut the sentence. A bare 'which', 'while' or 'as' is ordinary
@@ -73,23 +73,45 @@ def core_phrase(idea_text: str) -> str:
     return core
 
 
-def evidence_queries(idea_text: str) -> list[str]:
-    """One query per purpose, so every scorer has evidence aimed at it (issue #269).
+MARKET_SOURCES = (
+    "hackernews",
+    "github",
+    "lobsters",
+    "stackexchange",
+    "reddit",
+    "producthunt",
+    "yc",
+)
+POLICY_SOURCES = ("policy",)
+
+
+def evidence_plan(idea_text: str) -> list[tuple[str, tuple[str, ...]]]:
+    """One (query, sources) per purpose, so every scorer has evidence aimed at it (issue #269).
 
     The full sentence is kept as one query; the rest use the short core phrase, which matches
-    short card titles better than a long sentence does.
+    short card titles better than a long sentence does. Market evidence comes from the platforms
+    people write on; the risk query reads only the official policy pages (a risk passage is a rule
+    or a legal text, and a topical search over discussions never ranks one).
     """
     base = " ".join(idea_text.split())[:QUERY_CHARS]
     core = core_phrase(idea_text)
-    return [
+    market = [
         f"problem: {base}",
         core,
         f"competitors and alternatives to {core}",
         f"complaints and frustrations about {core}",
         f"demand: people looking for {core}",
         f"how to build {core}: technology, libraries and skills needed",
-        f"{core} terms of service, privacy and platform dependency",
     ]
+    plan: list[tuple[str, tuple[str, ...]]] = [(q, MARKET_SOURCES) for q in market]
+    plan.append(
+        (f"terms of service, privacy law and platform rules that apply to {core}", POLICY_SOURCES)
+    )
+    return plan
+
+
+def evidence_queries(idea_text: str) -> list[str]:
+    return [q for q, _ in evidence_plan(idea_text)]
 
 
 def merge_evidence(batches: Iterable[Iterable[EvidenceItem]]) -> list[EvidenceItem]:
@@ -112,7 +134,8 @@ def merge_evidence(batches: Iterable[Iterable[EvidenceItem]]) -> list[EvidenceIt
 def evidence_stats(items: Iterable[EvidenceItem]) -> tuple[int, int]:
     """(distinct cards, distinct platforms): the inputs of the evidence gate."""
     listed = list(items)
-    return len({i.card_id for i in listed}), len({i.source for i in listed})
+    market = [i for i in listed if i.source != "policy"]  # a rule page is not a market signal
+    return len({i.card_id for i in market}), len({i.source for i in market})
 
 
 def is_thin(n_sources: int, n_platforms: int) -> bool:

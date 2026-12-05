@@ -9,7 +9,7 @@ import pytest
 from common.schemas.types import Source
 
 ROOT = Path(__file__).resolve().parents[3]
-EXPECTED = {"hackernews", "github", "lobsters", "stackexchange", "reddit", "producthunt", "yc"}
+EXPECTED = {"hackernews", "github", "lobsters", "stackexchange", "reddit", "producthunt", "yc", "policy"}
 
 
 def _enum(schema_file: str) -> set[str]:
