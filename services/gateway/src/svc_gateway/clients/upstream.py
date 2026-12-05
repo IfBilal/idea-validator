@@ -15,6 +15,7 @@ from common.errors import (
     Conflict,
     DomainError,
     NotFound,
+    RateLimited,
     UpstreamError,
     UpstreamTimeout,
     ValidationFailed,
@@ -23,6 +24,7 @@ from common.errors import (
 from ..models.base import Upstream
 
 UNAVAILABLE = "the service is temporarily unavailable"
+SAFE_DETAILS = frozenset({"retry_after", "busy", "quota"})
 UNEXPECTED = "the service returned an unexpected answer"
 
 
@@ -37,6 +39,9 @@ def public_error(
         return ValidationFailed("request failed validation")
     if isinstance(exc, BudgetExceeded):
         return BudgetExceeded("the run budget is exhausted")
+    if isinstance(exc, RateLimited) and SAFE_DETAILS & exc.details.keys() - {"retry_after"}:
+        # M3's busy / no-quota answer: its text is ours and plain
+        return RateLimited(exc.message, {k: v for k, v in exc.details.items() if k in SAFE_DETAILS})
     if isinstance(exc, UpstreamTimeout):
         return UpstreamTimeout("the service took too long to answer")
     return UpstreamError(UNAVAILABLE)

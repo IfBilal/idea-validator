@@ -18,3 +18,11 @@ class SpendClient(BaseClient):
         if not isinstance(cost, int | float) or isinstance(cost, bool) or cost < 0:
             raise self.bad("M5 returned an invalid cost")
         return Spend(tokens=tokens, cost_usd=float(cost))
+
+    async def retry_after(self) -> int:
+        """Seconds until M5 expects a model to answer again (0: now)."""
+        data = await self._call("GET", "/llm/availability")
+        wait = data.get("retry_after_s") if isinstance(data, dict) else None
+        if not isinstance(wait, int) or isinstance(wait, bool) or wait < 0:
+            raise self.bad("M5 returned an invalid availability answer")
+        return wait

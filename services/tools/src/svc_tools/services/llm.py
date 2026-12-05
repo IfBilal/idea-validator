@@ -227,6 +227,17 @@ class LlmService:
     def spend(self, run_id: str) -> tuple[int, Decimal]:
         return self._budget.used(run_id)
 
+    def availability(self) -> int:
+        """Seconds until any model alias may be tried again (0: one can be tried now).
+
+        shortcut: asks about every configured alias, so it refuses a run only when all of them are
+        cooling; per-alias preflight needs the orchestrator to name the alias it will use.
+
+        Only what M5 has learned from refusals (a daily cap or a rate limit): a fresh process
+        knows nothing and says 0.
+        """
+        return int(min((self._cooling(name) for name in self._config.aliases), default=0.0))
+
     def _cooling(self, name: str) -> float:
         """Seconds until an alias may be tried again (0: now)."""
         if name not in self._cooldown:

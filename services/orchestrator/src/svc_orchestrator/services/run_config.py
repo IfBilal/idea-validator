@@ -47,6 +47,8 @@ class RunConfig(BaseModel):
     approval_timeout_s: float
     debate_max_rounds: int = 3
     children_concurrency: int = 3
+    max_concurrent_runs: int = 3  # admission: runs executing at once on this replica
+    max_runs_per_user: int = 2
 
 
 def _int_between(value: Any, low: int, high: int) -> bool:
@@ -73,6 +75,11 @@ def run_config_from(config: Mapping[str, Any], kind: str) -> RunConfig:
     children = section.get("validate_children_concurrency", 3)
     if not _int_between(children, 1, MAX_CHILDREN):
         raise ConfigError(f"validate_children_concurrency must be an integer 1..{MAX_CHILDREN}")
+    admission = config.get("admission") or {}
+    concurrent = admission.get("max_concurrent_runs", 3)
+    per_user = admission.get("max_runs_per_user", 2)
+    if not (_int_between(concurrent, 1, 1000) and _int_between(per_user, 1, 1000)):
+        raise ConfigError("admission limits must be integers of at least 1")
     deep = section.get("deep_search") or {}
     pages = int(deep.get("max_pages", 0))
     per_page = float(deep.get("est_cost_per_page_usd", 0.0))
@@ -87,6 +94,8 @@ def run_config_from(config: Mapping[str, Any], kind: str) -> RunConfig:
         approval_timeout_s=float(config.get("approval_timeout_s", 600)),
         debate_max_rounds=rounds,
         children_concurrency=children,
+        max_concurrent_runs=concurrent,
+        max_runs_per_user=per_user,
     )
 
 
