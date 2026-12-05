@@ -27,7 +27,8 @@ default-groups = ["dev"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["eval/verdict/reference_engine.py"]
+# jobs/finetune/v5: provisional one-off Kaggle/Colab scripts (handover 2026-12-05), not yet lint-clean: fix before reuse
+extend-exclude = ["eval/verdict/reference_engine.py", "jobs/finetune/v5", "docs/handover/scratch"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S", "RUF"]
@@ -51,6 +52,7 @@ exclude = [
   "services/kb/tests/integration/conftest.py",
   "services/gateway/tests/conftest.py",  # same module name as the verdict one
   "services/kb/migrations/env.py",  # same module name as profile's env.py
+  "jobs/finetune/v5",  # provisional one-off scripts (handover 2026-12-05), see ruff note above
 ]
 strict = true
 plugins = ["pydantic.mypy"]

@@ -1,0 +1,18 @@
+{
+ "id": "timi0x/iv-v5-teacher",
+ "title": "iv-v5-teacher",
+ "code_file": "kaggle_teacher.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "timi0x/iv-v5-prompts"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}
