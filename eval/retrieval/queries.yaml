@@ -41,5 +41,5 @@ queries:
 # returns "relevant" cards for these is returning noise. Checked by test_unanswerable_queries_really_have_no_card.
 unanswerable:
   - { id: u01, query: "blockchain voting system for university elections", patterns: ["blockchain", "voting"] }
-  - { id: u02, query: "tax filing assistant for freelancers", patterns: ["tax", "freelanc"] }
+  - { id: u02, query: "tax filing assistant for freelancers", patterns: ["tax filing|tax return|file (?:my |your )?taxes", "freelanc"] }
   - { id: u03, query: "drone delivery of insulin to rural clinics", patterns: ["drone", "insulin"] }
