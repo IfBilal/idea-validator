@@ -41,8 +41,8 @@ def main() -> None:
     for start in range(0, len(entries), 25):
         batch = entries[start : start + 25]
         body = json.dumps({"cards": [card(e) for e in batch]}).encode()
-        req = urllib.request.Request(f"{KB}/ingest", data=body, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=600) as resp:  # noqa: S310
+        req = urllib.request.Request(f"{KB}/ingest", data=body, headers=headers, method="POST")  # noqa: S310
+        with urllib.request.urlopen(req, timeout=600) as resp:  # noqa: S310  # noqa: S310
             results = json.load(resp)["results"]
         for entry, res in zip(batch, results, strict=True):
             state = "created" if res["created"] else "changed" if res["changed"] else "unchanged"
