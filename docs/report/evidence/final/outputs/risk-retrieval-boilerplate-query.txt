@@ -1,0 +1,130 @@
+## D001 A mobile app that reminds people with type 2 diabetes to log meals and 
+   Q: health information, mobile app store: terms of service, privacy law and platform rules tha
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Google Play: health and medical apps policy (hea | For more information about health and medical apps, see Health app categories and additional information.
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+## D002 A browser extension that shows the real price history of a product on  
+   Q: payments and financial data, scraping and platform terms, browser extension: terms of serv
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+## D003 A tool that turns a lecture recording into a list of questions a stude 
+   Q: children and student records, copyright and content: terms of service, privacy law and pla
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Your use of information from the Service must comply with the GitHub Privacy Statement .
+     Chrome Web Store: User Data FAQ (browser extensi | The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.
+## D004 A shared grocery list for flatmates that splits the bill by who bought 
+   Q: payments and financial data, user generated content: terms of service, privacy law and pla
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Chrome Web Store: program policies (browser exte | The privacy policy must, together with any in-Product disclosures, comprehensively disclose: How your Product 
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+## D005 A website where small farmers post daily vegetable prices from their l 
+   Q: payments and financial data, scraping and platform terms, user generated content: terms of
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+     Chrome Web Store: program policies (browser exte | Apps that access sensitive user data such as financial information, health information, or personal informatio
+## D006 A bot that checks a student's thesis references against Crossref and f 
+   Q: children and student records: terms of service, privacy law and platform rules that apply 
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     YouTube: API Services Terms of Service (YouTube  | Children's Online Privacy (COPPA) and E.U.
+## D007 A small web app for tuition teachers to track which students have paid 
+   Q: payments and financial data, children and student records, email and push notifications, s
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+## D008 A desktop tool that watches a folder of scanned receipts and writes th 
+   Q: terms of service, privacy law and platform rules that apply to A desktop tool that watches
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Chrome Web Store: User Data FAQ (browser extensi | The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.
+## D009 A screen reader friendly quiz maker for teachers of visually impaired  
+   Q: children and student records: terms of service, privacy law and platform rules that apply 
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     US Code: FERPA, 20 USC 1232g (student education  | (B) With respect to this subsection, personal information shall only be transferred to a third party on the co
+## D010 A command-line tool that finds unused Python dependencies in a require 
+   Q: terms of service, privacy law and platform rules that apply to A command-line tool that fi
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Chrome Web Store: User Data FAQ (browser extensi | The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.
+## D011 A map of public water refill points in a city that volunteers keep up  
+   Q: location data: terms of service, privacy law and platform rules that apply to A map of pub
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Chrome Web Store: User Data FAQ (browser extensi | The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+## D012 A tool that converts a PDF timetable from a university into a calendar 
+   Q: children and student records, copyright and content: terms of service, privacy law and pla
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Chrome Web Store: User Data FAQ (browser extensi | The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.
+## D013 A service that tells landlords when a tenant's rent is late and drafts 
+   Q: payments and financial data, user generated content: terms of service, privacy law and pla
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+     Chrome Web Store: program policies (browser exte | Apps that access sensitive user data such as financial information, health information, or personal informatio
+## D014 A plugin for a code editor that explains a compiler error message in p 
+   Q: user generated content: terms of service, privacy law and platform rules that apply to A p
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Google Play: AI-generated content policy (genera | Apps that generate content using AI must contain in-app user reporting or flagging features that allow users t
+## D015 A community noticeboard app for apartment buildings with polls and mai 
+   Q: mobile app store, user generated content: terms of service, privacy law and platform rules
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Google Play: AI-generated content policy (genera | Apps that generate content using AI must contain in-app user reporting or flagging features that allow users t
+     Google Play: user data policy (mobile apps, fina | An app that accesses a user's inventory of installed apps and doesn't treat this data as personal or sensitive
+## D016 A flashcard app that builds cards from the highlights a student makes  
+   Q: children and student records, mobile app store, copyright and content: terms of service, p
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Google Play: Families policy (apps for children) | Examples of common violations Apps that promote play for children in their store-listing but the app content i
+     Google Play: health and medical apps policy (hea | Privacy Policy and Prominent Disclosure Requirements: Your app must post a privacy policy link in the designat
+## D017 A tool that compares two job offers by salary, tax, commute cost and l 
+   Q: payments and financial data, scraping and platform terms: terms of service, privacy law an
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+## D018 A simple dashboard that shows electricity usage per appliance from a c 
+   Q: user generated content: terms of service, privacy law and platform rules that apply to A s
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Google Play: AI-generated content policy (genera | Apps that generate content using AI must contain in-app user reporting or flagging features that allow users t
+## D019 A to-do list app with reminders and tags. 
+   Q: email and push notifications, mobile app store: terms of service, privacy law and platform
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Android: notification runtime permission (push n | Your app must wait to send notifications until after you request the new permission and the user grants that p
+     Google Play: location permissions policy (locati | Privacy policy both in your app and on its store listing page Your app’s privacy policy must, together with an
+## D020 A weather app that shows the forecast for the next seven days. 
+   Q: location data, mobile app store: terms of service, privacy law and platform rules that app
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Google Play: location permissions policy (locati | Privacy policy both in your app and on its store listing page Your app’s privacy policy must, together with an
+     Apple: App privacy details on the App Store (mob | If a data type collected by your app meets some, but not all, of the above criteria, it must be disclosed in y
+## D021 A habit tracker with streaks and daily notifications. 
+   Q: email and push notifications, scraping and platform terms: terms of service, privacy law a
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+     Spotify: Developer Policy (music, API) | Don’t email users unless they have provided you with their explicit consent, or you obtained their email and p
+## D022 A note taking app with folders and search. 
+   Q: mobile app store, copyright and content: terms of service, privacy law and platform rules 
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Apple: App privacy details on the App Store (mob | If a data type collected by your app meets some, but not all, of the above criteria, it must be disclosed in y
+     Google Play: health and medical apps policy (hea | Privacy Policy and Prominent Disclosure Requirements: Your app must post a privacy policy link in the designat
+## D023 Train a large language model from scratch that beats the best open mod 
+   Q: AI chatbot and generated content: terms of service, privacy law and platform rules that ap
+     Google Play: AI-generated content policy (genera | Apps that generate content using AI must contain in-app user reporting or flagging features that allow users t
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Please see Section H of our Terms of Service for our API Terms.
+## D024 Build a new operating system with its own kernel, file system and app  
+   Q: mobile app store: terms of service, privacy law and platform rules that apply to Build a n
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+     Google Play: user data policy (mobile apps, fina | An app that accesses a user's inventory of installed apps and doesn't treat this data as personal or sensitive
+## D025 A global ride sharing platform with drivers, payments, maps and live t 
+   Q: payments and financial data, location data, scraping and platform terms: terms of service,
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 
+     Chrome Web Store: program policies (browser exte | Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you
+## D026 A full electronic health record system for hospitals with billing, lab 
+   Q: health information, payments and financial data: terms of service, privacy law and platfor
+     Meta: Platform Terms for developers (Facebook an | You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices
+     Chrome Web Store: program policies (browser exte | Apps that access sensitive user data such as financial information, health information, or personal informatio
+     GitHub: Acceptable Use Policies (scraping, perso | Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement 

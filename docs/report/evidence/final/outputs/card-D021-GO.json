@@ -1,0 +1,795 @@
+{
+ "idea_id": "a0d0701a-285c-485b-957e-4ef27e568325",
+ "version": 1,
+ "run_id": "run_e97a64c33e72",
+ "verdict": "GO",
+ "stability": "STABLE",
+ "score": 73.125,
+ "confidence": 0.608,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "weights": {
+  "demand_pain": 15.0,
+  "competition": 15.0,
+  "differentiation": 15.0,
+  "feasibility": 25.0,
+  "risk": 10.0,
+  "learning": 20.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": 3.5,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_5a190fe3#c0",
+    "card_dde6e736#c0"
+   ],
+   "features": {
+    "n_sources": 25,
+    "n_platforms": 4,
+    "complaint_count": 9,
+    "trend_growth": 0.0,
+    "recency_share": 0.16,
+    "feature_prior": 4.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Multiple sources show users looking for habit and task tracking applications across different platforms. There is moderate evidence of user demand without a clear sign of recent growth. [model 3.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "demand_pain@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "competition",
+   "score": 4.0,
+   "confidence": 0.8,
+   "evidence_ids": [
+    "card_69c9fbc7#c0",
+    "card_f91598a6#c0",
+    "card_82a7152c#c0"
+   ],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.3073,
+    "feature_prior": 4.0,
+    "model_score": 4.0,
+    "alpha_model": 0.6
+   },
+   "reason": "There are a few indie competitors like Kept and FocusStreak in the habit-tracking space, but no major dominant incumbent blocks entry. The niche remains relatively open for lightweight tools. [model 4.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "competition@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "differentiation",
+   "score": 2.0,
+   "confidence": 0.3,
+   "evidence_ids": [
+    "card_f91598a6#c0"
+   ],
+   "features": {
+    "max_similarity": 0.4244,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 9,
+    "feature_prior": 3.0,
+    "model_score": 1.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The idea is nearly identical to existing habit trackers that feature streaks and notifications, resulting in minor to no differentiation. There are numerous existing apps offering these standard core features. [model 1.0, prior 3.0, alpha 0.6]",
+   "rubric_version": "differentiation@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "feasibility",
+   "score": 4.0,
+   "confidence": 0.3,
+   "evidence_ids": [
+    "card_b049b690#c0"
+   ],
+   "features": {
+    "available_hours": 240,
+    "estimated_effort_hours": 75.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true,
+    "feature_prior": 3.0,
+    "model_score": 5.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The estimated effort of 75 hours is well within the 240 available hours, and the student's python, react, and SQL skills fit the requirements. [model 5.0, prior 3.0, alpha 0.6]",
+   "rubric_version": "feasibility@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "risk",
+   "score": 5.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_d35bc85d#c0"
+   ],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false,
+    "feature_prior": 5.0,
+    "model_score": 5.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The app handles standard local notifications and streaks with no major regulatory or privacy blockers. Standard notification permission handling applies on mobile platforms. [model 5.0, prior 5.0, alpha 0.6]",
+   "rubric_version": "risk@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "learning",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5
+   },
+   "reason": "no valid evidence ids",
+   "rubric_version": "learning@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  }
+ ],
+ "weakest_dimension": null,
+ "what_would_make_go": [],
+ "sensitivity": {
+  "runs": 14,
+  "flipped": 0,
+  "flips": [],
+  "note": null
+ },
+ "reasons": [
+  "score covers 5 of 6 dimensions; unscored: learning",
+  "score 73.12 >= T_go 70 and no dimension below floor 1.5"
+ ],
+ "missing": [
+  "evidence for learning"
+ ],
+ "versions": {
+  "engine": "m11@v2",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "claims": [
+  {
+   "claim_id": "cl_demand_pain",
+   "text": "Multiple sources show users looking for habit and task tracking applications across different platforms. There is moderate evidence of user demand without a clear sign of recent growth.",
+   "evidence_ids": [
+    "card_5a190fe3#c0",
+    "card_dde6e736#c0"
+   ],
+   "dimension": "demand_pain",
+   "facts": [
+    {
+     "evidence_id": "card_5a190fe3#c0",
+     "quote": "Habit tracker for linux Is there a habit tracker for GNU/Linux?"
+    },
+    {
+     "evidence_id": "card_dde6e736#c0",
+     "quote": "Progress tracker with calender I need to track my daily tasks."
+    }
+   ],
+   "known_numbers": [
+    25.0,
+    4.0,
+    9.0,
+    0.0,
+    0.16,
+    0.3073,
+    0.4244,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    488.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Habit tracker for linux Is there a habit tracker for GNU/Linux?",
+   "checked_evidence_ids": [
+    "card_5a190fe3#c0",
+    "card_dde6e736#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_5a190fe3#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_dde6e736#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_competition",
+   "text": "There are a few indie competitors like Kept and FocusStreak in the habit-tracking space, but no major dominant incumbent blocks entry. The niche remains relatively open for lightweight tools.",
+   "evidence_ids": [
+    "card_69c9fbc7#c0",
+    "card_f91598a6#c0",
+    "card_82a7152c#c0"
+   ],
+   "dimension": "competition",
+   "facts": [
+    {
+     "evidence_id": "card_69c9fbc7#c0",
+     "quote": "Kept, a local-first habit tracker"
+    },
+    {
+     "evidence_id": "card_f91598a6#c0",
+     "quote": "FocusStreak \u2013 Fast, offline habit tracker without account walls"
+    },
+    {
+     "evidence_id": "card_82a7152c#c0",
+     "quote": "FriesI23/mhabit Open-source Flutter habit tracker with smart scoring, WebDAV sync, local-first storage, privacy-focused design, and support for Android, iOS, Windows, macOS, and Linux."
+    }
+   ],
+   "known_numbers": [
+    25.0,
+    4.0,
+    9.0,
+    0.0,
+    0.16,
+    0.3073,
+    0.4244,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    488.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Kept, a local-first habit tracker",
+   "checked_evidence_ids": [
+    "card_69c9fbc7#c0",
+    "card_f91598a6#c0",
+    "card_82a7152c#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_69c9fbc7#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_f91598a6#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_82a7152c#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_differentiation",
+   "text": "The idea is nearly identical to existing habit trackers that feature streaks and notifications, resulting in minor to no differentiation. There are numerous existing apps offering these standard core features.",
+   "evidence_ids": [
+    "card_f91598a6#c0"
+   ],
+   "dimension": "differentiation",
+   "facts": [
+    {
+     "evidence_id": "card_f91598a6#c0",
+     "quote": "FocusStreak \u2013 Fast, offline habit tracker without account walls"
+    }
+   ],
+   "known_numbers": [
+    25.0,
+    4.0,
+    9.0,
+    0.0,
+    0.16,
+    0.3073,
+    0.4244,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    488.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "FocusStreak \u2013 Fast, offline habit tracker without account walls",
+   "checked_evidence_ids": [
+    "card_f91598a6#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_f91598a6#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_feasibility",
+   "text": "The estimated effort of 75 hours is well within the 240 available hours, and the student's python, react, and SQL skills fit the requirements.",
+   "evidence_ids": [
+    "card_b049b690#c0"
+   ],
+   "dimension": "feasibility",
+   "facts": [
+    {
+     "evidence_id": "card_b049b690#c0",
+     "quote": "operational-co/operational.co Operational - open-source tool to track important events and receive push notifications on your device."
+    }
+   ],
+   "known_numbers": [
+    25.0,
+    4.0,
+    9.0,
+    0.0,
+    0.16,
+    0.3073,
+    0.4244,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    488.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "operational-co/operational.co Operational - open-source tool to track important events and receive push notifications on your device.",
+   "checked_evidence_ids": [
+    "card_b049b690#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_b049b690#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_risk",
+   "text": "The app handles standard local notifications and streaks with no major regulatory or privacy blockers. Standard notification permission handling applies on mobile platforms.",
+   "evidence_ids": [
+    "card_d35bc85d#c0"
+   ],
+   "dimension": "risk",
+   "facts": [
+    {
+     "evidence_id": "card_d35bc85d#c0",
+     "quote": "Users can see the number of daily notifications that your app sends, and they can revoke the permission at any time."
+    }
+   ],
+   "known_numbers": [
+    25.0,
+    4.0,
+    9.0,
+    0.0,
+    0.16,
+    0.3073,
+    0.4244,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    488.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Users can see the number of daily notifications that your app sends, and they can revoke the permission at any time.",
+   "checked_evidence_ids": [
+    "card_d35bc85d#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_d35bc85d#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  }
+ ],
+ "challenge_log": [],
+ "cache_hit": false,
+ "evidence": {
+  "card_69c9fbc7#c0": {
+   "evidence_id": "card_69c9fbc7#c0",
+   "card_id": "card_69c9fbc7",
+   "quote": "Kept, a local-first habit tracker Hi, I'm Pavlos (aka pvinis).",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50631103",
+   "retrieved_at": "2026-12-05T10:00:41.970397Z",
+   "score": 1.2085939645767212,
+   "rank": 1,
+   "card_name": "Kept, a local-first habit tracker",
+   "published_at": "2026-11-24",
+   "niche": null
+  },
+  "card_d35bc85d#c0": {
+   "evidence_id": "card_d35bc85d#c0",
+   "card_id": "card_d35bc85d",
+   "quote": "Users can see the number of daily notifications that your app sends, and they can revoke the permission at any time.",
+   "source": "policy",
+   "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+   "retrieved_at": "2026-12-05T10:00:42.629121Z",
+   "score": -9.422183990478516,
+   "rank": 1,
+   "card_name": "Android: notification runtime permission (push notifications, mobile apps)",
+   "published_at": null,
+   "niche": "policy"
+  },
+  "card_5a190fe3#c0": {
+   "evidence_id": "card_5a190fe3#c0",
+   "card_id": "card_5a190fe3",
+   "quote": "Habit tracker for linux Is there a habit tracker for GNU/Linux?",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/76016/habit-tracker-for-linux",
+   "retrieved_at": "2026-12-05T10:00:41.970397Z",
+   "score": -0.8980712890625,
+   "rank": 2,
+   "card_name": "Habit tracker for linux",
+   "published_at": "2020-09-09",
+   "niche": "linux"
+  },
+  "card_f91598a6#c0": {
+   "evidence_id": "card_f91598a6#c0",
+   "card_id": "card_f91598a6",
+   "quote": "FocusStreak \u2013 Fast, offline habit tracker without account walls",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50608470",
+   "retrieved_at": "2026-12-05T10:00:42.063678Z",
+   "score": -1.3177571296691895,
+   "rank": 3,
+   "card_name": "FocusStreak \u2013 Fast, offline habit tracker without account walls",
+   "published_at": "2026-11-23",
+   "niche": null
+  },
+  "card_dde6e736#c0": {
+   "evidence_id": "card_dde6e736#c0",
+   "card_id": "card_dde6e736",
+   "quote": "Progress tracker with calender I need to track my daily tasks.",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/37302/progress-tracker-with-calender",
+   "retrieved_at": "2026-12-05T10:00:42.592946Z",
+   "score": -2.5492851734161377,
+   "rank": 3,
+   "card_name": "Progress tracker with calender",
+   "published_at": "2016-11-04",
+   "niche": "calendar"
+  },
+  "card_82a7152c#c0": {
+   "evidence_id": "card_82a7152c#c0",
+   "card_id": "card_82a7152c",
+   "quote": "FriesI23/mhabit Open-source Flutter habit tracker with smart scoring, WebDAV sync, local-first storage, privacy-focused design, and support for Android, iOS, Windows, macOS, and Linux. android cross-platform dart flutter goal-tracking habit-tracker habit-tracking ios linux local-first macos",
+   "source": "github",
+   "url": "https://github.com/FriesI23/mhabit",
+   "retrieved_at": "2026-12-05T10:00:41.970397Z",
+   "score": -4.5872907638549805,
+   "rank": 6,
+   "card_name": "FriesI23/mhabit",
+   "published_at": "2023-04-26",
+   "niche": "android"
+  },
+  "card_b049b690#c0": {
+   "evidence_id": "card_b049b690#c0",
+   "card_id": "card_b049b690",
+   "quote": "operational-co/operational.co Operational - open-source tool to track important events and receive push notifications on your device. event-tracker express notifications prisma push-notifications pwa pwa-app saas self-hosted vue",
+   "source": "github",
+   "url": "https://github.com/operational-co/operational.co",
+   "retrieved_at": "2026-12-05T10:00:42.063678Z",
+   "score": -7.416497230529785,
+   "rank": 8,
+   "card_name": "operational-co/operational.co",
+   "published_at": "2023-10-08",
+   "niche": "event-tracker"
+  }
+ },
+ "notes": [
+  "abstained: learning",
+  "repaired after one more answer from the scorer: cl_competition",
+  "unsupported claims were removed and M11 recomputed the verdict",
+  "verdict not cached: a fallback model answered, not the configured one"
+ ],
+ "degraded": false,
+ "partial": false,
+ "needs_input": [],
+ "related": [
+  {
+   "card_name": "Habit tracking app that supports weekly time-based goals",
+   "platform": "stackexchange",
+   "month": "2016-02",
+   "quote": "Habit tracking app that supports weekly time-based goals I am looking for a goal resp. habit tracking (Android) app that allows for goals of the form: Run for at least 2h a week.",
+   "url": "https://softwarerecs.stackexchange.com/questions/28557/habit-tracking-app-that-supports-weekly-time-based-goals"
+  },
+  {
+   "card_name": "Meta: Platform Terms for developers (Facebook and Instagram data)",
+   "platform": "policy",
+   "month": null,
+   "quote": "You may only share Platform Data in compliance with these Terms (including Sections 3.a (\u201cProhibited Practices\u201d), 3.b (\u201cAdditional Terms for Restricted Platform Data\u201d), 4 (\u201cPrivacy Policy\u201d), and 5 (\u201cService Providers and Tech Providers\u201d)), ",
+   "url": "https://developers.facebook.com/terms"
+  },
+  {
+   "card_name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Please see Section H of our Terms of Service for our API Terms.",
+   "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies"
+  },
+  {
+   "card_name": "super-productivity/super-productivity",
+   "platform": "github",
+   "month": "2017-01",
+   "quote": "super-productivity/super-productivity A to-do list, time tracker and daily planner for focused personal work.",
+   "url": "https://github.com/super-productivity/super-productivity"
+  },
+  {
+   "card_name": "Google Play: AI-generated content policy (generative AI apps)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Apps that generate content using AI must contain in-app user reporting or flagging features that allow users to report or flag offensive content to developers without needing to exit the app.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13985936"
+  },
+  {
+   "card_name": "Spotify: Developer Policy (music, API)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Don\u2019t email users unless they have provided you with their explicit consent, or you obtained their email and permission from somewhere other than the Spotify Platform.",
+   "url": "https://developer.spotify.com/policy"
+  },
+  {
+   "card_name": "Nice gui habit tracker for windows 10 or web based at affordable subscription rates?",
+   "platform": "stackexchange",
+   "month": "2024-03",
+   "quote": "Nice gui habit tracker for windows 10 or web based at affordable subscription rates?",
+   "url": "https://softwarerecs.stackexchange.com/questions/90074/nice-gui-habit-tracker-for-windows-10-or-web-based-at-affordable-subscription-ra"
+  },
+  {
+   "card_name": "Google: API Services User Data Policy (Google API user data, children)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Your Privacy Policy and all in-product privacy notifications should be accurate, comprehensive, and easily accessible .",
+   "url": "https://developers.google.com/terms/api-services-user-data-policy"
+  },
+  {
+   "card_name": "Free Android app to track quitting bad habits",
+   "platform": "stackexchange",
+   "month": "2021-05",
+   "quote": "I am looking for a generic app that I can use for any bad habit.",
+   "url": "https://softwarerecs.stackexchange.com/questions/79239/free-android-app-to-track-quitting-bad-habits"
+  },
+  {
+   "card_name": "Android or web app to track habit adoption",
+   "platform": "stackexchange",
+   "month": "2015-11",
+   "quote": "Android or web app to track habit adoption I'm starting with ZTD, so I need to adopt some new habits.",
+   "url": "https://softwarerecs.stackexchange.com/questions/26386/android-or-web-app-to-track-habit-adoption"
+  }
+ ],
+ "abstention_causes": {
+  "learning": {
+   "cause": "no_evidence",
+   "detail": "no valid evidence ids"
+  }
+ },
+ "changes": [],
+ "verdict_input": {
+  "idea_id": "a0d0701a-285c-485b-957e-4ef27e568325",
+  "version": 1,
+  "run_id": "run_e97a64c33e72",
+  "profile": {
+   "goal": "portfolio",
+   "hours_per_week": 10,
+   "weeks_available": 12,
+   "team_size": 2
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 3.5,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_5a190fe3#c0",
+     "card_dde6e736#c0"
+    ],
+    "features": {
+     "n_sources": 25,
+     "n_platforms": 4,
+     "complaint_count": 9,
+     "trend_growth": 0.0,
+     "recency_share": 0.16,
+     "feature_prior": 4.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Multiple sources show users looking for habit and task tracking applications across different platforms. There is moderate evidence of user demand without a clear sign of recent growth. [model 3.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "competition",
+    "score": 4.0,
+    "confidence": 0.8,
+    "evidence_ids": [
+     "card_69c9fbc7#c0",
+     "card_f91598a6#c0",
+     "card_82a7152c#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.3073,
+     "feature_prior": 4.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "There are a few indie competitors like Kept and FocusStreak in the habit-tracking space, but no major dominant incumbent blocks entry. The niche remains relatively open for lightweight tools. [model 4.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "differentiation",
+    "score": 2.0,
+    "confidence": 0.3,
+    "evidence_ids": [
+     "card_f91598a6#c0"
+    ],
+    "features": {
+     "max_similarity": 0.4244,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 9,
+     "feature_prior": 3.0,
+     "model_score": 1.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The idea is nearly identical to existing habit trackers that feature streaks and notifications, resulting in minor to no differentiation. There are numerous existing apps offering these standard core features. [model 1.0, prior 3.0, alpha 0.6]",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "feasibility",
+    "score": 4.0,
+    "confidence": 0.3,
+    "evidence_ids": [
+     "card_b049b690#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true,
+     "feature_prior": 3.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The estimated effort of 75 hours is well within the 240 available hours, and the student's python, react, and SQL skills fit the requirements. [model 5.0, prior 3.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "risk",
+    "score": 5.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_d35bc85d#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The app handles standard local notifications and streaks with no major regulatory or privacy blockers. Standard notification permission handling applies on mobile platforms. [model 5.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "learning",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5
+    },
+    "reason": "no valid evidence ids",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   }
+  ],
+  "gate_inputs": {
+   "n_sources": 15,
+   "n_platforms": 3,
+   "estimated_effort_hours": 75.0,
+   "risk_blocker": null,
+   "duplicate_of": null
+  },
+  "objections_accepted": []
+ }
+}

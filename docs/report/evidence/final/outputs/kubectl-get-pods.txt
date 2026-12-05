@@ -1,0 +1,26 @@
+NAME                           READY   STATUS      RESTARTS        AGE     IP                NODE                     NOMINATED NODE   READINESS GATES
+agentops-5cf696bb75-4tqzw      1/1     Running     0               8m13s   192.168.231.155   idea-validator-worker    <none>           <none>
+analyst-6d59cc7dc4-gdkn8       1/1     Running     0               8m15s   192.168.79.177    idea-validator-worker2   <none>           <none>
+critic-5b9dd4c948-95jpc        1/1     Running     0               8m14s   192.168.79.189    idea-validator-worker2   <none>           <none>
+gateway-59dbd45dd4-nqwvz       1/1     Running     0               8m9s    192.168.231.172   idea-validator-worker    <none>           <none>
+gateway-59dbd45dd4-t9w2w       1/1     Running     0               8m14s   192.168.79.161    idea-validator-worker2   <none>           <none>
+ideation-688ff4bbc7-kfdxq      1/1     Running     0               8m14s   192.168.79.151    idea-validator-worker2   <none>           <none>
+kb-755fb8865-9q2ww             1/1     Running     0               8m14s   192.168.79.159    idea-validator-worker2   <none>           <none>
+llm-local-0                    1/1     Running     2 (5h10m ago)   2d5h    192.168.231.161   idea-validator-worker    <none>           <none>
+migrate-agentops-tdwb2         0/1     Completed   0               8m13s   192.168.231.176   idea-validator-worker    <none>           <none>
+migrate-kb-8bqjw               0/1     Completed   0               8m13s   192.168.231.190   idea-validator-worker    <none>           <none>
+migrate-mrjcd                  0/1     Completed   0               8m13s   192.168.231.163   idea-validator-worker    <none>           <none>
+migrate-scouts-dwq88           0/1     Completed   0               8m13s   192.168.231.130   idea-validator-worker    <none>           <none>
+orchestrator-d968b65cf-xwmcr   1/1     Running     0               8m14s   192.168.231.187   idea-validator-worker    <none>           <none>
+postgres-0                     1/1     Running     7 (5h10m ago)   7d10h   192.168.231.140   idea-validator-worker    <none>           <none>
+profile-8645757c9d-fxksc       1/1     Running     0               8m14s   192.168.79.185    idea-validator-worker2   <none>           <none>
+qdrant-0                       1/1     Running     6 (5h10m ago)   7d10h   192.168.79.152    idea-validator-worker2   <none>           <none>
+redis-0                        1/1     Running     6 (5h10m ago)   7d10h   192.168.231.164   idea-validator-worker    <none>           <none>
+redis-tools-0                  1/1     Running     6 (5h10m ago)   7d10h   192.168.79.166    idea-validator-worker2   <none>           <none>
+scorer-947c547d9-k7wlk         1/1     Running     0               8m14s   192.168.231.141   idea-validator-worker    <none>           <none>
+scouts-558885dff4-hmlhv        1/1     Running     0               8m14s   192.168.231.177   idea-validator-worker    <none>           <none>
+tools-cdfb76df6-lcxrh          1/1     Running     0               8m14s   192.168.231.154   idea-validator-worker    <none>           <none>
+ui-7745f599bb-dw9l2            1/1     Running     0               8m14s   192.168.231.165   idea-validator-worker    <none>           <none>
+validators-85f9d4c7fb-f99ps    1/1     Running     0               8m13s   192.168.79.148    idea-validator-worker2   <none>           <none>
+verdict-7cd8dd7bf8-hqbql       1/1     Running     0               8m13s   192.168.231.168   idea-validator-worker    <none>           <none>
+verdict-7cd8dd7bf8-hts64       1/1     Running     0               8m8s    192.168.79.143    idea-validator-worker2   <none>           <none>

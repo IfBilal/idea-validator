@@ -1,0 +1,787 @@
+{
+ "idea_id": "f01bd0b2-3edf-4423-8ccd-b3438aad222e",
+ "version": 1,
+ "run_id": "run_3f3c547a7ab5",
+ "verdict": "NO-GO",
+ "stability": "STABLE",
+ "score": null,
+ "confidence": null,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "fail",
+  "risk": "not_evaluated",
+  "duplicate": "not_evaluated"
+ },
+ "weights": {
+  "demand_pain": 10.0,
+  "competition": 10.0,
+  "differentiation": 15.0,
+  "feasibility": 35.0,
+  "risk": 10.0,
+  "learning": 20.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": 4.0,
+   "confidence": 0.9,
+   "evidence_ids": [
+    "card_52b00899#c0",
+    "card_efea240a#c0",
+    "card_fd58645f#c0"
+   ],
+   "features": {
+    "n_sources": 30,
+    "n_platforms": 4,
+    "complaint_count": 16,
+    "trend_growth": 0.0,
+    "recency_share": 0.1667,
+    "feature_prior": 4.0,
+    "model_score": 4.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Multiple independent sources across platforms show recurring demand for to-do list apps with reminders, syncing, and categorization features. The problem is clearly documented with steady mentions over time. [model 4.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "demand_pain@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "competition",
+   "score": 2.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.4951,
+    "feature_prior": 4.0,
+    "model_score": 1.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The to-do list space is extremely crowded with numerous established competitors and open-source alternatives. Therefore, market saturation is very high for basic task management applications. [model 1.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "competition@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "max_similarity": 0.1977,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 16
+   },
+   "reason": "no valid evidence ids",
+   "rubric_version": "differentiation@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "feasibility",
+   "score": 2.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "features": {
+    "available_hours": 40,
+    "estimated_effort_hours": 75.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true,
+    "feature_prior": 1.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The estimated effort of 75 hours exceeds the available 40 hours, but the project is feasible with some skills to learn. Compute fits on a laptop. [model 3.0, prior 1.0, alpha 0.6]",
+   "rubric_version": "feasibility@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "risk",
+   "score": 4.5,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_d35bc85d#c0",
+    "card_506c63bc#c0"
+   ],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false,
+    "feature_prior": 5.0,
+    "model_score": 4.5,
+    "alpha_model": 0.6
+   },
+   "reason": "Standard platform policies regarding permissions and privacy policies apply, which are routine and manageable. There are no major legal or safety blockers for a standard to-do list application. [model 4.5, prior 5.0, alpha 0.6]",
+   "rubric_version": "risk@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "learning",
+   "score": 1.0,
+   "confidence": 0.19999999999999998,
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5,
+    "feature_prior": 1.0,
+    "model_score": 1.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Building a basic to-do list app offers little new learning or CV signal given the student's existing Python skills and the trivial nature of the project. [model 1.0, prior 1.0, alpha 0.6]",
+   "rubric_version": "learning@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  }
+ ],
+ "weakest_dimension": null,
+ "what_would_make_go": [
+  {
+   "change": null,
+   "dimension": "feasibility_gate",
+   "from": 5.0,
+   "to": 10.0,
+   "new_score": null,
+   "new_verdict": "re-evaluate",
+   "stable": null,
+   "field": "hours_per_week",
+   "alt": "or cut scope by 35 h",
+   "delta": null
+  }
+ ],
+ "sensitivity": {
+  "runs": 0,
+  "flipped": 0,
+  "flips": [],
+  "note": "decided before scoring (gate / abstention / confidence)"
+ },
+ "reasons": [
+  "feasibility gate: needs ~75 h, available 40 h (gap 35 h)"
+ ],
+ "missing": [
+  "evidence for differentiation"
+ ],
+ "versions": {
+  "engine": "m11@v2",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "claims": [
+  {
+   "claim_id": "cl_demand_pain",
+   "text": "Multiple independent sources across platforms show recurring demand for to-do list apps with reminders, syncing, and categorization features. The problem is clearly documented with steady mentions over time.",
+   "evidence_ids": [
+    "card_52b00899#c0",
+    "card_efea240a#c0",
+    "card_fd58645f#c0"
+   ],
+   "dimension": "demand_pain",
+   "facts": [
+    {
+     "evidence_id": "card_52b00899#c0",
+     "quote": "Must have features Ability to maintain multiple distinct lists (such as one for personal and work items) Compatible with Android 4.2 or greater Ability to sync lists between multiple devices Set due dates and provide reminders Would like to have Windows compatible app that can sync Ability to sync"
+    },
+    {
+     "evidence_id": "card_efea240a#c0",
+     "quote": "Tasks with recurring reminders synced between Android and Windows So there seem to be a lot of todo list apps supporting recurring notifications, a reminder like \"every 2 days\", \"every week, monday and wednesday\" etc."
+    },
+    {
+     "evidence_id": "card_fd58645f#c0",
+     "quote": "Like most of us, I have more information that I can remember in my head, (from work todo list, home todo list, honey todo list, kids schedule, code snippets, reminders, shortcuts that I want to remember, things that I would like to read later)."
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    16.0,
+    0.0,
+    0.1667,
+    0.4951,
+    0.1977,
+    0.5,
+    40.0,
+    75.0,
+    0.25,
+    5.0,
+    8.0,
+    1.0,
+    486.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Must have features Ability to maintain multiple distinct lists (such as one for personal and work items) Compatible with Android 4.2 or greater Ability to sync lists between multiple devices Set due dates and provide reminders Would like to have Windows compatible app that can sync Ability to sync",
+   "checked_evidence_ids": [
+    "card_52b00899#c0",
+    "card_efea240a#c0",
+    "card_fd58645f#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_52b00899#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_efea240a#c0",
+     "ok": false,
+     "reason": "quote is not in the cited card"
+    },
+    {
+     "evidence_id": "card_fd58645f#c0",
+     "ok": false,
+     "reason": "quote is not about this idea"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_competition",
+   "text": "The to-do list space is extremely crowded with numerous established competitors and open-source alternatives. Therefore, market saturation is very high for basic task management applications.",
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "dimension": "competition",
+   "facts": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    16.0,
+    0.0,
+    0.1667,
+    0.4951,
+    0.1977,
+    0.5,
+    40.0,
+    75.0,
+    0.25,
+    5.0,
+    8.0,
+    1.0,
+    486.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo",
+   "checked_evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_feasibility",
+   "text": "The estimated effort of 75 hours exceeds the available 40 hours, but the project is feasible with some skills to learn. Compute fits on a laptop.",
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "dimension": "feasibility",
+   "facts": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    16.0,
+    0.0,
+    0.1667,
+    0.4951,
+    0.1977,
+    0.5,
+    40.0,
+    75.0,
+    0.25,
+    5.0,
+    8.0,
+    1.0,
+    486.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo",
+   "checked_evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_risk",
+   "text": "Standard platform policies regarding permissions and privacy policies apply, which are routine and manageable. There are no major legal or safety blockers for a standard to-do list application.",
+   "evidence_ids": [
+    "card_d35bc85d#c0",
+    "card_506c63bc#c0"
+   ],
+   "dimension": "risk",
+   "facts": [
+    {
+     "evidence_id": "card_d35bc85d#c0",
+     "quote": "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app."
+    },
+    {
+     "evidence_id": "card_506c63bc#c0",
+     "quote": "Your app\u2019s privacy policy must, together with any in-app disclosures, comprehensively disclose how your app collects, uses, and/or shares user data, including the types of parties with whom it\u2019s shared."
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    16.0,
+    0.0,
+    0.1667,
+    0.4951,
+    0.1977,
+    0.5,
+    40.0,
+    75.0,
+    0.25,
+    5.0,
+    8.0,
+    1.0,
+    486.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app.",
+   "checked_evidence_ids": [
+    "card_d35bc85d#c0",
+    "card_506c63bc#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_d35bc85d#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_506c63bc#c0",
+     "ok": false,
+     "reason": "quote is not about this idea"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_learning",
+   "text": "Building a basic to-do list app offers little new learning or CV signal given the student's existing Python skills and the trivial nature of the project.",
+   "evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "dimension": "learning",
+   "facts": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    16.0,
+    0.0,
+    0.1667,
+    0.4951,
+    0.1977,
+    0.5,
+    40.0,
+    75.0,
+    0.25,
+    5.0,
+    8.0,
+    1.0,
+    486.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo",
+   "checked_evidence_ids": [
+    "card_003fb8c5#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_003fb8c5#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  }
+ ],
+ "challenge_log": [],
+ "cache_hit": false,
+ "evidence": {
+  "card_52b00899#c0": {
+   "evidence_id": "card_52b00899#c0",
+   "card_id": "card_52b00899",
+   "quote": "Must have features Ability to maintain multiple distinct lists (such as one for personal and work items) Compatible with Android 4.2 or greater Ability to sync lists between multiple devices Set due dates and provide reminders Would like to have Windows compatible app that can sync Ability to sync",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/9819/android-and-windows-to-do-list-with-syncing",
+   "retrieved_at": "2026-12-05T09:58:45.808603Z",
+   "score": 3.8847134113311768,
+   "rank": 1,
+   "card_name": "Android (and Windows) to-do list with syncing?",
+   "published_at": "2014-07-15",
+   "niche": "android"
+  },
+  "card_d35bc85d#c0": {
+   "evidence_id": "card_d35bc85d#c0",
+   "card_id": "card_d35bc85d",
+   "quote": "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app.",
+   "source": "policy",
+   "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+   "retrieved_at": "2026-12-05T09:58:45.270779Z",
+   "score": -4.112672328948975,
+   "rank": 1,
+   "card_name": "Android: notification runtime permission (push notifications, mobile apps)",
+   "published_at": null,
+   "niche": "policy"
+  },
+  "card_efea240a#c0": {
+   "evidence_id": "card_efea240a#c0",
+   "card_id": "card_efea240a",
+   "quote": "Tasks with recurring reminders synced between Android and Windows So there seem to be a lot of todo list apps supporting recurring notifications, a reminder like \"every 2 days\", \"every week, monday and wednesday\", etc.",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/37542/tasks-with-recurring-reminders-synced-between-android-and-windows",
+   "retrieved_at": "2026-12-05T09:58:45.973526Z",
+   "score": 0.28282347321510315,
+   "rank": 2,
+   "card_name": "Tasks with recurring reminders synced between Android and Windows",
+   "published_at": "2016-11-16",
+   "niche": "windows"
+  },
+  "card_506c63bc#c0": {
+   "evidence_id": "card_506c63bc#c0",
+   "card_id": "card_506c63bc",
+   "quote": "Privacy policy both in your app and on its store listing page Your app\u2019s privacy policy must, together with any in-app disclosures, comprehensively disclose how your app collects, uses, and/or shares user data, including the types of parties with whom it\u2019s shared.",
+   "source": "policy",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9799150",
+   "retrieved_at": "2026-12-05T09:58:45.270779Z",
+   "score": -8.053370475769043,
+   "rank": 2,
+   "card_name": "Google Play: location permissions policy (location, mobile apps)",
+   "published_at": null,
+   "niche": "policy"
+  },
+  "card_fd58645f#c0": {
+   "evidence_id": "card_fd58645f#c0",
+   "card_id": "card_fd58645f",
+   "quote": "Non intrusive pop up reminder (Random) in Windows Like most of us, I have more information that I can remember in my head, (from work todo list, home todo list, honey todo list, kids schedule, code snippets, reminders, shortcuts that I want to remember, things that I would like to read later).",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/39516/non-intrusive-pop-up-reminder-random-in-windows",
+   "retrieved_at": "2026-12-05T09:58:45.912980Z",
+   "score": -4.63277530670166,
+   "rank": 4,
+   "card_name": "Non intrusive pop up reminder (Random) in Windows",
+   "published_at": "2017-02-16",
+   "niche": "windows"
+  },
+  "card_003fb8c5#c0": {
+   "evidence_id": "card_003fb8c5#c0",
+   "card_id": "card_003fb8c5",
+   "quote": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo",
+   "source": "github",
+   "url": "https://github.com/orgzly/orgzly-android",
+   "retrieved_at": "2026-12-05T09:58:45.808603Z",
+   "score": -5.654156684875488,
+   "rank": 7,
+   "card_name": "orgzly/orgzly-android",
+   "published_at": "2017-02-03",
+   "niche": "android"
+  }
+ },
+ "notes": [
+  "abstained: differentiation",
+  "verdict not cached: a fallback model answered, not the configured one"
+ ],
+ "degraded": false,
+ "partial": false,
+ "needs_input": [],
+ "related": [
+  {
+   "card_name": "Very simple, shared to-do list",
+   "platform": "stackexchange",
+   "month": "2014-08",
+   "quote": "Very simple, shared to-do list I'm looking for a very simple to-do list that can be shared with Android and Windows (ie just web access).",
+   "url": "https://softwarerecs.stackexchange.com/questions/10718/very-simple-shared-to-do-list"
+  },
+  {
+   "card_name": "Anil-matcha/awesome-open-source-saas-alternatives",
+   "platform": "github",
+   "month": "2023-11",
+   "quote": "Curated list with licenses and GitHub stars. alternatives auth0-alternative awesome awesome-list figma-alternative firebase-alternative free-software notion-alternative open-source open-source-alternatives open-source-software postman-alter",
+   "url": "https://github.com/Anil-matcha/awesome-open-source-saas-alternatives"
+  },
+  {
+   "card_name": "Top10Q \u2013 a to-do list app that does not create more work for you",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Top10Q \u2013 a to-do list app that does not create more work for you Hey gang, Moe here.",
+   "url": "https://top10q.app/"
+  },
+  {
+   "card_name": "Simple Mac To-Do list",
+   "platform": "stackexchange",
+   "month": "2014-03",
+   "quote": "Simple Mac To-Do list I love lists.",
+   "url": "https://softwarerecs.stackexchange.com/questions/2620/simple-mac-to-do-list"
+  },
+  {
+   "card_name": "Expiration date reminder",
+   "platform": "stackexchange",
+   "month": "2015-04",
+   "quote": "1 month before expiration) Some sort of cloud backup for the resulting database, or at least the capability to export to/import from SD card in a common file format (csv, html,...) Reminders via email/SMS or some other permanent record, not",
+   "url": "https://softwarerecs.stackexchange.com/questions/18660/expiration-date-reminder"
+  },
+  {
+   "card_name": "Google: API Services User Data Policy (Google API user data, children)",
+   "platform": "policy",
+   "month": null,
+   "quote": "You must list the privacy policy URL in your OAuth client configuration when your application is made available to the public.",
+   "url": "https://developers.google.com/terms/api-services-user-data-policy"
+  },
+  {
+   "card_name": "Note taking app that doesn't truncate notes, display full notes back to back in main view area?",
+   "platform": "stackexchange",
+   "month": "2015-04",
+   "quote": "Note taking app that doesn't truncate notes, display full notes back to back in main view area?",
+   "url": "https://softwarerecs.stackexchange.com/questions/18687/note-taking-app-that-doesnt-truncate-notes-display-full-notes-back-to-back-in"
+  },
+  {
+   "card_name": "Book library application",
+   "platform": "stackexchange",
+   "month": "2014-05",
+   "quote": "Book library application I need a library application for iOS capable to: sync book files with my PC (Windows) search and list files by authors, names, custom tags view files using a book reader app (or support viewing FictionBook/.fb2 and ",
+   "url": "https://softwarerecs.stackexchange.com/questions/5600/book-library-application"
+  },
+  {
+   "card_name": "Google Play: AI-generated content policy (generative AI apps)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Apps that generate content using AI must contain in-app user reporting or flagging features that allow users to report or flag offensive content to developers without needing to exit the app.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13985936"
+  },
+  {
+   "card_name": "Alternative to Checklist.com that isn't buggy and slow (reusable checklists)",
+   "platform": "stackexchange",
+   "month": "2022-08",
+   "quote": "Alternative to Checklist.com that isn't buggy and slow (reusable checklists) Checklist.com does what I need: Multiple checklists for different occasions (I have ones for \"Camping\", \"Hiking\", \"Going to a wedding\", etc.) Nested lists (\"Clothi",
+   "url": "https://softwarerecs.stackexchange.com/questions/83867/alternative-to-checklist-com-that-isnt-buggy-and-slow-reusable-checklists"
+  }
+ ],
+ "abstention_causes": {
+  "differentiation": {
+   "cause": "no_evidence",
+   "detail": "no valid evidence ids"
+  }
+ },
+ "changes": [],
+ "verdict_input": {
+  "idea_id": "f01bd0b2-3edf-4423-8ccd-b3438aad222e",
+  "version": 1,
+  "run_id": "run_3f3c547a7ab5",
+  "profile": {
+   "goal": "course_project",
+   "hours_per_week": 5,
+   "weeks_available": 8,
+   "team_size": 1
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 4.0,
+    "confidence": 0.9,
+    "evidence_ids": [
+     "card_52b00899#c0",
+     "card_efea240a#c0",
+     "card_fd58645f#c0"
+    ],
+    "features": {
+     "n_sources": 30,
+     "n_platforms": 4,
+     "complaint_count": 16,
+     "trend_growth": 0.0,
+     "recency_share": 0.1667,
+     "feature_prior": 4.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Multiple independent sources across platforms show recurring demand for to-do list apps with reminders, syncing, and categorization features. The problem is clearly documented with steady mentions over time. [model 4.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "competition",
+    "score": 2.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_003fb8c5#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.4951,
+     "feature_prior": 4.0,
+     "model_score": 1.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The to-do list space is extremely crowded with numerous established competitors and open-source alternatives. Therefore, market saturation is very high for basic task management applications. [model 1.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "differentiation",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "max_similarity": 0.1977,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 16
+    },
+    "reason": "no valid evidence ids",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "feasibility",
+    "score": 2.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_003fb8c5#c0"
+    ],
+    "features": {
+     "available_hours": 40,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true,
+     "feature_prior": 1.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The estimated effort of 75 hours exceeds the available 40 hours, but the project is feasible with some skills to learn. Compute fits on a laptop. [model 3.0, prior 1.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "risk",
+    "score": 4.5,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_d35bc85d#c0",
+     "card_506c63bc#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 4.5,
+     "alpha_model": 0.6
+    },
+    "reason": "Standard platform policies regarding permissions and privacy policies apply, which are routine and manageable. There are no major legal or safety blockers for a standard to-do list application. [model 4.5, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "learning",
+    "score": 1.0,
+    "confidence": 0.19999999999999998,
+    "evidence_ids": [
+     "card_003fb8c5#c0"
+    ],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5,
+     "feature_prior": 1.0,
+     "model_score": 1.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Building a basic to-do list app offers little new learning or CV signal given the student's existing Python skills and the trivial nature of the project. [model 1.0, prior 1.0, alpha 0.6]",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   }
+  ],
+  "gate_inputs": {
+   "n_sources": 23,
+   "n_platforms": 3,
+   "estimated_effort_hours": 75.0,
+   "risk_blocker": null,
+   "duplicate_of": null
+  },
+  "objections_accepted": []
+ }
+}
