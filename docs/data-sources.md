@@ -130,3 +130,21 @@ Terms: GitHub Terms of Service, API terms section
 limits (https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api); not re-read
 in full for this note. The scout's per-source rate limit and request cap apply. Kind: a bug label gives
 `complaint`, other labels `request` (`ingestion.mappers.classify_kind`).
+
+## Policy pages (source `policy`, added 2026-12-05, ADR-017)
+
+Fetched once by hand from a laptop, not through M5 (ADR-017). One row per host: robots.txt checked with the project user agent for the exact path, and the licence under which an excerpt may be stored in this public repository. A page whose terms we could not show to allow it, or whose robots.txt disallows it, is **not** in the set (dropped on 2026-12-05 after Bilal's review: LinkedIn API terms because robots.txt disallows the path; GDPR.eu, Apple, Google Play help pages, Meta, Stripe, Spotify, Slack, WhatsApp, X, Anthropic, Reddit, OpenAI, OpenStreetMap and the Google generative-AI use policy because we found no licence that allows storing an excerpt, only "all rights reserved" or silence). Stored: 1 to 5 passages of at most 470 characters per page, with the page URL and the date read; attribution is the card name and URL.
+
+| Host | Pages | robots.txt | Licence of the content (evidence) |
+|---|---|---|---|
+| developers.google.com | Google API Services User Data Policy; YouTube API Services Terms | allowed | Creative Commons Attribution 4.0 (page footer: "content ... licensed under the Creative Commons Attribution 4.0 License") |
+| developer.chrome.com | Chrome Web Store User Data FAQ; program policies | allowed | Creative Commons Attribution 4.0 (same footer) |
+| developer.android.com | Notification runtime permission | allowed | "Content License" link in the footer: CC BY 4.0 for content |
+| docs.github.com | GitHub Acceptable Use Policies; Terms of Service | allowed | GitHub site policies are in the public site-policy repository under the Creative Commons Zero licence (page links it) |
+| extensionworkshop.com | Mozilla add-on policies | allowed | Creative Commons licence stated in the page footer |
+| www.copyright.gov | Fair use FAQ | no robots.txt (404) | US government work, public domain |
+| www.govinfo.gov | 15 USC 6502 (COPPA), 15 USC 7704 (CAN-SPAM), 20 USC 1232g (FERPA) | allowed | US Code, public domain |
+| www.cdc.gov | HIPAA Privacy Rule overview | allowed | US government work, public domain unless marked |
+| digital-strategy.ec.europa.eu | EU AI Act regulatory framework | allowed | European Commission reuse policy (CC BY 4.0, Decision 2011/833/EU); the page carries a copyright notice that points to it |
+
+This record is by reading footers and robots.txt, not a lawyer's opinion; if Bilal or a reader finds a page that does not allow it, deleting its entry from `data/policy/policy_cards.json` and its row from M6 is the whole fix.

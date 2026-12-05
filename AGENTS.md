@@ -1,10 +1,10 @@
-<!-- AGENTS.md is an identical copy of CLAUDE.md for Codex and other agents that read AGENTS.md. Keep them in sync. -->
+<!-- AGENTS.md is a copy of CLAUDE.md for Codex and other agents that read AGENTS.md. CLAUDE.md is the source: edit it, then copy it here. -->
 # CLAUDE.md — Operating Manual for Coding Agents
 
 > Project: **Idea Generator with Go / No-Go** (CS4032 Software Construction and Development, FAST-NUCES).
 > An interactive multi-agent system, built and deployed end to end on Kubernetes.
 > This file is the first thing any coding agent (Claude Code, Codex, Cursor, …) must read.
-> `AGENTS.md` is an identical copy for Codex-style tools.
+> `CLAUDE.md` is the source of truth. `AGENTS.md` is a copy for Codex-style tools: it differs only by one leading HTML comment, so edit this file and copy it over.
 
 ---
 

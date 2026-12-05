@@ -1,0 +1,534 @@
+{
+ "idea_id": "141b4167-1e86-4fc8-9448-e8d97c19d1fa",
+ "version": 1,
+ "run_id": "run_20d4b602ba8a",
+ "verdict": "INSUFFICIENT_EVIDENCE",
+ "stability": "STABLE",
+ "score": null,
+ "confidence": null,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "weights": {
+  "demand_pain": 25.0,
+  "competition": 20.0,
+  "differentiation": 20.0,
+  "feasibility": 15.0,
+  "risk": 15.0,
+  "learning": 5.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "n_sources": 29,
+    "n_platforms": 4,
+    "complaint_count": 3,
+    "trend_growth": 0.0,
+    "recency_share": 0.5
+   },
+   "reason": "no evidence",
+   "rubric_version": "demand_pain@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "competition",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.5
+   },
+   "reason": "no evidence",
+   "rubric_version": "competition@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "max_similarity": 0.1645,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 3
+   },
+   "reason": "no evidence",
+   "rubric_version": "differentiation@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "feasibility",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "available_hours": 960,
+    "estimated_effort_hours": 75.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true
+   },
+   "reason": "no valid evidence ids",
+   "rubric_version": "feasibility@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "risk",
+   "score": 4.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_d1e6944b#c0"
+   ],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false,
+    "feature_prior": 5.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The application handles student education data, which is regulated under FERPA and requires proper consent and privacy compliance. This represents a moderate risk with standard legal mitigations. [model 3.0, prior 5.0, alpha 0.6]",
+   "rubric_version": "risk@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "learning",
+   "score": 1.5,
+   "confidence": 0.19999999999999998,
+   "evidence_ids": [
+    "card_712ab43b#c0"
+   ],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5,
+    "feature_prior": 1.0,
+    "model_score": 2.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The project involves building an educational quiz generator within an edtech domain, mostly reusing standard web development skills. It offers limited new learning value for a student proficient in Python and React. [model 2.0, prior 1.0, alpha 0.6]",
+   "rubric_version": "learning@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  }
+ ],
+ "weakest_dimension": null,
+ "what_would_make_go": [],
+ "sensitivity": {
+  "runs": 0,
+  "flipped": 0,
+  "flips": [],
+  "note": "decided before scoring (gate / abstention / confidence)"
+ },
+ "reasons": [
+  "4 of 4 unscored dimensions: found nothing in the knowledge base that bears on it"
+ ],
+ "missing": [
+  "demand pain: found nothing in the knowledge base that bears on it",
+  "competition: found nothing in the knowledge base that bears on it",
+  "differentiation: found nothing in the knowledge base that bears on it",
+  "feasibility: found nothing in the knowledge base that bears on it"
+ ],
+ "versions": {
+  "engine": "m11@v2",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "claims": [
+  {
+   "claim_id": "cl_risk",
+   "text": "The application handles student education data, which is regulated under FERPA and requires proper consent and privacy compliance. This represents a moderate risk with standard legal mitigations.",
+   "evidence_ids": [
+    "card_d1e6944b#c0"
+   ],
+   "dimension": "risk",
+   "facts": [
+    {
+     "evidence_id": "card_d1e6944b#c0",
+     "quote": "With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student."
+    }
+   ],
+   "known_numbers": [
+    29.0,
+    4.0,
+    3.0,
+    0.0,
+    0.5,
+    0.1645,
+    960.0,
+    75.0,
+    0.25,
+    20.0,
+    16.0,
+    477.0,
+    320.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student.",
+   "checked_evidence_ids": [
+    "card_d1e6944b#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_d1e6944b#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_learning",
+   "text": "The project involves building an educational quiz generator within an edtech domain, mostly reusing standard web development skills. It offers limited new learning value for a student proficient in Python and React.",
+   "evidence_ids": [
+    "card_712ab43b#c0"
+   ],
+   "dimension": "learning",
+   "facts": [
+    {
+     "evidence_id": "card_712ab43b#c0",
+     "quote": "ai-tutor anki-alternative canvas-lms edtech education electron exam-preparation flashcards fsrs llama-cpp local-llm moodle notebooklm-alternative ollama open-source quiz-generator spaced-repetition students study-app study-tool"
+    }
+   ],
+   "known_numbers": [
+    29.0,
+    4.0,
+    3.0,
+    0.0,
+    0.5,
+    0.1645,
+    960.0,
+    75.0,
+    0.25,
+    20.0,
+    16.0,
+    477.0,
+    320.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "ai-tutor anki-alternative canvas-lms edtech education electron exam-preparation flashcards fsrs llama-cpp local-llm moodle notebooklm-alternative ollama open-source quiz-generator spaced-repetition students study-app study-tool",
+   "checked_evidence_ids": [
+    "card_712ab43b#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_712ab43b#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  }
+ ],
+ "challenge_log": [],
+ "cache_hit": false,
+ "evidence": {
+  "card_d1e6944b#c0": {
+   "evidence_id": "card_d1e6944b#c0",
+   "card_id": "card_d1e6944b",
+   "quote": "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student. shall be prohibited from permitting",
+   "source": "policy",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap31-subchapIII-part4-sec1232g.htm",
+   "retrieved_at": "2026-12-05T09:31:39.218271Z",
+   "score": -10.04517936706543,
+   "rank": 1,
+   "card_name": "US Code: FERPA, 20 USC 1232g (student education records, schools)",
+   "published_at": null,
+   "niche": "policy"
+  },
+  "card_712ab43b#c0": {
+   "evidence_id": "card_712ab43b#c0",
+   "card_id": "card_712ab43b",
+   "quote": "Works with ChatGPT, Claude or a local LLM. ai-tutor anki-alternative canvas-lms edtech education electron exam-preparation flashcards fsrs llama-cpp local-llm moodle notebooklm-alternative ollama open-source quiz-generator spaced-repetition students study-app study-tool",
+   "source": "github",
+   "url": "https://github.com/luumlabs/aula",
+   "retrieved_at": "2026-12-05T09:31:39.076346Z",
+   "score": -5.4984130859375,
+   "rank": 2,
+   "card_name": "luumlabs/aula",
+   "published_at": "2026-10-28",
+   "niche": "ai-tutor"
+  }
+ },
+ "notes": [
+  "abstained: demand_pain, competition, differentiation, feasibility",
+  "repaired after one more answer from the scorer: cl_risk",
+  "unsupported claims were removed and M11 recomputed the verdict",
+  "verdict not cached: a fallback model answered, not the configured one"
+ ],
+ "degraded": false,
+ "partial": false,
+ "needs_input": [],
+ "related": [
+  {
+   "card_name": "Luciole Mono \u2013 terminal font designed for legibility",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Luciole Mono \u2013 terminal font designed for legibility TLDR : Atkinson Hyperlegible Mono alternative Luciole Mono is a vibe-clauded derivative of Luciole.Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan P",
+   "url": "https://scriptor-pro.github.io/luciole-mono"
+  },
+  {
+   "card_name": "Outloud Reader \u2013 native text to speech app for iOS and Android",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Outloud Reader \u2013 native text to speech app for iOS and Android Hi HN, One day I built a native \"Outloud Reader\" application for IOS and Android devices that reads any photo page, PDF or text out aloud in a natural voice and highlighting eac",
+   "url": "https://outloudreader.app/"
+  },
+  {
+   "card_name": "alyssaxuu/screenity",
+   "platform": "github",
+   "month": "2020-11",
+   "quote": "alyssaxuu/screenity The free and privacy-friendly screen recorder with no limits \ud83c\udfa5 annotation annotation-tool audio camera chrome-extension design editor ffmpeg javascript productivity recorder screen-capture screen-recorder screencast tens",
+   "url": "https://github.com/alyssaxuu/screenity"
+  },
+  {
+   "card_name": "Footprint \u2013 Visual electronics learning, encyclopedia, and part search",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Footprint \u2013 Visual electronics learning, encyclopedia, and part search",
+   "url": "https://usefootprint.app/"
+  },
+  {
+   "card_name": "Google Play: Families policy (apps for children) (children, mobile apps)",
+   "platform": "policy",
+   "month": null,
+   "quote": "If the target audiences of your app is children and older audiences, the following are prohibited when serving ads to children or users of unknown age: Disruptive monetization and advertising, including monetization and advertising that tak",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9893335"
+  },
+  {
+   "card_name": "Mistfall \u2013 a free Mac screen saver inspired by Syntrillium's Snoqualmie",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Mistfall \u2013 a free Mac screen saver inspired by Syntrillium's Snoqualmie",
+   "url": "https://github.com/dsomar/Mistfall"
+  },
+  {
+   "card_name": "tutors-sdk/tutors",
+   "platform": "github",
+   "month": "2022-06",
+   "quote": "tutors-sdk/tutors The core Tutors Reader application. edtech education educational-technology elearning hacktoberfest holopin sveltekit",
+   "url": "https://github.com/tutors-sdk/tutors"
+  },
+  {
+   "card_name": "HugeCatLab/ChatTutor",
+   "platform": "github",
+   "month": "2025-11",
+   "quote": "HugeCatLab/ChatTutor \ud83d\udc68\ud83c\udfeb ChatTutor: Visual and Interactive AI Tutor ai ai-education education llm stem",
+   "url": "https://github.com/HugeCatLab/ChatTutor"
+  },
+  {
+   "card_name": "YouTube: API Services Terms of Service (YouTube API, children)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Children's Online Privacy (COPPA) and E.U.",
+   "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service"
+  },
+  {
+   "card_name": "Factoroids \u2013 Mental Maths Game",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "Factoroids \u2013 Mental Maths Game",
+   "url": "https://rupertlinacre.com/facteroids"
+  }
+ ],
+ "abstention_causes": {
+  "demand_pain": {
+   "cause": "no_evidence",
+   "detail": "no evidence"
+  },
+  "competition": {
+   "cause": "no_evidence",
+   "detail": "no evidence"
+  },
+  "differentiation": {
+   "cause": "no_evidence",
+   "detail": "no evidence"
+  },
+  "feasibility": {
+   "cause": "no_evidence",
+   "detail": "no valid evidence ids"
+  }
+ },
+ "engine_reasons": [
+  "abstained (no evidence): demand_pain, competition, differentiation, feasibility; 2 of 6 scored, at least 4 needed"
+ ],
+ "changes": [],
+ "verdict_input": {
+  "idea_id": "141b4167-1e86-4fc8-9448-e8d97c19d1fa",
+  "version": 1,
+  "run_id": "run_20d4b602ba8a",
+  "profile": {
+   "goal": "startup",
+   "hours_per_week": 20,
+   "weeks_available": 16,
+   "team_size": 3
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "n_sources": 29,
+     "n_platforms": 4,
+     "complaint_count": 3,
+     "trend_growth": 0.0,
+     "recency_share": 0.5
+    },
+    "reason": "no evidence",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "competition",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.5
+    },
+    "reason": "no evidence",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "differentiation",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "max_similarity": 0.1645,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 3
+    },
+    "reason": "no evidence",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "feasibility",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "available_hours": 960,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true
+    },
+    "reason": "no valid evidence ids",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "risk",
+    "score": 4.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_d1e6944b#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The application handles student education data, which is regulated under FERPA and requires proper consent and privacy compliance. This represents a moderate risk with standard legal mitigations. [model 3.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "learning",
+    "score": 1.5,
+    "confidence": 0.19999999999999998,
+    "evidence_ids": [
+     "card_712ab43b#c0"
+    ],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5,
+     "feature_prior": 1.0,
+     "model_score": 2.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The project involves building an educational quiz generator within an edtech domain, mostly reusing standard web development skills. It offers limited new learning value for a student proficient in Python and React. [model 2.0, prior 1.0, alpha 0.6]",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   }
+  ],
+  "gate_inputs": {
+   "n_sources": 22,
+   "n_platforms": 3,
+   "estimated_effort_hours": 75.0,
+   "risk_blocker": null,
+   "duplicate_of": null
+  },
+  "objections_accepted": []
+ }
+}

@@ -1,0 +1,790 @@
+{
+ "idea_id": "74dfd586-e268-4bb3-99e3-5fe3beeae73a",
+ "version": 1,
+ "run_id": "run_3d27cd66f985",
+ "verdict": "PIVOT",
+ "stability": "STABLE",
+ "score": 67.3333,
+ "confidence": 0.72,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "weights": {
+  "demand_pain": 15.0,
+  "competition": 15.0,
+  "differentiation": 15.0,
+  "feasibility": 25.0,
+  "risk": 10.0,
+  "learning": 20.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": 3.5,
+   "confidence": 0.8,
+   "evidence_ids": [
+    "card_54c8b1cf#c0",
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "features": {
+    "n_sources": 30,
+    "n_platforms": 4,
+    "complaint_count": 14,
+    "trend_growth": 0.0,
+    "recency_share": 0.3,
+    "feature_prior": 4.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "There are multiple sources indicating a desire for local software dealing with receipts, invoices, and table extraction from scanned documents into spreadsheets. However, direct mentions of a folder-watching tool specifically extracting totals from scanned receipts are limited. [model 3.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "demand_pain@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "competition",
+   "score": 4.0,
+   "confidence": 0.8,
+   "evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0",
+    "card_cebbd6c9#c0"
+   ],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.4951,
+    "feature_prior": 4.0,
+    "model_score": 4.0,
+    "alpha_model": 0.6
+   },
+   "reason": "There are related tools for offline table extraction and document scanning, but few direct solutions that watch a folder specifically for scanned receipts to export totals into a spreadsheet. The niche is relatively uncrowded with small utility tools. [model 4.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "competition@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "max_similarity": 0.2377,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 14,
+    "feature_prior": 3.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "abstained: claim not supported by its evidence",
+   "rubric_version": "differentiation@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "feasibility",
+   "score": 4.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_e2d76c6c#c0"
+   ],
+   "features": {
+    "available_hours": 240,
+    "estimated_effort_hours": 75.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true,
+    "feature_prior": 3.0,
+    "model_score": 5.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The estimated effort easily fits within the available hours, and existing Python tools support offline document processing. The student's skills align well with the technical requirements. [model 5.0, prior 3.0, alpha 0.6]",
+   "rubric_version": "feasibility@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "risk",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false
+   },
+   "reason": "no valid evidence ids",
+   "rubric_version": "risk@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "learning",
+   "score": 2.0,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5,
+    "feature_prior": 1.0,
+    "model_score": 3.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The project involves building an offline Python utility for document and table extraction, utilizing the student's existing Python skills in a practical desktop domain. It provides a solid portfolio piece involving data extraction and file processing. [model 3.0, prior 1.0, alpha 0.6]",
+   "rubric_version": "learning@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  }
+ ],
+ "weakest_dimension": "learning",
+ "what_would_make_go": [],
+ "sensitivity": {
+  "runs": 14,
+  "flipped": 0,
+  "flips": [],
+  "note": null
+ },
+ "reasons": [
+  "score covers 4 of 6 dimensions; unscored: differentiation, risk",
+  "score 67.33 between T_no and T_go; weakest dimension: learning"
+ ],
+ "missing": [
+  "evidence for differentiation",
+  "evidence for risk"
+ ],
+ "versions": {
+  "engine": "m11@v2",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "claims": [
+  {
+   "claim_id": "cl_demand_pain",
+   "text": "There are multiple sources indicating a desire for local software dealing with receipts, invoices, and table extraction from scanned documents into spreadsheets. However, direct mentions of a folder-watching tool specifically extracting totals from scanned receipts are limited.",
+   "evidence_ids": [
+    "card_54c8b1cf#c0",
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "dimension": "demand_pain",
+   "facts": [
+    {
+     "evidence_id": "card_54c8b1cf#c0",
+     "quote": "A local software to create invoices and receipts I desire a local software (a software that runs directly on an operating system without requiring a web browser and/or a web server) to create invoices and receipts which is: FOSS Windows and Linux oriented Can be easily synced with data"
+    },
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "quote": "Offline Python table extractor for digital and scanned PDFs"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "quote": "The fastest and most accurate way to convert bank statements to Excel"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    14.0,
+    0.0,
+    0.3,
+    0.4951,
+    0.2377,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    484.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "A local software to create invoices and receipts I desire a local software (a software that runs directly on an operating system without requiring a web browser and/or a web server) to create invoices and receipts which is: FOSS Windows and Linux oriented Can be easily synced with data",
+   "checked_evidence_ids": [
+    "card_54c8b1cf#c0",
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_54c8b1cf#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "ok": false,
+     "reason": "quote is not about this idea"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_competition",
+   "text": "There are related tools for offline table extraction and document scanning, but few direct solutions that watch a folder specifically for scanned receipts to export totals into a spreadsheet. The niche is relatively uncrowded with small utility tools.",
+   "evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0",
+    "card_cebbd6c9#c0"
+   ],
+   "dimension": "competition",
+   "facts": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "quote": "Offline Python table extractor for digital and scanned PDFs"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "quote": "The fastest and most accurate way to convert bank statements to Excel"
+    },
+    {
+     "evidence_id": "card_cebbd6c9#c0",
+     "quote": "Simple open source document scan/tag/catalog more lightweight than Alfresco"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    14.0,
+    0.0,
+    0.3,
+    0.4951,
+    0.2377,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    484.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Offline Python table extractor for digital and scanned PDFs",
+   "checked_evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0",
+    "card_cebbd6c9#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_cebbd6c9#c0",
+     "ok": false,
+     "reason": "quote is not about this idea"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_differentiation",
+   "text": "The idea shares minor differences in automation (folder watching) compared to existing local invoice and receipt software.",
+   "evidence_ids": [
+    "card_54c8b1cf#c0"
+   ],
+   "dimension": "differentiation",
+   "facts": [
+    {
+     "evidence_id": "card_54c8b1cf#c0",
+     "quote": "A local software to create invoices and receipts I desire a local software (a software that runs directly on an operating system without requiring a web browser and/or a web server) to create invoices and receipts which is: FOSS Windows and Linux oriented Can be easily synced with data"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    14.0,
+    0.0,
+    0.3,
+    0.4951,
+    0.2377,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    484.0,
+    120.0
+   ],
+   "supported": false,
+   "reason": "quote is not about this idea",
+   "supporting_quote": null,
+   "checked_evidence_ids": [
+    "card_54c8b1cf#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_54c8b1cf#c0",
+     "ok": false,
+     "reason": "quote is not about this idea"
+    }
+   ],
+   "removed": true
+  },
+  {
+   "claim_id": "cl_feasibility",
+   "text": "The estimated effort easily fits within the available hours, and existing Python tools support offline document processing. The student's skills align well with the technical requirements.",
+   "evidence_ids": [
+    "card_e2d76c6c#c0"
+   ],
+   "dimension": "feasibility",
+   "facts": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "quote": "Offline Python table extractor for digital and scanned PDFs"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    14.0,
+    0.0,
+    0.3,
+    0.4951,
+    0.2377,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    484.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Offline Python table extractor for digital and scanned PDFs",
+   "checked_evidence_ids": [
+    "card_e2d76c6c#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_learning",
+   "text": "The project involves building an offline Python utility for document and table extraction, utilizing the student's existing Python skills in a practical desktop domain. It provides a solid portfolio piece involving data extraction and file processing.",
+   "evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "dimension": "learning",
+   "facts": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "quote": "Offline Python table extractor for digital and scanned PDFs"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "quote": "The fastest and most accurate way to convert bank statements to Excel"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    14.0,
+    0.0,
+    0.3,
+    0.4951,
+    0.2377,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    484.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Offline Python table extractor for digital and scanned PDFs",
+   "checked_evidence_ids": [
+    "card_e2d76c6c#c0",
+    "card_87a66bc1#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_e2d76c6c#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_87a66bc1#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  }
+ ],
+ "challenge_log": [
+  {
+   "claim_id": "cl_differentiation",
+   "outcome": "removed",
+   "reason": "quote is not about this idea"
+  }
+ ],
+ "cache_hit": false,
+ "evidence": {
+  "card_54c8b1cf#c0": {
+   "evidence_id": "card_54c8b1cf#c0",
+   "card_id": "card_54c8b1cf",
+   "quote": "A local software to create invoices and receipts I desire a local software (a software that runs directly on an operating system without requiring a web browser and/or a web server) to create invoices and receipts which is: FOSS Windows and Linux oriented Can be easily synced with data",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/75101/a-local-software-to-create-invoices-and-receipts",
+   "retrieved_at": "2026-12-05T09:56:30.799673Z",
+   "score": -5.901254653930664,
+   "rank": 1,
+   "card_name": "A local software to create invoices and receipts",
+   "published_at": "2020-06-23",
+   "niche": "online-payment"
+  },
+  "card_e2d76c6c#c0": {
+   "evidence_id": "card_e2d76c6c#c0",
+   "card_id": "card_e2d76c6c",
+   "quote": "Offline Python table extractor for digital and scanned PDFs",
+   "source": "hackernews",
+   "url": "https://github.com/vitali84/pdf-to-csv-table-extactor",
+   "retrieved_at": "2026-12-05T09:56:30.799673Z",
+   "score": -6.51235818862915,
+   "rank": 2,
+   "card_name": "Offline Python table extractor for digital and scanned PDFs",
+   "published_at": "2026-11-28",
+   "niche": null
+  },
+  "card_87a66bc1#c0": {
+   "evidence_id": "card_87a66bc1#c0",
+   "card_id": "card_87a66bc1",
+   "quote": "The fastest and most accurate way to convert bank statements to Excel",
+   "source": "hackernews",
+   "url": "https://bayainy.com/en",
+   "retrieved_at": "2026-12-05T09:56:30.799673Z",
+   "score": -9.122705459594727,
+   "rank": 8,
+   "card_name": "The fastest and most accurate way to convert bank statements to Excel",
+   "published_at": "2026-11-27",
+   "niche": null
+  },
+  "card_cebbd6c9#c0": {
+   "evidence_id": "card_cebbd6c9#c0",
+   "card_id": "card_cebbd6c9",
+   "quote": "(Try searching for \"alternative to paperport\") Requirements Local to my desktop Integrated scan to PDF (TWAIN preferred but I can live with WIA) Documents live in the filesystem at their original location; catalog/database stores only metadata UI with Standard file management tools: Windows Explorer",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/21328/simple-open-source-document-scan-tag-catalog-more-lightweight-than-alfresco",
+   "retrieved_at": "2026-12-05T09:56:30.776151Z",
+   "score": -9.348528861999512,
+   "rank": 8,
+   "card_name": "Simple open source document scan/tag/catalog more lightweight than Alfresco",
+   "published_at": "2015-07-20",
+   "niche": "document-management"
+  }
+ },
+ "notes": [
+  "abstained: risk",
+  "repaired after one more answer from the scorer: cl_learning",
+  "claims removed as unsupported: cl_differentiation",
+  "unsupported claims were removed and M11 recomputed the verdict",
+  "verdict not cached: a fallback model answered, not the configured one"
+ ],
+ "degraded": false,
+ "partial": false,
+ "needs_input": [],
+ "related": [
+  {
+   "card_name": "Where can I find a GUI tool to duplicate files across a system as they change?",
+   "platform": "stackexchange",
+   "month": "2017-09",
+   "quote": "a period of time (e.g. a few days) in case I'm making significant changes to it so I don't get bothered by the tool.",
+   "url": "https://softwarerecs.stackexchange.com/questions/45955/where-can-i-find-a-gui-tool-to-duplicate-files-across-a-system-as-they-change"
+  },
+  {
+   "card_name": "Tool for indexing, processing and generally managing digitalized documents",
+   "platform": "stackexchange",
+   "month": "2018-03",
+   "quote": "Tool for indexing, processing and generally managing digitalized documents I'm currently trying to switch from archiving and storing my documents in a physical form to a digitalized one.",
+   "url": "https://softwarerecs.stackexchange.com/questions/49366/tool-for-indexing-processing-and-generally-managing-digitalized-documents"
+  },
+  {
+   "card_name": "Meta: Platform Terms for developers (Facebook and Instagram data)",
+   "platform": "policy",
+   "month": null,
+   "quote": "You may only share Platform Data in compliance with these Terms (including Sections 3.a (\u201cProhibited Practices\u201d), 3.b (\u201cAdditional Terms for Restricted Platform Data\u201d), 4 (\u201cPrivacy Policy\u201d), and 5 (\u201cService Providers and Tech Providers\u201d)), ",
+   "url": "https://developers.facebook.com/terms"
+  },
+  {
+   "card_name": "A local-only expense tracker in one HTML file (no server, no network)",
+   "platform": "hackernews",
+   "month": "2026-11",
+   "quote": "A local-only expense tracker in one HTML file (no server, no network)",
+   "url": "https://wydatki-app.github.io/wydatki"
+  },
+  {
+   "card_name": "Receipt OCR & Personal Finance Management app for Android?",
+   "platform": "stackexchange",
+   "month": "2014-05",
+   "quote": "(preferably with option to collaborate with other people, like for team or home spending?) I imagine following workflow: make photo of receipt Main requirement : it's automatically OCR into list of bought items and their price (list of item",
+   "url": "https://softwarerecs.stackexchange.com/questions/4194/receipt-ocr-personal-finance-management-app-for-android"
+  },
+  {
+   "card_name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Please see Section H of our Terms of Service for our API Terms.",
+   "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies"
+  },
+  {
+   "card_name": "aardappel/treesheets",
+   "platform": "github",
+   "month": "2013-06",
+   "quote": "aardappel/treesheets Hierarchical spreadsheet: a free-form data organizer that replaces outliners, mind maps and spreadsheets. brainstorming cpp cpp20 cross-platform desktop-app hierarchical-data knowledge-management linux lobster mind-map ",
+   "url": "https://github.com/aardappel/treesheets"
+  },
+  {
+   "card_name": "Please recommend a document parsing tool for vb.net and asp.net based application.",
+   "platform": "stackexchange",
+   "month": "2015-03",
+   "quote": "For this reason we are looking for an alternative document parsing and filtering tool.",
+   "url": "https://softwarerecs.stackexchange.com/questions/17687/please-recommend-a-document-parsing-tool-for-vb-net-and-asp-net-based-applicatio"
+  },
+  {
+   "card_name": "Manual, graphical folder comparison software on Linux",
+   "platform": "stackexchange",
+   "month": "2014-08",
+   "quote": "Manual, graphical folder comparison software on Linux There are dozens of file/folder comparison/sync/merge tools but I am looking for a specific graphical interface and functionality that is quite simple yet unfortunately quite hard to fin",
+   "url": "https://softwarerecs.stackexchange.com/questions/10916/manual-graphical-folder-comparison-software-on-linux"
+  },
+  {
+   "card_name": "Chrome Web Store: User Data FAQ (browser extension, user data)",
+   "platform": "policy",
+   "month": null,
+   "quote": "The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.",
+   "url": "https://developer.chrome.com/docs/webstore/program-policies/user-data-faq"
+  }
+ ],
+ "abstention_causes": {
+  "differentiation": {
+   "cause": "claim_removed",
+   "detail": "quote is not about this idea"
+  },
+  "risk": {
+   "cause": "no_evidence",
+   "detail": "no valid evidence ids"
+  }
+ },
+ "changes": [],
+ "verdict_input": {
+  "idea_id": "74dfd586-e268-4bb3-99e3-5fe3beeae73a",
+  "version": 1,
+  "run_id": "run_3d27cd66f985",
+  "profile": {
+   "goal": "portfolio",
+   "hours_per_week": 10,
+   "weeks_available": 12,
+   "team_size": 2
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 3.5,
+    "confidence": 0.8,
+    "evidence_ids": [
+     "card_54c8b1cf#c0",
+     "card_e2d76c6c#c0",
+     "card_87a66bc1#c0"
+    ],
+    "features": {
+     "n_sources": 30,
+     "n_platforms": 4,
+     "complaint_count": 14,
+     "trend_growth": 0.0,
+     "recency_share": 0.3,
+     "feature_prior": 4.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "There are multiple sources indicating a desire for local software dealing with receipts, invoices, and table extraction from scanned documents into spreadsheets. However, direct mentions of a folder-watching tool specifically extracting totals from scanned receipts are limited. [model 3.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "competition",
+    "score": 4.0,
+    "confidence": 0.8,
+    "evidence_ids": [
+     "card_e2d76c6c#c0",
+     "card_87a66bc1#c0",
+     "card_cebbd6c9#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.4951,
+     "feature_prior": 4.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "There are related tools for offline table extraction and document scanning, but few direct solutions that watch a folder specifically for scanned receipts to export totals into a spreadsheet. The niche is relatively uncrowded with small utility tools. [model 4.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "differentiation",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "max_similarity": 0.2377,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 14,
+     "feature_prior": 3.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "abstained: claim not supported by its evidence",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "feasibility",
+    "score": 4.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_e2d76c6c#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true,
+     "feature_prior": 3.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The estimated effort easily fits within the available hours, and existing Python tools support offline document processing. The student's skills align well with the technical requirements. [model 5.0, prior 3.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "risk",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false
+    },
+    "reason": "no valid evidence ids",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "learning",
+    "score": 2.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_e2d76c6c#c0",
+     "card_87a66bc1#c0"
+    ],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5,
+     "feature_prior": 1.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The project involves building an offline Python utility for document and table extraction, utilizing the student's existing Python skills in a practical desktop domain. It provides a solid portfolio piece involving data extraction and file processing. [model 3.0, prior 1.0, alpha 0.6]",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   }
+  ],
+  "gate_inputs": {
+   "n_sources": 23,
+   "n_platforms": 3,
+   "estimated_effort_hours": 75.0,
+   "risk_blocker": null,
+   "duplicate_of": null
+  },
+  "objections_accepted": []
+ }
+}

@@ -3,6 +3,8 @@
 Generated from `02_REQUIREMENTS.md` (regenerate with `python scripts/gen_rtm.py`). Columns: requirement → spec doc → phase → where it is tested → evidence for the report.
 Status set 2026-11-30 for every row from the tests and committed results named in the report (Appendix A) and the audits in `docs/audits/2026-11-29/`; a module-level proof is the `Tested in` column, the known gaps are written into the row. Agents: change **Status** (☐ → 🟡 in progress → ✅ done + PR #) as work completes. A requirement is ✅ only when tested AND evidenced.
 
+**Reading note, 2026-12-05.** The ✅ marks were set on 2026-11-30 from tests and committed results; they were not re-proven on the current main. Known differences: (1) FR-U2a and FR-U2b are now 🟡: in the proof run on tag a92f244 Discover failed (free-tier HTTP 429 and a budget overrun; see `docs/report/evidence/final/INDEX.md` on branch `docs/final-evidence`). (2) On that tag FR-U4 (approval), FR-U5a/b (clarifying questions) and FR-U8 (challenge) were not tried in the browser. (3) On main's tag no run produced a GO or a PIVOT, so any row that needs a GO or PIVOT on live data is shown only by tests and saved branch-build outputs. The matrix was not regenerated (`scripts/gen_rtm.py` would reset every status).
+
 | ID | Requirement | Source | Spec | Phase | Tested in | Evidence | Status |
 |---|---|---|---|---|---|---|---|
 | R-01 | Group of 2. Both members commit code. | D1.3 | CLAUDE.md, 15, 23 | P0/P12 | PR template, gitleaks, contribution check | AI log, ADRs, contribution table | ✅ |
@@ -19,8 +21,8 @@ Status set 2026-11-30 for every row from the tests and committed results named i
 | FR-U1a | Sign up (email + password), log in. | D2 U1, G3 | 01 §3, 22 | P2,P7 | gateway API tests + UI component tests + E2E | screenshot: profile | ✅ |
 | FR-U1b | Save, read, edit profile: skills, hours_per_week, weeks_available, team_size, compute (laptop/free_gpu/paid), goal (startup/portfolio/course_project), interests. | D2 U1, G2.1 | 01 §3, 22 | P2,P7 | gateway API tests + UI component tests + E2E | screenshot: profile | ✅ |
 | FR-U1c | Profile changes later recommendations (profile version in cache keys; weights from goal; feasibility from hours). | D2 U1, D4 M2 | 01 §3, 22 | P2,P7 | gateway API tests + UI component tests + E2E | screenshot: profile | ✅ |
-| FR-U2a | Discover in a niche or in general; returns ranked list; each idea has verdict + short reason. | D2 U2, D3.1 | 01 §3, 22 | P6,P7 | gateway API tests + UI component tests + E2E | screenshot: Discover results | ✅ |
-| FR-U2b | Discover proposes **new ideas built from gaps** found in data. | D1.1, D3.1 | 01 §3, 22 | P6,P7 | gateway API tests + UI component tests + E2E | screenshot: Discover results | ✅ |
+| FR-U2a | Discover in a niche or in general; returns ranked list; each idea has verdict + short reason. | D2 U2, D3.1 | 01 §3, 22 | P6,P7 | gateway API tests + UI component tests + E2E | screenshot: Discover results | 🟡 |
+| FR-U2b | Discover proposes **new ideas built from gaps** found in data. | D1.1, D3.1 | 01 §3, 22 | P6,P7 | gateway API tests + UI component tests + E2E | screenshot: Discover results | 🟡 |
 | FR-U3 | Live view: running agent, tool calls, spend, as they happen (SSE or WebSocket). | D2 U3, G3 | 01 §3, 22 | P5,P7 | gateway API tests + UI component tests + E2E | screenshot: live run/trace | ✅ |
 | FR-U4 | Expensive deep search: state cost, wait for approve/decline before exceeding budget. | D2 U4, D4 M3/M12, G7 | 01 §3, 22 | P5,P7 | gateway API tests + UI component tests + E2E | screenshot: approval dialog | ✅ |
 | FR-U5a | Validate own idea or a proposed one. | D1.1, D2 U5 | 01 §3, 22 | P5,P7 | gateway API tests + UI component tests + E2E | demo: clarifying question | ✅ |

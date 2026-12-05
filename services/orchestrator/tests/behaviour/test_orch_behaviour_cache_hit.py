@@ -154,7 +154,7 @@ async def test_the_key_names_every_version() -> None:
     h = Harness()
     await run(h)
     (key,) = h.world.cache
-    for part in (":idea_1:1:", ":p3:", ":rr1.q2:", ":ww1:", ":em11@v1"):
+    for part in (":idea_1:1:", ":p3:", ":rr1.q3:", ":ww1:", ":em11@v1"):
         assert part in key
 
 
