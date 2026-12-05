@@ -25,7 +25,7 @@ export function IdeaPage({ ideaId, version }: { ideaId: string; version: number 
         Idea card <span className="text-base font-normal text-[var(--muted)]">v{version}</span>
       </h1>
       {query.isPending && <p role="status">Loading the card…</p>}
-      {query.isError && <Alert>{errorMessage(query.error)}</Alert>}
+      {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
       {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <VerdictCard raw={card} />)}
       <Link to="/discover" className="text-sm underline">
         Back to discover

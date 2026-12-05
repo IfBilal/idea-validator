@@ -1,3 +1,4 @@
+import { plainText } from "@/lib/verdict";
 import { agentLabel, toolLabel } from "@/lib/runLabels";
 import type { RunPhase, RunState, Spend } from "@/lib/runState";
 import type { StreamStatus } from "@/lib/sse";
@@ -37,7 +38,7 @@ function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partia
   return (
     <div aria-label="Spend" className="space-y-1">
       <p className="text-sm">
-        <span className={warn ? "font-semibold text-amber-600 dark:text-amber-400" : ""}>
+        <span className={warn ? "font-semibold text-amber-700 dark:text-amber-400" : ""}>
           {money(used)} / {money(cap)}
         </span>
         <span className="text-[var(--muted)]">
@@ -51,7 +52,7 @@ function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partia
         aria-valuemax={100}
         aria-valuenow={Math.min(100, Math.round(ratio * 100))}
         aria-label="Budget used"
-        className="h-2 overflow-hidden rounded bg-[var(--border)]"
+        className="h-2 overflow-hidden rounded bg-[var(--border-input)]"
       >
         <div
           className={warn ? "h-full bg-amber-500" : "h-full bg-[var(--accent)]"}
@@ -67,21 +68,24 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
   return (
     <section aria-label="Live run" className="space-y-4 rounded-lg border border-[var(--border)] p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{PHASE_LABEL[state.phase]}</h2>
+        <div role="status" aria-live="polite">
+          <h2 className="text-lg font-semibold">{PHASE_LABEL[state.phase]}</h2>
+        </div>
         <span className="text-xs text-[var(--muted)]">
           {state.kind ? `${state.kind} run` : ""}
           {reconnecting ? " · reconnecting…" : ""}
         </span>
       </header>
       {state.currentAgent && (
-        <p>
+        <p role="status" aria-live="polite">
           Now: <strong>{agentLabel(state.currentAgent)}</strong>
           {state.round ? ` (round ${state.round})` : ""}
         </p>
       )}
+      <p className="text-sm text-[var(--muted)]">This usually takes a few minutes.</p>
       <SpendMeter spent={state.spent} budget={state.budget} />
       {state.steps.length > 0 && (
-        <ol aria-label="Steps" className="space-y-1 text-sm">
+        <ol aria-label="Steps" aria-live="off" className="space-y-1 text-sm">
           {stepGroups(state.steps).map((g) => (
             <li key={g.key} className="flex gap-2">
               <span aria-hidden>{g.status === "done" ? "✔" : "…"}</span>
@@ -104,7 +108,7 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
                 <span className="text-[var(--muted)]">{c.summary}</span>
                 {c.latencyMs !== undefined && <span>{c.latencyMs} ms</span>}
                 {c.cacheHit && <span className="rounded border border-[var(--border)] px-1">cache</span>}
-                {c.error && <span className="rounded border border-red-500 px-1 text-red-600">error</span>}
+                {c.error && <span className="rounded border border-red-500 px-1 text-red-700 dark:text-red-300">error</span>}
               </li>
             ))}
           </ul>
@@ -115,7 +119,7 @@ export function RunPanel({ state, status }: { state: RunState; status: StreamSta
           {state.phase === "failed"
             ? "The run could not finish."
             : "The run stopped because it reached its budget."}
-          {state.reason ? ` ${state.reason}` : ""}
+          {state.reason ? ` ${plainText(state.reason)}` : ""}
         </p>
       )}
     </section>

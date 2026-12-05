@@ -29,11 +29,32 @@ export const DIMENSION_LABEL: Record<Dimension, string> = {
 };
 
 export const GATES = ["evidence", "feasibility", "risk", "duplicate"] as const;
+const SNAKE = /\b[a-z]+(?:_[a-z]+)+\b/g;
+const CODE_TEXT: Record<string, string> = {
+  not_evaluated: "not checked yet",
+  scoring_failed: "the scoring step failed, which says nothing about your idea",
+  no_evidence: "no evidence was found",
+  budget_exhausted: "the run reached its budget",
+  token_budget: "the run reached its budget",
+  claim_removed: "the evidence did not support the claim",
+  feasibility_gate: "Feasibility",
+};
+/** Turns machine codes (snake_case) in a stop reason or error into plain words; unknown codes become a generic phrase. */
+export function plainText(text: string): string {
+  return text.replace(/abstained \(no evidence\)/gi, "not enough evidence to score").replace(SNAKE, (code) => CODE_TEXT[code] ?? "an internal problem");
+}
+
 export const GATE_LABEL: Record<string, string> = {
   evidence: "Evidence",
   feasibility: "Feasibility",
   risk: "Risk",
   duplicate: "Duplicate",
+};
+export const GATE_MEANING: Record<string, string> = {
+  evidence: "enough real sources back the idea",
+  feasibility: "you can build it with your time and skills",
+  risk: "no serious legal, safety or platform problem",
+  duplicate: "it is not a copy of something that already exists",
 };
 const GateState = z.enum(["pass", "fail", "not_evaluated"]);
 export type GateStateValue = z.infer<typeof GateState>;

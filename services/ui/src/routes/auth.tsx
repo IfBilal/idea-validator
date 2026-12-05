@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/form";
 import { safeRedirect, setSession } from "@/lib/auth";
+import { focusFirstInvalid } from "@/lib/focus";
 import { login, register } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { EMAIL, PASSWORD } from "@/lib/schemas";
@@ -44,6 +45,7 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
     const found = validate(email, password, false);
     setErrors(found);
     if (Object.keys(found).length === 0) mutation.mutate();
+    else focusFirstInvalid();
   }
 
   return (
@@ -112,6 +114,7 @@ export function RegisterPage() {
     const found = validate(email, password, true);
     setErrors(found);
     if (Object.keys(found).length === 0) mutation.mutate();
+    else focusFirstInvalid();
   }
 
   return (

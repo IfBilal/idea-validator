@@ -6,8 +6,10 @@ import {
   createRouter,
   redirect,
   useRouter,
+  useRouterState,
   type RouterHistory,
 } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { clearSession, getToken, safeRedirect, useIsAuthenticated } from "@/lib/auth";
 import { LoginPage, RegisterPage } from "@/routes/auth";
@@ -22,13 +24,39 @@ import { ValidatePage } from "@/routes/validate";
 function Shell() {
   const authed = useIsAuthenticated();
   const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const mainRef = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    // pages render their <h1> after loading data, so keep the title in step with it
+    const main = mainRef.current;
+    const setTitle = () => {
+      const h1 = main?.querySelector("h1")?.textContent?.trim();
+      document.title = h1 ? `${h1} - Idea Validator` : "Idea Validator";
+    };
+    setTitle();
+    const observer = new MutationObserver(setTitle);
+    if (main) observer.observe(main, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [pathname]);
+  useEffect(() => {
+    // move focus to the new page, but not on the first load (that would skip the skip link)
+    if (first.current) first.current = false;
+    else mainRef.current?.focus();
+  }, [pathname]);
   return (
     <div className="mx-auto max-w-5xl px-4">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:text-[var(--accent-fg)]"
+      >
+        Skip to content
+      </a>
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] py-4">
         <Link to="/" className="text-lg font-semibold">
           Idea Validator
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap items-center gap-4 text-sm text-[var(--muted)]">
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--muted)] [&_a]:inline-block [&_a]:py-1 [&_button]:py-1">
           {authed ? (
             <>
               <Link to="/validate">Validate</Link>
@@ -56,7 +84,7 @@ function Shell() {
           )}
         </nav>
       </header>
-      <main className="py-8">
+      <main id="main" ref={mainRef} tabIndex={-1} className="py-8 focus:outline-none">
         <Outlet />
       </main>
       <footer className="border-t border-[var(--border)] py-4 text-xs text-[var(--muted)]">

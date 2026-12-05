@@ -1,8 +1,12 @@
 import { ApiError } from "./api";
 
 /** Plain-language text for a failed call. Never shows server internals; keeps the request id for support. */
-export function errorMessage(error: unknown, overrides: { conflict?: string } = {}): string {
+export function errorMessage(error: unknown, overrides: { conflict?: string; lookup?: boolean } = {}): string {
   if (!(error instanceof ApiError)) return "Something went wrong. Please try again.";
+  // a page opened by id (idea, versions, trace): a missing or malformed id is a missing page, not a form mistake
+  if (error.code === "NOT_FOUND" || error.status === 404 || (overrides.lookup && error.code === "VALIDATION_ERROR")) {
+    return "We could not find that page. It may have been removed, or the link is wrong.";
+  }
   switch (error.code) {
     case "NETWORK":
       return error.message;

@@ -7,6 +7,8 @@ import {
   GATES,
   NEXT_STEP,
   GATE_LABEL,
+  GATE_MEANING,
+  plainText,
   MISSING_TEXT,
   hoursGap,
   parseCard,
@@ -73,7 +75,7 @@ function ClaimRow({ claim, card, onChallenge }: { claim: Claim; card: SettledCar
         {claim.supported === false && !claim.removed && <span className="text-xs">Not supported by its evidence</span>}
         {claim.removed && <span className="text-xs">Removed after a challenge</span>}
         {onChallenge && claim.claim_id && !claim.removed && (
-          <Button variant="outline" className="px-2 py-0.5 text-xs" onClick={() => onChallenge(claim)}>
+          <Button variant="outline" className="min-h-6 px-2 py-0.5 text-xs" onClick={() => onChallenge(claim)}>
             Challenge
           </Button>
         )}
@@ -220,8 +222,8 @@ function PartialView({ card }: { card: PartialCard }) {
       {(card.stop_reason || card.error || !needsInput) && (
         <p>
           {needsInput ? "The run also stopped early." : "The run stopped before a verdict could be given."}
-          {card.stop_reason ? ` Reason: ${card.stop_reason}.` : ""}
-          {card.error ? ` Problem: ${card.error}.` : ""}
+          {card.stop_reason ? ` Reason: ${plainText(card.stop_reason)}.` : ""}
+          {card.error ? ` Problem: ${plainText(card.error)}.` : ""}
         </p>
       )}
       {missing.length > 0 && (
@@ -238,14 +240,14 @@ function PartialView({ card }: { card: PartialCard }) {
 function Gates({ card }: { card: SettledCard }) {
   return (
     <div>
-      <h3 className="mb-1 font-medium">Gates</h3>
-      <ul aria-label="Gates" className="flex flex-wrap gap-3 text-sm">
+      <h3 className="mb-1 font-medium">Must-pass checks</h3>
+      <ul aria-label="Must-pass checks" className="space-y-1 text-sm">
         {GATES.map((gate) => {
           const state = card.gates[gate];
           return (
             <li key={gate} aria-label={`${GATE_LABEL[gate]}: ${state.replace("_", " ")}`}>
               <span aria-hidden>{state === "pass" ? "✔" : state === "fail" ? "✖" : "–"}</span> {GATE_LABEL[gate]}
-              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state})</span>
+              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state}): {GATE_MEANING[gate]}</span>
             </li>
           );
         })}
@@ -271,11 +273,11 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
               <div className="flex flex-wrap items-center gap-3">
                 <span className="w-40 font-medium">{DIMENSION_LABEL[d]}</span>
                 {!s || s.score === null ? (
-                  <span className="text-[var(--muted)]">no score (abstained)</span>
+                  <span className="text-[var(--muted)]">Not enough evidence to score</span>
                 ) : (
                   <>
                     <span>{String(s.score)} / 5</span>
-                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded bg-[var(--border)]">
+                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded bg-[var(--border-input)]">
                       <div className="h-full bg-[var(--accent)]" style={{ width: `${(s.score / 5) * 100}%` }} />
                     </div>
                   </>
@@ -378,7 +380,7 @@ export function VerdictCard({
       {reasons.length > 0 && (
         <ul aria-label="Why" className="list-disc pl-5 text-sm">
           {reasons.map((r, i) => (
-            <li key={`${i}-${r}`}>{r}</li>
+            <li key={`${i}-${r}`}>{plainText(r)}</li>
           ))}
         </ul>
       )}
@@ -445,7 +447,7 @@ export function VerdictCard({
                     <p>{c.text}</p>
                     {c.rationale && <p className="text-xs text-[var(--muted)]">{c.rationale}</p>}
                     {onApplyChange && (
-                      <Button variant="outline" className="px-2 py-0.5 text-xs" onClick={() => onApplyChange(c)}>
+                      <Button variant="outline" className="min-h-6 px-2 py-0.5 text-xs" onClick={() => onApplyChange(c)}>
                         Try this change
                       </Button>
                     )}
@@ -464,7 +466,7 @@ export function VerdictCard({
                     {w.change && <span>{w.change}. </span>}
                     {w.dimension && (
                       <span>
-                        {DIMENSION_LABEL[w.dimension as Dimension] ?? w.dimension}
+                        {DIMENSION_LABEL[w.dimension as Dimension] ?? plainText(w.dimension)}
                         {w.from !== null && w.from !== undefined && w.to !== null && w.to !== undefined
                           ? ` ${String(w.from)} → ${String(w.to)}`
                           : ""}

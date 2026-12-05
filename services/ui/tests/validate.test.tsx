@@ -104,7 +104,7 @@ describe("validate page", () => {
     const tools = await screen.findByRole("list", { name: "Tool calls" });
     expect(within(tools).getByText("kb.search")).toBeInTheDocument();
     expect(within(tools).getByText("cache")).toBeInTheDocument();
-    expect(screen.getByText(/\$0\.042 \/ \$0\.050/)).toHaveClass("text-amber-600"); // >= 80% of the budget
+    expect(screen.getByText(/\$0\.042 \/ \$0\.050/)).toHaveClass("text-amber-700"); // >= 80% of the budget
     expect(screen.getByRole("progressbar", { name: "Budget used" })).toHaveAttribute("aria-valuenow", "84");
   });
 
