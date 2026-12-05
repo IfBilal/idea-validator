@@ -418,3 +418,14 @@ def test_a_risk_claim_naming_a_product_the_evidence_never_names_is_removed() -> 
     assert find_unsupported_entities(claim, ["Personal data must be protected."], [], "risk") == [
         "Stripe"
     ]
+
+
+def test_a_lower_case_name_after_tools_such_as_is_still_a_name_in_a_risk_claim() -> None:
+    claim = "Tools such as notion already dominate."
+    assert "notion" in [
+        e.lower() for e in find_unsupported_entities(claim, ["consent and storage"], [], "risk")
+    ]
+    claim = "Apps such as notion already dominate."
+    assert "notion" in [
+        e.lower() for e in find_unsupported_entities(claim, ["consent and storage"], [], "risk")
+    ]

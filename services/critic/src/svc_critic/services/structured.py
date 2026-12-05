@@ -159,7 +159,9 @@ async def check_structured(
             (r.body for r in records),
             kb_names,
             dimension=claim.dimension,
-            policy_card_names=[r.card_name for r in records if r.source == "policy"],
+            policy_card_names=[
+                r.card_name for r in records if r.source == "policy" and claim.dimension == "risk"
+            ],
         )
     ]
     if unnamed:

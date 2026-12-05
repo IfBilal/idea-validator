@@ -20,6 +20,9 @@ from .competitors import matches_any
 _WORD = r"[A-Za-z][A-Za-z0-9&'-]*"
 _CAPITALISED = re.compile(r"(?<![A-Za-z0-9])[A-Z][A-Za-z0-9&'-]*(?: [A-Z][A-Za-z0-9&'-]*)*")
 _MIXED_CASE = re.compile(r"(?<![A-Za-z0-9])[a-z]+[A-Z][A-Za-z0-9]*")  # iPhone, eBay, macOS
+_MITIGATION_CUE = re.compile(
+    r"\b(?:mitigations?|measures?|safeguards?|controls?|practices?|steps?)\s*$"
+)
 _CUE_NAME = re.compile(
     r"\b(?:such as|including|like|versus|vs\.?|instead of|rather than|alternatives? to"
     rf"|competitors? (?:like|such as|include|are))\s+({_WORD})",
@@ -224,8 +227,8 @@ def extract_entities(text: str, dimension: str | None = None) -> list[str]:
     found.extend((m.start(), m.group(0)) for m in _MIXED_CASE.finditer(text))
     for match in _CUE_NAME.finditer(text):
         word = match.group(1)
-        cued = "competitor" in match.group(0).lower()
-        if dimension == "risk" and not word[0].isupper() and not cued:
+        before = text[max(0, match.start() - 24) : match.start()].lower()
+        if dimension == "risk" and not word[0].isupper() and _MITIGATION_CUE.search(before):
             continue  # "mitigations such as proper consent": a risk claim lists rules, not products
         if word.lower() not in _GENERIC_AFTER_CUE:
             found.append((match.start(1), word))
