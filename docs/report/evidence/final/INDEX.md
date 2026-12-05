@@ -11,7 +11,7 @@ One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #32
 | U3 live run (agent, tool calls, spend) | shown | a92f244 | screens/u3-live-run.png | every step label was "Coordinating the run": now folded to one line with a count |
 | U4 approval of an expensive deep search | not tried | | | |
 | U5 clarifying questions | not tried | | | |
-| U6 verdict card (gates, six scores with quotes, evidence links) | shown | a92f244 | screens/v-nogo-hours.png, screens/insufficient-new-sections.png | a card with GO or PIVOT from live data: none exists (see the note on risk) |
+| U6 verdict card (gates, six scores with quotes, evidence links) | shown | a92f244; GO and PIVOT cards on a75fd08 + 22e8082 + 240717a (PRs #331, #332, not merged) | screens/v-nogo-hours.png, screens/insufficient-new-sections.png; outputs/card-D021-GO.json (GO 73.1), outputs/card-D008-PIVOT.json, outputs/card-D022-PIVOT.json, outputs/card-D019-NOGO.json | the GO and PIVOT cards are saved JSON from runs on branch builds; no screenshot of them yet; the GO is a habit tracker with differentiation 2.0 and risk 5.0 from one policy quote, scored by a fallback model (gemini-flash) |
 | U7 what-if gives version 2 | shown | a92f244 | screens/u7-whatif-v2.png | before the fix of #328 a what-if version had no verdict row: History said "No verdict yet" and opening it returned HTTP 502 |
 | U8 challenge a claim | not tried | | | the button only exists on a settled card with a scored claim, on the Validate page |
 | U9 history and compare | shown | a92f244 | screens/u-history-2.png, screens/u9-compare.png | compare of a version made before the fix shows "No verdict yet" (test data) |
@@ -34,6 +34,6 @@ One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #32
 
 ## Known limits stated plainly
 
-- No valid run has produced a GO or a PIVOT on live data. Risk has no citable evidence in the corpus (scored on 1 of 78 idea-runs of the three dev runs, and that one is an absence claim); m11@v2 needs risk for a GO. The engine itself gives GO and PIVOT (outputs/worked-example.txt).
+- On tag a92f244 (main) no run produced a GO or a PIVOT: risk had no citable evidence (scored on 1 of 78 idea-runs). On the branch builds of #331 (policy source for risk) and #332 (softwarerecs for demand) the 26 dev ideas gave 1 GO (D021, in two separate runs), 2 PIVOT (D008, D022), 12 NO-GO, 11 INSUFFICIENT_EVIDENCE, with 39 of 156 dimensions scored (25%; 16 of the 26 rows fell back to gemini-flash, 2 were scorer errors). Files: outputs/dev8-policy-softwarerecs.rows.jsonl, root-cause-audit-2026-12-05.md. Not on main until Bilal reviews #331 and #332. U2 Discover still fails (see its row).
 - Absence claims ("no competitor", "no concern") are accepted with any quote.
 - Free-tier model quotas end after a few validations a day.

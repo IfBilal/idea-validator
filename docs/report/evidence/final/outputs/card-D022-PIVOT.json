@@ -1,0 +1,743 @@
+{
+ "idea_id": "205caab0-458a-4a42-9410-6c1cbddd19e7",
+ "version": 1,
+ "run_id": "run_a9f74131c4d4",
+ "verdict": "PIVOT",
+ "stability": "STABLE",
+ "score": 61.1765,
+ "confidence": 0.566,
+ "gates": {
+  "evidence": "pass",
+  "feasibility": "pass",
+  "risk": "pass",
+  "duplicate": "pass"
+ },
+ "weights": {
+  "demand_pain": 15.0,
+  "competition": 15.0,
+  "differentiation": 15.0,
+  "feasibility": 25.0,
+  "risk": 10.0,
+  "learning": 20.0
+ },
+ "thresholds": {
+  "T_go": 70.0,
+  "T_no": 50.0,
+  "floor": 1.5
+ },
+ "scores": [
+  {
+   "dimension": "demand_pain",
+   "score": 4.0,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_057d0e3c#c0",
+    "card_9f14ca3f#c0"
+   ],
+   "features": {
+    "n_sources": 30,
+    "n_platforms": 4,
+    "complaint_count": 19,
+    "trend_growth": 0.0,
+    "recency_share": 0.0667,
+    "feature_prior": 4.0,
+    "model_score": 4.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Multiple independent sources across different platforms describe the need for organized note-taking apps with folder hierarchies and search functionality. The evidence shows a clear and recurring demand for these features over time. [model 4.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "demand_pain@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "competition",
+   "score": 2.0,
+   "confidence": 0.5333333333333333,
+   "evidence_ids": [
+    "card_9242af03#c0",
+    "card_d1b22711#c0"
+   ],
+   "features": {
+    "n_competitors": 0,
+    "competitor_strength": 0.0,
+    "niche_saturation": 0.4951,
+    "feature_prior": 4.0,
+    "model_score": 1.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The note-taking space is extremely crowded with numerous established competitors, ranging from tech giants to specialized open-source tools. Building a basic app with folders and search faces severe market saturation and dominant incumbents. [model 1.0, prior 4.0, alpha 0.6]",
+   "rubric_version": "competition@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "differentiation",
+   "score": null,
+   "confidence": 0.0,
+   "evidence_ids": [],
+   "features": {
+    "max_similarity": 0.5145,
+    "unaddressed_gap_count": 0,
+    "complaint_count": 19
+   },
+   "reason": "no valid evidence ids",
+   "rubric_version": "differentiation@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": true,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "feasibility",
+   "score": 4.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "features": {
+    "available_hours": 240,
+    "estimated_effort_hours": 75.0,
+    "skill_overlap": 0.5,
+    "compute_fit": true,
+    "feature_prior": 3.0,
+    "model_score": 5.0,
+    "alpha_model": 0.6
+   },
+   "reason": "The estimated effort of 75 hours easily fits within the 240 available hours, and the team possesses matching React skills as evidenced by existing open-source React note-taking apps. Compute requirements are fully met by a standard laptop. [model 5.0, prior 3.0, alpha 0.6]",
+   "rubric_version": "feasibility@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "risk",
+   "score": 5.0,
+   "confidence": 0.26666666666666666,
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "features": {
+    "risk_flags": [],
+    "platform_dependency": false,
+    "feature_prior": 5.0,
+    "model_score": 5.0,
+    "alpha_model": 0.6
+   },
+   "reason": "No legal, privacy, or safety concerns found for a standard note-taking app. [model 5.0, prior 5.0, alpha 0.6]",
+   "rubric_version": "risk@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  },
+  {
+   "dimension": "learning",
+   "score": 1.0,
+   "confidence": 0.3,
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "features": {
+    "skill_novelty": 0,
+    "cv_signal": 0.25,
+    "skill_overlap": 0.5,
+    "feature_prior": 1.0,
+    "model_score": 1.0,
+    "alpha_model": 0.6
+   },
+   "reason": "Building a standard note-taking app with folders and search mostly repeats skills the student already possesses, providing minimal new learning value. It serves as a weak portfolio signal due to high saturation and low technical novelty. [model 1.0, prior 1.0, alpha 0.6]",
+   "rubric_version": "learning@v1",
+   "model": "hosted-gemini-flash",
+   "abstained": false,
+   "adjusted_by_challenge": 0.0,
+   "fallback": true,
+   "facts": null,
+   "assessment": null
+  }
+ ],
+ "weakest_dimension": "learning",
+ "what_would_make_go": [],
+ "sensitivity": {
+  "runs": 14,
+  "flipped": 0,
+  "flips": [],
+  "note": null
+ },
+ "reasons": [
+  "score covers 5 of 6 dimensions; unscored: differentiation",
+  "score 61.18 between T_no and T_go; weakest dimension: learning"
+ ],
+ "missing": [
+  "evidence for differentiation"
+ ],
+ "versions": {
+  "engine": "m11@v2",
+  "rubrics": "r1",
+  "profile_weights": "w1"
+ },
+ "claims": [
+  {
+   "claim_id": "cl_demand_pain",
+   "text": "Multiple independent sources across different platforms describe the need for organized note-taking apps with folder hierarchies and search functionality. The evidence shows a clear and recurring demand for these features over time.",
+   "evidence_ids": [
+    "card_057d0e3c#c0",
+    "card_9f14ca3f#c0"
+   ],
+   "dimension": "demand_pain",
+   "facts": [
+    {
+     "evidence_id": "card_057d0e3c#c0",
+     "quote": "Note Taking App for Android with Hierarchies I need recommendations for an Android smartphone note taking/note organizing app."
+    },
+    {
+     "evidence_id": "card_9f14ca3f#c0",
+     "quote": "I would like to be able to store notebooks in various folders, by project, similar to how you would store .txt or .docx files."
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    19.0,
+    0.0,
+    0.0667,
+    0.4951,
+    0.5145,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    489.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "Note Taking App for Android with Hierarchies I need recommendations for an Android smartphone note taking/note organizing app.",
+   "checked_evidence_ids": [
+    "card_057d0e3c#c0",
+    "card_9f14ca3f#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_057d0e3c#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_9f14ca3f#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_competition",
+   "text": "The note-taking space is extremely crowded with numerous established competitors, ranging from tech giants to specialized open-source tools. Building a basic app with folders and search faces severe market saturation and dominant incumbents.",
+   "evidence_ids": [
+    "card_9242af03#c0",
+    "card_d1b22711#c0"
+   ],
+   "dimension": "competition",
+   "facts": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote."
+    },
+    {
+     "evidence_id": "card_d1b22711#c0",
+     "quote": "Nemos \u2013 one searchable library for links, screenshots and notes (iOS)"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    19.0,
+    0.0,
+    0.0667,
+    0.4951,
+    0.5145,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    489.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote.",
+   "checked_evidence_ids": [
+    "card_9242af03#c0",
+    "card_d1b22711#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "ok": true,
+     "reason": "ok"
+    },
+    {
+     "evidence_id": "card_d1b22711#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_feasibility",
+   "text": "The estimated effort of 75 hours easily fits within the 240 available hours, and the team possesses matching React skills as evidenced by existing open-source React note-taking apps. Compute requirements are fully met by a standard laptop.",
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "dimension": "feasibility",
+   "facts": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote. asp-net-core dotnet-core electron foss hacktoberfest note-managment note-taking note-taking-app notebook notes notes-app open-source opensource privacy productivity react react-native reactjs"
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    19.0,
+    0.0,
+    0.0667,
+    0.4951,
+    0.5145,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    489.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote. asp-net-core dotnet-core electron foss hacktoberfest note-managment note-taking note-taking-app notebook notes notes-app open-source opensource privacy productivity react react-native reactjs",
+   "checked_evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_risk",
+   "text": "No legal, privacy, or safety concerns found for a standard note-taking app.",
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "dimension": "risk",
+   "facts": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "quote": "A fully open source & end-to-end encrypted note taking alternative to Evernote."
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    19.0,
+    0.0,
+    0.0667,
+    0.4951,
+    0.5145,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    489.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "A fully open source & end-to-end encrypted note taking alternative to Evernote.",
+   "checked_evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  },
+  {
+   "claim_id": "cl_learning",
+   "text": "Building a standard note-taking app with folders and search mostly repeats skills the student already possesses, providing minimal new learning value. It serves as a weak portfolio signal due to high saturation and low technical novelty.",
+   "evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "dimension": "learning",
+   "facts": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote."
+    }
+   ],
+   "known_numbers": [
+    30.0,
+    4.0,
+    19.0,
+    0.0,
+    0.0667,
+    0.4951,
+    0.5145,
+    0.5,
+    240.0,
+    75.0,
+    0.25,
+    10.0,
+    12.0,
+    2.0,
+    489.0,
+    120.0
+   ],
+   "supported": true,
+   "reason": "ok",
+   "supporting_quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote.",
+   "checked_evidence_ids": [
+    "card_9242af03#c0"
+   ],
+   "fact_results": [
+    {
+     "evidence_id": "card_9242af03#c0",
+     "ok": true,
+     "reason": "ok"
+    }
+   ],
+   "removed": false
+  }
+ ],
+ "challenge_log": [],
+ "cache_hit": false,
+ "evidence": {
+  "card_057d0e3c#c0": {
+   "evidence_id": "card_057d0e3c#c0",
+   "card_id": "card_057d0e3c",
+   "quote": "Note Taking App for Android with Hierarchies I need recommendations for an Android smartphone note taking/note organizing app.",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/49159/note-taking-app-for-android-with-hierarchies",
+   "retrieved_at": "2026-12-05T10:02:03.721179Z",
+   "score": 1.4584819078445435,
+   "rank": 2,
+   "card_name": "Note Taking App for Android with Hierarchies",
+   "published_at": "2018-03-16",
+   "niche": "android"
+  },
+  "card_9242af03#c0": {
+   "evidence_id": "card_9242af03#c0",
+   "card_id": "card_9242af03",
+   "quote": "streetwriters/notesnook A fully open source & end-to-end encrypted note taking alternative to Evernote. asp-net-core dotnet-core electron foss hacktoberfest note-managment note-taking note-taking-app notebook notes notes-app open-source opensource privacy productivity react react-native reactjs",
+   "source": "github",
+   "url": "https://github.com/streetwriters/notesnook",
+   "retrieved_at": "2026-12-05T10:02:03.093067Z",
+   "score": 2.476696014404297,
+   "rank": 3,
+   "card_name": "streetwriters/notesnook",
+   "published_at": "2021-04-01",
+   "niche": "asp-net-core"
+  },
+  "card_d1b22711#c0": {
+   "evidence_id": "card_d1b22711#c0",
+   "card_id": "card_d1b22711",
+   "quote": "Nemos \u2013 one searchable library for links, screenshots and notes (iOS)",
+   "source": "hackernews",
+   "url": "https://apps.apple.com/us/app/nemos-second-brain-memos/id6791134304",
+   "retrieved_at": "2026-12-05T10:02:02.473229Z",
+   "score": -2.3722195625305176,
+   "rank": 9,
+   "card_name": "Nemos \u2013 one searchable library for links, screenshots and notes (iOS)",
+   "published_at": "2026-11-24",
+   "niche": null
+  },
+  "card_9f14ca3f#c0": {
+   "evidence_id": "card_9f14ca3f#c0",
+   "card_id": "card_9f14ca3f",
+   "quote": "I would like to be able to store notebooks in various folders, by project, similar to how you would store .txt or .docx files.",
+   "source": "stackexchange",
+   "url": "https://softwarerecs.stackexchange.com/questions/11872/notetaking-application-that-is-programmer-friendly",
+   "retrieved_at": "2026-12-05T10:02:03.093067Z",
+   "score": -4.255767345428467,
+   "rank": 9,
+   "card_name": "Notetaking application that is programmer friendly",
+   "published_at": "2014-09-30",
+   "niche": "windows"
+  }
+ },
+ "notes": [
+  "abstained: differentiation",
+  "repaired after one more answer from the scorer: cl_feasibility",
+  "unsupported claims were removed and M11 recomputed the verdict",
+  "verdict not cached: a fallback model answered, not the configured one"
+ ],
+ "degraded": false,
+ "partial": false,
+ "needs_input": [],
+ "related": [
+  {
+   "card_name": "Super simple note-taking app on OS X",
+   "platform": "stackexchange",
+   "month": "2015-03",
+   "quote": "Super simple note-taking app on OS X I'm an OS X user with an annoying problem.",
+   "url": "https://softwarerecs.stackexchange.com/questions/17755/super-simple-note-taking-app-on-os-x"
+  },
+  {
+   "card_name": "Need a public read-only note taking app for any users to read and search",
+   "platform": "stackexchange",
+   "month": "2023-01",
+   "quote": "Need a public read-only note taking app for any users to read and search I need to create a public read-only note taking app for any users to read and search without any login.",
+   "url": "https://softwarerecs.stackexchange.com/questions/85056/need-a-public-read-only-note-taking-app-for-any-users-to-read-and-search"
+  },
+  {
+   "card_name": "Open-source Google Keep alternatives?",
+   "platform": "stackexchange",
+   "month": "2024-10",
+   "quote": "Features I require: notes must support including images (via copy and paste) and other files (PDFs) and treat them as attachments/image gallery, not necessarily inline (because there may be many images/large images) notes, images and PDFs m",
+   "url": "https://softwarerecs.stackexchange.com/questions/91274/open-source-google-keep-alternatives"
+  },
+  {
+   "card_name": "Google Play: AI-generated content policy (generative AI apps)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Apps that generate content using AI must contain in-app user reporting or flagging features that allow users to report or flag offensive content to developers without needing to exit the app.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13985936"
+  },
+  {
+   "card_name": "Note taking app that doesn't truncate notes, display full notes back to back in main view area?",
+   "platform": "stackexchange",
+   "month": "2015-04",
+   "quote": "Note taking app that doesn't truncate notes, display full notes back to back in main view area?",
+   "url": "https://softwarerecs.stackexchange.com/questions/18687/note-taking-app-that-doesnt-truncate-notes-display-full-notes-back-to-back-in"
+  },
+  {
+   "card_name": "Note-taking app with Markdown & code snippets (Web app or OS X)",
+   "platform": "stackexchange",
+   "month": "2015-08",
+   "quote": "Note-taking app with Markdown & code snippets (Web app or OS X) Besides Quiver, is there any other OS X or Web-based note-taking app that has: Full Markdown support, including the ability to write and render code snippets.",
+   "url": "https://softwarerecs.stackexchange.com/questions/23048/note-taking-app-with-markdown-code-snippets-web-app-or-os-x"
+  },
+  {
+   "card_name": "Alternatives to Notepad++ with restoring previous session feature",
+   "platform": "stackexchange",
+   "month": "2022-12",
+   "quote": "Alternatives to Notepad++ with restoring previous session feature I've been using Notepad++ for a long time as a quick note taking app.",
+   "url": "https://softwarerecs.stackexchange.com/questions/84885/alternatives-to-notepad-with-restoring-previous-session-feature"
+  },
+  {
+   "card_name": "Google Play: user data policy (mobile apps, financial data, location, personal data)",
+   "platform": "policy",
+   "month": null,
+   "quote": "An app that accesses a user's inventory of installed apps and doesn't treat this data as personal or sensitive data subject to the above Privacy Policy, data handling, and Prominent Disclosure and Consent requirements.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/10144311"
+  },
+  {
+   "card_name": "Google Play: Families policy (apps for children) (children, mobile apps)",
+   "platform": "policy",
+   "month": null,
+   "quote": "Examples of common violations Apps that promote play for children in their store-listing but the app content is only appropriate for adults.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9893335"
+  },
+  {
+   "card_name": "Notes taking app with infinite canvas and ability to move down everything when hit spacebar",
+   "platform": "stackexchange",
+   "month": "2022-12",
+   "quote": "Notes taking app with infinite canvas and ability to move down everything when hit spacebar I am in search of note taking app for android which have following features: Infinite canvas When I hit space bar key at any line to create empty sp",
+   "url": "https://softwarerecs.stackexchange.com/questions/84808/notes-taking-app-with-infinite-canvas-and-ability-to-move-down-everything-when-h"
+  }
+ ],
+ "abstention_causes": {
+  "differentiation": {
+   "cause": "no_evidence",
+   "detail": "no valid evidence ids"
+  }
+ },
+ "changes": [],
+ "verdict_input": {
+  "idea_id": "205caab0-458a-4a42-9410-6c1cbddd19e7",
+  "version": 1,
+  "run_id": "run_a9f74131c4d4",
+  "profile": {
+   "goal": "portfolio",
+   "hours_per_week": 10,
+   "weeks_available": 12,
+   "team_size": 2
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 4.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_057d0e3c#c0",
+     "card_9f14ca3f#c0"
+    ],
+    "features": {
+     "n_sources": 30,
+     "n_platforms": 4,
+     "complaint_count": 19,
+     "trend_growth": 0.0,
+     "recency_share": 0.0667,
+     "feature_prior": 4.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Multiple independent sources across different platforms describe the need for organized note-taking apps with folder hierarchies and search functionality. The evidence shows a clear and recurring demand for these features over time. [model 4.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "competition",
+    "score": 2.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_9242af03#c0",
+     "card_d1b22711#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.4951,
+     "feature_prior": 4.0,
+     "model_score": 1.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The note-taking space is extremely crowded with numerous established competitors, ranging from tech giants to specialized open-source tools. Building a basic app with folders and search faces severe market saturation and dominant incumbents. [model 1.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "differentiation",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "max_similarity": 0.5145,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 19
+    },
+    "reason": "no valid evidence ids",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": true,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "feasibility",
+    "score": 4.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_9242af03#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true,
+     "feature_prior": 3.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The estimated effort of 75 hours easily fits within the 240 available hours, and the team possesses matching React skills as evidenced by existing open-source React note-taking apps. Compute requirements are fully met by a standard laptop. [model 5.0, prior 3.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "risk",
+    "score": 5.0,
+    "confidence": 0.26666666666666666,
+    "evidence_ids": [
+     "card_9242af03#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "No legal, privacy, or safety concerns found for a standard note-taking app. [model 5.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   },
+   {
+    "dimension": "learning",
+    "score": 1.0,
+    "confidence": 0.3,
+    "evidence_ids": [
+     "card_9242af03#c0"
+    ],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5,
+     "feature_prior": 1.0,
+     "model_score": 1.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Building a standard note-taking app with folders and search mostly repeats skills the student already possesses, providing minimal new learning value. It serves as a weak portfolio signal due to high saturation and low technical novelty. [model 1.0, prior 1.0, alpha 0.6]",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini-flash",
+    "abstained": false,
+    "adjusted_by_challenge": null,
+    "fallback": true
+   }
+  ],
+  "gate_inputs": {
+   "n_sources": 22,
+   "n_platforms": 3,
+   "estimated_effort_hours": 75.0,
+   "risk_blocker": null,
+   "duplicate_of": null
+  },
+  "objections_accepted": []
+ }
+}
