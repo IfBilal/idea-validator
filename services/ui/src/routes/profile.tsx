@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, Select, TagInput } from "@/components/ui/form";
 import { ApiError } from "@/lib/api";
@@ -92,6 +92,20 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
   function update<K extends keyof Draft>(key: K, value: Draft[K]) {
     setSaved(false);
     setDraft((d) => ({ ...d, [key]: value }));
+  }
+
+  /**
+   * A tag typed without Enter is added when its field loses focus, and the new chip row pushes the Save
+   * button down between mouse down and mouse up, so the click was lost and nothing was saved. The button
+   * keeps focus where it was (see onMouseDown); here the field is left first, then the form is submitted.
+   */
+  function commitThenSubmit(event: MouseEvent<HTMLButtonElement>) {
+    const focused = document.activeElement;
+    if (!(focused instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    const form = event.currentTarget.form;
+    focused.blur();
+    setTimeout(() => form?.requestSubmit(), 0);
   }
 
   function submit(event: FormEvent) {
@@ -192,7 +206,7 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
         </Field>
         {save.isError && <Alert>{errorMessage(save.error)}</Alert>}
         {saved && save.data && <Alert tone="info">Saved as version {save.data.version}.</Alert>}
-        <Button type="submit" disabled={save.isPending}>
+        <Button type="submit" disabled={save.isPending} onMouseDown={(e) => e.preventDefault()} onClick={commitThenSubmit}>
           {save.isPending ? "Saving…" : "Save profile"}
         </Button>
       </form>
