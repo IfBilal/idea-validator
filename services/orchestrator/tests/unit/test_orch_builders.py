@@ -56,7 +56,9 @@ def test_one_query_per_purpose_and_the_core_phrase_is_short() -> None:
     assert any("complain" in q or "frustrat" in q for q in lowered)
     assert any("demand" in q or "looking for" in q for q in lowered)
     assert any("technology" in q or "libraries" in q for q in lowered)  # feasibility, learning
-    assert any("terms of service" in q for q in lowered)  # risk
+    assert (
+        queries[-1] != queries[1]
+    )  # a risk query of its own (policy pages only, see evidence_plan)
     assert any(q.startswith("problem: ") and "because" in q for q in queries)  # the full sentence
     core = builders.core_phrase(idea)
     assert core in queries  # the bare core is a query of its own
@@ -817,7 +819,7 @@ def test_the_risk_query_reads_policy_pages_only_and_the_others_never_do() -> Non
     plan = builders.evidence_plan("A web app for a school to track student fee payments.")
     assert len(plan) == 7
     *market, risk = plan
-    assert risk[1] == ("policy",) and "terms of service" in risk[0]
+    assert risk[1] == ("policy",) and "student" in risk[0]
     assert all("policy" not in sources for _, sources in market)
     assert builders.evidence_queries("x") == [q for q, _ in builders.evidence_plan("x")]
 
@@ -841,7 +843,7 @@ def test_the_risk_query_names_the_kinds_of_data_the_idea_touches() -> None:
     health = builders.evidence_plan("A diabetes meal log app that stores blood sugar readings.")[
         -1
     ][0]
-    assert health.startswith("health information") and "terms of service" in health
+    assert health.startswith("health information") and "diabetes" in health
     money = builders.risk_topics("A web app for a school to track student tuition fee payments.")
     assert "payments and financial data" in money and "children and student records" in money
     assert builders.risk_topics("Zzz") == ""

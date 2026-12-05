@@ -136,7 +136,9 @@ def evidence_plan(idea_text: str) -> list[tuple[str, tuple[str, ...]]]:
     plan: list[tuple[str, tuple[str, ...]]] = [(q, MARKET_SOURCES) for q in market]
     topics = risk_topics(idea_text)
     risk = f"terms of service, privacy law and platform rules that apply to {core}"
-    plan.append((f"{topics}: {risk}" if topics else risk, POLICY_SOURCES))
+    # With topics the boilerplate words are left out: measured on the 26 dev ideas they made one
+    # generic platform page rank first for almost every idea; "health information ..." finds the health page.
+    plan.append((f"{topics} {core}" if topics else risk, POLICY_SOURCES))
     return plan
 
 
