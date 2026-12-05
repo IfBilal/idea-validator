@@ -49,7 +49,7 @@ describe("saving a profile with a tag typed but not confirmed", () => {
     expect(interests).toHaveFocus();
     await user.click(save);
     await waitFor(() => expect(bodies).toHaveLength(1));
-    expect(bodies[0].interests).toEqual(["education"]);
+    expect(bodies[0]?.interests).toEqual(["education"]);
     await screen.findByText(/Saved as version 1/);
     expect(bodies).toHaveLength(1);
   });
