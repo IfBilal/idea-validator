@@ -1,4 +1,4 @@
-# ruff: noqa: E501, SIM115
+# ruff: noqa: SIM115
 """Effort estimate: expected size vs the current M7 estimate (issue #272). Read-only, no model.
 
 Usage: uv run python docs/report/evidence/effort_estimate.py
