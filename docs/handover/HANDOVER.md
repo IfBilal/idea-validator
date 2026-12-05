@@ -30,6 +30,7 @@ If a statement has no tag and matters, assume it is UNTESTED and check it.
 - 10. The contrarian audit: what a strict grader, or I, would attack
 - 11. Working agreements and tooling gotchas (each one cost hours)
 - 12. Appendices
+- 13. Hosting the whole cluster yourself on the Legion
 
 ## 0. The ten-line version
 
@@ -303,7 +304,7 @@ Recommendation: **A for submission, B/C afterwards** unless you can give it two 
 
 ### 6.2 Hardware reality (the part earlier plans glossed over)
 - RTX 4050 **Laptop** GPU = **6 GB VRAM**, 192 GB/s memory bandwidth. Everything below is sized to 6 GB, not to a 16 GB T4.
-- 16 GB RAM. Taimoor's cluster idled at about 10 GB used on a 30 GB machine with a browser and an IDE open. **The full 14-service kind cluster plus `llm-local` plus a training process will not fit in 16 GB** (ESTIMATE; WSL2's default cap is 50% of RAM, about 8 GB, unless you edit `.wslconfig`).
+- 16 GB RAM. Taimoor's cluster idled at about 10 GB used on a 30 GB machine with a browser and an IDE open. **The cluster alone can fit in 16 GB** (section 13: memory requests in the dev overlay sum to about 3.3 GB, so roughly 6-7 GB with kind, Calico and ingress, ESTIMATE) **if `llm-local` is scaled to 0**; **the cluster plus a training or teacher process will not fit** (WSL2's default cap is 50% of RAM, about 8 GB, unless you edit `.wslconfig`).
   Per-service memory is small (measured peaks 44-113 MiB; `kb` 1.27 GiB; `eval/results/resources-2026-12-01.json`), but Postgres, Redis, Qdrant, the reranker and Docker/kind overhead are not.
 - **Therefore split the work (recommended):** the Legion is a **GPU workbench** (teacher generation, QLoRA training, GGUF export, held-out benchmark) with the cluster **stopped** (`kind delete cluster` or just not started). The cluster, the KB and the validation proof stay on Taimoor's machine
   (or on yours, in a separate session, sequentially). Move artifacts as files: prompts in, adapter/GGUF out (GitHub release assets worked before: `scorer-lora-v1-provisional`).
@@ -533,3 +534,60 @@ python3 scripts/build_report_pdf.py          # exit 1 if over 10 pages
 ### E. Glossary of issue and PR numbers used above
 #279 master plan; #259 invalid tuning runs; #268 corpus; #269 queries; #272 effort estimate; #274 why insufficient; #277 teacher defects; #281 local-first scorer; #285 provider keys; #287 held-out hand check;
 #331 policy source (closed) -> #336; #332 softwarerecs (closed, tried and rejected) -> #338, #343; #345 provider chain (closed) -> #358; #348 admission; #353 gate wording -> #357.
+
+## 13. Hosting the whole cluster yourself on the Legion (Taimoor's laptop does not have to stay on)
+
+Everything the system needs is in the repository. **Nothing about the cluster is unique to Taimoor's machine except secrets, the live LLM quota state and the one hand-set scorer env (3.3).** You can rebuild it from a clean clone.
+Status of this section: the 3-node recipe is **VERIFIED** on Taimoor's laptop (Linux, 30 GB RAM, Docker, kind); everything specific to your machine (WSL2, one node, 16 GB) is **UNTESTED**.
+
+### 13.1 Will it fit in 16 GB? (ESTIMATE from `kubectl kustomize k8s/overlays/dev`, computed 2026-12-05)
+| Item | Number |
+|---|---|
+| Pods in the dev overlay | one replica each; memory **requests sum to about 3.3 GB**, CPU requests about 3.4 cores |
+| Memory **limits** sum (worst case) | about 13.2 GB, of which `llm-local` 4 GB and `kb` 2 GB |
+| Measured peaks (`eval/results/resources-2026-12-01.json`) | most services 44-113 MiB; `kb` 1.27 GiB while reranking (it uses its whole 4-CPU quota then); Postgres, Redis, Qdrant not in that file |
+| kind node(s), Calico, ingress-nginx, metrics-server, registry | roughly 1.5-2.5 GB more (UNMEASURED) |
+| **Working set, `llm-local` scaled to 0** | about **6-7 GB** |
+So the cluster fits in 16 GB if you give WSL2 about 11 GB (`%UserProfile%\.wslconfig`: `[wsl2]` `memory=11GB` `swap=8GB` `processors=8`) and **scale `llm-local` to 0** (it is a CPU llama.cpp server that only matters if you test the local model).
+It will **not** share the machine with a training or teacher job: stop the cluster first (`docker stop $(docker ps -q)` or `kind delete cluster`) when you use the GPU, and vice versa.
+
+### 13.2 Prerequisites (pinned by `scripts/k8s_up.sh`)
+Windows 11 + **WSL2 Ubuntu 22.04/24.04** (cluster commands run inside WSL), Docker (Docker Desktop with the WSL2 backend, or Docker Engine inside WSL), `kind`, `kubectl`, `kustomize`, `uv`, Python 3.12, Node 20+, `git`, `gh`.
+Pinned versions: kind node `kindest/node:v1.31.4`, Calico `v3.29.1`, ingress-nginx `controller-v1.12.0`, metrics-server `v0.7.2`, registry `registry:2.8.3`. Free host ports **80, 443 and 5001** (a Windows service on port 80, such as IIS, will break the ingress).
+Do not install the k3s `kubectl`; always `export KUBECONFIG=` for this project (`scripts/lib/kube_guard.sh` refuses to run against another cluster).
+
+### 13.3 Step by step
+```
+git clone https://github.com/IfBilal/idea-validator.git && cd idea-validator
+make setup                                  # uv sync, hooks, npm ci
+cp .env.example .env && make dev-env        # random dev secrets; then add ONE LLM key you own, e.g. GROQ_API_KEY (never in chat)
+# 3-node (verified on Linux): needs `sudo sysctl -w fs.inotify.max_user_instances=512`. One node for 16 GB (UNTESTED):
+KIND_CONFIG=k8s/kind-config-1node.yaml make k8s-up      # kind + Calico + registry + ingress + metrics (this PR adds the 1-node file)
+make images TAG=$(git rev-parse --short HEAD)           # builds 14 service images + ui + ingestion; the first build downloads the KB models into the image
+make deploy TAG=$(git rev-parse --short HEAD)           # secrets from .env, kustomize, migrate Job, rollouts
+kubectl -n idea-validator patch cronjob ingest-raw -p '{"spec":{"suspend":true}}'
+kubectl -n idea-validator scale statefulset llm-local --replicas=0       # saves 4 GB limit; only for the 16 GB host
+make seed                                   # restores data/snapshots/cards-20261201.jsonl.gz (2,836 cards) through M6
+# policy pages (risk evidence, 14 cards, ADR-017) are NOT in the snapshot restore; run the three commands under "Run the whole system" in README.md once
+make smoke                                  # register/login/profile through the ingress
+make test-verdict && make netpol-test
+```
+- Time (ESTIMATE; the first build was not timed on any machine): image builds are the long pole, plan about an hour and 25 GB of disk; `make seed` embeds 2,836 cards on CPU, several minutes to tens of minutes.
+- `scripts/verify_cluster.sh` asserts **3 nodes Ready**; on the 1-node config it will report FAIL for that line only; the other checks (registry pull, ingress, metrics, Calico enforcement) still mean something.
+- Open `http://127.0.0.1` in a browser on Windows (Docker Desktop publishes the ports to Windows localhost; with Docker Engine in WSL you may need the WSL IP). UNTESTED.
+- Count after seed plus policy pages: 2,850 cards. If the count differs, stop and find out why before running anything.
+
+### 13.4 Make the model path work for you
+- **Hosted scorer (default):** needs at least one key in `.env` and `make secrets`; aliases and fallback order are in `config/llm.yaml` (l15). With only Groq, a validation uses about 15k tokens against 200k/day per model.
+- **Local model:** `scripts/load_local_model.sh` loads a GGUF into the `llm-local` PVC; the v1 file is on the GitHub release `scorer-lora-v1-provisional`. Then scale `llm-local` back to 1 and set the scorer env as in 3.3. Expect CPU latency of tens of seconds per score; the 4050 can serve the same GGUF through a host `llama-server` instead (6.9).
+- **Sizes to expect:** Docker data 30-70 GB over a working week (volumes plus build cache); `docker builder prune -af` is the safe relief valve, never prune volumes while the cluster runs.
+
+### 13.5 What you do not get from the repository
+- Taimoor's secrets, Kaggle/Colab accounts and the contents of his `app-secrets` (use your own keys).
+- The teacher prompts `p.jsonl.gz` (ask Taimoor, or regenerate with `jobs/finetune/v5/*` against your own seeded KB).
+- Live LLM quota: yours resets on its own schedule; the per-provider numbers in section 5.4 apply per account.
+- The mixed-tag state and hand-set env on his cluster (3.2, 3.3): a fresh deploy from a clean main checkout replaces them, which is the point.
+
+### 13.6 Cut-over checklist (do this once, in this order)
+1. Host the cluster yourself (13.3) and run the smoke test. 2. Rotate the leaked OpenRouter key and put your own keys in your `.env`. 3. Run the proof of section 7 on **your** cluster at a clean tag, so the evidence in `INDEX.md` is yours and its tag is the one you demo.
+4. Tell Taimoor he can delete his cluster and volumes (nothing needed from it is lost once you have `p.jsonl.gz`).
