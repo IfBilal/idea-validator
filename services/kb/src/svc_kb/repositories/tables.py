@@ -21,7 +21,7 @@ from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 SCHEMA = "kb"
-SOURCES = "('hackernews','github','lobsters','stackexchange','reddit','producthunt','yc')"
+SOURCES = "('hackernews','github','lobsters','stackexchange','reddit','producthunt','yc','policy')"
 KINDS = "('product','complaint','request','discussion','repo')"
 STAGES = "('launched','seed','series_a','series_b_plus','acquired','dead','unknown')"
 _TSV = "to_tsvector('english', coalesce(name,'') || ' ' || coalesce(summary,'') || ' ' || text)"
