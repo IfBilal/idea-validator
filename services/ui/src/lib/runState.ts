@@ -68,6 +68,8 @@ export interface RunState {
   partials: { idea_id: string; verdict: string | null; score: number | null }[];
   dropped: { title: string; round?: number }[];
   reason?: string;
+  startedAt?: string;
+  endedAt?: string;
 }
 
 export const initialRunState: RunState = {
@@ -105,7 +107,7 @@ export function runReducer(state: RunState, event: RunEvent): RunState {
 
   switch (event.type) {
     case "run_started":
-      return { ...next, phase: "running", kind: str(p.kind), budget: counters(p.budget) };
+      return { ...next, phase: "running", startedAt: event.ts, kind: str(p.kind), budget: counters(p.budget) };
     case "state_changed": {
       const to = str(p.to);
       if (to === "awaiting_input") return { ...next, phase: "waiting_answer" };
@@ -197,7 +199,7 @@ export function runReducer(state: RunState, event: RunEvent): RunState {
     case "verdict":
       return { ...next, verdictCard: p, question: undefined, approval: undefined };
     case "run_completed":
-      return { ...next, phase: "done", currentAgent: undefined, question: undefined, approval: undefined };
+      return { ...next, phase: "done", endedAt: event.ts, currentAgent: undefined, question: undefined, approval: undefined };
     case "run_failed":
       return { ...next, phase: "failed", reason: str(p.reason), currentAgent: undefined };
     case "budget_stopped":

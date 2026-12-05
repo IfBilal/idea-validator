@@ -1,4 +1,5 @@
 import { ApiError } from "./api";
+import { sentence } from "./verdict";
 
 /** Plain-language text for a failed call. Never shows server internals; keeps the request id for support. */
 export function errorMessage(error: unknown, overrides: { conflict?: string; lookup?: boolean } = {}): string {
@@ -19,7 +20,7 @@ export function errorMessage(error: unknown, overrides: { conflict?: string; loo
     case "CONFLICT":
       return overrides.conflict ?? "This idea changed in the meantime. Reload it and try again.";
     case "VALIDATION_ERROR":
-      return `Please check what you entered. ${error.message}`;
+      return `Please check what you entered. ${sentence(error.message)}`;
     default:
       return error.requestId
         ? `Something went wrong on our side (reference ${error.requestId}). Please try again.`

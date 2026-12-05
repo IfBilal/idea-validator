@@ -9,6 +9,8 @@ import {
   GATE_LABEL,
   GATE_MEANING,
   plainText,
+  sentence,
+  evidenceLabel,
   MISSING_TEXT,
   hoursGap,
   parseCard,
@@ -39,14 +41,15 @@ function EvidenceLinks({ ids, card }: { ids: string[]; card: SettledCard }) {
         const item = card.evidence[id];
         const href = safeHref(item?.url);
         const quote = item?.quote ?? item?.text;
+        const label = evidenceLabel(item, i);
         return (
           <span key={`${i}-${id}`} className="inline-flex flex-wrap items-center gap-1">
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded border border-[var(--border)] px-1 font-mono text-xs underline">
-                {id}↗
+              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded border border-[var(--border)] px-1 text-xs underline">
+                {label}↗
               </a>
             ) : (
-              <span className="rounded border border-[var(--border)] px-1 font-mono text-xs">{id}</span>
+              <span className="rounded border border-[var(--border)] px-1 text-xs">{label}</span>
             )}
             {quote && (
               <details className="text-xs">
@@ -319,11 +322,14 @@ export function VerdictCard({
   raw,
   onChallenge,
   onApplyChange,
+  onTryText,
 }: {
   raw: unknown;
   onChallenge?: (claim: Claim) => void;
   /** Called with a concrete suggested change (M8 text for one of M11's deltas); shown only when not GO. */
   onApplyChange?: (change: SuggestedChange) => void;
+  /** Called with a plain-English change for a what-if hint that has no suggested-change id (the hours gate). */
+  onTryText?: (text: string) => void;
 }) {
   const parsed = parseCard(raw);
   if (parsed.kind === "invalid") {
@@ -380,7 +386,7 @@ export function VerdictCard({
       {reasons.length > 0 && (
         <ul aria-label="Why" className="list-disc pl-5 text-sm">
           {reasons.map((r, i) => (
-            <li key={`${i}-${r}`}>{plainText(r)}</li>
+            <li key={`${i}-${r}`}>{sentence(r)}</li>
           ))}
         </ul>
       )}
@@ -389,14 +395,14 @@ export function VerdictCard({
           <h3 className="mb-1 font-medium">What was missing</h3>
           <ul aria-label="What was missing" className="list-disc pl-5">
             {missing.map((m, i) => (
-              <li key={`${i}-${m}`}>{m}</li>
+              <li key={`${i}-${m}`}>{sentence(m)}</li>
             ))}
           </ul>
         </div>
       )}
       {insufficient && !outage && (
         <p className="text-sm text-[var(--muted)]">
-          You can approve a deeper search or add more details to the idea.
+          A deeper search is offered while the run is still going. You can also add more details to the idea and validate again.
         </p>
       )}
 
@@ -461,25 +467,45 @@ export function VerdictCard({
             <div>
               <h3 className="mb-1 font-medium">What would make this GO?</h3>
               <ul className="space-y-1 text-sm">
-                {card.what_would_make_go.map((w, i) => (
-                  <li key={`${i}-${w.dimension ?? ""}-${w.to ?? ""}`}>
-                    {w.change && <span>{w.change}. </span>}
-                    {w.dimension && (
-                      <span>
-                        {DIMENSION_LABEL[w.dimension as Dimension] ?? plainText(w.dimension)}
-                        {w.from !== null && w.from !== undefined && w.to !== null && w.to !== undefined
-                          ? ` ${String(w.from)} → ${String(w.to)}`
-                          : ""}
-                        {w.new_score !== null && w.new_score !== undefined ? ` gives ${String(w.new_score)}` : ""}
-                      </span>
-                    )}
-                    <span>
-                      {" "}
-                      ({w.new_verdict}
-                      {w.stable === true ? ", stable" : w.stable === false ? ", borderline" : ""})
-                    </span>
-                  </li>
-                ))}
+                {card.what_would_make_go.map((w, i) => {
+                  const hours = w.dimension === "feasibility_gate" && typeof w.from === "number" && typeof w.to === "number";
+                  const hoursText = hours ? `Raise your hours per week from ${String(w.from)} to ${String(w.to)}` : "";
+                  return (
+                    <li key={`${i}-${w.dimension ?? ""}-${w.to ?? ""}`} className="space-y-1">
+                      {hours ? (
+                        <>
+                          <span>
+                            {hoursText}
+                            {typeof w.alt === "string" ? `, ${w.alt}` : ""}. The verdict is then worked out again.
+                          </span>
+                          {onTryText && (
+                            <Button variant="outline" className="ml-2 min-h-6 px-2 py-0.5 text-xs" onClick={() => onTryText(`${hoursText}.`)}>
+                              Try this change
+                            </Button>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          {w.change && <span>{w.change}. </span>}
+                          {w.dimension && (
+                            <span>
+                              {DIMENSION_LABEL[w.dimension as Dimension] ?? plainText(w.dimension)}
+                              {w.from !== null && w.from !== undefined && w.to !== null && w.to !== undefined
+                                ? ` ${String(w.from)} → ${String(w.to)}`
+                                : ""}
+                              {w.new_score !== null && w.new_score !== undefined ? ` gives ${String(w.new_score)}` : ""}
+                            </span>
+                          )}
+                          <span>
+                            {" "}
+                            ({w.new_verdict === "re-evaluate" ? "worked out again" : w.new_verdict}
+                            {w.stable === true ? ", stable" : w.stable === false ? ", borderline" : ""})
+                          </span>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
