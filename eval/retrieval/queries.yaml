@@ -7,20 +7,20 @@
 version: 1
 reviewed_by: []   # human names, added only after that person spot-checked the labels (#89, #92); empty means no human review
 ai_reviewed_by: ["claude-ai (independent second pass, at Taimoor's instruction, 2026-11-29)"]   # findings: LABEL_REVIEW.md
-labelled_by: ["dev-a-claude-session"]   # AI-assisted first pass on snapshot cards-20261127; a human reviews it in the PR (Bilal)
+labelled_by: ["dev-a-claude-session", "claude-ai 2026-12-05: 53 grades on the cards added by snapshot cards-20261205 (pooled from the top 10 of every mode); AI labels, no human review"]   # AI-assisted first pass on snapshot cards-20261127; a human reviews it in the PR (Bilal)
 queries:
-  - { id: q01, query: "slow export of notes to markdown", filters: {}, relevant: { card_dd92e50a: 1, card_2b6c6b51: 1, card_9242af03: 1, card_43d2fbf2: 1, card_417f6b70: 1, card_dd49ace6: 1, card_2dba49c5: 1 } }
+  - { id: q01, query: "slow export of notes to markdown", filters: {}, relevant: { card_dd92e50a: 1, card_2b6c6b51: 1, card_9242af03: 1, card_43d2fbf2: 1, card_417f6b70: 1, card_dd49ace6: 1, card_2dba49c5: 1, card_1212f6d3: 1, card_580d1cc6: 1, card_444ff8a4: 1, card_5752626b: 1, card_b38ab86f: 1 } }
   - { id: q02, query: "automatic time tracker for coding and side projects", filters: {}, relevant: { card_4d0fa39f: 2, card_beeddea5: 2, card_b8ba72ac: 2, card_a0d6e5f2: 2, card_5e7c787e: 1, card_563562ef: 1 } }
-  - { id: q03, query: "open source alternative to Notion for teams", filters: {}, relevant: { card_22203a06: 2, card_09f0b13c: 2, card_4fdb4dc9: 1, card_9242af03: 1 } }
+  - { id: q03, query: "open source alternative to Notion for teams", filters: {}, relevant: { card_22203a06: 2, card_09f0b13c: 2, card_4fdb4dc9: 1, card_9242af03: 1, card_f78f8267: 1 } }
   - { id: q04, query: "AI code review bot for GitHub pull requests", filters: {sources: [github]}, relevant: { card_dbc44342: 2, card_cb01f999: 2, card_1cc95f15: 1, card_8b2c8613: 1 } }
   - { id: q05, query: "how to estimate how long a software project will take", filters: {kinds: [request]}, relevant: { card_01c80c0e: 2, card_40c45e1b: 2 } }
-  - { id: q06, query: "self-hosted uptime monitoring", filters: {}, relevant: { card_c8dcf856: 2, card_dbb2dafd: 1, card_87c74fa7: 1 } }
-  - { id: q07, query: "language learning app with spaced repetition", filters: {}, relevant: { card_f8c4ff61: 2, card_67cc9def: 2, card_dd49ace6: 1 } }
+  - { id: q06, query: "self-hosted uptime monitoring", filters: {}, relevant: { card_c8dcf856: 2, card_dbb2dafd: 1, card_87c74fa7: 1, card_5301e3f2: 2 } }
+  - { id: q07, query: "language learning app with spaced repetition", filters: {}, relevant: { card_f8c4ff61: 2, card_67cc9def: 2, card_dd49ace6: 1, card_dcef99e4: 1, card_d8297dba: 1, card_627f4f0c: 2, card_c75278c7: 1, card_8a0e2ad7: 2 } }
   - { id: q08, query: "how to learn and navigate a large unfamiliar codebase", filters: {kinds: [request]}, relevant: { card_505bc0f4: 2, card_e9f43a12: 1 } }
-  - { id: q09, query: "personal finance budgeting app for students", filters: {}, relevant: { card_3bd11b09: 1, card_9467a7b4: 1, card_3e37a82f: 1 } }
-  - { id: q10, query: "Chrome extension to block distracting websites", filters: {}, relevant: { card_971ce397: 2 } }
+  - { id: q09, query: "personal finance budgeting app for students", filters: {}, relevant: { card_3bd11b09: 1, card_9467a7b4: 1, card_3e37a82f: 1, card_ec825ffe: 1, card_81826bd3: 1, card_2a498885: 1, card_abe9a5d7: 1, card_08fcb6d5: 1, card_ff064441: 1, card_f64b0867: 1, card_dba93390: 1, card_0625ef7e: 1, card_1609be22: 1, card_195a5084: 1, card_b0c2b23b: 1, card_2656afac: 1 } }
+  - { id: q10, query: "Chrome extension to block distracting websites", filters: {}, relevant: { card_971ce397: 2, card_e885bb36: 1 } }
   - { id: q11, query: "LLM evaluation and prompt testing framework", filters: {date_from: "2024-01-01"}, relevant: { card_f353a9c8: 2, card_74e1e738: 1, card_3c7b6f9c: 1, card_4c45a7ab: 1 } }
-  - { id: q12, query: "freelancer invoicing and time tracking", filters: {}, relevant: { card_b041c20c: 2, card_563562ef: 1, card_beeddea5: 1, card_b8ba72ac: 1, card_5e7c787e: 1, card_3e37a82f: 1, card_416e54d3: 1 } }
+  - { id: q12, query: "freelancer invoicing and time tracking", filters: {}, relevant: { card_b041c20c: 2, card_563562ef: 1, card_beeddea5: 1, card_b8ba72ac: 1, card_5e7c787e: 1, card_3e37a82f: 1, card_416e54d3: 1, card_849e3bfa: 1, card_585c8b02: 2, card_8fee0355: 1, card_ac39c6be: 1, card_cc1ce025: 1 } }
   - { id: q13, query: "no-code internal tools builder", filters: {}, relevant: { card_a09f2c79: 1, card_f1819474: 1, card_e94479db: 1 } }
   - { id: q14, query: "resume builder ATS optimisation", filters: {}, relevant: { card_78658f98: 2, card_d76c3a44: 2, card_30510700: 1, card_5da80e15: 1, card_c7124d4f: 1 } }
   - { id: q15, query: "developer documentation search with AI", filters: {}, relevant: { card_5500f14d: 1, card_7d47eb4c: 1, card_d737400d: 1, card_cf9d85ac: 1 } }
@@ -28,15 +28,15 @@ queries:
   - { id: q17, query: "Show HN: open source vector database", filters: {sources: [hackernews]}, relevant: { card_f7b94912: 2 } }
   - { id: q18, query: "API mocking tool for frontend developers", filters: {}, relevant: { card_7c0cfa67: 2, card_76c305c2: 2, card_551f82c3: 1, card_3fa45a44: 1, card_dd69564d: 1 } }
   - { id: q19, query: "tool for running agile retrospectives and team meetings", filters: {}, relevant: { card_12f08d9f: 2 } }
-  - { id: q20, query: "habit tracker app", filters: {}, relevant: { card_69c9fbc7: 2, card_4d0fa39f: 1, card_5e7c787e: 1 } }
+  - { id: q20, query: "habit tracker app", filters: {}, relevant: { card_69c9fbc7: 2, card_4d0fa39f: 1, card_5e7c787e: 1, card_2578f7fc: 2, card_af0b034b: 2, card_de7a4da6: 1, card_5a190fe3: 2, card_fffd3e2b: 1, card_b76da973: 1 } }
   - { id: q21, query: "web scraping without code", filters: {}, relevant: { card_68477ac8: 1, card_24786af0: 1, card_10342496: 1 } }
   - { id: q22, query: "open source help desk and customer support ticketing", filters: {sources: [github]}, relevant: { card_882ebb2b: 2, card_abf8f55f: 1, card_e8298ea5: 1 } }
-  - { id: q23, query: "generate documentation from code with AI", filters: {}, relevant: { card_5500f14d: 2, card_7e136c0a: 1, card_b3114d40: 1, card_2e09e22d: 1 } }
-  - { id: q24, query: "CRM to follow up customers and clients", filters: {}, relevant: { card_85c767a8: 2, card_350ed609: 2, card_abf8f55f: 2, card_563562ef: 1 } }
+  - { id: q23, query: "generate documentation from code with AI", filters: {}, relevant: { card_5500f14d: 2, card_7e136c0a: 1, card_b3114d40: 1, card_2e09e22d: 1, card_f822e247: 2, card_965c08c8: 1 } }
+  - { id: q24, query: "CRM to follow up customers and clients", filters: {}, relevant: { card_85c767a8: 2, card_350ed609: 2, card_abf8f55f: 2, card_563562ef: 1, card_7c51ef00: 2, card_4e95219e: 2, card_f0adac4c: 1 } }
   # Hand-written and unpooled (#89): labelled by a keyword search of the snapshot, not from any mode's output.
-  - { id: q25, query: "podcast player app", filters: {}, relevant: { card_2c294bf1: 2, card_217f9d9b: 2, card_246a09ff: 1 }, unpooled: true }
-  - { id: q26, query: "screenshot annotation tool", filters: {}, relevant: { card_02770e66: 2, card_486f2dc3: 2 }, unpooled: true }
-  - { id: q27, query: "self-hosted password manager", filters: {}, relevant: { card_0352d004: 2 }, unpooled: true }
+  - { id: q25, query: "podcast player app", filters: {}, relevant: { card_2c294bf1: 2, card_217f9d9b: 2, card_246a09ff: 1, card_3c9a6e9e: 2, card_981ae0ab: 2, card_98e905b0: 1 }, unpooled: true }
+  - { id: q26, query: "screenshot annotation tool", filters: {}, relevant: { card_02770e66: 2, card_486f2dc3: 2, card_3e06a42f: 1 }, unpooled: true }
+  - { id: q27, query: "self-hosted password manager", filters: {}, relevant: { card_0352d004: 2, card_7dc8e194: 1, card_4e06da2f: 1, card_c315823b: 1, card_44d8b474: 1, card_0ff7f549: 1, card_b59c1002: 1, card_789a9e2f: 1 }, unpooled: true }
 # Ideas the snapshot cannot answer (corpus gaps, docs/data-sources.md): no card contains every pattern. A search that
 # returns "relevant" cards for these is returning noise. Checked by test_unanswerable_queries_really_have_no_card.
 unanswerable:

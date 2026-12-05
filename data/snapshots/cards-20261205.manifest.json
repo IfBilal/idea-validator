@@ -1,0 +1,26 @@
+{
+  "by_kind": {
+    "complaint": 6,
+    "discussion": 14,
+    "product": 1102,
+    "repo": 1006,
+    "request": 1605
+  },
+  "by_platform": {
+    "github": 1007,
+    "hackernews": 1103,
+    "policy": 14,
+    "stackexchange": 1611
+  },
+  "by_source": {
+    "github": 1007,
+    "hackernews": 1101,
+    "policy": 14,
+    "stackexchange": 1611
+  },
+  "date": "2026-12-05",
+  "file": "cards-20261205.jsonl.gz",
+  "format": 1,
+  "sha256": "e115ac31ea51266dc67366d61f6ee7420a09199419da4e5c9af2d2d57dc2d4c6",
+  "total": 3733
+}

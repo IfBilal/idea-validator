@@ -1,35 +1,35 @@
 {
-  "note": "re-baselined 2026-11-29 on snapshot cards-20261127 after 3 unpooled queries were added (27 queries) and one card's home path was masked; change only in a reviewed PR with a reason",
-  "snapshot": "cards-20261127.jsonl.gz",
+  "note": "re-baselined 2026-12-05 on snapshot cards-20261205 (3,733 cards: +14 policy pages, +821 stack exchange softwarerecs requests, +62 hacker news). 53 AI grades were added for the new cards that reach the top 10 of any mode. Recall@5 fell from 0.6058 to 0.4653 because the same queries now have more relevant cards (q09 went from 3 to 16 while the top 5 can hold 5), not because the old relevant cards rank lower: MRR@10 is 0.8241 against 0.8374 (inside the 0.02 gate). Unpooled old cards stay unjudged. Change only in a reviewed PR with a reason.",
+  "snapshot": "cards-20261205.jsonl.gz",
   "queries": 27,
   "hybrid_rerank": {
-    "recall@5": 0.6058,
-    "mrr@10": 0.8374
+    "recall@5": 0.4653,
+    "mrr@10": 0.8241
   },
   "modes": {
     "vector": {
-      "recall@5": 0.472,
-      "recall@10": 0.5882,
-      "mrr@10": 0.6975,
-      "ndcg@10": 0.5824
+      "recall@5": 0.3196,
+      "recall@10": 0.4327,
+      "mrr@10": 0.5387,
+      "ndcg@10": 0.453
     },
     "keyword": {
-      "recall@5": 0.4058,
-      "recall@10": 0.5109,
-      "mrr@10": 0.6689,
-      "ndcg@10": 0.4996
+      "recall@5": 0.3581,
+      "recall@10": 0.4677,
+      "mrr@10": 0.7022,
+      "ndcg@10": 0.471
     },
     "hybrid": {
-      "recall@5": 0.5293,
-      "recall@10": 0.719,
-      "mrr@10": 0.7812,
-      "ndcg@10": 0.6757
+      "recall@5": 0.3752,
+      "recall@10": 0.5502,
+      "mrr@10": 0.6809,
+      "ndcg@10": 0.548
     },
     "hybrid+rerank": {
-      "recall@5": 0.6058,
-      "recall@10": 0.7304,
-      "mrr@10": 0.8374,
-      "ndcg@10": 0.6953
+      "recall@5": 0.4653,
+      "recall@10": 0.5656,
+      "mrr@10": 0.8241,
+      "ndcg@10": 0.6012
     }
   }
 }
