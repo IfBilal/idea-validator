@@ -336,3 +336,34 @@ async def test_the_students_own_stack_is_not_a_competitor_on_learning_but_a_prod
         claim("Competitors such as React exist.", [(C1, quote)], dimension="competition")
     )
     assert not comp.supported  # on a competition claim a name still needs its card
+
+
+POLICY = EvidenceRecord(
+    evidence_id="card_bbbbbbb1#c0",
+    card_name="US Code: FERPA, 20 USC 1232g (student education records, schools)",
+    text="Personal information shall only be transferred to a third party with the written consent of the parents.",
+    source="policy",
+)
+PQ = "Personal information shall only be transferred to a third party with the written consent of the parents."
+
+
+class PolicySource:
+    async def fetch_evidence(self, ids: Sequence[str]) -> dict[str, EvidenceRecord]:
+        return {i: POLICY for i in ids if i == POLICY.evidence_id}
+
+
+async def run_policy(dimension: str):  # type: ignore[no-untyped-def]
+    c = claim(
+        "The product keeps student records, which FERPA regulates.",
+        [(POLICY.evidence_id, PQ)],
+        dimension=dimension,
+        idea="A web app for a school to track student fee payments.",
+    )
+    checker = ClaimChecker(PolicySource(), LexicalOverlapJudge(), relevance=Judge())
+    return (await checker.check_claims([c]))[0]
+
+
+async def test_a_policy_page_title_may_name_the_law_in_a_risk_claim_only() -> None:
+    assert (await run_policy("risk")).supported
+    for dimension in ("competition", "differentiation", "feasibility", "demand_pain", "learning"):
+        assert not (await run_policy(dimension)).supported, dimension
