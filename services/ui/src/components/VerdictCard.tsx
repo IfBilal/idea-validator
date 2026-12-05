@@ -2,10 +2,13 @@ import { Button } from "@/components/ui/button";
 import { fmtConfidence } from "@/lib/utils";
 import {
   DIMENSIONS,
+  CAUSE_TEXT,
   DIMENSION_LABEL,
   GATES,
+  NEXT_STEP,
   GATE_LABEL,
   MISSING_TEXT,
+  hoursGap,
   parseCard,
   safeHref,
   type Claim,
@@ -76,6 +79,124 @@ function ClaimRow({ claim, card, onChallenge }: { claim: Claim; card: SettledCar
         )}
       </div>
     </li>
+  );
+}
+
+/** First quote that stands behind a scored dimension, from its supporting claim or its evidence. */
+function quoteFor(card: SettledCard, d: Dimension): string | undefined {
+  const claim = card.claims.find((c) => c.dimension === d && !c.removed);
+  const facts = (claim as { facts?: Array<{ quote?: unknown }> } | undefined)?.facts;
+  const fact = facts?.find((f) => typeof f.quote === "string" && f.quote.length > 0)?.quote;
+  if (typeof fact === "string") return fact;
+  const id = claim?.evidence_ids[0] ?? card.scores.find((x) => x.dimension === d)?.evidence_ids[0];
+  const item = id ? card.evidence[id] : undefined;
+  return item?.quote ?? item?.text ?? undefined;
+}
+
+/** V4: how many of the six dimensions have a score, and the quote behind each one that does. */
+function ScoreSummary({ card }: { card: SettledCard }) {
+  const scored = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score != null);
+  return (
+    <div>
+      <h3 className="mb-1 font-medium">{scored.length} of 6 dimensions scored</h3>
+      {scored.length > 0 && (
+        <ul aria-label="Scored dimensions" className="space-y-1 text-sm">
+          {scored.map((d) => {
+            const quote = quoteFor(card, d);
+            return (
+              <li key={d}>
+                <strong>{DIMENSION_LABEL[d]}</strong> {String(card.scores.find((s) => s.dimension === d)?.score)} / 5
+                {quote && <blockquote className="max-w-prose text-[var(--muted)]">&ldquo;{quote}&rdquo;</blockquote>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** V2: fixed advice per dimension without a score and the cause of the gap. */
+function NextSteps({ card }: { card: SettledCard }) {
+  const open = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score == null);
+  if (open.length === 0) return null;
+  return (
+    <div>
+      <h3 className="mb-1 font-medium">What to do next</h3>
+      <ul aria-label="What to do next" className="space-y-2 text-sm">
+        {open.map((d) => {
+          const cause = card.abstention_causes?.[d]?.cause ?? "no_evidence";
+          return (
+            <li key={d}>
+              <strong>{DIMENSION_LABEL[d]}.</strong> {CAUSE_TEXT[cause] ?? CAUSE_TEXT.no_evidence}
+              {cause !== "scoring_failed" && <> {NEXT_STEP[d]}</>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** V3: a NO-GO because the project does not fit the hours, with both ways out the engine computed. */
+function HoursGap({ card }: { card: SettledCard }) {
+  const gap = card.gates.feasibility === "fail" ? hoursGap(card) : undefined;
+  if (!gap) return null;
+  return (
+    <div>
+      <h3 className="mb-1 font-medium">Why it does not fit your hours</h3>
+      <p className="text-sm">
+        It needs about {gap.needed} h and you have {gap.available} h: a gap of {gap.gap} h.
+        {gap.raise || gap.cut ? " Two ways out: " : ""}
+        {gap.raise}
+        {gap.raise && gap.cut ? ", or " : ""}
+        {gap.cut}.{" "}
+        <span className="text-[var(--muted)]">Try either one with &ldquo;what if&rdquo; to see the new result.</span>
+      </p>
+    </div>
+  );
+}
+
+/** V1: passages the search found that no score cites. Not evidence; shown so the student can look. */
+function Related({ card }: { card: SettledCard }) {
+  const items = card.related ?? [];
+  if (items.length === 0) return null;
+  const groups = new Map<string, typeof items>();
+  for (const it of items) {
+    const key = it.platform || "other";
+    groups.set(key, [...(groups.get(key) ?? []), it]);
+  }
+  return (
+    <div>
+      <h3 className="mb-1 font-medium">What we found</h3>
+      <p className="text-xs text-[var(--muted)]">
+        Related items we found. Not all of them were judged relevant to your idea, and none of them is counted as evidence.
+      </p>
+      {[...groups.entries()].map(([platform, list]) => (
+        <div key={platform} className="mt-2">
+          <h4 className="text-sm font-medium">{platform}</h4>
+          <ul aria-label={`Related items from ${platform}`} className="space-y-1 text-sm">
+            {list.map((it, i) => {
+              const href = safeHref(it.url);
+              const name = it.card_name || "Untitled item";
+              return (
+                <li key={`${platform}-${i}`}>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
+                      {name}↗
+                    </a>
+                  ) : (
+                    <span>{name}</span>
+                  )}
+                  {it.month && <span className="text-xs text-[var(--muted)]"> · {it.month}</span>}
+                  {it.quote && <blockquote className="max-w-prose text-[var(--muted)]">{it.quote}</blockquote>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -277,6 +398,10 @@ export function VerdictCard({
         </p>
       )}
 
+      <HoursGap card={card} />
+      <ScoreSummary card={card} />
+      <NextSteps card={card} />
+
       <Gates card={card} />
 
       {!insufficient && (
@@ -358,6 +483,8 @@ export function VerdictCard({
           )}
         </>
       )}
+
+      <Related card={card} />
 
       {card.notes.length > 0 && (
         <ul aria-label="Notes" className="list-disc pl-5 text-xs text-[var(--muted)]">

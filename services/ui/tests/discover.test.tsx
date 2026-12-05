@@ -204,7 +204,35 @@ describe("discover page", () => {
     server.use(accept(), finish(frame(2, "run_completed", {})), result({ ideas: [], dropped: [] }));
     renderAt();
     await run();
-    expect(await screen.findByText(/no ideas survived/i)).toBeInTheDocument();
+    expect(await screen.findByText(/no ideas this time/i)).toBeInTheDocument();
+  });
+
+  it("says why there are no ideas, from the run's notes", async () => {
+    server.use(
+      accept(),
+      finish(frame(2, "run_completed", {})),
+      result({ ideas: [], dropped: [], notes: ["no gaps found for the matched niches: nothing to build ideas on"] }),
+    );
+    renderAt();
+    await run();
+    const why = await screen.findByRole("list", { name: /why there are no ideas/i });
+    expect(why).toHaveTextContent("no gaps found for the matched niches");
+  });
+
+  it("looks again when the result is not stored yet at the moment of the completed event", async () => {
+    let calls = 0;
+    server.use(
+      accept(),
+      finish(frame(2, "run_completed", {})),
+      http.get(`${API}/runs/run1`, () => {
+        calls += 1;
+        return HttpResponse.json({ state: "succeeded", result: calls < 2 ? null : { ideas: [], dropped: [], notes: ["late result"] } });
+      }),
+    );
+    renderAt();
+    await run();
+    expect(await screen.findByText("late result", {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(calls).toBeGreaterThanOrEqual(2);
   });
 
   it("shows an unvalidated idea as not validated, with no verdict, score or stability", async () => {
