@@ -37,6 +37,7 @@ _GENERIC_ACRONYMS = frozenset(
     {
         *("api", "apis", "ui", "ux", "ai", "ml", "ci", "cd", "cli", "sdk", "ide", "os", "pdf"),
         *("saas", "sql", "css", "html", "json", "url", "http", "https", "csv", "xml", "crud"),
+        *("pdfs", "csvs", "urls", "uis", "sdks", "clis", "ides"),  # plurals of the above
     }
 )
 

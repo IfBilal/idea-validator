@@ -150,7 +150,11 @@ async def check_structured(
     unnamed = [
         n
         for n in find_unsupported_entities(
-            text, (r.body for r in records), kb_names, dimension=claim.dimension
+            text,
+            (r.body for r in records),
+            kb_names,
+            dimension=claim.dimension,
+            policy_card_names=[r.card_name for r in records if r.source == "policy"],
         )
     ]
     if unnamed:

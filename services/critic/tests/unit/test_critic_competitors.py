@@ -141,3 +141,8 @@ def test_a_repo_named_like_a_domain_is_known_by_its_stem() -> None:
     # Live run D021: the card was "operational-co/operational.co" and the claim said "Operational"
     assert matches_any("Operational", ["operational-co/operational.co"])
     assert not matches_any("Operations", ["operational-co/operational.co"])
+
+
+def test_plurals_of_generic_acronyms_are_not_competitors() -> None:
+    # Live saved cards: "PDFs" killed a claim although "pdf" was already exempt
+    assert extract_names("Tools such as PDFs and CSVs exist.") == []
