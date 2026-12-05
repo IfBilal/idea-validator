@@ -32,6 +32,8 @@ If a statement has no tag and matters, assume it is UNTESTED and check it.
 - 12. Appendices
 - 13. Hosting the whole cluster yourself on the Legion
 
+**Companion documents (same folder):** `COMPLETION_PLAN.md` (phased plan from today to submission and beyond, with commands, acceptance evidence, effort and stop conditions), `OPERATIONS_AND_TROUBLESHOOTING.md` (service reference, configuration map, daily operations, a symptom/cause/fix playbook where every row happened in this project), `KICKOFF_PROMPT.md` (first message for your Claude Code), `scratch/` (run scripts).
+
 ## 0. The ten-line version
 
 1. The product is **built, merged and deployed** (14 services on a local kind cluster, 22 screenshots, report PDF at 10 pages). It is **not finished**.
@@ -567,6 +569,7 @@ make images TAG=$(git rev-parse --short HEAD)           # builds 14 service imag
 make deploy TAG=$(git rev-parse --short HEAD)           # secrets from .env, kustomize, migrate Job, rollouts
 kubectl -n idea-validator patch cronjob ingest-raw -p '{"spec":{"suspend":true}}'
 kubectl -n idea-validator scale statefulset llm-local --replicas=0       # saves 4 GB limit; only for the 16 GB host
+# (its image localhost:5001/llm-local:server is never pushed by `make images`; with 0 replicas that does not matter, otherwise see OPERATIONS_AND_TROUBLESHOOTING.md 3.2)
 make seed                                   # restores data/snapshots/cards-20261201.jsonl.gz (2,836 cards) through M6
 # policy pages (risk evidence, 14 cards, ADR-017) are NOT in the snapshot restore; run the three commands under "Run the whole system" in README.md once
 make smoke                                  # register/login/profile through the ingress
