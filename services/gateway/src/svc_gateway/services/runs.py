@@ -250,7 +250,10 @@ class RunFlow:
             record = await self._ideas.get_run(run_id, user_id)
         except NotFound:
             return False
-        return record.state not in RETRYABLE_STATES
+        if record.state in RETRYABLE_STATES:
+            return False
+        live = await self._orchestrator.get(run_id, user_id)  # a degraded card is not an answer
+        return not (live and live.result and live.result.get("degraded"))
 
     async def _forget(self, key: str) -> None:
         with suppress(DomainError):

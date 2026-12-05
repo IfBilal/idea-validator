@@ -17,6 +17,19 @@ One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #32
 | U9 history and compare | shown | a92f244 | screens/u-history-2.png, screens/u9-compare.png | compare of a version made before the fix shows "No verdict yet" (test data) |
 | U10 INSUFFICIENT_EVIDENCE says why | shown | a92f244 | screens/insufficient-new-sections.png | the three causes (no evidence, claim removed, model failed) are shown in component tests, only the first two on the live card |
 
+## INSUFFICIENT_EVIDENCE causes (issue #274 acceptance)
+
+Every screenshot below was **rendered by the real UI (built app, Playwright) from a fixture, not from a live run**. The API answers were faked by route interception; no model was called. The fixtures are copies of `services/ui/tests/fixtures/m11_insufficient_risk_abstained.json` with only `abstention_causes` and the `reasons` line changed (the "What was missing" list still shows the original text). Tests: `services/ui/tests/insufficient-causes.test.tsx` (same fixtures).
+
+| Cause | Screenshot (1280 px) | Screenshot (390 px) | Fixture |
+|---|---|---|---|
+| no evidence found | screens/insufficient-cause-no_evidence.png | screens/insufficient-cause-no_evidence-390.png | screens-fixtures/card-no_evidence.json |
+| claim removed by the claim check | screens/insufficient-cause-claim_removed.png | screens/insufficient-cause-claim_removed-390.png | screens-fixtures/card-claim_removed.json |
+| scoring failed (model failed or rate limited) | screens/insufficient-cause-scoring_failed.png | screens/insufficient-cause-scoring_failed-390.png | screens-fixtures/card-scoring_failed.json |
+| run could not start (service busy / quota): the Validate page, not a card | screens/insufficient-cause-busy.png | screens/insufficient-cause-busy-390.png | screens-fixtures/validate-busy-429.json |
+
+Not shown: the critic's reason (`detail`) for a removed claim is in the card JSON but the UI does not print it.
+
 ## Engine, platform and operations (PDF sections 4 to 6, Guide 7 to 9)
 
 | Item | Status | Tag | File | Not verified |

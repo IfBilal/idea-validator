@@ -859,3 +859,12 @@ def test_six_dimensions_answered_by_the_fallback_stay_inside_the_validate_budget
     assert dims * (prompt + cap) <= budget  # one attempt each at the cap
     assert dims * (prompt + 2700) <= budget / 2  # typical replies, even with every retry
     assert 2 * dims * (prompt + cap) > budget  # the documented worst case
+
+
+async def test_availability_is_zero_until_a_daily_cap_is_seen_then_a_day() -> None:
+    capped = limited("1", b'{"error":{"details":[{"quotaId":"GenerateRequestsPerDayPerProject"}]}}')
+    service = build(FakePoster(capped, capped), config=chain_config(), clock=[100.0])
+    assert service.availability() == 0
+    with pytest.raises(RateLimited):
+        await service.complete(request())  # both aliases of the chain are capped
+    assert service.availability() >= 86000

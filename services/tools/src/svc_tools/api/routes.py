@@ -44,6 +44,14 @@ def make_router(settings: Settings) -> APIRouter:
     ) -> LlmResponse:
         return await service.complete(body)
 
+    @router.get("/llm/availability")
+    async def llm_availability(
+        service: Annotated[LlmService, Depends(llm_service)],
+    ) -> dict[str, bool | int]:
+        """Whether a model call can be made now, so a run can be refused before it starts."""
+        wait = service.availability()
+        return {"available": wait == 0, "retry_after_s": wait}
+
     @router.get("/llm/spend/{run_id}")
     async def llm_spend(
         run_id: str, service: Annotated[LlmService, Depends(llm_service)]

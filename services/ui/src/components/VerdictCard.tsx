@@ -7,7 +7,7 @@ import {
   GATES,
   NEXT_STEP,
   GATE_LABEL,
-  GATE_MEANING,
+  gateMeaning,
   plainText,
   sentence,
   evidenceLabel,
@@ -241,6 +241,7 @@ function PartialView({ card }: { card: PartialCard }) {
 }
 
 function Gates({ card }: { card: SettledCard }) {
+  const riskScored = card.scores.some((s) => s.dimension === "risk" && s.score !== null);
   return (
     <div>
       <h3 className="mb-1 font-medium">Must-pass checks</h3>
@@ -250,7 +251,7 @@ function Gates({ card }: { card: SettledCard }) {
           return (
             <li key={gate} aria-label={`${GATE_LABEL[gate]}: ${state.replace("_", " ")}`}>
               <span aria-hidden>{state === "pass" ? "✔" : state === "fail" ? "✖" : "–"}</span> {GATE_LABEL[gate]}
-              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state}): {GATE_MEANING[gate]}</span>
+              <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state}): {gateMeaning(gate, state, riskScored)}</span>
             </li>
           );
         })}

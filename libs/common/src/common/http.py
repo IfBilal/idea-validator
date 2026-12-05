@@ -60,6 +60,14 @@ class _Retryable(Exception):
 
 def _error_for_status(response: httpx.Response, target: str) -> DomainError:
     details = {"target": target, "status": response.status_code}
+    if response.status_code == 429:
+        # an admission refusal (issue #275) carries its own plain sentence and retry time
+        try:
+            error = response.json()["error"]
+            if error["details"].get("busy") or error["details"].get("quota"):
+                return RateLimited(str(error["message"]), {**error["details"], **details})
+        except (ValueError, KeyError, TypeError, AttributeError):
+            pass
     cls = _STATUS_ERRORS.get(response.status_code, UpstreamError)
     return cls(f"{target} returned HTTP {response.status_code}", details)
 

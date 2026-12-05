@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "The service is busy: other validations are running right now. Please try again in a minute.",
+    "details": {
+      "busy": true,
+      "retry_after": 30
+    }
+  }
+}

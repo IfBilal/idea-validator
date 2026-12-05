@@ -1315,3 +1315,36 @@ def test_a_cancelled_run_m3_forgot_closes_its_stream_instead_of_crashing() -> No
     closing = [f for f in frames(response) if f.get("event") == "run_failed"]
     assert len(closing) == 1
     assert closing[0]["json"]["payload"]["status"] == "cancelled"
+
+
+# ---- admission (issue #275) ------------------------------------------------------------------
+def test_a_busy_answer_from_m3_reaches_the_user_as_a_plain_429_without_retries(env: Env) -> None:
+    busy = {"busy": True, "retry_after": 30, "target": "secret-host"}
+    message = "The service is busy: other validations are running right now."
+    env.m3.start_response = (
+        429,
+        {"error": {"code": "RATE_LIMITED", "message": message, "details": busy}},
+    )
+    response = env.client.post(
+        "/validate", json={"idea_text": "x", "title": "t"}, headers=env.headers()
+    )
+    assert response.status_code == 429
+    assert response.json()["error"]["message"] == message
+    assert response.json()["error"]["details"] == {"busy": True, "retry_after": 30}
+    assert response.headers["Retry-After"] == "30"
+    assert len(env.m3.posts("/runs")) == 1  # a busy answer is not retried
+    no_leaks(response)
+
+
+def test_a_degraded_run_is_not_replayed_for_the_same_request(env: Env) -> None:
+    body = {"idea_text": "x", "title": "t"}
+    key = {"Idempotency-Key": "k-degraded", **env.headers()}
+    first = env.client.post("/validate", json=body, headers=key).json()["run_id"]
+    env.m3.runs[first]["state"] = "succeeded"
+    env.m3.runs[first]["result"] = {"degraded": True}
+    second = env.client.post("/validate", json=body, headers=key).json()["run_id"]
+    assert second != first  # the retry starts a new run
+    env.m3.runs[second]["state"] = "succeeded"
+    env.m3.runs[second]["result"] = {"degraded": False}
+    third = env.client.post("/validate", json=body, headers=key).json()["run_id"]
+    assert third == second  # a complete card is still replayed

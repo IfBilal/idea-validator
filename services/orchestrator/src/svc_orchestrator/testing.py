@@ -513,6 +513,7 @@ class Rig:
         document = {
             **{k: section(k) for k in _DEFAULT_LIMITS},
             "concurrency": {"scorers": 4},
+            "admission": {"max_concurrent_runs": 1000, "max_runs_per_user": 1000},
             "approval_timeout_s": approval_timeout_s,
         }
         self.configs = {k: run_config_from(document, k) for k in _DEFAULT_LIMITS}
