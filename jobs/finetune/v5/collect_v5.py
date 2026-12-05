@@ -60,7 +60,7 @@ async def one(c: httpx.AsyncClient, sem: asyncio.Semaphore, idea: dict) -> dict 
 
 async def main() -> None:
     ideas = json.load(open("/tmp/ideas_all.json"))
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(int(os.environ.get("CONCURRENCY", "2")))
     async with httpx.AsyncClient() as c:
         done = 0
         with open("/tmp/collected.jsonl", "w") as f:
