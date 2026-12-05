@@ -87,3 +87,11 @@ def test_the_critic_step_waits_long_enough_for_its_llm_judge() -> None:
     from svc_orchestrator.services.run_config import Timeouts
 
     assert Timeouts().critic >= 60
+
+
+def test_admission_limits_come_from_the_repo_config_and_are_validated() -> None:
+    cfg = load_run_config("validate", config_dir=REPO_CONFIG)
+    assert (cfg.max_concurrent_runs, cfg.max_runs_per_user) == (3, 2)
+    bad = {**MINIMAL, "admission": {"max_concurrent_runs": 0}}
+    with pytest.raises(ConfigError):
+        run_config_from(bad, "validate")

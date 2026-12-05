@@ -240,6 +240,7 @@ class FakeM3:
         self.counter = 0
         self.cancelled: list[str] = []
         self.user_headers: list[tuple[str, str | None]] = []
+        self.start_response: tuple[int, dict[str, Any]] | None = None  # answer to POST /runs
 
     def posts(self, suffix: str = "") -> list[tuple[str, str, dict[str, Any]]]:
         return [c for c in self.calls if c[0] == "POST" and c[1].endswith(suffix)]
@@ -258,6 +259,8 @@ class FakeM3:
         if path == "/ready":
             return httpx.Response(200 if self.ready else 503, json={})
         if request.method == "POST" and path == "/runs":
+            if self.start_response is not None:
+                return httpx.Response(self.start_response[0], json=self.start_response[1])
             self.counter += 1
             run_id = f"run_{self.counter:012x}"
             self.runs[run_id] = {"kind": body["kind"], "state": "running", "input": body["input"]}
@@ -439,6 +442,7 @@ def clients(m2: FakeM2, m3: FakeM3) -> tuple[IdeaClient, OrchestratorClient, Pro
             backoff_s=0,
             internal_token=INTERNAL_TOKEN,
             transport=httpx.MockTransport(handler),
+            retry_rate_limit=host != "orchestrator",  # as in main.py: a busy answer is final
         )
 
     m2_client = make(m2, "profile")

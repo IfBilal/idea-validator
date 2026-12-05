@@ -18,6 +18,15 @@ This PR implements the **Validate** workflow. Discover, challenge and what-if su
 | `POST /runs/{id}/answer` | `{question_id, answer}` (number) | 202; 409 if not the open question |
 | `POST /runs/{id}/approve` | `{approval_id, decision: "approve"\|"decline"}` | 202; 409 if not the open approval |
 
+`POST /runs` also answers **429** (`RATE_LIMITED`, `details.busy` or `details.quota`, `Retry-After`) before any run exists:
+- `busy`: `config/budgets.yaml` `admission.max_concurrent_runs` (3) runs are already executing on this replica, or the user
+  already has `max_runs_per_user` (2). Runs waiting for an answer or an approval do not count. There is no queue.
+- `quota`: M5 (`GET /llm/availability`) reports that every configured model alias is refusing (a daily cap or a rate
+  limit it has seen), so the run is refused with the wait instead of failing after six model calls. If M5 does not
+  answer or knows nothing, the run starts.
+A degraded card is never written to the verdict cache and a cached degraded card is a miss; the gateway does not replay a
+run whose card is degraded for the same request.
+
 States: `created, running, awaiting_input, awaiting_approval, succeeded, failed, budget_stopped`.
 An unanswered question expires (default 600 s) and the run continues with the scorer's estimate; an
 unanswered approval expires as declined (`approval_timeout_s`).
@@ -135,6 +144,8 @@ use LangGraph `interrupt()`.
 - Cache key: `verdict:{idea_id}:{version}:{idea_hash}:p{profile}:r{rubrics}:w{weights}:e{engine}`.
 
 ## Spec deviations and known limits (stated openly)
+- Admission limits are counted per replica (in memory), not across replicas; the quota check only knows refusals M5 has
+  already seen, so the first run after an M5 restart is admitted. Ordered model fallback (issue #285) is unchanged.
 - No M12 `/rail/input` call at intake. The Validate skeptic step is implemented but needs a structured (M8) idea in the
   run state, which no endpoint passes yet; Discover applies objections during its debate instead. A free-text validate
   therefore still sends an empty `objections_accepted`.

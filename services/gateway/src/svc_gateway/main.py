@@ -58,10 +58,17 @@ def build_app(
     else:
         secret = settings.jwt_secret.get_secret_value()
 
-    def connect(url: str | None, name: str, token: str | None) -> ServiceClient:
+    def connect(
+        url: str | None, name: str, token: str | None, *, retry_rate_limit: bool = True
+    ) -> ServiceClient:
         if url is None:
             raise ConfigError(f"{name} is not set")
-        return ServiceClient(url, timeout_s=settings.upstream_timeout_s, internal_token=token)
+        return ServiceClient(
+            url,
+            timeout_s=settings.upstream_timeout_s,
+            internal_token=token,
+            retry_rate_limit=retry_rate_limit,
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -96,7 +103,9 @@ def build_app(
             active_profiles = active_profiles or ProfileClient(m2)
             active_ideas = active_ideas or IdeaClient(m2)
         if active_orch is None:
-            m3 = connect(settings.orchestrator_url, "ORCHESTRATOR_URL", token)
+            m3 = connect(
+                settings.orchestrator_url, "ORCHESTRATOR_URL", token, retry_rate_limit=False
+            )  # a busy answer is final: retrying it would only delay the message
             owned.append(m3)
             active_orch = OrchestratorClient(m3)
         active_agentops = agentops

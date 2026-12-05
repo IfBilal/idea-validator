@@ -12,6 +12,8 @@ export function errorMessage(error: unknown, overrides: { conflict?: string; loo
     case "NETWORK":
       return error.message;
     case "RATE_LIMITED":
+      // an admission refusal (issue #275) already carries a plain sentence from the service
+      if (error.message.endsWith(".")) return error.message; // the generic limiter message has no full stop
       return error.retryAfterSeconds !== undefined
         ? `Too many attempts. Please wait ${error.retryAfterSeconds} seconds and try again.`
         : "Too many attempts. Please wait a moment and try again.";

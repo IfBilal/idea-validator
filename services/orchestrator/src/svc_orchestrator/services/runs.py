@@ -31,7 +31,7 @@ from langgraph.types import Command
 from pydantic import BaseModel
 
 from common.budget import Spend
-from common.errors import Conflict, NotFound, ValidationFailed
+from common.errors import Conflict, DomainError, NotFound, RateLimited, ValidationFailed
 from common.logging import get_logger
 from common.schemas import RunEvent
 
@@ -62,6 +62,10 @@ log = get_logger("runs")
 NO_ANSWER = "__no_answer__"  # resume value for an expired question (anything non-numeric works)
 DECLINE = "decline"
 KIND = "validate"
+EXECUTING = frozenset(
+    {RunStatus.CREATED, RunStatus.RUNNING}
+)  # a run waiting for a person uses none
+BUSY_RETRY_S = 30
 MAX_REMEMBERED_IDEAS = 100
 RECOVERY_FAILED = "the run could not be recovered after a restart"  # fixed: never an exception text
 RECOVERABLE_STATES = ("created", "running", "awaiting_input", "awaiting_approval")
@@ -163,8 +167,10 @@ class RunService:
     # ---- commands ----------------------------------------------------------------------------
     async def start(self, body: StartRun) -> str:
         self._evict_finished()
+        self._admit(body.user_id)
         run_id = f"run_{uuid.uuid4().hex[:12]}"
         ctx = self._factory(run_id, body.kind)
+        await self._check_quota(ctx)
         graph, state = self._prepare(body, run_id, ctx)
         run = ActiveRun(
             run_id=run_id,
@@ -184,6 +190,44 @@ class RunService:
         self._launch(run, state)
         await self._persist(run)
         return run_id
+
+    def _admit(self, user_id: str) -> None:
+        """Refuse a new run at once when too many are executing (issue #275). No queue: a student
+        gets a clear answer in milliseconds instead of a card after minutes.
+
+        shortcut: counted per replica, not cluster-wide; use a Redis counter when M3 scales out.
+        """
+        executing = [r for r in self._runs.values() if r.status in EXECUTING]
+        mine = sum(1 for r in executing if r.user_id == user_id)
+        if mine >= self._config.max_runs_per_user:
+            raise RateLimited(
+                f"You already have {mine} validations running. Wait for one to finish, "
+                "then try again.",
+                {"busy": True, "retry_after": BUSY_RETRY_S},
+            )
+        if len(executing) >= self._config.max_concurrent_runs:
+            raise RateLimited(
+                "The service is busy: other validations are running right now. "
+                "Please try again in a minute.",
+                {"busy": True, "retry_after": BUSY_RETRY_S},
+            )
+
+    @staticmethod
+    async def _check_quota(ctx: RunContext) -> None:
+        """Fail fast when M5 knows every model is refusing, instead of after six failed calls."""
+        meter = ctx.clients.spend
+        if meter is None:
+            return
+        try:
+            wait = await meter.retry_after()
+        except DomainError:
+            return  # M5 not answering is not a reason to refuse: the run reports its own failures
+        if wait > 0:
+            when = "tomorrow" if wait >= 3600 else f"in about {max(1, round(wait / 60))} minute(s)"
+            raise RateLimited(
+                f"The AI models are out of free quota for now. Please try again {when}.",
+                {"quota": True, "retry_after": wait},
+            )
 
     def _prepare(
         self, body: StartRun, run_id: str, ctx: RunContext

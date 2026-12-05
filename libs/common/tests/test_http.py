@@ -91,3 +91,16 @@ async def test_429_is_retried_by_default_but_not_when_the_caller_opts_out() -> N
     with pytest.raises(RateLimited):
         await client(retry_rate_limit=False).request("GET", "/x")
     assert route.call_count == 1
+
+
+@respx.mock
+async def test_an_admission_429_keeps_its_sentence_and_details_and_is_not_retried_on_request() -> (
+    None
+):
+    envelope = {"error": {"message": "busy now", "details": {"busy": True, "retry_after": 30}}}
+    route = respx.get(f"{BASE}/x").mock(return_value=httpx.Response(429, json=envelope))
+    with pytest.raises(RateLimited) as caught:
+        await client(retry_rate_limit=False).request("GET", "/x")
+    assert caught.value.message == "busy now"
+    assert caught.value.details["retry_after"] == 30
+    assert route.call_count == 1
