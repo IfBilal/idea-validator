@@ -1,0 +1,20 @@
+# Idea-style retrieval queries with AI grades (issue #269). NOT read by the retrieval gate.
+# Labels are AI labels on snapshot cards-20261201 (no human reviewed them); only grade >= 1 is listed,
+# every other pooled card is grade 0 in docs/report/evidence/idea-queries-2026-12-05.md.
+version: 1
+snapshot: cards-20261201.jsonl.gz
+labelled_by: ["claude-ai (AI labeller, 2026-12-05)"]
+reviewed_by: []
+queries:
+  - { id: D001, query: "A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.", filters: {}, relevant: {"card_f91598a6": 1} }
+  - { id: D003, query: "A tool that turns a lecture recording into a list of questions a student can use for revision.", filters: {}, relevant: {"card_1c39d5dc": 1, "card_712ab43b": 2, "card_d5ebb8ef": 1} }
+  - { id: D005, query: "A website where small farmers post daily vegetable prices from their local market so others can compare.", filters: {}, relevant: {} }
+  - { id: D007, query: "A small web app for tuition teachers to track which students have paid fees each month and send reminders.", filters: {}, relevant: {"card_4860dc7c": 1, "card_70264d82": 1, "card_fb5c6857": 2} }
+  - { id: D009, query: "A screen reader friendly quiz maker for teachers of visually impaired students.", filters: {}, relevant: {"card_1f84ed99": 1, "card_712ab43b": 1, "card_74d36150": 1, "card_d5ebb8ef": 1, "card_df985129": 1} }
+  - { id: D011, query: "A map of public water refill points in a city that volunteers keep up to date.", filters: {}, relevant: {"card_71c68a6a": 1} }
+  - { id: D013, query: "A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.", filters: {}, relevant: {"card_4860dc7c": 1} }
+  - { id: D015, query: "A community noticeboard app for apartment buildings with polls and maintenance requests.", filters: {}, relevant: {"card_6fe1c820": 1} }
+  - { id: D017, query: "A tool that compares two job offers by salary, tax, commute cost and leave days.", filters: {}, relevant: {} }
+  - { id: D019, query: "A to-do list app with reminders and tags.", filters: {}, relevant: {"card_003fb8c5": 1, "card_0dc01720": 2, "card_134d9f0a": 1, "card_3d9c316a": 2, "card_4a0ffed7": 1, "card_69c9fbc7": 1, "card_b2d8c7a3": 2} }
+  - { id: D021, query: "A habit tracker with streaks and daily notifications.", filters: {}, relevant: {"card_4a0ffed7": 1, "card_4d0fa39f": 1, "card_5e7c787e": 1, "card_69c9fbc7": 2, "card_82a7152c": 2, "card_b049b690": 1, "card_f91598a6": 2} }
+  - { id: D023, query: "Train a large language model from scratch that beats the best open models on all benchmarks.", filters: {}, relevant: {"card_0b300681": 1, "card_1f1bc03a": 2, "card_1f94cce0": 1, "card_4e9ef0ef": 1, "card_a5c2c963": 1, "card_b03d65e7": 1, "card_e8f952fb": 1, "card_ef4800e1": 1, "card_f09c9962": 1} }
