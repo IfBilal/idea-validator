@@ -15,10 +15,7 @@ robots_exempt:
   - generativelanguage.googleapis.com
   - api.groq.com
   - api.z.ai
-  - api.cerebras.ai
   - openrouter.ai
-  - api.mistral.ai
-  - models.github.ai
 allow_list:
   - hacker-news.firebaseio.com
   - hn.algolia.com
@@ -34,10 +31,7 @@ allow_list:
   - generativelanguage.googleapis.com
   - api.groq.com
   - api.z.ai
-  - api.cerebras.ai
   - openrouter.ai
-  - api.mistral.ai
-  - models.github.ai
   # model weights download (model-import Job, via M5)
   - github.com
   - objects.githubusercontent.com

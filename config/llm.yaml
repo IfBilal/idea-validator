@@ -88,9 +88,8 @@ aliases:
     requests_per_minute: 8
     reasoning_effort: low
     fallback: [hosted-default, hosted-qwen, hosted-openrouter, hosted-zai]
-  # ---- free-tier providers added for #285. Each key is OPTIONAL: a missing key skips that alias. Limits and
-  # model ids are 'from provider documentation as remembered on 2026-12-05, not verified live' unless a comment
-  # says what was read that day; none of these has been called with a key yet. Re-check on the provider's page.
+  # ---- OpenRouter, the one extra provider added for #285 (Bilal's decision). Its key is OPTIONAL: a missing key
+  # skips the alias. Cerebras, Mistral and GitHub Models are not wired. Called live with a key on 2026-12-05.
   # OpenRouter free models: one shared quota for every ':free' model of the account (read 2026-12-05 on
   # openrouter.ai/docs/api-reference/limits: 20 requests/min and 50 requests/DAY below $10 of purchased credit,
   # 1000/day above). Model chosen 2026-12-05: gemma-4 free ids answered 429 (shared upstream pool), this one answered a JSON-mode call; it is in the public /api/v1/models list and supports response_format.
