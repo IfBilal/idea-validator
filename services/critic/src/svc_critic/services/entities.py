@@ -224,6 +224,9 @@ def extract_entities(text: str, dimension: str | None = None) -> list[str]:
     found.extend((m.start(), m.group(0)) for m in _MIXED_CASE.finditer(text))
     for match in _CUE_NAME.finditer(text):
         word = match.group(1)
+        cued = "competitor" in match.group(0).lower()
+        if dimension == "risk" and not word[0].isupper() and not cued:
+            continue  # "mitigations such as proper consent": a risk claim lists rules, not products
         if word.lower() not in _GENERIC_AFTER_CUE:
             found.append((match.start(1), word))
     for match in _LOWER_CUE_NAME.finditer(text):
@@ -250,13 +253,17 @@ def find_unsupported_entities(
     evidence_texts: Iterable[str],
     card_names: Iterable[str | None],
     dimension: str | None = None,
+    policy_card_names: Iterable[str | None] = (),
 ) -> list[str]:
     """Names in ``claim`` that appear in none of the evidence texts or card names.
+
+    ``policy_card_names``: titles of cited policy pages ("US Code: FERPA, 20 USC 1232g"); the law
+    or platform a policy page is named after may be used in a claim though the passage omits it.
 
     A card name counts only as a whole name or alias (``matches_any``), never as a haystack: a
     word inside "notion-enhancer/notion-enhancer" does not make "Notion" a KB card.
     """
-    texts = [t for t in evidence_texts if t]
+    texts = [t for t in evidence_texts if t] + [t for t in policy_card_names if t]
     names = [n for n in card_names if n]
     return [
         e

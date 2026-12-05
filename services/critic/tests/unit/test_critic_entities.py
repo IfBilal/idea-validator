@@ -384,3 +384,37 @@ def test_evidence_ids_are_not_names_but_an_invented_product_still_is() -> None:
 
     assert extract_entities("The effort fits (E8f3e1b92c0, E8f3e1b92c1, E3) per EVIDENCE.") == []
     assert extract_entities("Asana (E8f3e1b92c0) charges $10.") == ["Asana"]
+
+
+def test_a_risk_claim_may_name_the_law_a_cited_policy_page_is_titled_after() -> None:
+    # Live run, tag 22e8082: the FERPA passage never repeats "FERPA", the page title does
+    claim = "The product deals with student records under regulations like FERPA."
+    title = "US Code: FERPA, 20 USC 1232g (student education records, schools)"
+    passage = "personal information shall only be transferred to a third party on the condition of consent."
+    assert (
+        find_unsupported_entities(claim, [passage], [title], "risk", policy_card_names=[title])
+        == []
+    )
+    # a market card named like that does not give the same freedom
+    assert find_unsupported_entities(claim, [passage], ["ferpa-tool/ferpa-tool"], "risk") == [
+        "FERPA"
+    ]
+
+
+def test_a_lower_case_word_after_such_as_is_not_a_product_in_a_risk_claim() -> None:
+    claim = "A moderate concern with known mitigations such as proper consent and secure storage."
+    assert find_unsupported_entities(claim, ["consent and storage"], [], "risk") == []
+
+
+def test_after_a_competitor_cue_a_lower_case_name_is_still_a_name_in_a_risk_claim() -> None:
+    claim = "Competitors such as notion handle the privacy rules for you."
+    assert "notion" in [
+        e.lower() for e in find_unsupported_entities(claim, ["consent and storage"], [], "risk")
+    ]
+
+
+def test_a_risk_claim_naming_a_product_the_evidence_never_names_is_removed() -> None:
+    claim = "Stripe will take care of the payment rules."
+    assert find_unsupported_entities(claim, ["Personal data must be protected."], [], "risk") == [
+        "Stripe"
+    ]

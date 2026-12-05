@@ -86,6 +86,7 @@ _TITLE_SEPARATORS = re.compile(r"\s+[\u2013\u2014|-]\s+|:\s+|\s*\(")
 # the first words of a Hacker News title are a label, not the name of a product
 _GENERIC_HEADS = frozenset({"show hn", "ask hn", "tell hn", "launch hn", "poll", "ask", "show"})
 MIN_FUZZY_CHARS = 6  # a shorter name must match exactly: "Gos" is not "Go"
+_DOMAIN_SUFFIX = re.compile(r"\.(?:com|co|io|app|dev|ai|org|net|me|so|sh)$", re.IGNORECASE)
 _OWNER_REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
@@ -95,6 +96,13 @@ def aliases(card_name: str) -> list[str]:
     names = [card_name]
     if _OWNER_REPO.match(card_name):  # exactly one "/", no spaces: not "Google/Apple partnership"
         names.append(card_name.rsplit("/", 1)[1])
+    lead = card_name.split(",", 1)[0].strip()  # "Kept, a local-first habit tracker" is "Kept"
+    if "," in card_name and 0 < len(lead.split()) <= 3 and lead.lower() not in _GENERIC_HEADS:
+        names.append(lead)
+    for known in list(names):  # "operational.co" is "operational" in prose
+        stem = _DOMAIN_SUFFIX.sub("", known)
+        if stem != known and stem not in names:
+            names.append(stem)
     head = _TITLE_SEPARATORS.split(card_name, maxsplit=1)[0].strip()
     if head and head != card_name and head.lower() not in _GENERIC_HEADS:
         names.append(head)
