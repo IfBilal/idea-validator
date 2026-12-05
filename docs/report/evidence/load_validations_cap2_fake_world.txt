@@ -1,5 +1,5 @@
 # scripts/load_validations.py --count 5 --expect-busy 3, concurrency cap 2, 2026-12-05
-# NOT the cluster: the real gateway + orchestrator admission code over a fake world (evidence/load_demo_server.py) whose scorer always answers 429, i.e. the model quota is gone. Admitted runs hold ~3 s so the others meet a full house.
+# NOT the cluster: the real gateway + orchestrator admission code over a fake world (evidence/load_demo_server.py.txt) whose scorer always answers 429, i.e. the model quota is gone. Admitted runs hold ~3 s so the others meet a full house.
 {"n": 0, "http": 202, "answered_s": 0.14, "run_id": "run_f28d258373a7", "outcome": "failed", "message": "the run failed", "finished_s": 2.2}
 {"n": 1, "http": 202, "answered_s": 0.12, "run_id": "run_26ad6feb5ce9", "outcome": "failed", "message": "the run failed", "finished_s": 2.2}
 {"n": 2, "http": 429, "answered_s": 0.13, "outcome": "busy", "message": "The service is busy: other validations are running right now. Please try again in a minute."}
