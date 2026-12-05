@@ -51,7 +51,15 @@ SERVICES: dict[str, dict[str, Any]] = {
     "tools": {
         "module": "m5",
         "replicas": 2,
-        "secrets": ["GROQ_API_KEY", "GEMINI_API_KEY", "ZAI_API_KEY"],
+        "secrets": [
+            "GROQ_API_KEY",
+            "GEMINI_API_KEY",
+            "ZAI_API_KEY",
+            "CEREBRAS_API_KEY",
+            "OPENROUTER_API_KEY",
+            "MISTRAL_API_KEY",
+            "GITHUB_MODELS_TOKEN",
+        ],
     },
     "kb": {
         "module": "m6",
@@ -386,7 +394,16 @@ def _env(name: str) -> list[dict[str, Any]]:
     return env
 
 
-OPTIONAL_SECRET_KEYS = frozenset({"GEMINI_API_KEY", "ZAI_API_KEY"})
+OPTIONAL_SECRET_KEYS = frozenset(
+    {
+        "GEMINI_API_KEY",
+        "ZAI_API_KEY",
+        "CEREBRAS_API_KEY",
+        "OPENROUTER_API_KEY",
+        "MISTRAL_API_KEY",
+        "GITHUB_MODELS_TOKEN",
+    }
+)
 
 
 def _meta(name: str, module: str | None = None) -> dict[str, Any]:

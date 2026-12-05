@@ -37,7 +37,7 @@ class Alias(BaseModel):
     # to the second parallel call); further calls wait their turn inside M5
     max_concurrency: int | None = Field(default=None, ge=1, le=16)
     # aliases tried in order when this one is rate limited, over its daily cap or failing (#285)
-    fallback: list[str] = Field(default_factory=list, max_length=3)
+    fallback: list[str] = Field(default_factory=list, max_length=8)
 
 
 class LlmConfig(BaseModel):
@@ -65,8 +65,6 @@ def parse_llm_config(data: dict[str, Any], allow_list: Iterable[str]) -> LlmConf
         for other in alias.fallback:
             if other not in config.aliases:
                 raise ValueError(f"alias {name}: fallback {other!r} is not an alias")
-            if config.aliases[other].fallback:
-                raise ValueError(f"alias {name}: fallback {other!r} has a fallback of its own")
     return config
 
 
