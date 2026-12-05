@@ -21,14 +21,27 @@ CONNECT_TIMEOUT_S = (
 WARM_UP_MAX_TOKENS = 16
 
 SCORE_JSON_SCHEMA: dict[str, Any] = {
+    # scorer@v5: verbatim facts the cards say, then the scorer's own two-sentence assessment
     "type": "object",
     "properties": {
         "score": {"anyOf": [{"type": "number", "minimum": 0, "maximum": 5}, {"type": "null"}]},
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
-        "evidence_ids": {"type": "array", "items": {"type": "string"}},
-        "reason": {"type": "string", "maxLength": 600},
+        "facts": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "evidence_id": {"type": "string"},
+                    "quote": {"type": "string", "maxLength": 400},
+                },
+                "required": ["evidence_id", "quote"],
+                "additionalProperties": False,
+            },
+        },
+        "assessment": {"type": "string", "maxLength": 400},
     },
-    "required": ["score", "confidence", "evidence_ids", "reason"],
+    "required": ["score", "confidence", "facts", "assessment"],
     "additionalProperties": False,
 }
 
