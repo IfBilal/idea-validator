@@ -145,6 +145,12 @@ _COMPOUND_HEADS = _words(
 )
 
 
+def is_stack_name(name: str) -> bool:
+    """A technology the student works with ("React", "Python"): never a competitor."""
+    low = name.lower()
+    return low in _STACK or (low.endswith("s") and low[:-1] in _STACK)
+
+
 def _ordinary_compound(token: str) -> bool:
     """A hyphenated token whose every part is an ordinary word is not a product name."""
     parts = token.split("-")
