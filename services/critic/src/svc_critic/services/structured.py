@@ -24,7 +24,7 @@ from common.schemas import Claim, ClaimResult, Fact, FactResult
 
 from ..models.evidence import EvidenceRecord
 from .competitors import matches_any, names_competitors
-from .entities import PROFILE_DIMENSIONS, find_unsupported_entities
+from .entities import PROFILE_DIMENSIONS, find_unsupported_entities, is_stack_name
 
 REASON_NO_FACTS = "no fact cited"
 REASON_MISSING = "evidence id missing"
@@ -144,7 +144,12 @@ async def check_structured(
     text = _ANNOTATION.sub("", claim.text)
     records = [found[e] for e in cited]
     kb_names = [r.card_name for r in records if r.card_name]
-    unknown = [n for n in names_competitors(text, claim.dimension) if not matches_any(n, kb_names)]
+    profile_dimension = claim.dimension in PROFILE_DIMENSIONS
+    unknown = [
+        n
+        for n in names_competitors(text, claim.dimension)
+        if not matches_any(n, kb_names) and not (profile_dimension and is_stack_name(n))
+    ]  # the student's own stack ("React", "Python") is not a competitor on feasibility or learning
     if unknown:
         return fail(f"{REASON_COMPETITOR}: {', '.join(unknown)}", results)
     unnamed = [
@@ -155,7 +160,6 @@ async def check_structured(
     ]
     if unnamed:
         return fail(f"{REASON_ENTITY}: {', '.join(unnamed)}", results)
-    profile_dimension = claim.dimension in PROFILE_DIMENSIONS
     wrong = ungrounded_numbers(
         text,
         claim.known_numbers or [],
