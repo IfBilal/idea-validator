@@ -430,7 +430,9 @@ def _deployment(name: str) -> str:
         "livenessProbe": {
             "httpGet": {"path": "/health", "port": "http"},
             "periodSeconds": 10,
-            "failureThreshold": 3,
+            # 5 s and 6 tries: a search that pins the CPU (rerank on the CPU) must not get the pod killed
+            "timeoutSeconds": 5,
+            "failureThreshold": 6,
         },
         "resources": svc.get("resources", RESOURCES),
         "securityContext": {
