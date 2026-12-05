@@ -86,3 +86,41 @@ async def test_unknown_or_fine_quota_lets_the_run_start(meter: Any) -> None:
     service, _ = make(3, 3, meter)
     run_id = await service.start(body())
     await service.wait(run_id)
+
+
+class SlowMeter:
+    """A quota check that yields to the event loop, like the real HTTP call to M5."""
+
+    async def retry_after(self) -> int:
+        import asyncio
+
+        await asyncio.sleep(0.05)
+        return 0
+
+
+async def test_two_simultaneous_starts_cannot_both_pass_a_cap_of_one() -> None:
+    # review finding (TOCTOU): the check and the insert used to be separated by an await
+    import asyncio
+
+    service, _ = make(1, 5, SlowMeter())
+    results = await asyncio.gather(
+        service.start(body("u1", 1)), service.start(body("u2", 2)), return_exceptions=True
+    )
+    started = [r for r in results if isinstance(r, str)]
+    refused = [r for r in results if isinstance(r, RateLimited)]
+    assert len(started) == 1 and len(refused) == 1
+    assert len(service._runs) == 1 and service._pending == {}
+    await service.wait(started[0])
+
+
+async def test_a_run_that_waits_for_a_person_still_counts_for_that_user() -> None:
+    # review finding: parked runs resumed later must not run past the per-user cap
+    from svc_orchestrator.models.state import RunStatus
+
+    service, _ = make(5, 1)
+    first = await service.start(body("u1", 1))
+    await service.wait(first)
+    service._runs[first].status = RunStatus.AWAITING_INPUT  # parked, not executing
+    with pytest.raises(RateLimited):
+        await service.start(body("u1", 2))
+    await service.start(body("u2", 3))  # the global cap counts only executing runs
