@@ -75,7 +75,7 @@ describe("NO-GO on hours (V3)", () => {
   it("shows needed, available, the gap and the two ways out", () => {
     render(<VerdictCard raw={nogoHours} />);
     expect(screen.getByText(/It needs about 30 h and you have 20 h: a gap of 10 h/)).toBeInTheDocument();
-    expect(screen.getByText(/cut scope by 10 h/)).toBeInTheDocument();
+    expect(screen.getAllByText(/cut scope by 10 h/).length).toBeGreaterThan(0);
   });
 
   it("is absent for a card whose feasibility gate did not fail", () => {

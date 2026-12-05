@@ -29,11 +29,58 @@ export const DIMENSION_LABEL: Record<Dimension, string> = {
 };
 
 export const GATES = ["evidence", "feasibility", "risk", "duplicate"] as const;
+const SNAKE = /\b[a-z]+(?:_[a-z]+)+\b/g;
+const CODE_TEXT: Record<string, string> = {
+  not_evaluated: "not checked yet",
+  scoring_failed: "the scoring step failed, which says nothing about your idea",
+  no_evidence: "no evidence was found",
+  budget_exhausted: "the run reached its budget",
+  token_budget: "the run reached its budget",
+  claim_removed: "the evidence did not support the claim",
+  feasibility_gate: "Feasibility",
+  demand_pain: "demand and pain",
+};
+/** Turns machine codes (snake_case) in a stop reason or error into plain words; unknown codes become a generic phrase. */
+export function plainText(text: string): string {
+  return text
+    .replace(/abstained \(no evidence\)/gi, "not enough evidence to score")
+    .replace(/between T_no and T_go/g, "between the NO-GO and GO thresholds")
+    .replace(/this text was refused by the input check/gi, "this text did not pass the input check, so please reword it")
+    .replace(/weakest dimension: (\w+)/gi, (_m, d: string) => `weakest dimension: ${DIMENSION_LABEL[d as Dimension]?.toLowerCase() ?? d}`)
+    .replace(SNAKE, (code) => CODE_TEXT[code] ?? "an internal problem");
+}
+
+/** Plain text with a capital first letter, for a line the student reads on its own. */
+export function sentence(text: string): string {
+  const t = plainText(text);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** A readable name for an evidence chip: the card name, else platform and domain of the link, else "Source n". */
+export function evidenceLabel(item: Record<string, unknown> | undefined, index: number): string {
+  const text = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v.trim() : undefined);
+  const name = text(item?.card_name) ?? text(item?.title);
+  if (name) return name;
+  let domain: string | undefined;
+  try {
+    domain = new URL(String(item?.url)).hostname.replace(/^www\./, "");
+  } catch {
+    domain = undefined;
+  }
+  return [text(item?.platform), domain].filter(Boolean).join(" · ") || `Source ${index + 1}`;
+}
+
 export const GATE_LABEL: Record<string, string> = {
   evidence: "Evidence",
   feasibility: "Feasibility",
   risk: "Risk",
   duplicate: "Duplicate",
+};
+export const GATE_MEANING: Record<string, string> = {
+  evidence: "enough real sources back the idea",
+  feasibility: "you can build it with your time and skills",
+  risk: "no serious legal, safety or platform problem",
+  duplicate: "it is not a copy of something that already exists",
 };
 const GateState = z.enum(["pass", "fail", "not_evaluated"]);
 export type GateStateValue = z.infer<typeof GateState>;
@@ -69,6 +116,8 @@ const EvidenceItem = z
     title: z.string().nullable().optional(),
     quote: z.string().nullable().optional(),
     text: z.string().nullable().optional(),
+    card_name: z.string().nullable().optional(),
+    platform: z.string().nullable().optional(),
   })
   .passthrough();
 

@@ -15,7 +15,7 @@ function traceError(error: unknown): string {
     if (error.status === 503) return "Traces are unavailable right now. Please try again later.";
     if (error.code === "BAD_RESPONSE") return "The server sent a trace this app does not understand, so nothing is shown.";
   }
-  return errorMessage(error);
+  return errorMessage(error, { lookup: true });
 }
 
 function Stat({ label, value }: { label: string; value: string | number }) {
@@ -98,7 +98,7 @@ function Node({ node, level }: { node: TraceNode; level: number }) {
           {r.tokens_in} in / {r.tokens_out} out
         </span>
         <span>{usd(r.cost_usd)}</span>
-        <span className={r.error === null ? "" : "text-red-600 dark:text-red-400"}>{r.error === null ? "ok" : `error: ${r.error}`}</span>
+        <span className={r.error === null ? "" : "text-red-700 dark:text-red-300"}>{r.error === null ? "ok" : `error: ${r.error}`}</span>
         {node.orphan && <span className="text-xs text-[var(--muted)]">parent step not recorded</span>}
       </div>
       {parent && open && (

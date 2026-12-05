@@ -2,7 +2,7 @@ import { useId, useState, type InputHTMLAttributes, type KeyboardEvent, type Rea
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-md border border-[var(--border)] bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 aria-[invalid=true]:border-red-500";
+  "w-full rounded-md border bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 border-[var(--border-input)] aria-[invalid=true]:border-red-500";
 
 interface FieldProps {
   label: string;
@@ -29,7 +29,7 @@ export function Field({ label, hint, error, children }: FieldProps) {
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs text-red-600 dark:text-red-400">
+        <p id={errorId} role="alert" className="text-xs text-red-700 dark:text-red-300">
           {error}
         </p>
       )}
@@ -96,7 +96,7 @@ export function TagInput({ id, describedBy, invalid, value, onChange, max, place
             <button
               type="button"
               aria-label={`Remove ${tag}`}
-              className="px-1"
+              className="inline-flex min-h-6 min-w-6 items-center justify-center px-1"
               onClick={() => onChange(value.filter((t) => t !== tag))}
             >
               ×

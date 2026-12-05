@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, Select, TagInput } from "@/components/ui/form";
 import { ApiError } from "@/lib/api";
+import { focusFirstInvalid } from "@/lib/focus";
 import { getProfile, putProfile } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { COMPUTE, GOALS, ProfileInput, type Profile } from "@/lib/schemas";
@@ -104,6 +105,7 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
         if (!(key in next)) next[key] = issue.code === "invalid_type" ? "Enter a whole number" : issue.message;
       }
       setErrors(next);
+      focusFirstInvalid();
       return;
     }
     setErrors({});

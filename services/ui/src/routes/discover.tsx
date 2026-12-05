@@ -18,9 +18,17 @@ export function DiscoverPage() {
   const [count, setCount] = useState(String(DEFAULT_COUNT));
   const [countError, setCountError] = useState<string>();
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
+  const [runId, setRunId] = useState<string>();
+  const lastCount = useRef(DEFAULT_COUNT);
   const start = useMutation({
     mutationFn: (n: number) => startDiscover({ niche: niche.trim() === "" ? null : niche.trim(), count: n, deep_search: false }, key.current),
+    onSuccess: (r) => setRunId(r.run_id),
   });
+
+  function retry() {
+    key.current = crypto.randomUUID(); // a retry is a new request: the old key would return the failed run
+    start.mutate(lastCount.current);
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -31,10 +39,13 @@ export function DiscoverPage() {
       return;
     }
     setCountError(undefined);
+    lastCount.current = n;
     start.mutate(n);
   }
 
-  if (start.data) return <RunView runId={start.data.run_id} />;
+  if (runId) {
+    return <RunView key={runId} runId={runId} onRetry={retry} retrying={start.isPending} retryError={start.isError ? errorMessage(start.error) : undefined} />;
+  }
 
   return (
     <section className="max-w-2xl space-y-4">
@@ -70,12 +81,21 @@ export function DiscoverPage() {
   );
 }
 
-function RunView({ runId }: { runId: string }) {
+function RunView({ runId, onRetry, retrying, retryError }: { runId: string; onRetry: () => void; retrying: boolean; retryError?: string }) {
   const { state, status } = useRun(runId);
+  const didNotFinish = state.phase === "failed" || state.phase === "stopped";
   return (
     <section className="max-w-3xl space-y-4">
       <h1 className="text-2xl font-semibold">Discovering ideas</h1>
       <RunPanel state={state} status={status} />
+      {didNotFinish && (
+        <div className="space-y-2">
+          {retryError && <Alert>{retryError}</Alert>}
+          <Button onClick={onRetry} disabled={retrying}>
+            {retrying ? "Starting…" : "Retry"}
+          </Button>
+        </div>
+      )}
       {isTerminal(state.phase) ? <FinalResult runId={runId} state={state} /> : <Streaming state={state} />}
     </section>
   );
@@ -112,7 +132,7 @@ function FinalResult({ runId, state }: { runId: string; state: RunState }) {
   if (query.data === null || query.data === undefined) {
     return (
       <div className="space-y-3">
-        <Alert>No result was produced for this run.</Alert>
+        <Alert>{state.phase === "done" ? "No result was produced for this run." : "No ideas were produced."}</Alert>
         <DroppedList items={streamedDropped} />
       </div>
     );
@@ -132,7 +152,8 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
       {unvalidated && <Alert tone="info">Some ideas are not fully validated yet and have no verdict.</Alert>}
       {result.ideas.length === 0 ? (
         <div className="space-y-1">
-          <p>No ideas this time. Try another niche or a different count.</p>
+          {/* niche advice only when the run succeeded: a failed or stopped run says nothing about the niche */}
+          <p>{stopped || result.partial === true ? "No ideas were produced." : "No ideas this time. Try another niche or a different count."}</p>
           {result.notes.length > 0 && (
             <ul aria-label="Why there are no ideas" className="list-disc pl-5 text-sm text-[var(--muted)]">
               {result.notes.map((n, i) => (
