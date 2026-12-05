@@ -835,3 +835,14 @@ def test_policy_pages_do_not_count_as_market_sources_for_the_evidence_gate() -> 
 
     items = [item("card_00000001", "hackernews"), item("card_00000002", "policy")]
     assert builders.evidence_stats(items) == (1, 1)
+
+
+def test_the_risk_query_names_the_kinds_of_data_the_idea_touches() -> None:
+    health = builders.evidence_plan("A diabetes meal log app that stores blood sugar readings.")[
+        -1
+    ][0]
+    assert health.startswith("health information") and "terms of service" in health
+    money = builders.risk_topics("A web app for a school to track student tuition fee payments.")
+    assert "payments and financial data" in money and "children and student records" in money
+    assert builders.risk_topics("Zzz") == ""
+    assert builders.evidence_plan("Zzz")[-1][0].startswith("terms of service")

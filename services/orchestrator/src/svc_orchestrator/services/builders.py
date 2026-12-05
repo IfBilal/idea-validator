@@ -85,6 +85,36 @@ MARKET_SOURCES = (
 POLICY_SOURCES = ("policy",)
 
 
+_RISK_TOPICS: tuple[tuple[str, str], ...] = (
+    (r"health|medical|diabet|patient|doctor|fitness|medicine", "health information"),
+    (
+        r"pay|fee|bill|invoice|money|expense|price|budget|bank|rent|salary|tuition",
+        "payments and financial data",
+    ),
+    (r"child|kid|school|student|teacher|class|tuition|learn", "children and student records"),
+    (r"location|map|ride|nearby|gps|route|weather|refill", "location data"),
+    (r"e-?mail|newsletter|reminder|notif|alert|streak", "email and push notifications"),
+    (r"scrap|crawl|price|track|monitor|compar|aggregat", "scraping and platform terms"),
+    (r"extension|browser|chrome|firefox", "browser extension"),
+    (r"\bapp\b|android|ios|mobile|phone", "mobile app store"),
+    (r"\bai\b|llm|gpt|chatbot|model|language model", "AI chatbot and generated content"),
+    (r"book|ebook|highlight|pdf|lecture|video|music|flashcard|note", "copyright and content"),
+    (r"social|post|message|community|board|chat|share", "user generated content"),
+)
+
+
+def risk_topics(idea_text: str) -> str:
+    """Plain words for the kinds of data and platforms an idea touches, found by fixed patterns.
+
+    They steer the policy search to the pages that apply (health rules for a health idea) and are
+    never evidence: the scorer still needs a quote that the relevance check accepts for the idea.
+    """
+    found = [
+        label for pattern, label in _RISK_TOPICS if re.search(pattern, idea_text, re.IGNORECASE)
+    ]
+    return ", ".join(found[:4])
+
+
 def evidence_plan(idea_text: str) -> list[tuple[str, tuple[str, ...]]]:
     """One (query, sources) per purpose, so every scorer has evidence aimed at it (issue #269).
 
@@ -104,9 +134,9 @@ def evidence_plan(idea_text: str) -> list[tuple[str, tuple[str, ...]]]:
         f"how to build {core}: technology, libraries and skills needed",
     ]
     plan: list[tuple[str, tuple[str, ...]]] = [(q, MARKET_SOURCES) for q in market]
-    plan.append(
-        (f"terms of service, privacy law and platform rules that apply to {core}", POLICY_SOURCES)
-    )
+    topics = risk_topics(idea_text)
+    risk = f"terms of service, privacy law and platform rules that apply to {core}"
+    plan.append((f"{topics}: {risk}" if topics else risk, POLICY_SOURCES))
     return plan
 
 

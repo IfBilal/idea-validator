@@ -1,295 +1,358 @@
 [
  {
-  "name": "Stripe: prohibited and restricted businesses",
+  "name": "Stripe: prohibited and restricted businesses (payments, financial services)",
   "url": "https://stripe.com/legal/restricted-businesses",
   "retrieved": "2026-12-05",
   "passages": [
    "Here’s what you need to know: Clarified our stance on tobacco products in the United States. Updated credit monitoring services from prohibited to supportable in the United States. Why this page exists Stripe builds economic infrastructure for the internet that enables businesses to accept payments and access other financial services.",
-   "At Stripe, we do not restrict access to our services based on political viewpoints or affiliation. As a financial services company, we have to adhere to financial laws and regulations, as well as rules and policies set by our financial partners, such as card networks and banking partners.",
    "High-risk jurisdictions and persons Prohibited businesses Industries that can’t use Stripe, and products Stripe doesn’t support. Restricted businesses Industries and products that require additional due diligence. Jurisdiction-specific prohibited businesses Countries that have specific prohibitions.",
    "Prohibited goods Deal in any goods prohibited by law for export to or import from Russia (for example, luxury goods, sensitive goods included in the Common High Priority Items List, enterprise management software and design software). Prohibited Businesses You must not use Stripe's services for any illegal activities or for the businesses or product types listed below.",
-   "Due to card network rules, requirements of financial partners, and our own compliance and legal obligations, if your business falls into one of the categories below, Stripe might not be able to grant approval for your business to use our products. If we do provide approval, note that the approval is specific to each service offer, and it may be modified or revoked by Stripe at any time per the terms of the Stripe Services Agreement.",
    "However, all content creators must comply with the Stripe Services Agreement and this Prohibited and Restricted Businesses list (which, for example, prohibits the sale of adult content and personal or peer-to-peer money transmission) and are subject to monitoring by Stripe to ensure compliance."
   ]
  },
  {
-  "name": "GDPR.eu: what is the GDPR",
+  "name": "GDPR.eu: what is the GDPR (personal data, consent, children)",
   "url": "https://gdpr.eu/what-is-gdpr/",
   "retrieved": "2026-12-05",
   "passages": [
-   "The regulation was put into effect on May 25, 2018. The GDPR will levy harsh fines against those who violate its privacy and security standards, with penalties reaching into the tens of millions of euros. With the GDPR, Europe is signaling its firm stance on data privacy and security at a time when more people are entrusting their personal data with cloud services and breaches are a daily occurrence.",
-   "The GDPR defines an array of legal terms at length. Below are some of the most important ones that we refer to in this article: Personal data — Personal data is any information that relates to an individual who can be directly or indirectly identified. Names and email addresses are obviously personal data.",
-   "Organizational measures are things like staff trainings , adding a data privacy policy to your employee handbook, or limiting access to personal data to only those employees in your organization who need it. If you have a data breach, you have 72 hours to tell the data subjects or face penalties.",
-   "When you’re allowed to process data Article 6 lists the instances in which it’s legal to process person data. Don’t even think about touching somebody’s personal data — don’t collect it, don’t store it, don’t sell it to advertisers — unless you can justify it with one of the following: The data subject gave you specific, unambiguous consent to process the data.",
-   "Consent must be “freely given, specific, informed and unambiguous.” Requests for consent must be “clearly distinguishable from the other matters” and presented in “clear and plain language.” Data subjects can withdraw previously given consent whenever they want, and you have to honor their decision.",
-   "You can’t simply change the legal basis of the processing to one of the other justifications. Children under 13 can only give consent with permission from their parent. You need to keep documentary evidence of consent. Data Protection Officers Contrary to popular belief, not every data controller or processor needs to appoint a Data Protection Officer (DPO) ."
+   "Though it was drafted and passed by the European Union (EU), it imposes obligations onto organizations anywhere, so long as they target or collect data related to people in the EU. The regulation was put into effect on May 25, 2018. The GDPR will levy harsh fines against those who violate its privacy and security standards, with penalties reaching into the tens of millions of euros.",
+   "Organizational measures are things like staff trainings , adding a data privacy policy to your employee handbook, or limiting access to personal data to only those employees in your organization who need it. If you have a data breach, you have 72 hours to tell the data subjects or face penalties."
   ]
  },
  {
-  "name": "GDPR.eu: GDPR fines and penalties",
+  "name": "GDPR.eu: GDPR fines and penalties (personal data)",
   "url": "https://gdpr.eu/fines/",
   "retrieved": "2026-12-05",
   "passages": [
    "The fines imposed by the GDPR under Article 83 are flexible and scale with the firm. Any organization that is not GDPR compliant, regardless of its size, faces a significant liability. Below we will look at the administrative fine structure, how fines are assessed, and which infringements can incur penalties.",
    "This is not a guide on how to avoid GDPR fines (you can find our GDPR compliance checklist here). Rather it’s a brief primer on the financial exposure organizations face for non-compliance. Two tiers of GDPR fines The GDPR states explicitly that some violations are more severe than others.",
-   "These include any violations of the articles governing: The basic principles for processing ( Articles 5 , 6 and 9 ) — Data processing must be done in a lawful, fair, and transparent manner. It has to be collected and processed for a specific purpose, be kept accurate and up to date, and processed in a manner that ensures its security.",
-   "Organizations are only allowed to process data if they meet one of the six lawful bases listed in Article 6. In addition, certain types of personal data, including racial origin, political opinions, religious beliefs, trade union membership, sexual orientation, and health or biometric data are prohibited except under specific circumstances.",
    "Any violation of these national laws also faces GDPR administrative fines. Non-compliance with an order by a supervisory authority — If an organization fails to comply with an order from the monitoring bodies of the GDPR, they have set themselves up to face a huge fine, regardless of what the original infringement was.",
-   "For this reason, it’s important to carefully vet any third party services you use to make sure they have a good track record for security. Conclusion The GDPR’s stiff fines are aimed at ensuring best practices for data security are too costly not to adopt. While it remains to be seen how fines will be applied by different EU member states, these fines loom for any organization not making strides to ensure GDPR compliance."
+   "For this reason, it’s important to carefully vet any third party services you use to make sure they have a good track record for security. While it remains to be seen how fines will be applied by different EU member states, these fines loom for any organization not making strides to ensure GDPR compliance."
   ]
  },
  {
-  "name": "Meta: Platform Terms for developers",
+  "name": "Meta: Platform Terms for developers (Facebook and Instagram data)",
   "url": "https://developers.facebook.com/terms/",
   "retrieved": "2026-12-05",
   "passages": [
    "You may only share Platform Data in compliance with these Terms (including Sections 3.a (“Prohibited Practices”), 3.b (“Additional Terms for Restricted Platform Data”), 4 (“Privacy Policy”), and 5 (“Service Providers and Tech Providers”)), applicable law and regulations, and all other applicable terms and policies, and only in the following circumstances: i.",
-   "with your Service Provider in order for them to provide the services you requested; 3. when a User expressly directs you to share or expressly consents to your sharing the data with the third party for the purposes as specified in the User’s direction or consent (you must retain proof of the User’s express direction or consent and provide it to us if we ask for it); or 4.",
-   "solely with respect to Platform Data that is not Restricted Platform Data, with other third parties, so long as: a. you first contractually prohibit them from using the Platform Data in a way that would violate these Terms or any other applicable terms or policies (you must retain proof of the contractual prohibition and provide it to us if we ask for it); and b.",
-   "\"Period for which personal data will be retained\" is as set out in Section 3.d.i.2 unless applicable laws require the Meta Ireland Data be retained for a longer period, in which case you shall only retain such Meta Ireland Data for the period required by such applicable laws and subject always to Section 10.d.",
-   "International Transfers — UK Data Transfers This Section 10B shall apply to the extent that: (i) your Processing of Platform Data includes personal data controlled by Meta Platforms, Inc. that is subject to the UK GDPR (as defined in the UK's Data Protection Act 2018 (\"DPA\")) (\"Meta UK Data\"); and/or (ii) you share personal data with Meta Platforms, Inc.",
+   "You must protect and not transfer, share, or solicit Meta user IDs, access tokens, or app secrets, but you may share with a Service Provider who helps you build, run, or operate your App. If any of the following incidents happen, you must notify us using this form as soon as practicable but no later than required under applicable laws and regulations and provide us with information we request regarding: 1.",
+   "Any unauthorized (including in violation of these Terms or any other applicable terms or policies) Processing (including, for the avoidance of doubt, access, destruction, loss, alteration, disclosure, distribution or compromise) of Platform Data; or 2. Any incidents that are reasonably likely to compromise the security, confidentiality, or integrity of your IT Systems or your Service Provider’s or Sub-Service Provider’s IT Systems.",
+   "You will also use commercially reasonable efforts to get permission and cooperation from your Service Providers for us to conduct such Audits with respect to their IT Systems, Records, and applicable personnel. You will remedy any non-compliance revealed by an Audit as soon as reasonably practicable (as we determine based on the facts and circumstances), after which we may conduct follow-up Audits to ensure proper remediation of the non-compliance.",
    "For any such transfer, you must update the App Dashboard and the Business Manager. You also must comply with all applicable laws and regulations (including the Children’s Online Privacy Protection Act (“COPPA”) and the Video Privacy Protection Act (“VPPA”)). If there is any conflict between these Terms and any other applicable online terms, the terms that are more restrictive on you and your App or more protective of us apply."
   ]
  },
  {
-  "name": "Apple: App Store Review Guidelines",
+  "name": "Apple: App Store Review Guidelines (mobile apps, health, children, personal data)",
   "url": "https://developer.apple.com/app-store/review/guidelines/",
   "retrieved": "2026-12-05",
   "passages": [
-   "They must also be self-contained, single app installation bundles and cannot install code or resources in shared locations. (iii) They may not auto-launch or have other code run automatically at startup or login without consent nor spawn processes that continue to run without consent after a user has quit the app.",
-   "4.7.2 Your app may not extend or expose native platform APIs or technologies to the software without prior permission from Apple. 4.7.3 Your app may not share data or privacy permissions to any individual software offered in your app without explicit user consent in each instance.",
-   "You must provide access to information about how and where the data will be used. You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so. Data collected from apps may only be shared with third parties to improve the app or serve advertising (in compliance with the Apple Developer Program License Agreement ).",
-   "Apps that share user data without user consent or otherwise complying with data privacy laws may be removed from sale and may result in your removal from the Apple Developer Program. (ii) Data collected for one purpose may not be repurposed without further consent unless otherwise explicitly permitted by law.",
-   "You must disclose the specific health data that you are collecting from the device. (ii) Apps must not write false or inaccurate data into HealthKit or any other medical research or health management apps, and may not store personal health information in iCloud.",
-   "MDM apps must not violate any applicable laws. Apps offering MDM services may not sell, use, or disclose to third parties any data for any purpose, and must commit to this in their privacy policy. In limited cases, third-party analytics may be permitted provided that the services only collect or transmit data about the performance of the developer’s MDM app, and not any data about the user, the user’s device, or other apps used on that device."
+   "Explain its data retention/deletion policies and describe how a user can revoke consent and/or request deletion of the user’s data. Paid functionality must not be dependent on or require a user to grant access to this data. Apps must also provide the customer with an easily accessible and understandable way to withdraw consent.",
+   "Apps that facilitate the legal sale of cannabis must be geo-restricted to the corresponding legal jurisdiction. You must provide access to information about how and where the data will be used. You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so.",
+   "Apps may, however, use a user’s health or fitness data to provide a benefit directly to that user (such as a reduced insurance premium), provided that the app is submitted by the entity providing the benefit, and the data is not shared with a third party. You must disclose the specific health data that you are collecting from the device.",
+   "Location-based APIs shouldn’t be used to provide emergency services or autonomous control over vehicles, aircraft, and other devices, except for small devices such as lightweight drones and toys, or remote control car alarm systems, etc. Ensure that you notify and obtain consent before collecting, transmitting, or using location data.",
+   "Apps offering VPN services may not sell, use, or disclose to third parties any data for any purpose, and must commit to this in their privacy policy. VPN apps must not violate local laws, and if you choose to make your VPN app available in a territory that requires a VPN license, you must provide your license information in the App Review Notes field."
   ]
  },
  {
-  "name": "OpenAI: usage policies",
-  "url": "https://openai.com/policies/usage-policies/",
-  "retrieved": "2026-12-05",
-  "passages": [
-   "Your use of OpenAI services must follow these Usage Policies: Protect people . Everyone has a right to safety and security. You also may not state or imply that the AI itself holds professional credentials or authorization. unsolicited safety testing circumventing our safeguards national security, law enforcement, or intelligence purposes without our review and approval Respect privacy .",
-   "So, we don’t allow attempts to compromise the privacy of others, including to aggregate, monitor, profile, or distribute individuals’ private or sensitive information without their authorization. Children and teens deserve special protection. Our services are designed to prevent harm and support their well-being.",
-   "We’ve also clarified protections for children and teens and requirements for high-stakes uses. The update also incorporates our existing national security principles and sets out approval requirements for national security and law enforcement uses, as well as for model-access intermediaries."
-  ]
- },
- {
-  "name": "Microsoft: APIs terms of use",
-  "url": "https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use",
-  "retrieved": "2026-12-05",
-  "passages": [
-   "Threatening, stalking, defaming, defrauding, degrading, victimizing or intimidating anyone for any reason. Violating applicable privacy laws and regulations. Use the Microsoft APIs in a way that could create, in Microsoft's sole discretion and judgment, an unreasonable risk to Customers from a security or privacy perspective.",
-   "You can change this name or contact by signing up for a new application key, and providing the correct contact information and using the new application key instead. In addition to the vulnerabilities and data breach requirements of section 4. Security , you must promptly report any security deficiencies in or intrusions to your Application or services systems that you discover to Microsoft in writing via email to api@yammer-inc.com.",
-   "This may include, for example, (i) filtering to stop spam, (ii) performing security or privacy monitoring regarding scraping, denial of service attacks, user impersonation, application impersonation, or illicit consent grant(s), or (iii) limiting or terminating your access to the Microsoft APIs.",
-   "In the event of a data breach by you resulting from any aspect of the Microsoft APIs involving your Application or any data collected through your Application, you will promptly contact the Microsoft Security Response Center (secure@microsoft.com) and provide details of the data breach.",
-   "Nothing in this Agreement shall be construed as creating an employer-employee relationship, processor-subprocessor relationship, a partnership, or a joint venture between the parties. Either party's failure to act with respect to a breach of these API Terms does not waive either party's right to act with respect to that breach or subsequent similar or other breaches."
-  ]
- },
- {
-  "name": "Google Play: user data policy",
+  "name": "Google Play: user data policy (mobile apps, financial data, location, personal data)",
   "url": "https://support.google.com/googleplay/android-developer/answer/10144311",
   "retrieved": "2026-12-05",
   "passages": [
-   "Full Policy Personal and sensitive user data includes, but isn't limited to, personally identifiable information, financial and payment information, authentication information, phonebook, contacts, device location , SMS and call-related data, health data , Health Connect data, inventory of other apps on the device, microphone, camera, and other sensitive device or usage data.",
    "An app that accesses a user's inventory of installed apps and doesn't treat this data as personal or sensitive data subject to the above Privacy Policy, data handling, and Prominent Disclosure and Consent requirements. An app that accesses a user's phone or contact book data and doesn't treat this data as personal or sensitive data subject to the above Privacy Policy, data handling, and Prominent Disclosure and Consent requirements.",
-   "This is an important opportunity to audit your app, know your code, and what you integrate into it. Many SDKs share their data practices on Play SDK Index. Don't use auto-dismissing consent popups when affirmative action is required to obtain user consent. Privacy Policy Policy Summary To promote user trust and privacy, Google Play requires every app to have a comprehensive privacy policy accessible within the app and linked in the Play Console.",
-   "This must include: Developer information and a privacy point of contact or a mechanism to submit inquiries. Disclosing the types of personal and sensitive user data your app accesses, collects, uses, and shares; and any parties with which any personal or sensitive user data is shared.",
-   "Secure data handling procedures for personal and sensitive user data. The developer's data retention and deletion policy. Clear labeling as a privacy policy (for example, listed as \"privacy policy\" in title). The entity (for example, developer, company) named in the app's Google Play store listing must appear in the privacy policy or the app must be named in the privacy policy.",
+   "Don't handle sensitive data beyond user expectation without prior, prominent in-app disclosure. Clearly describe all sensitive data access, use, and sharing. Don't attempt to hide data practices or evade disclosure requirements. Present disclosure before requesting consent or permissions.",
+   "Don't use passive user actions (like backing out) as consent. Require a clear, affirmative user action to grant consent. Don't implement auto-dismissing popups for consent purposes. Ensure disclosure highlights relevant permissions. Don't request permissions before the user has seen disclosure.",
+   "Full Policy All apps must post a privacy policy link in the designated field within Play Console, and a privacy policy link or text within the app itself. The privacy policy must, together with any in-app disclosures, comprehensively disclose how your app accesses, collects, uses, and shares user data, not limited by the data disclosed in the Data safety section.",
    "Don't ignore privacy laws, as failing to comply with applicable laws is a policy violation. Only access and use personal data for purposes consistent with user consent. Don't access or process personal data for any purpose that a user has not consented to. Implement technical and organizational measures to secure EU Personal Information."
   ]
  },
  {
-  "name": "Google: API Services User Data Policy",
+  "name": "Google: API Services User Data Policy (Google API user data, children)",
   "url": "https://developers.google.com/terms/api-services-user-data-policy",
   "retrieved": "2026-12-05",
   "passages": [
+   "In addition, if you plan to access or use a type of user data that was not originally disclosed in your privacy policy (or in-product disclosures) when a Google user initially authorized access, you must update your privacy policy and prompt the user to consent to any changes before you may access that data.",
    "You must list the privacy policy URL in your OAuth client configuration when your application is made available to the public. Your Privacy Policy and all in-product privacy notifications should be accurate, comprehensive, and easily accessible . Your privacy policy and in-product privacy notifications must thoroughly disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
    "If you change the way your application uses Google user data, you must notify users and prompt them to consent to an updated privacy policy before you make use of Google user data in a new way or for a different purpose than originally disclosed. Disclosures about data use should be prominent and timely .",
-   "Child-directed apps The Children's Online Privacy Protection Act, or COPPA , applies to websites, apps, and services directed to children under the age of 13 and general audience apps, websites, or services with users known to be under the age of 13. While child-directed apps may use some Google services , developers are responsible for using these services according to their obligations under the law.",
-   "All other transfers, uses, or sales of user data are prohibited, including: Transferring or selling user data to third parties like advertising platforms, data brokers, or any information resellers. Transferring, selling, or using user data for serving ads, including retargeting, personalized or interest-based advertising.",
-   "Transferring, selling, or using user data to determine credit-worthiness or for lending purposes. You must ensure that your employees, agents, contractors, and successors comply with this Google API Services User Data Policy. Secure Data Handling: Applications accessing the product specified scopes (the \" Sensitive and Restricted Scopes\") must demonstrate that they adhere to certain security practices.",
-   "Only necessary permissions should be requested, and deceptive practices are forbidden. Child-directed apps face specific restrictions. Sensitive data requires adherence to limited use, secure handling, and access requirements, including security assessments. Violations may result in access revocation."
+   "Be up front with users so that they can make an informed decision to grant authorization. You must disclose all user data that you access, use, store, delete, or share, as well as any actions you take on a user's behalf. You are not permitted to access, aggregate, or analyze Google user data if the data will be displayed, sold, or otherwise distributed to a third party conducting surveillance.",
+   "All other transfers, uses, or sales of user data are prohibited, including: Transferring or selling user data to third parties like advertising platforms, data brokers, or any information resellers. Transferring, selling, or using user data for serving ads, including retargeting, personalized or interest-based advertising."
   ]
  },
  {
-  "name": "YouTube: API Services Terms of Service",
+  "name": "YouTube: API Services Terms of Service (YouTube API, children)",
   "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service",
   "retrieved": "2026-12-05",
   "passages": [
    "YouTube may suspend or terminate your access to, or use of, any aspect of the YouTube API Services (including any credentials assigned to you or your API Client(s)), impose additional requirements and restrictions, or terminate the Agreement between you and YouTube, for any violation of the Agreement by you, your API Client(s) or those acting on your behalf.",
-   "Compliance with Laws Compliance with Laws. You and your API Client(s) will, and you will require those acting on your behalf and your users to, (i) comply with all applicable laws, rules, and regulations, and (ii) not access or use the YouTube API Services in a manner that violates such laws, rules, and regulations, or in a manner that is deceptive, unethical, false, or misleading.",
-   "User Privacy and API Clients User Privacy and API Clients. Without limiting Section 5 (Compliance with Laws), you will comply with all applicable privacy laws and regulations, including those applying to personal data (\" Personal Data \").",
    "Children's Online Privacy (COPPA) and E.U. See here for more information on determining content as Made for Kids . For users in the European Union, you and your API Client(s) must comply with the EU User Consent Policy currently located at http://www.google.com/about/company/user-consent-policy.html .",
+   "If that is not possible, it will be deemed deleted and the rest of the Agreement will continue in force unaffected. You may grant approvals, permissions and consents to YouTube by email, but any modifications requested by you to the Agreement must be made in writing (not including email) and signed by both YouTube and your authorized representative who has the authority to bind you (and only if YouTube agrees to such modification).",
+   "YouTube will review the completed form and if it is not approved within 45 calendar days after the change of control, your project ID will automatically terminate. YouTube may deny or grant any consents, approvals, or permissions that are expressly contemplated under the Agreement or otherwise requested by you at our discretion.",
    "For details, see the Google Developers Site Policies . Compliance is mandatory; violations risk access termination. Developers must be of legal age, ensure API Clients have privacy policies, and protect YouTube data. YouTube can monitor usage, modify the Agreement, and terminate access."
   ]
  },
  {
-  "name": "GitHub: Acceptable Use Policies",
+  "name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
   "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
   "retrieved": "2026-12-05",
   "passages": [
    "Please see Section H of our Terms of Service for our API Terms. You may not use information from the Service (whether scraped, collected through our API, or obtained otherwise) for spamming purposes, including for the purposes of sending unsolicited emails to users or selling personal information, such as to recruiters, headhunters, and job boards.",
-   "Your use of information from the Service must comply with the GitHub Privacy Statement . Privacy Misuse of personal information is prohibited. Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement , particularly in regards to the collection of personal information.",
-   "If you collect any personal information from the Service, you agree that you will only use that personal information for the purpose for which that User has authorized it. You agree that you will reasonably secure any personal information you have gathered from the Service, and you will respond promptly to complaints, removal requests, and \"do not contact\" requests from us or other users."
+   "Your use of information from the Service must comply with the GitHub Privacy Statement . Privacy Misuse of personal information is prohibited. Any person, entity, or service collecting data from the Service must comply with the GitHub Privacy Statement , particularly in regards to the collection of personal information."
   ]
  },
  {
-  "name": "GitHub: Terms of Service, API section",
+  "name": "GitHub: Terms of Service, API section (GitHub API, scraping)",
   "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
   "retrieved": "2026-12-05",
   "passages": [
    "A paid Organization may only provide access to as many Personal Accounts as your subscription allows. You may not use GitHub in violation of export control or sanctions laws of the United States or any other applicable jurisdiction. You may not use GitHub if you are or are working on behalf of a Specially Designated National (SDN) or a person subject to similar blocking or denied party prohibitions administered by a U.S.",
-   "You are responsible for maintaining the security of your Account and password. GitHub cannot and will not be liable for any loss or damage from your failure to comply with this security obligation. You will promptly notify GitHub by contacting us through the GitHub Support portal if you become aware of any unauthorized use of, or access to, our Service through your Account, including any unauthorized use of your password or Account.",
    "Your use of the Website and Service must not violate any applicable laws, including copyright or trademark laws, export control or sanctions laws, or other laws in your jurisdiction. You are responsible for making sure that your use of the Service is in compliance with laws and any applicable regulations.",
-   "You may not use the API to download data or Content from GitHub for spamming purposes, including for the purposes of selling GitHub users' personal information, such as to recruiters, headhunters, and job boards. All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement .",
-   "GitHub May Terminate GitHub has the right to suspend or terminate your access to all or any part of the Website at any time, with or without cause, with or without notice, effective immediately. GitHub reserves the right to refuse service to anyone for any reason at any time."
+   "Copyright Infringement and DMCA Policy If you believe that content on our website violates your copyright, please contact us in accordance with our Digital Millennium Copyright Act Policy . If you are a copyright owner and you believe that content on GitHub violates your rights, please contact us via our convenient DMCA form or by emailing copyright@github.com .",
+   "You may not use the API to download data or Content from GitHub for spamming purposes, including for the purposes of selling GitHub users' personal information, such as to recruiters, headhunters, and job boards. All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement ."
   ]
  },
  {
-  "name": "Spotify: Developer Policy",
+  "name": "Spotify: Developer Policy (music, API)",
   "url": "https://developer.spotify.com/policy",
   "retrieved": "2026-12-05",
   "passages": [
+   "Don’t mislead or confuse users about the ways you intend to use their data. You must provide a privacy policy which clearly describes how you intend to access, use, process and disclose user data. Don’t email users unless they have provided you with their explicit consent, or you obtained their email and permission from somewhere other than the Spotify Platform.",
    "Further, when a user disconnects their Spotify account or otherwise expresses an intent to prevent your SDA from accessing their data, you agree to delete and no longer request or process any of that user’s personal data. Don’t build or distribute an SDA which violates the Spotify user guidelines .",
-   "You must use a separate Security Code for each SDA. You may not use more than one Security Code for each SDA. Spotify may use quotas and restrictions to ensure that the Spotify Platform is accessed and used as intended and in accordance with the Developer Terms .",
    "Your access to the Spotify Platform may be revoked if the review process indicates that your SDA breaches our terms and policies. If Spotify grants an additional quota: You must use the additional quota granted only for the use case that Spotify reviewed. If any of the information you provided to Spotify changes, you must notify Spotify of the change prior to using the additional quota for a non-reviewed use case."
   ]
  },
  {
-  "name": "GDPR.eu: compliance checklist",
+  "name": "GDPR.eu: compliance checklist (personal data)",
   "url": "https://gdpr.eu/checklist/",
   "retrieved": "2026-12-05",
   "passages": [
-   "Review these provisions, choose a lawful basis for processing, and document your rationale. Note that if you choose \"consent\" as your lawful basis, there are extra obligations , including giving data subjects the ongoing opportunity to revoke consent. If \"legitimate interests\" is your lawful basis, you must be able to demonstrate you have conducted a privacy impact assessment.",
-   "The GDPR requires organizations to use encryption or pseudeonymization whenever feasible. Create an internal security policy for your team members, and build awareness about data protection. Even if your technical security is strong, operational security can still be a weak link.",
-   "Create a security policy that ensures your team members are knowledgeable about data security. It should include guidance about email security, passwords, two-factor authentication, device encryption, and VPNs . Employees who have access to personal data and non-technical employees should receive extra training in the requirements of the GDPR.",
+   "Note that if you choose \"consent\" as your lawful basis, there are extra obligations , including giving data subjects the ongoing opportunity to revoke consent. If \"legitimate interests\" is your lawful basis, you must be able to demonstrate you have conducted a privacy impact assessment.",
    "Have a process in place to notify the authorities and your data subjects in the event of a data breach. If there's a data breach and personal data is exposed, you are required to notify the supervisory authority in your jurisdiction within 72 hours. A list of many of the EU member states supervisory authorities can be found here.",
+   "The GDPR does not specify whom you should notify if you are not an EU-based organization. For those in English-speaking non-EU countries, you may find it easiest to notify the Office of the Data Protection Commissioner in Ireland. You are also required to quickly communicate data breaches to your data subjects unless the breach is unlikely to put them at risk (for instance, if the stolen data is encrypted).",
    "It's easy for your customers to correct or update inaccurate or incomplete information. It's easy for your customers to request to have their personal data deleted. It's easy for your customers to ask you to stop processing their data. It's easy for your customers to receive a copy of their personal data in a format that can be easily transferred to another company.",
    "Make sure you can verify the identity of the person requesting the data. You should be able to comply with requests under Article 16 within a month. It's easy for your customers to request to have their personal data deleted. People generally have the right to ask you to delete all the personal data you have about them, and you have to honor their request within about a month."
   ]
  },
  {
-  "name": "GDPR.eu: consent",
+  "name": "GDPR.eu: consent (consent)",
   "url": "https://gdpr.eu/gdpr-consent-requirements/",
   "retrieved": "2026-12-05",
   "passages": [
-   "One easy way to avoid large GDPR fines is to always get permission from your users before using their personal data. This article explains the GDPR consent requirements to help you comply. Contrary to popular belief, the EU GDPR (General Data Protection Regulation) does not require businesses to obtain consent from people before using their personal information for business purposes.",
+   "One easy way to avoid large GDPR fines is to always get permission from your users before using their personal data. This article explains the GDPR consent requirements to help you comply. Rather, consent is just one of the six legal bases outlined in Article 6 of the GDPR.",
+   "Any part of such a declaration which constitutes an infringement of this Regulation shall not be binding. The data subject shall have the right to withdraw his or her consent at any time. The withdrawal of consent shall not affect the lawfulness of processing based on consent before its withdrawal.",
    "Prior to giving consent, the data subject shall be informed thereof. It shall be as easy to withdraw as to give consent. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the processing of personal data that is not necessary for the performance of that contract.",
-   "In particular, language likely to confuse — for example, the use of double negatives or inconsistent language — will invalidate consent.” Consent must be unambiguous That is, there should be no question about whether the data subject has consented. “Silence, pre-ticked boxes or inactivity should not therefore constitute consent,” according to GDPR Recital 32 .",
    "Unambiguous consent “could include ticking a box when visiting an internet website, choosing technical settings for information society services or another statement or conduct which clearly indicates in this context the data subject’s acceptance of the proposed processing of his or her personal data.” Consent can be revoked The GDPR does not indicate a shelf life for consent.",
-   "Theoretically, a person’s consent is indefinite, though there might be situations in which it becomes clear that consent is no longer valid or reasonable, or violates some principle of data processing . However, a data subject has the right to withdraw consent at any time.",
    "Moreover, you must make it easy for them to do so. In general, it should be as easy for them to withdraw consent as it was for you to obtain consent. The GDPR consent requirements are relatively easy to understand but perhaps more difficult to implement. You may encounter technical hurdles or problems reconciling your business needs with the demands of GDPR compliance."
   ]
  },
  {
-  "name": "GDPR.eu: right to be forgotten",
-  "url": "https://gdpr.eu/right-to-be-forgotten/",
-  "retrieved": "2026-12-05",
-  "passages": [
-   "An individual has the right to have their personal data erased if: The personal data is no longer necessary for the purpose an organization originally collected or processed it. An organization is relying on an individual’s consent as the lawful basis for processing the data and that individual withdraws their consent.",
-   "An organization processed an individual’s personal data unlawfully. An organization must erase personal data in order to comply with a legal ruling or obligation. An organization has processed a child’s personal data to offer their information society services.",
-   "As you can see, there are many variables at play and each request will have to be evaluated individually. Add to that the technical burden of keeping track of all the places an individual’s personal data is stored or processed and it is easy to see why the GDPR’s new privacy rights can be a significant compliance burden for some organizations.",
-   "You feel your personal data has been unlawfully processed. You feel we are subject to a legal obligation of the EU or Member State that requires the erasure of your personal data. You are a child, you represent a child, or you were a child at the time of the data processing and you feel your personal data was used to offer you information society services."
-  ]
- },
- {
-  "name": "Slack: API Terms of Service",
+  "name": "Slack: API Terms of Service (workplace, scraping, API)",
   "url": "https://slack.com/terms-of-service/api",
   "retrieved": "2026-12-05",
   "passages": [
    "You may charge for your Application (subject to the restrictions in the Commercial Distribution section below); however, you may not sell, rent, lease, sublicense, redistribute, or syndicate access to any of our APIs. API Access Your license to access our APIs is limited and subject to compliance with the Slack Application Developer Policy and Slack’s Brand Guidelines .",
-   "You must promptly notify us in writing via email to security@slack.com of any security incident resulting in unauthorized access to or loss of Slack data from customers of the Services or any known breaches of your user agreement or privacy policy that impact or may impact customers or users of the Services..",
-   "Your Application’s use of these APIs should be transparent to and reasonably expected by users of the Services; background data collection or scraping for data unrelated to user queries is prohibited. When using these APIs as a third-party Application provider, you may not create persistent copies, archives, indexes, or long-term data stores of other organizations’ API Data."
+   "You must promptly notify us in writing via email to security@slack.com of any security incident resulting in unauthorized access to or loss of Slack data from customers of the Services or any known breaches of your user agreement or privacy policy that impact or may impact customers or users of the Services.."
   ]
  },
  {
-  "name": "Mozilla: Add-on policies",
+  "name": "Mozilla: Add-on policies (browser extension)",
   "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/",
   "retrieved": "2026-12-05",
   "passages": [
    "Add-ons must be self-contained and not load remote code for execution. Add-ons must not load or redirect to a remote new tab page. The new tab page must be contained within the add-on. Add-ons must not relax web page security headers, such as the Content Security Policy.",
-   "User Consent and Control The user must be provided with a clear way to control the add-on’s data transmission, either through a consent experience created by the add-on developer, or by using Firefox’s built in data collection and transmission consent experience.",
-   "In the case of add-ons that qualify for implicit consent, under the Implicit Consent for Self-Evident, Single-Use Extension policy, installation is the consent. Add-ons installed in an enterprise environment can bypass asking for data collection consent when they are installed by enterprise policy.",
    "Please refer to our best practices for advice and examples on how to design and implement a data transmission consent prompt. Personal Data (opt-in) Personally identifiable information can be actively provided by the user or obtained through extension APIs. Before an add-on may transmit personal information, it must clearly describe, and the user must affirmatively consent (i.e., explicitly opt-in) to the type of personal data being transmitted.",
    "If the primary function of the add-on does not work without transmitting personal data, the add-on must provide a choice for the user to either accept the data transmission or uninstall the add-on. Implicit Consent for Self-Evident, Single-Use Extension Implicit consent applies only to add-ons hosted on addons.mozilla.org when all of these conditions are satisfied.",
-   "The add-on functionality must not be restricted if the user declines transmission of this data. Additional Privacy Protocols Leaking local or user-specific information to websites or other applications (e.g. through native messaging) is prohibited. Data from private browsing sessions must not be stored."
+   "Additional Privacy Protocols Leaking local or user-specific information to websites or other applications (e.g. Data from private browsing sessions must not be stored. Information that identifies a user across browsing sessions or containers must not be made available to web content."
   ]
  },
  {
-  "name": "Chrome Web Store: User Data FAQ",
+  "name": "Chrome Web Store: User Data FAQ (browser extension, user data)",
   "url": "https://developer.chrome.com/docs/webstore/program-policies/user-data-faq",
   "retrieved": "2026-12-05",
   "passages": [
    "Privacy policies frequently address additional topics, such as information security practices; how users can access, change, or delete their data; and how long users' data is retained. While we can't give legal advice on how to draft a privacy policy, we've suggested some points below to guide your thinking: What information do you collect?",
+   "The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document. To obtain consent, the Product must ask the user to agree to the prominent disclosure in a manner that requires them to take a specific action clearly agreeing to the disclosure before collecting or handling user data.",
+   "The prominent disclosure and consent must occur within the Product's user interface. Disclosures in the Chrome Web Store description or inline installation page do not satisfy this requirement. Can my Product publicly disclose authentication, payment or financial Information?",
    "The Other Requirements section prohibits publicly disclosing authentication, payment, or financial information; therefore this product would be in violation of our policies. Can my extension collect web browsing activity not necessary for a user-facing feature, such as collecting behavioral ad-targeting data or other monetization purposes?",
-   "Your privacy policy, however, may not need to be long or complicated. It just needs to describe how the Product collects, uses, and shares user data. How does the User Data Policy apply to client applications, such as FTP or IRC clients?",
-   "User data collected and processed by Google, including user comments and reviews, are governed by the Google Privacy Policy. Unless Developers explicitly share extension user data with Google, Google does not retain access to such data. Google collects and processes several types of data from developers in order to provide the Chrome Web Store services to the developer.",
-   "All other transfers of personal or sensitive user data are completely prohibited. What is the \"prohibited advertising\" element of the limited use requirements? Developers are never allowed to use or transfer user data to serve users personalized, re-targeted, or interest-based advertisements.",
-   "What is the \"prohibited human interaction\" element of the limited use requirements? Developers cannot allow humans to read user data. For example, a developer with access to a user's data is not allowed to have one of its employees read through a user's emails."
+   "This prompt notifies users that something has changed and gives them control over whether or not to accept this new use. Does the \"minimum permission\" policy also apply to optional permissions? The policy applies to both required and optional permissions. What does \"minimum permission\" mean here?"
   ]
  },
  {
-  "name": "Chrome Web Store: program policies",
+  "name": "Chrome Web Store: program policies (browser extension, payments, health)",
   "url": "https://developer.chrome.com/docs/webstore/program-policies/policies",
   "retrieved": "2026-12-05",
   "passages": [
    "Developers must carefully adhere to strict guidelines regarding the collection, use, and disclosure of user data, and must obtain user consent for any data collection or usage. Apps that access sensitive user data such as financial information, health information, or personal information must comply with additional policies and guidelines.",
-   "We don't allow the facilitation of the sale of regulated products or services. Regulated goods include pharmaceuticals, alcohol, tobacco, fireworks, weapons, gambling, or health and medical devices. Protecting User Privacy Privacy Policy If your Product handles any user data, then you must post an accurate and up to date privacy policy.",
+   "The privacy policy must, together with any in-Product disclosures, comprehensively disclose: How your Product collects, uses and shares user data All parties the user data will be shared with. You must make the policy accessible by providing a link in the designated Chrome Web Store Developer Dashboard field.",
+   "Transferring or selling user data to third parties like advertising platforms, data brokers, or other information resellers. Transferring, using, or selling user data to determine credit-worthiness or for lending purposes. If more than one permission could be used to implement a feature, you must request those with the least access to data or functionality.",
    "Accepting Payment From Users If you collect sensitive personal information through your Product for sales, you must follow these requirements: You must securely collect, store, and transmit all credit card and other sensitive personal information in accordance with privacy and data security laws and payment card industry rules.",
-   "You must clearly identify that you, not Google, are the seller of the products or services. Regardless of the method of payment, you may not process payment transactions that are prohibited for Google Checkout under the Google Checkout Seller Terms of Service .",
-   "Ads must also be easily removable by either adjusting the settings or uninstalling the product altogether. Ads may not simulate or impersonate system notifications or warnings. Forcing the user to click on ads or submit personal information for advertising purposes in order to fully use an app or extension provides a poor user experience and is prohibited.",
-   "All information provided in the privacy fields of your extension must be up to date and accurate. If the information listed in your privacy fields contradicts the information provided in your privacy policy, or the behavior of your extension, your extensions may be removed from the Store."
+   "Ads may not simulate or impersonate system notifications or warnings. Forcing the user to click on ads or submit personal information for advertising purposes in order to fully use an app or extension provides a poor user experience and is prohibited. Ads associated with your product may not interfere with any ads on a third-party website or application."
   ]
  },
  {
-  "name": "WhatsApp: Business Messaging Policy",
+  "name": "WhatsApp: Business Messaging Policy (messaging)",
   "url": "https://business.whatsapp.com/policy",
   "retrieved": "2026-12-05",
   "passages": [
-   "Don’t use any data obtained from us about a person you message within WhatsApp, other than the content of message threads, for any purpose other than as reasonably necessary to support messaging with that person. Don’t share or ask people to share full length individual payment card numbers, financial account numbers, personal ID card numbers, or other sensitive identifiers.",
-   "You may not forward or otherwise share information from a customer chat with any other customer. Prohibited Organizations and Restrictions on Use We prohibit organizations and/or individuals who have been deemed to be engaged in terrorist or organized criminal activity from using WhatsApp for Business.",
+   "Protect Data and Comply with Law You are responsible for and must secure all necessary notices, permissions, and consents to collect, use, and share people’s content and information, including maintaining a published privacy policy, and otherwise complying with applicable law.",
    "We prohibit the use of WhatsApp for Business to facilitate or organize criminal activity, including exploiting or causing physical, financial, or other harm to people, businesses, or animals. We prohibit the use of WhatsApp for Business for operating, buying, selling, promoting, or otherwise facilitating the exchange of illegal products or services.",
    "WhatsApp may update this WhatsApp Business Messaging Policy (“Change”) without notice (unless such notice is required by law); by continuing to use WhatsApp for Business after such Change, you consent to such Change. If we terminate your account for violations of our terms of service , the Business Messaging Policy, or the WhatsApp Messaging Guidelines , we may prohibit you and your organization from all future use of WhatsApp products and services.",
-   "If you use Catalogs, or provide any other commerce experiences to sell goods or services, you must comply with the policies and prohibitions listed in the Meta Commerce Policy as well as all applicable terms, laws and regulations. You are solely responsible for your transactions and providing any sales terms, privacy terms or other terms applicable to your interactions with users.",
    "We prohibit the use of the WhatsApp Business Platform by Political Parties, Politicians, Political Candidates, and Political Campaigns. We prohibit the use of the WhatsApp Business Platform by Law Enforcement Agencies, Military Services, National Security and Intelligence Agencies."
   ]
  },
  {
-  "name": "X: Developer Policy",
+  "name": "X: Developer Policy (social media, API)",
   "url": "https://developer.x.com/en/developer-terms/policy",
   "retrieved": "2026-12-05",
   "passages": [
-   "The time spent reviewing our policies may save you hours of rework down the road. Privacy and Control are Essential - Protecting and defending the privacy of people on X is built into the core DNA of our company. As such, we prohibit the use of X data in any way that would be inconsistent with people’s reasonable expectations of privacy.",
-   "Please note that a person authenticating into your service does not by itself constitute consent. Consent & permissions In particular, you must get express and informed consent from people before doing any of the following: Taking any actions on their behalf. You may not serve content obtained using one person’s authentication token to a different person who is not authorized to view that content.",
+   "X performance benchmarking You may not use the X API to measure the availability, performance, functionality, or usage of X for benchmarking, competitive, or commercial purposes. You may not publicly disclose any research or findings concerning, or develop, create, or offer services using, the X API or X Content that measure, analyze, or attempt to identify behaviors or content which violate X policies without express written permission from X.",
+   "Note that creating applications for the purpose of selling names, or to prevent others from using names, is prohibited. You may not use any URL (including shortened URLs) for your service that directs people to: A site that is unrelated to your service A spam or malware site A site that encourages people to violate X policy X name, logo, and likeness You may only use and display the X name and logo to identify X as the source of X Content.",
    "Get consent before configuring media to be sent in a DM as “shared” (i.e. If you do allow media in a DM to be “shared,” you must provide a clear notice that this content will be accessible to anyone with the media’s URL. Content compliance If you store X Content offline, you must keep it up to date with the current state of that content on X.",
-   "Any use of location data or geographic information on a standalone basis is prohibited. You may not (and may not permit others to) store, aggregate, or cache location data and other geographic information contained in X Content, except as part of a Post. For example, you may not separate location data or geographic information out from Posts to show where individuals have been over time.",
-   "It’s important that you review and understand this Policy, as well as the policies we link to in this document, before you access the X API and X Content. The time spent reviewing our policies may save you hours of rework down the road.`]}),`\\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Privacy and Control are Essential`}),` - Protecting and defending the privacy of people on X is built into the core DNA of our company.",
-   "You can do this by providing a notice directly in your service, or by displaying read receipts from other participants in a conversation.`}),`\\n`,_jsx(_components.li,{children:`Get consent before configuring media to be sent in a DM as “shared” (i.e."
+   "If your service adds location information to Posts, you must disclose to people: When you add location information Whether you add location information as a geotag or annotations data Whether your location information is listed as a place, or as geographic coordinates If your application allows people to post with their location you must comply with X’s geo guidelines in full."
   ]
  },
  {
-  "name": "LinkedIn: API Terms of Use",
+  "name": "LinkedIn: API Terms of Use (social network, jobs, scraping)",
   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
   "retrieved": "2026-12-05",
   "passages": [
-   "“ Personal Information ” shall have the meaning given in the BD DPA. Don't Harm or Trick Members 5.1 Your User Agreement and Privacy Policy Your Application must include your own User agreement and privacy policy which are readily available to your Users. Your Application must include your own User agreement and privacy policy.",
-   "We may suspend or terminate your use of all or any of the APIs or Content at any time if: (a) we believe you have violated these Terms; (b) we believe the availability of the APIs or the relevant Content in your Application is not in our or our members’ best interests; or (c) you have not recently used any such API.",
-   "We may discontinue or suspend the availability of some or all of the APIs or any Content at any time for any reason. We shall provide you with 30 days notice unless we discontinue or suspend such availability to protect the security or integrity of the APIs and related offerings, to address user security or user privacy issues, for legal compliance reasons, or to the extent necessary to mitigate damages in relation to third party litigation.",
-   "all licenses granted under these Terms will terminate immediately; b. upon request, each party will promptly return to the other party or delete all tangible embodiments of confidential information of such party in its possession, custody or control; c. you will comply with the requirements to delete stored Content as per Section 4.5 herein; d."
+   "In the event of any material change to the scope of your use or disclosure of Profile Data, you must notify Members of, or obtain Member consent to, the change in scope to the extent required under applicable law. Brand Use 6.1 Brand Features License and Publicity Rights Each party grants to the other a limited right to use its brands to promote or advertise your Application’s integration of the APIs.",
+   "We may suspend or terminate your use of all or any of the APIs or Content at any time if: (a) we believe you have violated these Terms; (b) we believe the availability of the APIs or the relevant Content in your Application is not in our or our members’ best interests; or (c) you have not recently used any such API."
   ]
  },
  {
-  "name": "Apple: App privacy details on the App Store",
+  "name": "Apple: App privacy details on the App Store (mobile apps, tracking, health)",
   "url": "https://developer.apple.com/app-store/app-privacy-details/",
   "retrieved": "2026-12-05",
   "passages": [
-   " App Privacy Details - App Store - Apple Developer View in English --> Watch the latest videos about privacy App privacy details on the App Store The App Store helps people better understand an app’s privacy practices before they download the app on any Apple platform.",
-   "Types of data Refer to the list of data types below and compare them to the data collection practices in your app. If your app uses a payment service, the payment information is entered outside your app, and you as the developer never have access to the payment information, it is not collected and does not need to be disclosed.",
+   "If a data type collected by your app meets some, but not all, of the above criteria, it must be disclosed in your privacy section. All such data collection must follow the relevant App Review Guidelines and the data may not be used for tracking purposes. If the data type collected by your app meets some, but not all, of the above criteria, it must be disclosed in your privacy section.",
    "You must not tie the data to other datasets that enable it to be linked to a particular user’s identity. Note: “Personal Information” and “Personal Data”, as defined under relevant privacy laws, are considered linked to the user. Tracking You’ll need to understand whether you and/or your third-party partners use data from your app to track users and, if so, which data is used for this purpose.",
    "Privacy links By adding the following links on your product page, you can help users easily access your app’s privacy policy and manage their data in your app. Privacy Policy (Required): The URL to your publicly accessible privacy policy. For example, a webpage where users can access their data, request deletion, or make changes.",
-   "For example, if an authentication token or IP address is sent on a server call and not retained, or if data is sent to your servers then immediately discarded after servicing the request, you do not need to disclose this in your answers in App Store Connect. You’d like your app to reference consent requests so you can comply with local privacy laws in its App Tracking Transparency prompt.",
-   "If you’ve already shown the user a required government data-privacy consent prompt that is also covered by App Tracking Transparency (for example, through a third-party Consent Management Platform), you can reference that in your app’s App Tracking Transparency purpose string."
+   "Please disclose all data collected from your app, unless it meets all of the criteria outlined in the Optional Disclosure section. You may use the Privacy Choices or Privacy Policy links to provide additional detail about how your data collection practices may vary.",
+   "You collect precise location, but immediately de-identify and coarsen it before storing. Disclose that you collect Coarse Location, since the precise location data is immediately coarsened and precise location is not stored. Your app includes free-form text fields or voice recordings, and users can save any type of information they want through those mediums, including names and health data."
+  ]
+ },
+ {
+  "name": "Android: notification runtime permission (push notifications, mobile apps)",
+  "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app. The time at which the permissions dialog appears is based on your app's target SDK version: If your app targets Android 13 or higher, your app has complete control over when the permission dialog is displayed.",
+   "Media sessions Notifications related to media sessions are exempt from this behavior change. Apps configured to self-manage phone calls If your app configures itself to self-manage phone calls, you don't need the POST_NOTIFICATIONS permission in order for your app to send notifications that use the Notification.CallStyle notification style.",
+   "Use this opportunity to give transparency to your intentions, and users are more likely to grant the notification permission to your app. Check whether your app can send notifications Before your app sends a notification, confirm whether the user has enabled notifications for your app.",
+   "To do so, call areNotificationsEnabled() . Use the permission responsibly After you receive approval to send notifications, remember to use the permission responsibly. Users can see the number of daily notifications that your app sends, and they can revoke the permission at any time."
+  ]
+ },
+ {
+  "name": "Google Play: location permissions policy (location, mobile apps)",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9799150",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "You can also enable users to close or swipe away to migrate out of the disclosure. Notice that the second example includes the use of location for ads. Using location data for ads must comply with our Use of Location Data for Ads policies. Note: If the feature does not have a user-facing interface when the location in the background is active, please show the prominent disclosure notification when the app is opened for the first time instead.",
+   "Privacy policy both in your app and on its store listing page Your app’s privacy policy must, together with any in-app disclosures, comprehensively disclose how your app collects, uses, and/or shares user data, including the types of parties with whom it’s shared.",
+   "If your app doesn’t have one, review the prominent disclosure and consent requirements and add a prominent disclosure. Your prominent disclosure must appear before your app’s location runtime permission. While additional content is permitted, it should not cause the required content to not be immediately visible.",
+   "Prominent disclosure needed before location runtime permission An app must display a prominent disclosure in a dialog that appears before the app’s location runtime permission . Make sure your prominent disclosure appears at the right time and meets the prominent disclosure and consent requirements : Display your app’s prominent disclosure in a dialog that appears before the app’s location runtime permission."
+  ]
+ },
+ {
+  "name": "Google Play: health and medical apps policy (health apps)",
+  "url": "https://support.google.com/googleplay/android-developer/answer/12261419",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Health and medical apps must complete the Health apps declaration form in Play Console and post a privacy policy detailing the handling of personal and sensitive data. Privacy Policy and Prominent Disclosure Requirements: Your app must post a privacy policy link in the designated field within Play Console, and a privacy policy link or text within the app itself.",
+   "Please make sure your privacy policy is available on an active, publicly accessible and non-geofenced URL (no PDFs) and is non-editable (as per the Data safety section ). Your app’s privacy policy must, together with any in-app disclosures, comprehensively disclose the access, collection, use, and sharing of personal or sensitive user data , not limited by the data disclosed in the Data safety section above.",
+   "For any functionality or data regulated by dangerous or runtime permissions , the app must fulfill all applicable prominent disclosure and consent requirements . Permissions that are not required for a health app to perform its core functionality should not be requested and unused permissions must be removed.",
+   "For the list of permissions that are considered in scope of health related sensitive data, see What permissions are in scope of the health apps policy. If your app is not primarily a health app, but has health-related features and accesses health data, it is still in scope of the Health App policy.",
+   "Proof of such approval must be provided upon request. For more information about health and medical apps, see Health app categories and additional information. Don't request health permissions or collect health data that is not essential to your app's core functionality."
+  ]
+ },
+ {
+  "name": "Google Play: Families policy (apps for children) (children, mobile apps)",
+  "url": "https://support.google.com/googleplay/android-developer/answer/9893335",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Data practices: You must disclose the collection of any personal and sensitive information from children in your app, including through APIs and SDKs called or used in your app. Sensitive information from children includes, but is not limited to, authentication information, microphone and camera sensor data, device data, Android ID, and ad usage data.",
+   "You must also ensure that your app follows the data practices below: Apps that solely target children must not transmit Android advertising identifier (AAID), SIM Serial, Build Serial, BSSID, MAC, SSID, IMEI, and/or IMSI. Apps solely targeted to children should not request AD_ID permission when targeting Android API 33 or higher.",
+   "Apps that target both children and older audiences must not transmit AAID, SIM Serial, Build Serial, BSSID, MAC, SSID, IMEI, and/or IMSI from children or users of unknown age. Device phone number must not be requested from TelephonyManager of the Android API. Apps that solely target children may not request location permission, or collect, use, and transmit precise location .",
+   "Examples of common violations Apps that promote play for children in their store-listing but the app content is only appropriate for adults. Apps that implement APIs with terms of service that prohibit their use in child-directed apps. Apps that glamorize the use of alcohol, tobacco or controlled substances.",
+   "If the sole target audience for your app is children, the following are prohibited. If the target audiences of your app is children and older audiences, the following are prohibited when serving ads to children or users of unknown age: Disruptive monetization and advertising, including monetization and advertising that take up the entire screen or interfere with normal use and do not provide a clear means to dismiss the ad (for example, Ad walls )."
+  ]
+ },
+ {
+  "name": "Anthropic: usage policy (AI, children)",
+  "url": "https://www.anthropic.com/legal/aup",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "It also does not prohibit aggregated or anonymized analysis, content moderation, authorized security research, legal research and analysis by law enforcement agencies or courts, or journalism, provided these activities are not used for the purposes prohibited above.",
+   "The disclosure does not need to identify Anthropic, Claude, or the model used. Products serving minors, including organizations providing minors with the ability to directly interact with products that incorporate our API(s), must comply with the additional guidelines outlined in our Support article and all applicable laws."
+  ]
+ },
+ {
+  "name": "US Copyright Office: fair use FAQ (copyright, books, content)",
+  "url": "https://www.copyright.gov/help/faq/faq-fairuse.html",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Accordingly, you cannot claim copyright to another's work, no matter how much you change it, unless you have the owner's consent. See Copyright in Derivative Works and Compilations (Circular 14) (PDF, 1,176 KB) . A party may seek to protect his or her copyrights against unauthorized use by filing a civil lawsuit in federal district court.",
+   "Is it legal to download works from peer-to-peer networks and if not, what is the penalty for doing so? Uploading or downloading works protected by copyright without the authority of the copyright owner is an infringement of the copyright owner's exclusive rights of reproduction and/or distribution.",
+   "Can a school show a movie without obtaining permission from the copyright owner? If the movie is for entertainment purposes, you need to get a clearance or license for its performance. It is not necessary to obtain permission if you show the movie in the course of “face-to-face teaching activities” in a nonprofit educational institution, in a classroom or similar place devoted to instruction, if the copy of the movie being performed is a lawful copy.",
+   "These fears are not unreasonable, because copy shops have been sued for reproducing copyrighted works and have been required to pay substantial damages for infringing copyrighted works. The policy established by a shop is a business decision and risk assessment that the business is entitled to make, because the business may face liability if they reproduce a work even if they did not know the work was copyrighted."
+  ]
+ },
+ {
+  "name": "US Code: COPPA, 15 USC 6502 (children's online privacy, parental consent)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap91-sec6502.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(3) Termination of service The regulations shall permit the operator of a website or an online service to terminate service provided to a child whose parent has refused, under the regulations prescribed under paragraph (1)(B)(ii), to permit the operator's further use or maintenance in retrievable form, or future online collection, of personal information from that child."
+  ]
+ },
+ {
+  "name": "US Code: CAN-SPAM, 15 USC 7704 (commercial email marketing)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap103-sec7704.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(B) Subparagraph (A)(i) does not apply to the transmission of a commercial electronic mail message if the recipient has given prior affirmative consent to receipt of the message."
+  ]
+ },
+ {
+  "name": "US Code: FERPA, 20 USC 1232g (student education records, schools)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap31-subchapIII-part4-sec1232g.htm",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student.",
+   "shall be prohibited from permitting access to information from education records to that third party for a period of not less than five years."
+  ]
+ },
+ {
+  "name": "Google Play: AI-generated content policy (generative AI apps)",
+  "url": "https://support.google.com/googleplay/android-developer/answer/13985936",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Apps that generate content using AI must contain in-app user reporting or flagging features that allow users to report or flag offensive content to developers without needing to exit the app."
+  ]
+ },
+ {
+  "name": "OpenStreetMap Foundation: tile usage policy (maps, scraping)",
+  "url": "https://operations.osmfoundation.org/policies/tiles/",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Prohibited: bulk downloading (“scraping”) and offline use Bulk downloading is any pre-emptive fetching of tiles other than those a user is actively viewing.",
+   "Features such as “Download city/country for offline use” or “Save area for later” rely on prefetch/bulk downloading and are therefore prohibited."
+  ]
+ },
+ {
+  "name": "Reddit: Data API terms (scraping, Reddit data, commercial use)",
+  "url": "https://redditinc.com/policies/data-api-terms",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "If you are interested in using the Data APIs for commercial purposes, research in excess of rate limits, or for any use that is not expressly permitted under the Data API Terms, then you will need to enter into a separate agreement with Reddit."
+  ]
+ },
+ {
+  "name": "Google: Gemini API additional terms and prohibited use (AI, personal data)",
+  "url": "https://policies.google.com/terms/generative-ai/use-policy",
+  "retrieved": "2026-12-05",
+  "passages": [
+   "Violates the rights of others, including privacy and intellectual property rights -- for example, using personal data or biometrics without legally-required consent."
   ]
  }
 ]
