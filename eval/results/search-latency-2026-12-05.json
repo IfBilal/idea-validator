@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05",
+  "what": "warm M6 /search latency inside the kb pod (4 CPU limit), k=10, 27 labelled queries x 2 calls per mode, idle cluster (no validation running), 2,850 cards (cards-20261201 plus 14 policy pages), tag 054f06c; scripts/measure_search_latency.py",
+  "nfr05_target_ms": 500,
+  "hybrid": {
+    "calls": 54,
+    "p50_ms": 31,
+    "p95_ms": 45,
+    "max_ms": 54
+  },
+  "hybrid_rerank": {
+    "calls": 54,
+    "p50_ms": 274,
+    "p95_ms": 383,
+    "max_ms": 434
+  },
+  "compared_with": "eval/results/search-latency-2026-12-01.json (hybrid_rerank p50 569 ms, p95 661 ms on 2,836 cards)",
+  "note": "The difference from 2026-12-01 is not explained by a code change in the search path (RERANK_CANDIDATES stays 12, RERANK_CHARS 600); it is probably the host: the 2026-12-01 run shared the node with other work. The target is met on an idle cluster; during a validation the kb pod runs seven searches at once and was seen at its 4 CPU limit (a liveness restart was seen and fixed: probe timeout 5 s), so a student's single search under load can exceed 500 ms. Measured as the script header says."
+}
