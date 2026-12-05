@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l14"
+version: "l15"
 aliases:
   hosted-default:
     provider: groq
@@ -20,7 +20,7 @@ aliases:
     # Groq's daily token cap is per model (measured 2026-12-04: gpt-oss-120b refused with 198,983 of
     # 200,000 used while qwen3.8-27b and gpt-oss-20b answered full scorer prompts), so the next model
     # of the same provider is a second and third daily budget; then Gemini, then Z.ai.
-    fallback: [hosted-qwen, hosted-gemini-flash, hosted-zai]
+    fallback: [hosted-qwen, hosted-gemini-flash, hosted-openrouter, hosted-zai]
   hosted-cheap:
     provider: groq
     base_url: https://api.groq.com/openai/v1
@@ -30,7 +30,7 @@ aliases:
     price_out_per_mtok: 0.30
     tokens_per_minute: 7500
     reasoning_effort: low
-    fallback: [hosted-qwen, hosted-gemini-flash, hosted-zai]
+    fallback: [hosted-qwen, hosted-gemini-flash, hosted-openrouter, hosted-zai]
   # Z.ai (Zhipu) glm-4.5-flash: the only model of this key that answers without a paid balance (measured
   # 2026-12-03: glm-4.5-air, glm-4.7, glm-5.3-flash all returned code 1113 'insufficient balance'). It is a
   # reasoning model: thinking tokens count against max_tokens (293 of 364 in a probe), the scorer asks for
@@ -57,6 +57,7 @@ aliases:
     price_in_per_mtok: 0.30
     price_out_per_mtok: 0.60
     tokens_per_minute: 7500
+    fallback: [hosted-gemini-flash, hosted-openrouter, hosted-zai]
   # Gemini through its OpenAI-compatible endpoint (the host is on the allow-list). The free tier has a high
   # token-per-minute cap but a very low request cap: measured on 2026-12-03, flash-lite allows 20 requests
   # per DAY per project (Google's own 429), so it cannot run a 450-call tuning run; it was the model of the
@@ -86,3 +87,20 @@ aliases:
     tokens_per_minute: 200000
     requests_per_minute: 8
     reasoning_effort: low
+    fallback: [hosted-default, hosted-qwen, hosted-openrouter, hosted-zai]
+  # ---- OpenRouter, the one extra provider added for #285 (Bilal's decision). Its key is OPTIONAL: a missing key
+  # skips the alias. Cerebras, Mistral and GitHub Models are not wired. Called live with a key on 2026-12-05.
+  # OpenRouter free models: one shared quota for every ':free' model of the account (read 2026-12-05 on
+  # openrouter.ai/docs/api-reference/limits: 20 requests/min and 50 requests/DAY below $10 of purchased credit,
+  # 1000/day above). Model chosen 2026-12-05: gemma-4 free ids answered 429 (shared upstream pool), this one answered a JSON-mode call; it is in the public /api/v1/models list and supports response_format.
+  # Free ids come and go: a 404 sends the call on to the next alias. Prompts of a free model may be logged by its
+  # provider: see docs/provider-keys.md.
+  hosted-openrouter:
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    model: nvidia/nemotron-3.5-super-vl:free
+    api_key_env: OPENROUTER_API_KEY
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    tokens_per_minute: 20000  # not published; conservative guess
+    requests_per_minute: 10

@@ -27,4 +27,6 @@ def test_the_gemini_alias_exists_and_its_key_is_a_secret_of_the_tool_layer() -> 
     assert gemini["api_key_env"] == "GEMINI_API_KEY"
     generator = (ROOT / "scripts" / "gen_k8s.py").read_text()
     block = generator.split('"tools": {', 1)[1].split("},", 1)[0]
-    assert '"GEMINI_API_KEY"' in block and '"ZAI_API_KEY"' in block
+    assert (
+        '"GEMINI_API_KEY"' in block and '"ZAI_API_KEY"' in block and '"OPENROUTER_API_KEY"' in block
+    )

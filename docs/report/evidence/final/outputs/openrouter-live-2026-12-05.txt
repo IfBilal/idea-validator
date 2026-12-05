@@ -1,0 +1,8 @@
+Live on the kind cluster, tools image 93c694f (PR #345), 2026-12-05. Key value never printed.
+account key endpoint: limit 50, usage 0, free tier
+pinned (allow_fallback false), model hosted-openrouter:
+  {'alias': 'hosted-openrouter', 'provider': 'openrouter', 'model': 'nvidia/nemotron-3.5-super-vl:free', 'fallback_from': None} 'ok'
+forced fallback (hosted-gemini-flash is over its daily cap), allow_fallback true:
+  {'alias': 'hosted-default', 'provider': 'groq', 'model': 'openai/gpt-oss-120b', 'fallback_from': 'hosted-gemini-flash'} 'ok'
+first free model tried (google/gemma-4-31b-it:free) answered 429 upstream (shared pool), so the alias uses nvidia/nemotron-3.5-super-vl:free.
+OpenRouter as the answering fallback is covered by the component test in services/tools/tests/component/test_llm_service.py; live it was not forced because Groq was answering.

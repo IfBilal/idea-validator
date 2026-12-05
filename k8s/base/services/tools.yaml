@@ -73,6 +73,12 @@ spec:
               name: app-secrets
               key: ZAI_API_KEY
               optional: true
+        - name: OPENROUTER_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: OPENROUTER_API_KEY
+              optional: true
         readinessProbe:
           httpGet:
             path: /ready

@@ -676,7 +676,46 @@ async def test_an_entry_without_a_key_is_skipped_to_the_next_one() -> None:
     assert out.fallback_from == "hosted-default" and len(poster.calls) == 1
 
 
-def test_a_fallback_must_exist_and_may_not_repeat_or_chain() -> None:
+def three_chain() -> LlmConfig:
+    base = {"provider": "p", "price_in_per_mtok": 0, "price_out_per_mtok": 0}
+    aliases: dict[str, Any] = {
+        name: {**base, "base_url": f"https://{h}/v1", "model": f"model-{name}", "api_key_env": k}
+        for name, (h, k) in {
+            "a": ("api.groq.com", "GROQ_API_KEY"), "b": ("api.openai.com", "OPENAI_API_KEY"),
+            "c": ("api.groq.com", "GROQ_API_KEY"),
+        }.items()
+    }  # fmt: skip
+    aliases["a"]["fallback"] = ["b", "c"]
+    aliases["b"]["fallback"] = ["c"]  # an entry may have a chain of its own
+    return parse_llm_config({"aliases": aliases}, ALLOW)
+
+
+async def test_a_missing_key_skips_that_provider_and_the_next_one_answers() -> None:
+    poster = FakePoster(reply('{"score": 1}'))
+    out = await build(
+        poster, keys={"GROQ_API_KEY": KEY}, config=three_chain(), clock=[100.0]
+    ).complete(request(model="a"))
+    assert (out.alias, out.model, out.fallback_from) == ("a", "model-a", None)
+    out = await build(
+        poster, keys={"OPENAI_API_KEY": "sk"}, config=three_chain(), clock=[100.0]
+    ).complete(request(model="a"))
+    assert (out.alias, out.model, out.fallback_from) == ("b", "model-b", "a")
+    assert len(poster.calls) == 2  # the keyless entry cost no call
+
+
+async def test_a_429_on_the_first_provider_names_the_model_that_really_answered() -> None:
+    poster = FakePoster(limited("90"), reply('{"score": 2}'))
+    out = await build(poster, config=three_chain(), clock=[100.0]).complete(request(model="a"))
+    assert (out.alias, out.model, out.fallback_from) == ("b", "model-b", "a")
+    assert poster.calls[1]["body"]["model"] == "model-b"
+
+
+async def test_when_no_key_of_the_chain_is_set_the_error_says_not_configured() -> None:
+    with pytest.raises(UpstreamError, match="not configured"):
+        await build(FakePoster(reply()), keys={}, config=three_chain()).complete(request(model="a"))
+
+
+def test_a_fallback_must_exist_and_may_not_repeat() -> None:
     base = {
         "provider": "groq",
         "base_url": "https://api.groq.com/openai/v1",
@@ -688,10 +727,6 @@ def test_a_fallback_must_exist_and_may_not_repeat_or_chain() -> None:
     for bad, text in (
         ({"a": {**base, "fallback": ["zzz"]}}, "not an alias"),
         ({"a": {**base, "fallback": ["a"]}}, "repeats"),
-        (
-            {"a": {**base, "fallback": ["b"]}, "b": {**base, "fallback": ["a"]}},
-            "fallback of its own",
-        ),
     ):
         with pytest.raises(ValueError, match=text):
             parse_llm_config({"aliases": bad}, ALLOW)
