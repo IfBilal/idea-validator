@@ -97,6 +97,9 @@ def aliases(card_name: str) -> list[str]:
     names = [card_name]
     if _OWNER_REPO.match(card_name):  # exactly one "/", no spaces: not "Google/Apple partnership"
         names.append(card_name.rsplit("/", 1)[1])
+    lead = card_name.split(",", 1)[0].strip()  # "Kept, a local-first habit tracker" is "Kept"
+    if "," in card_name and 0 < len(lead.split()) <= 3 and lead.lower() not in _GENERIC_HEADS:
+        names.append(lead)
     for known in list(names):  # "operational.co" is "operational" in prose
         stem = _DOMAIN_SUFFIX.sub("", known)
         if stem != known and stem not in names:

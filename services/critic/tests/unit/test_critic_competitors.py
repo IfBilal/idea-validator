@@ -146,3 +146,10 @@ def test_a_repo_named_like_a_domain_is_known_by_its_stem() -> None:
 def test_plurals_of_generic_acronyms_are_not_competitors() -> None:
     # Live saved cards: "PDFs" killed a claim although "pdf" was already exempt
     assert extract_names("Tools such as PDFs and CSVs exist.") == []
+
+
+def test_a_title_with_a_comma_is_known_by_its_first_words() -> None:
+    # Live run D021: the card "Kept, a local-first habit tracker" removed a true competition claim
+    assert matches_any("Kept", ["Kept, a local-first habit tracker"])
+    assert not matches_any("Local", ["Kept, a local-first habit tracker"])
+    assert not matches_any("Notion", ["Oh no, this is a long sentence about something else"])
