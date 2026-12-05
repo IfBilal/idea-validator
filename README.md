@@ -71,6 +71,15 @@ make k8s-up                     # kind + Calico + local registry + ingress + met
 make images TAG=dev             # build and push the module images to localhost:5001
 make deploy TAG=dev             # secrets from .env, manifests, datastores, migrate Job, all Deployments (scripts/deploy.sh)
 make seed                       # restore the newest card snapshot from data/snapshots/ into the KB
+```
+The policy pages (risk evidence, 14 cards, ADR-017) are not in the snapshot restore. After `make seed` on a fresh cluster run, once:
+```
+INGEST=$(kubectl -n idea-validator get secret app-secrets -o jsonpath='{.data.INGEST_TOKEN}' | base64 -d)
+kubectl -n idea-validator exec -i deploy/orchestrator -- sh -c 'cat > /tmp/policy_cards.json' < data/policy/policy_cards.json
+kubectl -n idea-validator exec -i deploy/orchestrator -- env INGEST_TOKEN="$INGEST" POLICY_CARDS=/tmp/policy_cards.json python - < scripts/ingest_policy.py
+```
+Without them every idea abstains on risk (no valid GO). The Jenkins pipeline does not run this step yet.
+```
 make smoke                      # register, login, save a profile, read it back, through the ingress
 make netpol-test                # only the tool layer reaches the internet; the rest stays closed
 ```

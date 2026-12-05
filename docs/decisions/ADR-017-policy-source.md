@@ -1,6 +1,6 @@
 # ADR-017: `policy` is a seventh source, read only by the risk query
 
-- **Status:** Proposed 2026-12-05 (needs Bilal's yes, issue #279)
+- **Status:** Accepted 2026-12-05 (Bilal's decision on issue #279; conditions met in PR #336)
 - **Context:** The risk dimension needs a passage about a legal, privacy, safety or platform problem of this kind of product (prompt scorer@v5, rule 1). The corpus holds products, repositories and programming questions. Live checks on tag a92f244: the top results for risk-type queries are repositories and titles; the 160 law and security Q&A cards of run 3 gave one risk score, a false positive. In three dev runs risk was scored on 1 of 78 idea-runs, and m11@v2 cannot give GO without it.
 - **Decision:** Add `policy` to the closed `Source` list (schemas first: `types.py`, three JSON schemas, M6 migration 0002). Cards are official policy and guidance pages, one passage per card, with the real page URL and the date it was read. M3 sends the risk query with the filter `sources=[policy]` and the six market queries with the seven other sources, so the two never mix. Policy items do not count as sources or platforms for the evidence gate.
 - **Not changed:** the competitor rule, evidence-or-abstain (a risk score still needs a quote that passes the relevance check), thresholds, gates, weights, prompts.
