@@ -1,0 +1,19 @@
+== internet egress: only tools ==
+PASS  tools -> api.github.com (M5 may reach the internet)
+PASS  kb -> api.github.com blocked
+PASS  gateway -> api.github.com blocked
+PASS  validators -> api.github.com blocked
+PASS  scorer -> api.github.com blocked
+PASS  ideation -> api.github.com blocked
+== internal edges: closed unless on the call list ==
+PASS  gateway -> profile (reach)
+PASS  orchestrator -> verdict (reach)
+PASS  validators -> scorer (reach)
+PASS  scorer -> tools (reach)
+PASS  gateway -> verdict (block)
+PASS  scouts -> verdict (block)
+PASS  kb -> orchestrator (block)
+PASS  tools -> kb (block)
+PASS  critic -> scorer (block)
+PASS  control: a probe that cannot run is neither blocked nor reached
+NETPOL TEST PASS

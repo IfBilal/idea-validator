@@ -1,0 +1,16 @@
+PASS  StatefulSet redis-tools ready
+PASS  StatefulSet qdrant ready
+PASS  migrate Job succeeded
+PASS  migrate-kb Job succeeded
+PASS  migrate-scouts Job succeeded
+PASS  migrate-agentops Job succeeded
+PASS  GET /api/health through the ingress (200)
+PASS  GET /api/metrics does not expose ops output
+PASS  GET /api/ready does not expose ops output
+PASS  GET /api/profile without a token is refused (401)
+PASS  register a new user (201)
+PASS  login with a wrong password is refused (401)
+PASS  login returns a token
+PASS  save a profile (200)
+PASS  profile read back from Postgres: 10 course_project
+SMOKE TEST PASSED
