@@ -1,0 +1,2092 @@
+{
+ "ideas": {
+  "D001": {
+   "idea": "A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.",
+   "old_queries": [
+    "problem: A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.",
+    "competitors and alternatives to A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.",
+    "complaints and frustrations about A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.",
+    "demand: people looking for A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand."
+   ],
+   "new_queries": [
+    "problem: A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings they enter by hand.",
+    "A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings",
+    "competitors and alternatives to A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings",
+    "complaints and frustrations about A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings",
+    "demand: people looking for A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings",
+    "how to build A mobile app that reminds people with type 2 diabetes to log meals and shows a weekly pattern of blood sugar readings: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_4a0ffed7",
+    "card_e63e9d2e",
+    "card_134d9f0a",
+    "card_dbb2dafd",
+    "card_09589e62",
+    "card_1a27579e",
+    "card_9a23e981",
+    "card_7764049b",
+    "card_238155c3",
+    "card_78b4ef6c",
+    "card_d2f4b48e",
+    "card_f91598a6",
+    "card_968bd993",
+    "card_a5ab222e",
+    "card_cca8ee36",
+    "card_289dbd9c",
+    "card_dca59dce",
+    "card_62e71cda",
+    "card_50e53aa2"
+   ],
+   "new": [
+    "card_4a0ffed7",
+    "card_578d3f48",
+    "card_e63e9d2e",
+    "card_d2f4b48e",
+    "card_f91598a6",
+    "card_134d9f0a",
+    "card_dbb2dafd",
+    "card_09589e62",
+    "card_b6b7019a",
+    "card_1a27579e",
+    "card_9a23e981",
+    "card_238155c3",
+    "card_79d07b7b",
+    "card_7764049b",
+    "card_968bd993",
+    "card_cca8ee36",
+    "card_cf468c7b",
+    "card_50e53aa2",
+    "card_baeec8c9",
+    "card_dca59dce",
+    "card_5d6a424b",
+    "card_78b4ef6c",
+    "card_a5ab222e",
+    "card_f38b7110"
+   ]
+  },
+  "D003": {
+   "idea": "A tool that turns a lecture recording into a list of questions a student can use for revision.",
+   "old_queries": [
+    "problem: A tool that turns a lecture recording into a list of questions a student can use for revision.",
+    "competitors and alternatives to A tool that turns a lecture recording into a list of questions a student can use for revision.",
+    "complaints and frustrations about A tool that turns a lecture recording into a list of questions a student can use for revision.",
+    "demand: people looking for A tool that turns a lecture recording into a list of questions a student can use for revision."
+   ],
+   "new_queries": [
+    "problem: A tool that turns a lecture recording into a list of questions a student can use for revision.",
+    "A tool that turns a lecture recording into a list of questions a student can use for revision",
+    "competitors and alternatives to A tool that turns a lecture recording into a list of questions a student can use for revision",
+    "complaints and frustrations about A tool that turns a lecture recording into a list of questions a student can use for revision",
+    "demand: people looking for A tool that turns a lecture recording into a list of questions a student can use for revision",
+    "how to build A tool that turns a lecture recording into a list of questions a student can use for revision: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_647f8932",
+    "card_924a4b8a",
+    "card_7ffcb1e3",
+    "card_96cae8a3",
+    "card_19bc4df3",
+    "card_9a47eac1",
+    "card_9819aa56",
+    "card_d5ebb8ef",
+    "card_acb44140",
+    "card_09589e62",
+    "card_712ab43b",
+    "card_1c39d5dc",
+    "card_8f3e1b92",
+    "card_9b8e8be0",
+    "card_1a27579e",
+    "card_394f8614",
+    "card_ce871d71",
+    "card_55b3a9c6",
+    "card_37d4ed2d",
+    "card_052605b5",
+    "card_5f626df3",
+    "card_7a316e80",
+    "card_ff878564",
+    "card_7d333973",
+    "card_f092689b"
+   ],
+   "new": [
+    "card_647f8932",
+    "card_924a4b8a",
+    "card_8f3e1b92",
+    "card_19bc4df3",
+    "card_25b4eccd",
+    "card_2dba49c5",
+    "card_1c39d5dc",
+    "card_9b8e8be0",
+    "card_7a316e80",
+    "card_375f9705",
+    "card_7ffcb1e3",
+    "card_895bf159",
+    "card_394f8614",
+    "card_9819aa56",
+    "card_ce871d71",
+    "card_96cae8a3",
+    "card_7560df8a",
+    "card_37d4ed2d",
+    "card_d5ebb8ef",
+    "card_ff878564",
+    "card_9a47eac1",
+    "card_55b3a9c6",
+    "card_09589e62",
+    "card_1a27579e",
+    "card_bf078174",
+    "card_7d333973",
+    "card_acb44140",
+    "card_052605b5",
+    "card_d52ce190",
+    "card_5f626df3"
+   ]
+  },
+  "D005": {
+   "idea": "A website where small farmers post daily vegetable prices from their local market so others can compare.",
+   "old_queries": [
+    "problem: A website where small farmers post daily vegetable prices from their local market so others can compare.",
+    "competitors and alternatives to A website where small farmers post daily vegetable prices from their local market so others can compare.",
+    "complaints and frustrations about A website where small farmers post daily vegetable prices from their local market so others can compare.",
+    "demand: people looking for A website where small farmers post daily vegetable prices from their local market so others can compare."
+   ],
+   "new_queries": [
+    "problem: A website where small farmers post daily vegetable prices from their local market so others can compare.",
+    "A website where small farmers post daily vegetable prices from their local market so others can compare",
+    "competitors and alternatives to A website where small farmers post daily vegetable prices from their local market so others can compare",
+    "complaints and frustrations about A website where small farmers post daily vegetable prices from their local market so others can compare",
+    "demand: people looking for A website where small farmers post daily vegetable prices from their local market so others can compare",
+    "how to build A website where small farmers post daily vegetable prices from their local market so others can compare: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_e7903b50",
+    "card_bd1ad279",
+    "card_47d2ca7c",
+    "card_1f01c7b6",
+    "card_63447916",
+    "card_e35deb59",
+    "card_4d0fa39f",
+    "card_220f6988",
+    "card_d23891e0",
+    "card_a8ff2174",
+    "card_ef20831a",
+    "card_99d49ed2",
+    "card_695f4650",
+    "card_8f3e1b92",
+    "card_e754c545",
+    "card_815b3f16",
+    "card_4f15a7bb",
+    "card_b62ffca0",
+    "card_c63f3b0c",
+    "card_8dafed54",
+    "card_3f9045aa",
+    "card_564674bd"
+   ],
+   "new": [
+    "card_e7903b50",
+    "card_ef20831a",
+    "card_a8ff2174",
+    "card_47d2ca7c",
+    "card_bd1ad279",
+    "card_ed749b08",
+    "card_1f01c7b6",
+    "card_407b7ee4",
+    "card_309c58cf",
+    "card_68477ac8",
+    "card_99d49ed2",
+    "card_c63f3b0c",
+    "card_63447916",
+    "card_815b3f16",
+    "card_dc00316e",
+    "card_e35deb59",
+    "card_4d0fa39f",
+    "card_695f4650",
+    "card_f45002b9",
+    "card_8f3e1b92",
+    "card_b62ffca0",
+    "card_aa7821fd",
+    "card_220f6988",
+    "card_8dafed54",
+    "card_d23891e0",
+    "card_3f9045aa",
+    "card_564674bd"
+   ]
+  },
+  "D007": {
+   "idea": "A small web app for tuition teachers to track which students have paid fees each month and send reminders.",
+   "old_queries": [
+    "problem: A small web app for tuition teachers to track which students have paid fees each month and send reminders.",
+    "competitors and alternatives to A small web app for tuition teachers to track which students have paid fees each month and send reminders.",
+    "complaints and frustrations about A small web app for tuition teachers to track which students have paid fees each month and send reminders.",
+    "demand: people looking for A small web app for tuition teachers to track which students have paid fees each month and send reminders."
+   ],
+   "new_queries": [
+    "problem: A small web app for tuition teachers to track which students have paid fees each month and send reminders.",
+    "A small web app for tuition teachers to track which students have paid fees each month and send reminders",
+    "competitors and alternatives to A small web app for tuition teachers to track which students have paid fees each month and send reminders",
+    "complaints and frustrations about A small web app for tuition teachers to track which students have paid fees each month and send reminders",
+    "demand: people looking for A small web app for tuition teachers to track which students have paid fees each month and send reminders",
+    "how to build A small web app for tuition teachers to track which students have paid fees each month and send reminders: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_1f01c7b6",
+    "card_a2a43f53",
+    "card_e7903b50",
+    "card_29d6dab3",
+    "card_d7d804d3",
+    "card_70b82694",
+    "card_4860dc7c",
+    "card_1a27579e",
+    "card_3d9c316a",
+    "card_111f4f3f",
+    "card_c6441db0",
+    "card_0a94eb7b",
+    "card_712ab43b",
+    "card_fb5c6857",
+    "card_dd4dc9dc",
+    "card_9467a7b4",
+    "card_b23251d1",
+    "card_3e37a82f",
+    "card_60c2dab6",
+    "card_b6b7019a"
+   ],
+   "new": [
+    "card_1f01c7b6",
+    "card_c6441db0",
+    "card_a2a43f53",
+    "card_fb5c6857",
+    "card_e7903b50",
+    "card_4860dc7c",
+    "card_70b82694",
+    "card_29d6dab3",
+    "card_e63e9d2e",
+    "card_9467a7b4",
+    "card_d7d804d3",
+    "card_7a07dbd2",
+    "card_70264d82",
+    "card_1a27579e",
+    "card_b23251d1",
+    "card_3e37a82f",
+    "card_3d9c316a",
+    "card_60c2dab6",
+    "card_111f4f3f",
+    "card_b6b7019a",
+    "card_d52ce190"
+   ]
+  },
+  "D009": {
+   "idea": "A screen reader friendly quiz maker for teachers of visually impaired students.",
+   "old_queries": [
+    "problem: A screen reader friendly quiz maker for teachers of visually impaired students.",
+    "competitors and alternatives to A screen reader friendly quiz maker for teachers of visually impaired students.",
+    "complaints and frustrations about A screen reader friendly quiz maker for teachers of visually impaired students.",
+    "demand: people looking for A screen reader friendly quiz maker for teachers of visually impaired students."
+   ],
+   "new_queries": [
+    "problem: A screen reader friendly quiz maker for teachers of visually impaired students.",
+    "A screen reader friendly quiz maker for teachers of visually impaired students",
+    "competitors and alternatives to A screen reader friendly quiz maker for teachers of visually impaired students",
+    "complaints and frustrations about A screen reader friendly quiz maker for teachers of visually impaired students",
+    "demand: people looking for A screen reader friendly quiz maker for teachers of visually impaired students",
+    "how to build A screen reader friendly quiz maker for teachers of visually impaired students: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_f68a8c3b",
+    "card_6908013b",
+    "card_9670b306",
+    "card_e1974810",
+    "card_cc2a2eaa",
+    "card_924a4b8a",
+    "card_d5ebb8ef",
+    "card_ec1dcfc3",
+    "card_9a47eac1",
+    "card_1a27579e",
+    "card_712ab43b",
+    "card_8242fbc1",
+    "card_ee3fe7a8",
+    "card_e1d844f6",
+    "card_273457a0",
+    "card_19a2169b",
+    "card_f4e4126c",
+    "card_1f84ed99",
+    "card_19bc4df3",
+    "card_62e71cda",
+    "card_38e17829",
+    "card_e754c545"
+   ],
+   "new": [
+    "card_f68a8c3b",
+    "card_6908013b",
+    "card_8242fbc1",
+    "card_712ab43b",
+    "card_9670b306",
+    "card_c911560d",
+    "card_273457a0",
+    "card_cc2a2eaa",
+    "card_e1974810",
+    "card_19a2169b",
+    "card_6bcb58dc",
+    "card_19bc4df3",
+    "card_74d36150",
+    "card_ec1dcfc3",
+    "card_d7d804d3",
+    "card_924a4b8a",
+    "card_df985129",
+    "card_d5ebb8ef",
+    "card_ee3fe7a8",
+    "card_62e71cda",
+    "card_38e17829",
+    "card_dbde08d8",
+    "card_9a47eac1",
+    "card_2dba49c5",
+    "card_1a27579e",
+    "card_e754c545",
+    "card_820951dc"
+   ]
+  },
+  "D011": {
+   "idea": "A map of public water refill points in a city that volunteers keep up to date.",
+   "old_queries": [
+    "problem: A map of public water refill points in a city that volunteers keep up to date.",
+    "competitors and alternatives to A map of public water refill points in a city that volunteers keep up to date.",
+    "complaints and frustrations about A map of public water refill points in a city that volunteers keep up to date.",
+    "demand: people looking for A map of public water refill points in a city that volunteers keep up to date."
+   ],
+   "new_queries": [
+    "problem: A map of public water refill points in a city that volunteers keep up to date.",
+    "A map of public water refill points in a city that volunteers keep up to date",
+    "competitors and alternatives to A map of public water refill points in a city that volunteers keep up to date",
+    "complaints and frustrations about A map of public water refill points in a city that volunteers keep up to date",
+    "demand: people looking for A map of public water refill points in a city that volunteers keep up to date",
+    "how to build A map of public water refill points in a city that volunteers keep up to date: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_b212f652",
+    "card_e7903b50",
+    "card_e61eaa1a",
+    "card_091c53d2",
+    "card_e6df680f",
+    "card_28037e90",
+    "card_d6cfbb15",
+    "card_7314c1ec",
+    "card_df892378",
+    "card_361770ca",
+    "card_f37c9ce9",
+    "card_5288fe49",
+    "card_d66b31a8",
+    "card_8f3e1b92",
+    "card_31614e0a",
+    "card_e66750f9",
+    "card_c8d02448",
+    "card_d1a674c2",
+    "card_1d4250d4",
+    "card_968bd993"
+   ],
+   "new": [
+    "card_b212f652",
+    "card_e7903b50",
+    "card_e61eaa1a",
+    "card_71c68a6a",
+    "card_f37c9ce9",
+    "card_375f9705",
+    "card_fbcf9e20",
+    "card_091c53d2",
+    "card_8f3e1b92",
+    "card_d66b31a8",
+    "card_e6df680f",
+    "card_28037e90",
+    "card_d1a674c2",
+    "card_70b82694",
+    "card_d6cfbb15",
+    "card_31614e0a",
+    "card_968bd993",
+    "card_62dc26bb",
+    "card_7314c1ec",
+    "card_8fb73ca6",
+    "card_df892378",
+    "card_1d4250d4",
+    "card_e66750f9",
+    "card_361770ca",
+    "card_c8d02448",
+    "card_8b3211d4",
+    "card_3119ee83"
+   ]
+  },
+  "D013": {
+   "idea": "A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.",
+   "old_queries": [
+    "problem: A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.",
+    "competitors and alternatives to A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.",
+    "complaints and frustrations about A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.",
+    "demand: people looking for A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English."
+   ],
+   "new_queries": [
+    "problem: A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English.",
+    "A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English",
+    "competitors and alternatives to A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English",
+    "complaints and frustrations about A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English",
+    "demand: people looking for A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English",
+    "how to build A service that tells landlords when a tenant's rent is late and drafts a polite message in Urdu or English: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_c607160f",
+    "card_4860dc7c",
+    "card_89d7c85a",
+    "card_fda9924b",
+    "card_93f6fb6f",
+    "card_d5ebb8ef",
+    "card_a8ff2174",
+    "card_23ac7904",
+    "card_8b1a0139",
+    "card_0b9f8ed9",
+    "card_7fe158a4",
+    "card_b5c09364",
+    "card_f516b9dd",
+    "card_e754c545",
+    "card_2873222e",
+    "card_35d9cb5e",
+    "card_44224781",
+    "card_29f7fe34",
+    "card_127b8e76",
+    "card_81120360",
+    "card_f7a6b0dd",
+    "card_e24905af",
+    "card_b6b7019a",
+    "card_ff878564"
+   ],
+   "new": [
+    "card_c607160f",
+    "card_e24905af",
+    "card_7fe158a4",
+    "card_127b8e76",
+    "card_9819aa56",
+    "card_4860dc7c",
+    "card_f37c9ce9",
+    "card_89d7c85a",
+    "card_81120360",
+    "card_407b7ee4",
+    "card_fd2f8915",
+    "card_fda9924b",
+    "card_81814b51",
+    "card_9324800d",
+    "card_93f6fb6f",
+    "card_2873222e",
+    "card_d5ebb8ef",
+    "card_35d9cb5e",
+    "card_a8ff2174",
+    "card_f7a6b0dd",
+    "card_8e1d5d65",
+    "card_23ac7904",
+    "card_44224781",
+    "card_b6b7019a",
+    "card_820951dc",
+    "card_8b1a0139",
+    "card_29f7fe34",
+    "card_ff878564",
+    "card_381d7092",
+    "card_0b9f8ed9"
+   ]
+  },
+  "D015": {
+   "idea": "A community noticeboard app for apartment buildings with polls and maintenance requests.",
+   "old_queries": [
+    "problem: A community noticeboard app for apartment buildings with polls and maintenance requests.",
+    "competitors and alternatives to A community noticeboard app for apartment buildings with polls and maintenance requests.",
+    "complaints and frustrations about A community noticeboard app for apartment buildings with polls and maintenance requests.",
+    "demand: people looking for A community noticeboard app for apartment buildings with polls and maintenance requests."
+   ],
+   "new_queries": [
+    "problem: A community noticeboard app for apartment buildings with polls and maintenance requests.",
+    "A community noticeboard app for apartment buildings with polls and maintenance requests",
+    "competitors and alternatives to A community noticeboard app for apartment buildings with polls and maintenance requests",
+    "complaints and frustrations about A community noticeboard app for apartment buildings with polls and maintenance requests",
+    "demand: people looking for A community noticeboard app for apartment buildings with polls and maintenance requests",
+    "how to build A community noticeboard app for apartment buildings with polls and maintenance requests: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_6fe1c820",
+    "card_134d9f0a",
+    "card_e7903b50",
+    "card_8457b086",
+    "card_e17e444f",
+    "card_1a27579e",
+    "card_55310076",
+    "card_ef6a03ab",
+    "card_a68fa18f",
+    "card_f38b7110",
+    "card_b5c09364",
+    "card_d2f4b48e",
+    "card_67ff6956",
+    "card_5d667079",
+    "card_2df97170",
+    "card_904b574c",
+    "card_b23251d1",
+    "card_7604e62d",
+    "card_23ac7904",
+    "card_f37c9ce9",
+    "card_b6b7019a",
+    "card_b62ffca0",
+    "card_3f9045aa"
+   ],
+   "new": [
+    "card_6fe1c820",
+    "card_d2f4b48e",
+    "card_134d9f0a",
+    "card_e7903b50",
+    "card_f37c9ce9",
+    "card_8457b086",
+    "card_67ff6956",
+    "card_d1b22711",
+    "card_e17e444f",
+    "card_c8dcf856",
+    "card_0b0d886a",
+    "card_55310076",
+    "card_ba317eb9",
+    "card_1a27579e",
+    "card_5d667079",
+    "card_aeaa73d7",
+    "card_b23251d1",
+    "card_a68fa18f",
+    "card_ef6a03ab",
+    "card_2df97170",
+    "card_b6b7019a",
+    "card_b62ffca0",
+    "card_a12f54c2",
+    "card_f38b7110",
+    "card_93f6fb6f",
+    "card_904b574c",
+    "card_7604e62d",
+    "card_aec1e9eb",
+    "card_d52ce190"
+   ]
+  },
+  "D017": {
+   "idea": "A tool that compares two job offers by salary, tax, commute cost and leave days.",
+   "old_queries": [
+    "problem: A tool that compares two job offers by salary, tax, commute cost and leave days.",
+    "competitors and alternatives to A tool that compares two job offers by salary, tax, commute cost and leave days.",
+    "complaints and frustrations about A tool that compares two job offers by salary, tax, commute cost and leave days.",
+    "demand: people looking for A tool that compares two job offers by salary, tax, commute cost and leave days."
+   ],
+   "new_queries": [
+    "problem: A tool that compares two job offers by salary, tax, commute cost and leave days.",
+    "A tool that compares two job offers by salary, tax, commute cost and leave days",
+    "competitors and alternatives to A tool that compares two job offers by salary, tax, commute cost and leave days",
+    "complaints and frustrations about A tool that compares two job offers by salary, tax, commute cost and leave days",
+    "demand: people looking for A tool that compares two job offers by salary, tax, commute cost and leave days",
+    "how to build A tool that compares two job offers by salary, tax, commute cost and leave days: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_26faae9f",
+    "card_698e279f",
+    "card_1f01c7b6",
+    "card_78658f98",
+    "card_4860dc7c",
+    "card_0df2cb21",
+    "card_542135aa",
+    "card_80c3d049",
+    "card_e89f6750",
+    "card_19bc4df3",
+    "card_8f3e1b92",
+    "card_30510700",
+    "card_7a07dbd2",
+    "card_8d6755e0",
+    "card_fc613519",
+    "card_995bb8b0",
+    "card_127b8e76",
+    "card_b23251d1",
+    "card_89de6223",
+    "card_c6931121",
+    "card_d23891e0",
+    "card_3e37a82f",
+    "card_ed749b08",
+    "card_e754c545",
+    "card_b62ffca0",
+    "card_df5daade"
+   ],
+   "new": [
+    "card_26faae9f",
+    "card_8f3e1b92",
+    "card_0ecf2600",
+    "card_698e279f",
+    "card_127b8e76",
+    "card_30510700",
+    "card_19bc4df3",
+    "card_1f01c7b6",
+    "card_3e37a82f",
+    "card_1a638f98",
+    "card_78658f98",
+    "card_4860dc7c",
+    "card_0df2cb21",
+    "card_f45002b9",
+    "card_542135aa",
+    "card_b23251d1",
+    "card_fc613519",
+    "card_80c3d049",
+    "card_e89f6750",
+    "card_d6eb66fa",
+    "card_c6931121",
+    "card_b62ffca0",
+    "card_01c80c0e",
+    "card_df5daade",
+    "card_3119ee83"
+   ]
+  },
+  "D019": {
+   "idea": "A to-do list app with reminders and tags.",
+   "old_queries": [
+    "problem: A to-do list app with reminders and tags.",
+    "competitors and alternatives to A to-do list app with reminders and tags.",
+    "complaints and frustrations about A to-do list app with reminders and tags.",
+    "demand: people looking for A to-do list app with reminders and tags."
+   ],
+   "new_queries": [
+    "problem: A to-do list app with reminders and tags.",
+    "A to-do list app with reminders and tags",
+    "competitors and alternatives to A to-do list app with reminders and tags",
+    "complaints and frustrations about A to-do list app with reminders and tags",
+    "demand: people looking for A to-do list app with reminders and tags",
+    "how to build A to-do list app with reminders and tags: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_3d9c316a",
+    "card_b2d8c7a3",
+    "card_003fb8c5",
+    "card_f2f2b26d",
+    "card_e63e9d2e",
+    "card_09589e62",
+    "card_134d9f0a",
+    "card_e9d6601f",
+    "card_1a27579e",
+    "card_1c6ac513",
+    "card_22203a06",
+    "card_4fdb4dc9",
+    "card_968bd993",
+    "card_4a0ffed7",
+    "card_1a4b65a3",
+    "card_0dc01720",
+    "card_e7903b50",
+    "card_30234818",
+    "card_55310076",
+    "card_23ac7904",
+    "card_97323c5b",
+    "card_2795006c",
+    "card_d1b22711",
+    "card_e754c545"
+   ],
+   "new": [
+    "card_3d9c316a",
+    "card_003fb8c5",
+    "card_b2d8c7a3",
+    "card_4a0ffed7",
+    "card_0dc01720",
+    "card_22203a06",
+    "card_968bd993",
+    "card_578d3f48",
+    "card_f2f2b26d",
+    "card_4fdb4dc9",
+    "card_e63e9d2e",
+    "card_aeaa73d7",
+    "card_30234818",
+    "card_134d9f0a",
+    "card_09589e62",
+    "card_2795006c",
+    "card_d1b22711",
+    "card_1a4b65a3",
+    "card_97323c5b",
+    "card_69c9fbc7",
+    "card_e9d6601f",
+    "card_1a27579e",
+    "card_55310076",
+    "card_d52ce190",
+    "card_1c6ac513",
+    "card_23ac7904",
+    "card_e754c545",
+    "card_381d7092"
+   ]
+  },
+  "D021": {
+   "idea": "A habit tracker with streaks and daily notifications.",
+   "old_queries": [
+    "problem: A habit tracker with streaks and daily notifications.",
+    "competitors and alternatives to A habit tracker with streaks and daily notifications.",
+    "complaints and frustrations about A habit tracker with streaks and daily notifications.",
+    "demand: people looking for A habit tracker with streaks and daily notifications."
+   ],
+   "new_queries": [
+    "problem: A habit tracker with streaks and daily notifications.",
+    "A habit tracker with streaks and daily notifications",
+    "competitors and alternatives to A habit tracker with streaks and daily notifications",
+    "complaints and frustrations about A habit tracker with streaks and daily notifications",
+    "demand: people looking for A habit tracker with streaks and daily notifications",
+    "how to build A habit tracker with streaks and daily notifications: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_69c9fbc7",
+    "card_f91598a6",
+    "card_5e7c787e",
+    "card_82a7152c",
+    "card_4d0fa39f",
+    "card_b049b690",
+    "card_4a0ffed7",
+    "card_e35deb59",
+    "card_e63e9d2e",
+    "card_dbb2dafd",
+    "card_ca55b965",
+    "card_ee3fe7a8",
+    "card_134d9f0a",
+    "card_c2be8218",
+    "card_beeddea5",
+    "card_09589e62",
+    "card_67ff6956",
+    "card_44884623"
+   ],
+   "new": [
+    "card_69c9fbc7",
+    "card_f91598a6",
+    "card_5e7c787e",
+    "card_4d0fa39f",
+    "card_82a7152c",
+    "card_b049b690",
+    "card_4a0ffed7",
+    "card_ca55b965",
+    "card_dbb2dafd",
+    "card_134d9f0a",
+    "card_e35deb59",
+    "card_e8221eed",
+    "card_beeddea5",
+    "card_c2be8218",
+    "card_09589e62",
+    "card_8e1d5d65",
+    "card_e63e9d2e",
+    "card_ee3fe7a8",
+    "card_67ff6956",
+    "card_e0301835"
+   ]
+  },
+  "D023": {
+   "idea": "Train a large language model from scratch that beats the best open models on all benchmarks.",
+   "old_queries": [
+    "problem: Train a large language model from scratch that beats the best open models on all benchmarks.",
+    "competitors and alternatives to Train a large language model from scratch that beats the best open models on all benchmarks.",
+    "complaints and frustrations about Train a large language model from scratch that beats the best open models on all benchmarks.",
+    "demand: people looking for Train a large language model from scratch that beats the best open models on all benchmarks."
+   ],
+   "new_queries": [
+    "problem: Train a large language model from scratch that beats the best open models on all benchmarks.",
+    "Train a large language model from scratch that beats the best open models on all benchmarks",
+    "competitors and alternatives to Train a large language model from scratch that beats the best open models on all benchmarks",
+    "complaints and frustrations about Train a large language model from scratch that beats the best open models on all benchmarks",
+    "demand: people looking for Train a large language model from scratch that beats the best open models on all benchmarks",
+    "how to build Train a large language model from scratch that beats the best open models on all benchmarks: technology, libraries and skills needed"
+   ],
+   "old": [
+    "card_1f1bc03a",
+    "card_0b300681",
+    "card_beee716d",
+    "card_9a47eac1",
+    "card_ef4800e1",
+    "card_84fa4ea5",
+    "card_dca59dce",
+    "card_45120cfa",
+    "card_dd6b7410",
+    "card_12d92635",
+    "card_4e9ef0ef",
+    "card_c838442d",
+    "card_e6d07c4f",
+    "card_6b94c91d",
+    "card_f46ea041",
+    "card_995bb8b0",
+    "card_1f94cce0",
+    "card_e8f952fb",
+    "card_70b82694",
+    "card_825f9ff6",
+    "card_97c1a52e",
+    "card_e521d4bb",
+    "card_61c52eff",
+    "card_cc2a2eaa"
+   ],
+   "new": [
+    "card_1f1bc03a",
+    "card_0b300681",
+    "card_4e9ef0ef",
+    "card_1f94cce0",
+    "card_f09c9962",
+    "card_beee716d",
+    "card_9a47eac1",
+    "card_b03d65e7",
+    "card_ef4800e1",
+    "card_0a84aad4",
+    "card_84fa4ea5",
+    "card_f31c5f29",
+    "card_1f000d05",
+    "card_dca59dce",
+    "card_45120cfa",
+    "card_12d92635",
+    "card_61c52eff",
+    "card_70b82694",
+    "card_dd6b7410",
+    "card_5f7bf7ad",
+    "card_3119ee83",
+    "card_995bb8b0",
+    "card_a5c2c963",
+    "card_6908013b"
+   ]
+  }
+ },
+ "cards": {
+  "card_003fb8c5": {
+   "name": "orgzly/orgzly-android",
+   "source": "github",
+   "text": "orgzly/orgzly-android Outliner for taking notes and managing to-do lists android mobile notes org-mode orgzly outliner productivity tasks todo"
+  },
+  "card_01c80c0e": {
+   "name": "What can I do to get better at estimating how long projects are going to take?",
+   "source": "stackexchange",
+   "text": "What can I do to get better at estimating how long projects are going to take? I don't want to make life hard for management. I really don't. They're nice enough guys, but every time I am assigned a new project or task and get asked \"how long do you think it w"
+  },
+  "card_052605b5": {
+   "name": "What to say in a code review when I don&#39;t know how it could be improved?",
+   "source": "stackexchange",
+   "text": "What to say in a code review when I don&#39;t know how it could be improved? I've been asked to review some code changes and when I see the code, well... I just don't like it! There must be a better way of doing this, but I can't think of one off the top of my"
+  },
+  "card_091c53d2": {
+   "name": "Lotlark, a daily tile puzzle where everyone gets the same choices",
+   "source": "hackernews",
+   "text": "Lotlark, a daily tile puzzle where everyone gets the same choices"
+  },
+  "card_09589e62": {
+   "name": "Am I Productive \u2013 a Mac menu bar app that labels what you have open",
+   "source": "hackernews",
+   "text": "Am I Productive \u2013 a Mac menu bar app that labels what you have open"
+  },
+  "card_0a84aad4": {
+   "name": "Modelflare \u2013 One OpenAI-compatible API key for many LLMs",
+   "source": "hackernews",
+   "text": "Modelflare \u2013 One OpenAI-compatible API key for many LLMs"
+  },
+  "card_0a94eb7b": {
+   "name": "Juncts, one DM inbox for five apps that Claude and ChatGPT can work in",
+   "source": "hackernews",
+   "text": "Juncts, one DM inbox for five apps that Claude and ChatGPT can work in"
+  },
+  "card_0b0d886a": {
+   "name": "Kanvas \u2013 an open-source screen for your agents",
+   "source": "hackernews",
+   "text": "Kanvas \u2013 an open-source screen for your agents"
+  },
+  "card_0b300681": {
+   "name": "Terminal Tasks Open \u2013 30 hard tasks, best model passes 67%",
+   "source": "hackernews",
+   "text": "Terminal Tasks Open \u2013 30 hard tasks, best model passes 67% Hi HN I'm from Vetto's Team, We're an applied AI Lab focusing on frontier code, science, and cyber, working with some of the leading frontier labs and the largest enterprises in Latam Earlier this yer "
+  },
+  "card_0b9f8ed9": {
+   "name": "How should I implement System Design patterns in general and when to use these patterns in every aspect?",
+   "source": "stackexchange",
+   "text": "How should I implement System Design patterns in general and when to use these patterns in every aspect? I have been learning a lot of new things lately, DevOps, Cloud Computing, Monitoring, and Security. I have been facing my problems dead on, but System Desi"
+  },
+  "card_0dc01720": {
+   "name": "manuelernestog/weektodo",
+   "source": "github",
+   "text": "manuelernestog/weektodo WeekToDo is a Free and Open Source Minimalist Weekly Planner and To Do list App focused on privacy. Available for Windows, Mac, Linux or online. calendar linux macos productivity task-manager tasks taskscheduler to-do-list todo-app todo"
+  },
+  "card_0df2cb21": {
+   "name": "Sidedoor, a referral-first job-search agent that runs on your machine",
+   "source": "hackernews",
+   "text": "Sidedoor, a referral-first job-search agent that runs on your machine"
+  },
+  "card_0ecf2600": {
+   "name": "How and why do I set up a C# build machine?",
+   "source": "stackexchange",
+   "text": "How and why do I set up a C# build machine? I'm working with a small (4 person) development team on a C# project. I've proposed setting up a build machine which will do nightly builds and tests of the project, because I understand that this is a Good Thing. Tr"
+  },
+  "card_111f4f3f": {
+   "name": "RayClay \u2013 an open source C app framework for desktop, mobile, and web",
+   "source": "hackernews",
+   "text": "RayClay \u2013 an open source C app framework for desktop, mobile, and web RayClay aims to be the most developer-friendly framework for creating native desktop and mobile applications. It handles all the DIY aspects of C for you while retaining all the performance "
+  },
+  "card_127b8e76": {
+   "name": "Agent HR Report \u2013 your coding agents file a complaint about you",
+   "source": "hackernews",
+   "text": "Agent HR Report \u2013 your coding agents file a complaint about you"
+  },
+  "card_12d92635": {
+   "name": "Branching-story-kit \u2013 207-line zero-dep story-state kernel (MIT)",
+   "source": "hackernews",
+   "text": "Branching-story-kit \u2013 207-line zero-dep story-state kernel (MIT)"
+  },
+  "card_134d9f0a": {
+   "name": "I built a local-first daily planner app for iOS",
+   "source": "hackernews",
+   "text": "I built a local-first daily planner app for iOS"
+  },
+  "card_19a2169b": {
+   "name": "studentinsights/studentinsights",
+   "source": "github",
+   "text": "studentinsights/studentinsights We work within school communities to make open, secure, student-centered data systems. Say [email removed]! civic-tech edtech education educators k12 somerville students teachers"
+  },
+  "card_19bc4df3": {
+   "name": "InterviewLint\u2013The Thinking-First technical interview platform",
+   "source": "hackernews",
+   "text": "InterviewLint\u2013The Thinking-First technical interview platform"
+  },
+  "card_1a27579e": {
+   "name": "Gravity, a notes app built on Karpathy's append-and-review note",
+   "source": "hackernews",
+   "text": "Gravity, a notes app built on Karpathy's append-and-review note"
+  },
+  "card_1a4b65a3": {
+   "name": "Type Safe Navigation - Custom List NavType",
+   "source": "stackexchange",
+   "text": "Type Safe Navigation - Custom List NavType Hi I'm pretty new to Android and Jetpack Compose so bear with me. I have a screen with posts and when I click on a post I want to navigate to a separate screen of that post only. Post data class [user removed] data cl"
+  },
+  "card_1a638f98": {
+   "name": "climech/grit",
+   "source": "github",
+   "text": "climech/grit Multitree-based personal task manager graph grit multitree productivity todo"
+  },
+  "card_1c39d5dc": {
+   "name": "OpenNotebook \u2013 Self-hosted NotebookLM alternative with video overviews",
+   "source": "hackernews",
+   "text": "OpenNotebook \u2013 Self-hosted NotebookLM alternative with video overviews"
+  },
+  "card_1c6ac513": {
+   "name": "enforce that operations performed in different platforms always take place together",
+   "source": "stackexchange",
+   "text": "enforce that operations performed in different platforms always take place together I do business analysis for a license manager application that is about to be developped; it will manage all software licenses that we allocate to users in our institution. Of c"
+  },
+  "card_1d4250d4": {
+   "name": "Wots \u2013 restaurant recommendations from people with your taste",
+   "source": "hackernews",
+   "text": "Wots \u2013 restaurant recommendations from people with your taste Hi HN, I built Wots (Word on the Street) because star ratings have stopped helping me choose where to eat (or drink, or stay, etc.). Almost every place on places like Google Maps or similar has 4+ s"
+  },
+  "card_1f000d05": {
+   "name": "Production Grammar-Guided Decoding in vLLM with Xgrammar Benchmarks",
+   "source": "hackernews",
+   "text": "Production Grammar-Guided Decoding in vLLM with Xgrammar Benchmarks"
+  },
+  "card_1f01c7b6": {
+   "name": "A local-only expense tracker in one HTML file (no server, no network)",
+   "source": "hackernews",
+   "text": "A local-only expense tracker in one HTML file (no server, no network)"
+  },
+  "card_1f1bc03a": {
+   "name": "rasbt/LLMs-from-scratch",
+   "source": "github",
+   "text": "rasbt/LLMs-from-scratch Implement a ChatGPT-like LLM in PyTorch from scratch, step by step ai artificial-intelligence attention-mechanism deep-learning finetuning from-scratch generative-ai gpt instruction-tuning language-model large-language-models llm machin"
+  },
+  "card_1f84ed99": {
+   "name": "ucfopen/UDOIT",
+   "source": "github",
+   "text": "ucfopen/UDOIT The Universal Design Online content Inspection Tool, or UDOIT (pronounced, \u201cYou Do It\u201d) enables faculty to identify accessibility issues in their Learning Management System. It will scan a course, generate a report, and provide resources on how t"
+  },
+  "card_1f94cce0": {
+   "name": "Interactive model benchmarks from routing real development work",
+   "source": "hackernews",
+   "text": "Interactive model benchmarks from routing real development work I bought Devin last month mainly to use the free model. I built a usage-router skill that sends work to the cheapest suitable model so I could take full advantage of free tiers. SWE-2.1 is free, s"
+  },
+  "card_220f6988": {
+   "name": "How do you put a price on your source code?",
+   "source": "stackexchange",
+   "text": "How do you put a price on your source code? I was asked to sell the source code (along with existing users) of small utility app I created years ago. I've investigated how to put a price on the source code but so far haven't come up with a good solution. I've "
+  },
+  "card_22203a06": {
+   "name": "Anil-matcha/awesome-open-source-saas-alternatives",
+   "source": "github",
+   "text": "Anil-matcha/awesome-open-source-saas-alternatives Open source alternatives to paid SaaS apps: Notion, Slack, Auth0, Vercel and more. Curated list with licenses and GitHub stars. alternatives auth0-alternative awesome awesome-list figma-alternative firebase-alt"
+  },
+  "card_238155c3": {
+   "name": "Clary reads iOS notifications in the sender's voice and keeps a history",
+   "source": "hackernews",
+   "text": "Clary reads iOS notifications in the sender's voice and keeps a history Hi HN, Clary is an iPhone app that reads your notifications in the sender's own voice, from WhatsApp, iMessage and more, and keeps them as a history on your phone. How it works: - iOS 27 a"
+  },
+  "card_23ac7904": {
+   "name": "TODO comments with deadlines?",
+   "source": "stackexchange",
+   "text": "TODO comments with deadlines? Background I'm working in a team that's looking to implement zero-downtime deployments. We're planning on using a blue/green deployment strategy in order to achieve this. One of the things I'm realising in doing the research is ho"
+  },
+  "card_25b4eccd": {
+   "name": "Iskillz \u2013 Turn API docs into API-usage skills for your project",
+   "source": "hackernews",
+   "text": "Iskillz \u2013 Turn API docs into API-usage skills for your project Hi there :) I've created this \"skill that makes API skills\" because of something that usually happens to me: start a new project, add libraries to it, and then agents I use don't know how to make t"
+  },
+  "card_26faae9f": {
+   "name": "How to compare files from two different branches",
+   "source": "stackexchange",
+   "text": "How to compare files from two different branches I have a script that works fine in one branch and is broken in another. I want to look at the two versions side-by-side and see what's different. Is there a way to do this? To be clear I'm not looking for a comp"
+  },
+  "card_273457a0": {
+   "name": "tutors-sdk/tutors",
+   "source": "github",
+   "text": "tutors-sdk/tutors The core Tutors Reader application. edtech education educational-technology elearning hacktoberfest holopin sveltekit"
+  },
+  "card_2795006c": {
+   "name": "Remove local git tags that are no longer on the remote repository",
+   "source": "stackexchange",
+   "text": "Remove local git tags that are no longer on the remote repository We use tags in git as part of our deployment process. From time to time, we want to clean up these tags by removing them from our remote repository. This is pretty straightforward. One user dele"
+  },
+  "card_28037e90": {
+   "name": "I built a newsletter reader that puts them on my Kindle every morning",
+   "source": "hackernews",
+   "text": "I built a newsletter reader that puts them on my Kindle every morning Hi HN, Trying to keep up to date, I am subscribed to Lenny's Newsletter, Nate's Substack, Simon Sinek, ByteByteGo, This Week in AI, you get the point. And I read almost none of it, because i"
+  },
+  "card_2873222e": {
+   "name": "meetfranz/franz",
+   "source": "github",
+   "text": "meetfranz/franz Franz is a free messaging app for services like WhatsApp, Slack, Messenger and many more. electron franz messaging messenger office productivity slack telegram whatsapp"
+  },
+  "card_289dbd9c": {
+   "name": "Google Chrome Tab Focus Behaviour Change",
+   "source": "stackexchange",
+   "text": "Google Chrome Tab Focus Behaviour Change I have a custom new tab page on my mac that displays my bookmarks - it's setup with a search bar (a text input with tab index 1) that searches through the bookmarks when I type, and if it gets a single match will redire"
+  },
+  "card_29d6dab3": {
+   "name": "Budget \u2013 an open-source private budgeting app for Mac and Windows",
+   "source": "hackernews",
+   "text": "Budget \u2013 an open-source private budgeting app for Mac and Windows Budget is a free, open-source app for Mac and Windows. With the simple mode, it gives you what you'd expect of a budgeting app: configure budgets and track expenses against those budgets. But, i"
+  },
+  "card_29f7fe34": {
+   "name": "How big is too big for a PostgreSQL table?",
+   "source": "stackexchange",
+   "text": "How big is too big for a PostgreSQL table? I'm working on the design for a RoR project for my company, and our development team has already run into a bit of a debate about the design, specifically the database. We have a model called Message that needs to be "
+  },
+  "card_2dba49c5": {
+   "name": "A free Markdown editor for long writing and research",
+   "source": "hackernews",
+   "text": "A free Markdown editor for long writing and research"
+  },
+  "card_2df97170": {
+   "name": "termio-sh/termio",
+   "source": "github",
+   "text": "termio-sh/termio A terminal-first agentic development environment for agentic coding. Build for CLI/TUI agent. Runtime for Coding Agent, Tmux alternative ade agentic ai-agents claude-code cli codex coding-agents devtools libghostty macos mobile-app multiplexer"
+  },
+  "card_30234818": {
+   "name": "Sentry errors &quot;Can&#39;t find variable: gmo&quot;, &quot;invalid or unexpected token&quot; due to Google ads snippet in index.html of our react app",
+   "source": "stackexchange",
+   "text": "Sentry errors &quot;Can&#39;t find variable: gmo&quot;, &quot;invalid or unexpected token&quot; due to Google ads snippet in index.html of our react app We very recently set up Google ads for our react app. Our React app is a 7-8 year old app originally built "
+  },
+  "card_30510700": {
+   "name": "AnywhereRoles \u2013 remote jobs with link checks and time zone overlap",
+   "source": "hackernews",
+   "text": "AnywhereRoles \u2013 remote jobs with link checks and time zone overlap"
+  },
+  "card_309c58cf": {
+   "name": "A search engine for products launched since ChatGPT",
+   "source": "hackernews",
+   "text": "A search engine for products launched since ChatGPT"
+  },
+  "card_3119ee83": {
+   "name": "How much freedom should a programmer have in choosing a language and framework?",
+   "source": "stackexchange",
+   "text": "How much freedom should a programmer have in choosing a language and framework? I started working at a company that is primarily C# oriented. We have a few people who like Java and JRuby, but a majority of programmers here like C#. I was hired because I have a"
+  },
+  "card_31614e0a": {
+   "name": "A narrated map tour of the events leading up to the Texas Revolution",
+   "source": "hackernews",
+   "text": "A narrated map tour of the events leading up to the Texas Revolution I put together a narrated map of the Texas Revolution. You can listen to a 20-minute audio guided version or just scroll through the events: I thought the chronological and location based tim"
+  },
+  "card_35d9cb5e": {
+   "name": "Pippin \u2013 Message your agents from any device",
+   "source": "hackernews",
+   "text": "Pippin \u2013 Message your agents from any device Hi guys, Made a quick way of messaging your agents when you're out and about. You can create a room, then copy and paste the message to your agent (which will read the protocol). It then gives you a QR code to scan "
+  },
+  "card_361770ca": {
+   "name": "Architectural patterns for multiplexing multi-protocol TCP and routing connectionless UDP behind a strict single-IP NAT",
+   "source": "stackexchange",
+   "text": "Architectural patterns for multiplexing multi-protocol TCP and routing connectionless UDP behind a strict single-IP NAT Context and Problem Statement I am designing a routing architecture for a bare-metal edge host residing behind a restrictive NAT router (a s"
+  },
+  "card_375f9705": {
+   "name": "Hands on tutorial for open source contribution",
+   "source": "hackernews",
+   "text": "Hands on tutorial for open source contribution"
+  },
+  "card_37d4ed2d": {
+   "name": "Turn a list of URLs or a sitemap into one PDF of full-page captures",
+   "source": "hackernews",
+   "text": "Turn a list of URLs or a sitemap into one PDF of full-page captures I've been building websites for agencies for over a decade. Much of the review process has involved simply sharing the staging site with the client for review, along with the password to view "
+  },
+  "card_381d7092": {
+   "name": "status: an emoji and your status, built with SvelteKit and Claude",
+   "source": "hackernews",
+   "text": "status: an emoji and your status, built with SvelteKit and Claude I've been building something and it's out today: status. It's all about breaking the ice. Keeping in touch takes more than it should. A full post feels like a performance, a message out of the b"
+  },
+  "card_38e17829": {
+   "name": "D\u00e9cor does HTML widgets for the Mac (you know, like in the old days)",
+   "source": "hackernews",
+   "text": "D\u00e9cor does HTML widgets for the Mac (you know, like in the old days) Somewhere in September I thought I&#x27;d see if I could put some funky widgets on my screen like Dashboard used to do. And here we are. I really do hope to pass the fun programming vibe on t"
+  },
+  "card_394f8614": {
+   "name": "Clang warning flags for Objective-C development",
+   "source": "stackexchange",
+   "text": "Clang warning flags for Objective-C development As a C & Objective-C programmer, I'm a bit paranoid with the compiler warning flags. I usually try to find a complete list of warning flags for the compiler I use, and turn most of them on, unless I have a really"
+  },
+  "card_3d9c316a": {
+   "name": "Top10Q \u2013 a to-do list app that does not create more work for you",
+   "source": "hackernews",
+   "text": "Top10Q \u2013 a to-do list app that does not create more work for you Hey gang, Moe here. I am the developer for Top10Q, a to-do list app designed to help you automate and simplify your tasks and your day. It is designed with the idea that your to-do list app shoul"
+  },
+  "card_3e37a82f": {
+   "name": "Free tool to collect invoices and spot forgotten subscriptions",
+   "source": "hackernews",
+   "text": "Free tool to collect invoices and spot forgotten subscriptions At my previous company, I spent hours every month going through our bank statements and looking for the invoice behind each charge. There are many invoice collectors, with varying accuracy, but AI "
+  },
+  "card_3f9045aa": {
+   "name": "Is the development of CLI apps considered &quot;backward&quot;?",
+   "source": "stackexchange",
+   "text": "Is the development of CLI apps considered &quot;backward&quot;? I am a DBA fledgling with a lot of experience in programming. I have developed several CLI, non interactive apps that solve some daily repetitive tasks or eliminate the human error from more compl"
+  },
+  "card_407b7ee4": {
+   "name": "WebBrain \u2013 Open-source browser agent for local LLMs (Ollama, llama.cpp)",
+   "source": "hackernews",
+   "text": "WebBrain \u2013 Open-source browser agent for local LLMs (Ollama, llama.cpp)"
+  },
+  "card_44224781": {
+   "name": "How to generate service reference with only physical wsdl file",
+   "source": "stackexchange",
+   "text": "How to generate service reference with only physical wsdl file I have been creating and consuming web services for years and always have been able to use Visual Studio to create a service reference from the client. I have a third party service I need to work w"
+  },
+  "card_44884623": {
+   "name": "Game to train my intuition about the world",
+   "source": "hackernews",
+   "text": "Game to train my intuition about the world Heya! I made Finish the Line, which is a game where you're shown part of a chart, and draw the rest of it. You score more points the closer you are to the original. Charts refresh daily. I get data from Our world in d"
+  },
+  "card_45120cfa": {
+   "name": "Open-source native AI harness that's trying to do less by default",
+   "source": "hackernews",
+   "text": "Open-source native AI harness that's trying to do less by default"
+  },
+  "card_47d2ca7c": {
+   "name": "A 1999 small-business website for a New Jersey collections crew",
+   "source": "hackernews",
+   "text": "A 1999 small-business website for a New Jersey collections crew"
+  },
+  "card_4860dc7c": {
+   "name": "A ten-step ladder for chasing unpaid invoices",
+   "source": "hackernews",
+   "text": "A ten-step ladder for chasing unpaid invoices"
+  },
+  "card_4a0ffed7": {
+   "name": "OutOnTime \u2013 A routine app for people who lose track of time",
+   "source": "hackernews",
+   "text": "OutOnTime \u2013 A routine app for people who lose track of time"
+  },
+  "card_4d0fa39f": {
+   "name": "I built a tracker for weekly focus hours on side projects",
+   "source": "hackernews",
+   "text": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep. It is a website that lets you track your focus hours daily while sett"
+  },
+  "card_4e9ef0ef": {
+   "name": "hiyouga/LlamaFactory",
+   "source": "github",
+   "text": "hiyouga/LlamaFactory Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024) agent ai deepseek fine-tuning gemma gpt instruction-tuning large-language-models llama llama3 llm lora moe nlp peft qlora quantization qwen rlhf transformers"
+  },
+  "card_4f15a7bb": {
+   "name": "keegn/gatsby-starter-saas-marketing",
+   "source": "github",
+   "text": "keegn/gatsby-starter-saas-marketing \u2601 A simple one page marketing site starter for SaaS companies and indie hackers gatsby gatsby-starter gatsby-starters indie-hackers landing launch lead-generation marketing navigation netlify netlify-forms one-page product s"
+  },
+  "card_4fdb4dc9": {
+   "name": "RunaCapital/awesome-oss-alternatives",
+   "source": "github",
+   "text": "RunaCapital/awesome-oss-alternatives Awesome list of open-source startup alternatives to well-known SaaS products \ud83d\ude80 alternatives awesome awesome-list list open-source python resources saas startups unicorns"
+  },
+  "card_50e53aa2": {
+   "name": "How does one add observability to python code without affecting code quality?",
+   "source": "stackexchange",
+   "text": "How does one add observability to python code without affecting code quality? We're working an agile project and designing as we go on a new python commandline app / systemd service for some fancy in-house project. Right now, we're supposed to be adding an obs"
+  },
+  "card_5288fe49": {
+   "name": "An audio tour guide that narrates places you drive past on a road trip",
+   "source": "hackernews",
+   "text": "An audio tour guide that narrates places you drive past on a road trip"
+  },
+  "card_542135aa": {
+   "name": "How to search only first line of git log messages",
+   "source": "stackexchange",
+   "text": "How to search only first line of git log messages At day job there are some automated commits made to our git repos with a specific subject: \"Job: sync \" A script exists that finds the latest commit of this type and extracts the , using something like: git log"
+  },
+  "card_55310076": {
+   "name": "Error: [auth/missing-client-identifier] This request is missing a valid app identifier, Play Integrity checks, and reCAPTCHA checks were unsuccessful",
+   "source": "stackexchange",
+   "text": "Error: [auth/missing-client-identifier] This request is missing a valid app identifier, Play Integrity checks, and reCAPTCHA checks were unsuccessful We are migrating from Firebase Web SDK to react native Firebase. The phone auth was working well with the Web "
+  },
+  "card_55b3a9c6": {
+   "name": "How to Mentor a Junior Developer",
+   "source": "stackexchange",
+   "text": "How to Mentor a Junior Developer This title is a little broad but I may need to give a little background before I can ask my question properly. I know that similar questions have been asked here already. But in my case I'm not asking if I should be mentoring s"
+  },
+  "card_564674bd": {
+   "name": "Twitter image encoding challenge",
+   "source": "stackexchange",
+   "text": "Twitter image encoding challenge If a picture's worth 1000 words, how much of a picture can you fit in 140 characters? Note: That's it folks! Bounty deadline is here, and after some tough deliberation, I have decided that Boojum's entry just barely edged out S"
+  },
+  "card_578d3f48": {
+   "name": "Mobile App Builder",
+   "source": "hackernews",
+   "text": "Mobile App Builder"
+  },
+  "card_5d667079": {
+   "name": "kalvilabs/kalvi",
+   "source": "github",
+   "text": "kalvilabs/kalvi \ud83d\udcda\ud83c\udfeb\ud83d\ude80 Open Source Infrastructure for Online Education. Easily launch educational platforms, craft online courses, sell mock tests, handle live classes, and foster communities - all without building from scratch. classroom classroom-app classroom-"
+  },
+  "card_5d6a424b": {
+   "name": "The app \u201cRunner\u201d has been killed by the operating system because it is using too much memory. Xcode 15.3 and iOS 17.4",
+   "source": "stackexchange",
+   "text": "The app \u201cRunner\u201d has been killed by the operating system because it is using too much memory. Xcode 15.3 and iOS 17.4 Problem Description: My Flutter App crashes randomly after a few minutes or even seconds of debugging with real device. It doesn't seem to be "
+  },
+  "card_5e7c787e": {
+   "name": "super-productivity/super-productivity",
+   "source": "github",
+   "text": "super-productivity/super-productivity A to-do list, time tracker and daily planner for focused personal work. Private, offline-first and open source. android flowmodoro flowtime habit-tracker ios issue-tracker linux local-first macos open-source pomodoro pomod"
+  },
+  "card_5f626df3": {
+   "name": "How do I prove to management that our programmers could work more productively?",
+   "source": "stackexchange",
+   "text": "How do I prove to management that our programmers could work more productively? Backstory I graduated less than a year ago with a degree in Computer Science (with extra courses in software engineering), and another degree in Software Engineering. I'd like to t"
+  },
+  "card_5f7bf7ad": {
+   "name": "Semantic Zoom, a Mac app that rewrites text into natural English",
+   "source": "hackernews",
+   "text": "Semantic Zoom, a Mac app that rewrites text into natural English"
+  },
+  "card_60c2dab6": {
+   "name": "A React Native math keypad for kids \u2013 fractions, exponents, no WebView",
+   "source": "hackernews",
+   "text": "A React Native math keypad for kids \u2013 fractions, exponents, no WebView I run a small school for gifted kids in Honolulu, and our students do some of their math practice on iPads. I wanted a 9-year-old to be able to type 3 2/5 the way she'd write it on paper, a"
+  },
+  "card_61c52eff": {
+   "name": "A free game-development language?",
+   "source": "stackexchange",
+   "text": "A free game-development language? So, I'm trying to teach my much younger cousin a little bit about programming. My initial thought was something like Scratch or Alice, but there were a few downsides to that. Everyone seems to be really in to game programming "
+  },
+  "card_62dc26bb": {
+   "name": "Wakoma/Lokal",
+   "source": "github",
+   "text": "Wakoma/Lokal Lokal, offline first, content and services - for and by local communities. connectivity edtech education floss network network-monitoring offline offline-first open-source"
+  },
+  "card_62e71cda": {
+   "name": "I made an app that changes how any window looks",
+   "source": "hackernews",
+   "text": "I made an app that changes how any window looks Hey HN! I made Dimmer Switch. I work outside, and kept squinting at dark videos on a screen that could show them brighter. At night it's the reverse: a white page is too bright even on the lowest brightness, and "
+  },
+  "card_63447916": {
+   "name": "Avva \u2013 Compress your expertise available to AI agent via MCP",
+   "source": "hackernews",
+   "text": "Avva \u2013 Compress your expertise available to AI agent via MCP Hi HN! After we launched our public beta, some of our ex-colleagues tested the approach of creating decision models based on their work artefacts and noticed that it led to fewer back-and-forth cycle"
+  },
+  "card_647f8932": {
+   "name": "Secure way to forbid a function to write to stdout",
+   "source": "stackexchange",
+   "text": "Secure way to forbid a function to write to stdout (if you suspect a XY problem, see details of what I want to do below) I need a way to automatically test functions (written by students during an exam) to check that they are behaving correctly. The current sy"
+  },
+  "card_67ff6956": {
+   "name": "Stat Space \u2013 One menu bar app for stats, fans, volume, ports and sleep",
+   "source": "hackernews",
+   "text": "Stat Space \u2013 One menu bar app for stats, fans, volume, ports and sleep"
+  },
+  "card_68477ac8": {
+   "name": "DataFluxor \u2013 SEO, Etsy Research and Scraping via API and MCP",
+   "source": "hackernews",
+   "text": "DataFluxor \u2013 SEO, Etsy Research and Scraping via API and MCP"
+  },
+  "card_6908013b": {
+   "name": "Outloud Reader \u2013 native text to speech app for iOS and Android",
+   "source": "hackernews",
+   "text": "Outloud Reader \u2013 native text to speech app for iOS and Android Hi HN, One day I built a native \"Outloud Reader\" application for IOS and Android devices that reads any photo page, PDF or text out aloud in a natural voice and highlighting each phrase in karaoke "
+  },
+  "card_695f4650": {
+   "name": "acogood/diffmode_free",
+   "source": "github",
+   "text": "acogood/diffmode_free Free guerrilla growth tactics for startups, the kind your competitors won't come up with on their own. Runs in Claude Code or Codex: competitor read, buyer map, and 7 to 9 low-budget plays. ~90 min, local, Apache-2.0. agents ai bootstrapp"
+  },
+  "card_698e279f": {
+   "name": "Showing which files have changed between two revisions",
+   "source": "stackexchange",
+   "text": "Showing which files have changed between two revisions I want to merge two branches that have been separated for a while and wanted to know which files have been modified. Came across this link: http://linux.yyz.us/git-howto.html (moved to web.archive.org) whi"
+  },
+  "card_69c9fbc7": {
+   "name": "Kept, a local-first habit tracker",
+   "source": "hackernews",
+   "text": "Kept, a local-first habit tracker Hi, I'm Pavlos (aka pvinis). A couple of days ago I released Kept, a habit tracker app that I have been using for a month and prefer over all others I've tried. I build it with my requirements, which were these: - Local-first,"
+  },
+  "card_6b94c91d": {
+   "name": "modular/modular",
+   "source": "github",
+   "text": "modular/modular The Modular Platform (includes MAX & Mojo) ai language machine-learning max modular mojo programming-language"
+  },
+  "card_6bcb58dc": {
+   "name": "Dere Type Quiz \u2013 a free 2-minute dere test",
+   "source": "hackernews",
+   "text": "Dere Type Quiz \u2013 a free 2-minute dere test"
+  },
+  "card_6fe1c820": {
+   "name": "OpenMessageBoard: a message board spec for people and AI agents",
+   "source": "hackernews",
+   "text": "OpenMessageBoard: a message board spec for people and AI agents"
+  },
+  "card_70264d82": {
+   "name": "pacewisdomhq/TutorLoom",
+   "source": "github",
+   "text": "pacewisdomhq/TutorLoom Self-hosted, multi-tenant learning management system (LMS) for training institutes and teams: course builder, trainer and student portals, progress tracking. Django + React. Apache-2.0. corporate-training django edtech elearning flutter "
+  },
+  "card_70b82694": {
+   "name": "We audited 32 open-source apps; 26 pay for LLM tokens they don't need",
+   "source": "hackernews",
+   "text": "We audited 32 open-source apps; 26 pay for LLM tokens they don't need Hi HN. We build LM Warden, a self-hosted LLM gateway, so we spend our days looking at what apps actually send to model APIs. We see same mistakes popping up over and over again; everywhere i"
+  },
+  "card_712ab43b": {
+   "name": "luumlabs/aula",
+   "source": "github",
+   "text": "luumlabs/aula Free, open-source AI tutor and study app. Turns your notes, slides and past exams into lessons, quizzes, flashcards and mock exams. Works with ChatGPT, Claude or a local LLM. ai-tutor anki-alternative canvas-lms edtech education electron exam-pre"
+  },
+  "card_71c68a6a": {
+   "name": "Ashareeri \u2013 Open-source civic, road and live radar map for Kerala",
+   "source": "hackernews",
+   "text": "Ashareeri \u2013 Open-source civic, road and live radar map for Kerala"
+  },
+  "card_7314c1ec": {
+   "name": "Kaukana \u2013 a daily geography and history game played as a train journey",
+   "source": "hackernews",
+   "text": "Kaukana \u2013 a daily geography and history game played as a train journey"
+  },
+  "card_74d36150": {
+   "name": "dmoshehun-prog/learn-from-materials",
+   "source": "github",
+   "text": "dmoshehun-prog/learn-from-materials Turn PDFs, books and papers into interactive learning webpages|\u5c06\u590d\u6742\u6750\u6599\u8f6c\u5316\u4e3a\u53ef\u8ffd\u6eaf\u3001\u53ef\u6d4b\u9a8c\u3001\u53ef\u505a\u7b14\u8bb0\u7684\u5b66\u4e60\u7f51\u9875 agent-skills ai-agent book claude-code codex education knowledge-base learning markdown workbuddy"
+  },
+  "card_7560df8a": {
+   "name": "I built an app that turns typing practice into language practice",
+   "source": "hackernews",
+   "text": "I built an app that turns typing practice into language practice I used to play TypeRacer a lot and wanted to turn that into some language practice. I\u2019ve built an app where you first type a sentence with the English translation visible, then type it again from"
+  },
+  "card_7604e62d": {
+   "name": "Is this too much for a modular monolith system?",
+   "source": "stackexchange",
+   "text": "Is this too much for a modular monolith system? A little background before I ask my questions. I've designed a system as an architect based on the requirements given to me by the client. The client has a team or two to three developers which are good in react,"
+  },
+  "card_7764049b": {
+   "name": "Puppeteer (even with Stealth plugin) or Playwright can&#39;t login on Google Account",
+   "source": "stackexchange",
+   "text": "Puppeteer (even with Stealth plugin) or Playwright can&#39;t login on Google Account I\u2019m trying to make my Node.js script automatically log in to YouTube, but when I use Puppeteer (even with the stealth plugin) or Playwright, the Google login page shows: \u201cThis"
+  },
+  "card_78658f98": {
+   "name": "Side-panel Chrome extension to match a resume against a job posting",
+   "source": "hackernews",
+   "text": "Side-panel Chrome extension to match a resume against a job posting"
+  },
+  "card_78b4ef6c": {
+   "name": "A Design Pattern for a component which both writes to and reads from an ordered event log",
+   "source": "stackexchange",
+   "text": "A Design Pattern for a component which both writes to and reads from an ordered event log I am searching for a good design for a set of components I am writing for a system. I believe it is very likely there is a Design Pattern, or set of Design Patterns, whic"
+  },
+  "card_79d07b7b": {
+   "name": "How should we design an IoT platform that handles dynamic device schemas and time-series ingestion at scale (100K writes/min)?",
+   "source": "stackexchange",
+   "text": "How should we design an IoT platform that handles dynamic device schemas and time-series ingestion at scale (100K writes/min)? We\u2019re a small dev team (3 full-stack web devs + 1 mobile dev) working on a B2B IoT monitoring platform for an industrial energy compo"
+  },
+  "card_7a07dbd2": {
+   "name": "TokenMargin \u2013 Client-side LLM API cost simulator and CSV bill auditor",
+   "source": "hackernews",
+   "text": "TokenMargin \u2013 Client-side LLM API cost simulator and CSV bill auditor"
+  },
+  "card_7a316e80": {
+   "name": "Why do people use programming books?",
+   "source": "stackexchange",
+   "text": "Why do people use programming books? I find that when someone asks what is the best way to learn how to program, people usually provide them with references to a bunch texts written by various authors. However I don't believe many people at all learn to progra"
+  },
+  "card_7d333973": {
+   "name": "Call / meeting recorder for Mac. open source local models or free cloud",
+   "source": "hackernews",
+   "text": "Call / meeting recorder for Mac. open source local models or free cloud Hi! check out my opensource call / meeting recorder for Mac. It is opensource and you can use your local models, big labs API or my free tier. What it does? It taps into your Macs audio st"
+  },
+  "card_7fe158a4": {
+   "name": "Grassline, a simple alternative to Paseo for talking to agents remotely",
+   "source": "hackernews",
+   "text": "Grassline, a simple alternative to Paseo for talking to agents remotely"
+  },
+  "card_7ffcb1e3": {
+   "name": "MTrajK/coding-problems",
+   "source": "github",
+   "text": "MTrajK/coding-problems Solutions for various coding/algorithmic problems and many useful resources for learning algorithms and data structures algorithms coding-problem data-structures education interview learn leetcode problem-solving python"
+  },
+  "card_80c3d049": {
+   "name": "A CLI that measures whether AI answers cite your site",
+   "source": "hackernews",
+   "text": "A CLI that measures whether AI answers cite your site"
+  },
+  "card_81120360": {
+   "name": "archtechx/tenancy",
+   "source": "github",
+   "text": "archtechx/tenancy Automatic multi-tenancy for Laravel. No code changes needed. laravel multi-tenancy multitenancy saas software-as-a-service tenancy tenant"
+  },
+  "card_815b3f16": {
+   "name": "jupyterhub/the-littlest-jupyterhub",
+   "source": "github",
+   "text": "jupyterhub/the-littlest-jupyterhub Simple JupyterHub distribution for 1-100 users on a single server education jupyterhub"
+  },
+  "card_81814b51": {
+   "name": "Prompt Studio \u2013 Free, client-side structured prompt generator for LLMs",
+   "source": "hackernews",
+   "text": "Prompt Studio \u2013 Free, client-side structured prompt generator for LLMs"
+  },
+  "card_820951dc": {
+   "name": "Moonbooth \u2013 Simple URLs for independent agents to share and coordinate",
+   "source": "hackernews",
+   "text": "Moonbooth \u2013 Simple URLs for independent agents to share and coordinate A friend asked me to help bootstrap their agent (Muse in this case) with a couple workflows that I\u2019ve been getting a lot of value out of. He needed to do a similar thing with a leader at wo"
+  },
+  "card_8242fbc1": {
+   "name": "alyssaxuu/screenity",
+   "source": "github",
+   "text": "alyssaxuu/screenity The free and privacy-friendly screen recorder with no limits \ud83c\udfa5 annotation annotation-tool audio camera chrome-extension design editor ffmpeg javascript productivity recorder screen-capture screen-recorder screencast tensorflow video"
+  },
+  "card_825f9ff6": {
+   "name": "Armature \u2013 take real machines apart, every statement source-checked",
+   "source": "hackernews",
+   "text": "Armature \u2013 take real machines apart, every statement source-checked"
+  },
+  "card_82a7152c": {
+   "name": "FriesI23/mhabit",
+   "source": "github",
+   "text": "FriesI23/mhabit Open-source Flutter habit tracker with smart scoring, WebDAV sync, local-first storage, privacy-focused design, and support for Android, iOS, Windows, macOS, and Linux. android cross-platform dart flutter goal-tracking habit-tracker habit-track"
+  },
+  "card_8457b086": {
+   "name": "Trieste \u2013 A desktop app to organize work and code with multiple agents",
+   "source": "hackernews",
+   "text": "Trieste \u2013 A desktop app to organize work and code with multiple agents"
+  },
+  "card_84fa4ea5": {
+   "name": "Svelto, a Language-Agnostic Svelte",
+   "source": "hackernews",
+   "text": "Svelto, a Language-Agnostic Svelte"
+  },
+  "card_895bf159": {
+   "name": "Oyma \u2013 Local-first notes with meeting transcription",
+   "source": "hackernews",
+   "text": "Oyma \u2013 Local-first notes with meeting transcription"
+  },
+  "card_89d7c85a": {
+   "name": "Voicehook \u2013 see which coding agent is waiting on you, answer by voice",
+   "source": "hackernews",
+   "text": "Voicehook \u2013 see which coding agent is waiting on you, answer by voice"
+  },
+  "card_89de6223": {
+   "name": "I&#39;m looking for a design principle referring to using a system for it&#39;s intended purpose",
+   "source": "stackexchange",
+   "text": "I&#39;m looking for a design principle referring to using a system for it&#39;s intended purpose Recently a junior team member was asked to use a survey tool to act as a system by which fuel delivery drivers could submit their Bill of Lading to our dispatch te"
+  },
+  "card_8b1a0139": {
+   "name": "How accurate is &quot;Business logic should be in a service, not in a model&quot;?",
+   "source": "stackexchange",
+   "text": "How accurate is &quot;Business logic should be in a service, not in a model&quot;? Situation Earlier this evening I gave an answer to a question on StackOverflow. The question: Editing of an existing object should be done in repository layer or in service? For"
+  },
+  "card_8b3211d4": {
+   "name": "How do I measure distances between multiple coordinates along a stream/flowline?",
+   "source": "stackexchange",
+   "text": "How do I measure distances between multiple coordinates along a stream/flowline? I am trying to measure the distance between a reference stream gage/location/coordinates and multiple other gages on a stream/river that were discovered using nhdplusTools. I am f"
+  },
+  "card_8d6755e0": {
+   "name": "Hyper-Personalized Career Development and Job Search",
+   "source": "hackernews",
+   "text": "Hyper-Personalized Career Development and Job Search Mettlespark helps you get to where you want to be in your tech career!"
+  },
+  "card_8dafed54": {
+   "name": "Analysis of Hacker News predictions since 2008",
+   "source": "hackernews",
+   "text": "Analysis of Hacker News predictions since 2008 I've always been curious about market and technology predictions so I made HN Predictions. I made it (prompted) in Antigravity using Gemini 4 Neon (High) orchestrator, and it took about 4 to 6 hours. Everything is"
+  },
+  "card_8e1d5d65": {
+   "name": "Automatically accept all SDK licences",
+   "source": "stackexchange",
+   "text": "Automatically accept all SDK licences Since gradle android plugins 2.2-alpha4: Gradle will attempt to download missing SDK packages that a project depends on Which is amazingly cool and was know to be a JakeWharton project. But, to download the SDK library you"
+  },
+  "card_8f3e1b92": {
+   "name": "Europe Instead \u2013 find the European version of the tools you use",
+   "source": "hackernews",
+   "text": "Europe Instead \u2013 find the European version of the tools you use Hi HN, I'm Rafael. Europe Instead is a directory of European-made software: https://europeinstead.com I built it because every time we needed a new tool at my startup, Upgrid, I ended up doing the"
+  },
+  "card_8fb73ca6": {
+   "name": "Wrap fortran with python using ctypes (just ctypes, no cython or f2py or similar) and turn it into a python package (for python&gt;=3.12)",
+   "source": "stackexchange",
+   "text": "Wrap fortran with python using ctypes (just ctypes, no cython or f2py or similar) and turn it into a python package (for python&gt;=3.12) I have looked at (and used as inspiration) the following SO threads and GitHub repositories: Using python-ctypes to interf"
+  },
+  "card_904b574c": {
+   "name": "How do I add Icon Composer glass app icons to my existing pre-iOS 26 app (and support alternate glass icons)?",
+   "source": "stackexchange",
+   "text": "How do I add Icon Composer glass app icons to my existing pre-iOS 26 app (and support alternate glass icons)? I have an existing iOS app that supports from iOS 15 to iOS 18 at the moment. My app has its main app icon plus several alternate app icons. All of my"
+  },
+  "card_924a4b8a": {
+   "name": "Why isn&#39;t TDD more popular in universities?",
+   "source": "stackexchange",
+   "text": "Why isn&#39;t TDD more popular in universities? Recently, a person here asked a basic question about how to compute in Python all permutations of elements from a list. As for most questions asked by students, I haven't provided the actual source code in my ans"
+  },
+  "card_9324800d": {
+   "name": "How to deal with outdated PowerShell and Azure PS in Azure Automation?",
+   "source": "stackexchange",
+   "text": "How to deal with outdated PowerShell and Azure PS in Azure Automation? Azure Automation is a service for running scripts in the cloud, intended for the automation of administration tasks. While using it, I came across strangely outdated technologies being used"
+  },
+  "card_93f6fb6f": {
+   "name": "How to Build a Polite, Per-Domain Rate-Limited Web Crawler with Airflow and Celery?",
+   "source": "stackexchange",
+   "text": "How to Build a Polite, Per-Domain Rate-Limited Web Crawler with Airflow and Celery? I'm designing a \"polite\" web crawler using Airflow with the Celery Executor, PostgreSQL for metadata and actual content used by the crawler, and Redis as the Celery broker. My "
+  },
+  "card_9467a7b4": {
+   "name": "Expense Canary, catching duplicate charges and bank fees from Plaid",
+   "source": "hackernews",
+   "text": "Expense Canary, catching duplicate charges and bank fees from Plaid"
+  },
+  "card_9670b306": {
+   "name": "Footprint \u2013 Visual electronics learning, encyclopedia, and part search",
+   "source": "hackernews",
+   "text": "Footprint \u2013 Visual electronics learning, encyclopedia, and part search"
+  },
+  "card_968bd993": {
+   "name": "Custom attributes - Yea or nay?",
+   "source": "stackexchange",
+   "text": "Custom attributes - Yea or nay? Recently I have been reading more and more about people using custom attributes in their HTML tags, mainly for the purpose of embedding some extra bits of data for use in javascript code. I was hoping to gather some feedback on "
+  },
+  "card_96cae8a3": {
+   "name": "Is JSON Schema-based runtime validation more practical than static type hints in real-world Python applications?",
+   "source": "stackexchange",
+   "text": "Is JSON Schema-based runtime validation more practical than static type hints in real-world Python applications? Question Body I'm currently developing a Python coding standard for use in enterprise-level internal systems. Our typical use cases include: API in"
+  },
+  "card_97323c5b": {
+   "name": "zupcode-com/awesome-free-services-for-your-next-startup-or-saas",
+   "source": "github",
+   "text": "zupcode-com/awesome-free-services-for-your-next-startup-or-saas Build your next startup for FREE with services ranging from website design, app development, idea validation, user testing, saas feedback, seo audit, marketing hacks, growth consulting, fundraisin"
+  },
+  "card_97c1a52e": {
+   "name": "microsoft/generative-ai-for-beginners",
+   "source": "github",
+   "text": "microsoft/generative-ai-for-beginners 21 Lessons, Get Started Building with Generative AI ai azure chatgpt dall-e generative-ai generativeai gpt language-model llms microsoft-for-beginners openai prompt-engineering semantic-search transformers"
+  },
+  "card_9819aa56": {
+   "name": "NexQ \u2013 Live call transcription with answers from your notes",
+   "source": "hackernews",
+   "text": "NexQ \u2013 Live call transcription with answers from your notes"
+  },
+  "card_995bb8b0": {
+   "name": "How to deal with a CEO making all technical decisions but with little technical knowledge?",
+   "source": "stackexchange",
+   "text": "How to deal with a CEO making all technical decisions but with little technical knowledge? Question posted anonymously for obvious reasons. I am working in a company with a dev group of 5-6 developers, and I am in a situation which I have a hard time dealing w"
+  },
+  "card_99d49ed2": {
+   "name": "Emelyn \u2013 Social Media Assistant",
+   "source": "hackernews",
+   "text": "Emelyn \u2013 Social Media Assistant Hey HN! Keeping social media going for a startup is a never-ending grind, so we built Emelyn to do it for you. You give it your website and it learns your brand. Every day it keeps an eye on your reviews, your competitors, local"
+  },
+  "card_9a23e981": {
+   "name": "Ways to explain code when told it doesn&#39;t make sense",
+   "source": "stackexchange",
+   "text": "Ways to explain code when told it doesn&#39;t make sense As a programmer I have found my code frequently elicits the reaction \"I don't understand\". Whenever I get this response I try my best to explain my code patiently, and not make anyone feel afraid to ask "
+  },
+  "card_9a47eac1": {
+   "name": "Does functional programming increase the &#39;representational gap&#39; between problems and solutions?",
+   "source": "stackexchange",
+   "text": "Does functional programming increase the &#39;representational gap&#39; between problems and solutions? Since machine language (e.g., 0110101000110101) computer languages have generally evolved to higher forms of abstraction, generally making it easier to unde"
+  },
+  "card_9b8e8be0": {
+   "name": "AdaptOrch reviews the explanation. You review the change",
+   "source": "hackernews",
+   "text": "AdaptOrch reviews the explanation. You review the change"
+  },
+  "card_a12f54c2": {
+   "name": "How to get rid of Mappers and make objects build themselves?",
+   "source": "stackexchange",
+   "text": "How to get rid of Mappers and make objects build themselves? I am having a really hard time deciding where to instantiate my entities in the refactoring I am making. The project was built with DDD and it's layered: it has the infra, domain and app layers. In t"
+  },
+  "card_a2a43f53": {
+   "name": "jaltekruse/Free-Math",
+   "source": "github",
+   "text": "jaltekruse/Free-Math An offline React web application for managing digital math homework edtech education grading math open-source teaching"
+  },
+  "card_a5ab222e": {
+   "name": "Using sjPlot::plot_model to generate plot of lmer model with log-transformed dependent variable",
+   "source": "stackexchange",
+   "text": "Using sjPlot::plot_model to generate plot of lmer model with log-transformed dependent variable I've got a lmer model that looks similar to the following example: library(lme4) df<-data.frame(var_1=c(1.1,2.2,2.1,4.4,4.4,5.6,4.4,2.6,3.3,3.3,3.9,3.8,1.1,1.3,1.4,"
+  },
+  "card_a5c2c963": {
+   "name": "voided-org/deepkit-ml",
+   "source": "github",
+   "text": "voided-org/deepkit-ml The collaborative real-time open-source machine learning devtool and training suite: Experiment execution, tracking, and debugging. With server and project management tools. artificial-intelligence deep-learning desktop devtools experimen"
+  },
+  "card_a68fa18f": {
+   "name": "How to pass arguments of a complex search in RESTful API request params",
+   "source": "stackexchange",
+   "text": "How to pass arguments of a complex search in RESTful API request params I\u2019m building an app that lets users manage data across multiple tables. I also expose an API so they can fetch their data and process it in external services. I\u2019d like to enhance the API t"
+  },
+  "card_a8ff2174": {
+   "name": "Stopping scripters from slamming your website",
+   "source": "stackexchange",
+   "text": "Stopping scripters from slamming your website I've accepted an answer, but sadly, I believe we're stuck with our original worst case scenario: CAPTCHA everyone on purchase attempts of the crap. Short explanation: caching / web farms make it impossible to track"
+  },
+  "card_aa7821fd": {
+   "name": "Affitor/affiliate-skills",
+   "source": "github",
+   "text": "Affitor/affiliate-skills 50 AI agent skills for affiliate marketing. Research trending content, write data-backed posts, generate infographics, build landing pages, deploy \u2014 full flywheel with social intelligence. Works with Claude Code, Pi, ChatGPT, Gemini, C"
+  },
+  "card_acb44140": {
+   "name": "What is a good approach to sync remote API data to a database?",
+   "source": "stackexchange",
+   "text": "What is a good approach to sync remote API data to a database? Problem statement We have a remote API that can be queried to fetch some arbitrary objects (we're expecting around 500 thousand records). Our application needs fast access to this data (faster than"
+  },
+  "card_aeaa73d7": {
+   "name": "Android Compose WindowInsets work&#39;s wrong for ModalBottomSheet in ORIENTATION_LANDSCAPE",
+   "source": "stackexchange",
+   "text": "Android Compose WindowInsets work&#39;s wrong for ModalBottomSheet in ORIENTATION_LANDSCAPE Problem: I'm encountering an issue with the ModalBottomSheet component in Jetpack Compose. When displaying the ModalBottomSheet in landscape orientation, the insets app"
+  },
+  "card_aec1e9eb": {
+   "name": "HeyCube \u2013 The personalized feed for your always-on AI agents",
+   "source": "hackernews",
+   "text": "HeyCube \u2013 The personalized feed for your always-on AI agents Hi HN, I'm Fengli, founder of Inxpanse. HeyCube is our first product: the personalized feed for your always-on AI agents. While building my own always-on agents, I kept watching the token and search "
+  },
+  "card_b03d65e7": {
+   "name": "HobbyLM-Embed, a from-scratch embedding model that runs locally",
+   "source": "hackernews",
+   "text": "HobbyLM-Embed, a from-scratch embedding model that runs locally"
+  },
+  "card_b049b690": {
+   "name": "operational-co/operational.co",
+   "source": "github",
+   "text": "operational-co/operational.co Operational - open-source tool to track important events and receive push notifications on your device. event-tracker express notifications prisma push-notifications pwa pwa-app saas self-hosted vue"
+  },
+  "card_b212f652": {
+   "name": "Sci-Fi Writers' Map",
+   "source": "hackernews",
+   "text": "Sci-Fi Writers' Map"
+  },
+  "card_b23251d1": {
+   "name": "A free creative suite, built in Rust, for AI collaboration",
+   "source": "hackernews",
+   "text": "A free creative suite, built in Rust, for AI collaboration Hi HN, I'm Nadia, one of the makers of CadYam. My cofounder Jared is here to answer questions as well. CadYam is a desktop design app built for a person and an AI agent to work on the same project: a C"
+  },
+  "card_b2d8c7a3": {
+   "name": "cassidoo/todometer",
+   "source": "github",
+   "text": "cassidoo/todometer A simple task app with a progress bar electron productivity react to-do to-do-app to-do-list"
+  },
+  "card_b5c09364": {
+   "name": "ateliware/triplex",
+   "source": "github",
+   "text": "ateliware/triplex Database multitenancy for Elixir applications! apartment ecto elixir multitenant saas tenant"
+  },
+  "card_b62ffca0": {
+   "name": "How do you effectively compete with an open source project?",
+   "source": "stackexchange",
+   "text": "How do you effectively compete with an open source project? A company with a solid open source project competing against a traditional closed-source product seems impossible to beat. I read this article wherein the author lays out this scenario: Suppose one co"
+  },
+  "card_b6b7019a": {
+   "name": "Hubris - Local like Obsidian, but real-time collaboration like Figma",
+   "source": "hackernews",
+   "text": "Hubris - Local like Obsidian, but real-time collaboration like Figma I started working on this around a year ago because of my frustration with the norm in tech - where everything is tracked and you pay rent while owning none of it. It began as a private, low-"
+  },
+  "card_ba317eb9": {
+   "name": "Building and running app via Gradle and Android Studio is slower than via Eclipse",
+   "source": "stackexchange",
+   "text": "Building and running app via Gradle and Android Studio is slower than via Eclipse I have a multi-project (~10 modules) of which building takes about 20-30 seconds each time. When I press Run in Android Studio, I have to wait every time to rebuild the app, whic"
+  },
+  "card_baeec8c9": {
+   "name": "My father is a doctor. He is insisting on writing a database to store non-critical patient information, with no programming background",
+   "source": "stackexchange",
+   "text": "My father is a doctor. He is insisting on writing a database to store non-critical patient information, with no programming background So, my father is currently in the process of \"hacking\" together a database using FileMaker Pro, a GUI based databasing tool f"
+  },
+  "card_bd1ad279": {
+   "name": "I built a free XML sitemap checker that finds indexing issues",
+   "source": "hackernews",
+   "text": "I built a free XML sitemap checker that finds indexing issues"
+  },
+  "card_beeddea5": {
+   "name": "ActivityWatch/activitywatch",
+   "source": "github",
+   "text": "ActivityWatch/activitywatch The best free and open-source automated time tracker. Cross-platform, extensible, privacy-focused. activitywatch afk analytics app cross-platform dashboard productivity quantified-self time-tracker time-tracking timetracker timetrac"
+  },
+  "card_beee716d": {
+   "name": "TTLM, a language model running on a computer with no CPU",
+   "source": "hackernews",
+   "text": "TTLM, a language model running on a computer with no CPU"
+  },
+  "card_bf078174": {
+   "name": "github-education-resources/classroom",
+   "source": "github",
+   "text": "github-education-resources/classroom GitHub Classroom automates repository creation and access control, making it easy for teachers to distribute starter code and collect assignments on GitHub. classroom education github oauth rails ruby"
+  },
+  "card_c2be8218": {
+   "name": "Is making a small change, testing it, then &quot;rinse and repeat&quot;, a bad habit?",
+   "source": "stackexchange",
+   "text": "Is making a small change, testing it, then &quot;rinse and repeat&quot;, a bad habit? I am a programmer with a number of years of experience. I realized I got a certain habit. I'm not sure whether it's really a bad habit or not. I get a list of tasks to perfor"
+  },
+  "card_c607160f": {
+   "name": "SettledByAI, a neutral second opinion for everyday disputes",
+   "source": "hackernews",
+   "text": "SettledByAI, a neutral second opinion for everyday disputes"
+  },
+  "card_c63f3b0c": {
+   "name": "Map of the Small Web",
+   "source": "hackernews",
+   "text": "Map of the Small Web After following the digital garden / small-web movement for the last few years, I was curious about mapping the small web. I gathered about 28K websites so far from existing directories like Kagi\u2019s small web list, blogroll.org, blogscroll "
+  },
+  "card_c6441db0": {
+   "name": "hwgilbert16/scholarsome",
+   "source": "github",
+   "text": "hwgilbert16/scholarsome Web-based interactive flashcard learning software education flashcards learning self-hosted web"
+  },
+  "card_c6931121": {
+   "name": "Managing Growth in Microservice Architecture: Is Modular Monolith the Solution?",
+   "source": "stackexchange",
+   "text": "Managing Growth in Microservice Architecture: Is Modular Monolith the Solution? Our team of 5 members are managing a microservice architecture that currently includes around 200 Java Spring boot microservices, with approximately 50 new services being added eac"
+  },
+  "card_c838442d": {
+   "name": "Selleo/mentingo",
+   "source": "github",
+   "text": "Selleo/mentingo Open-source AI-native LMS with AI Mentor & role-play. Self-hosted alternative to Moodle, Docebo, TalentLMS, Thinkific, Teachable and Open edX. ai-lms ai-mentor ai-tutor compliance-training corporate-training docebo-alternative edtech hrtech lea"
+  },
+  "card_c8d02448": {
+   "name": "When should I extract a shared module instead of duplicating a small piece of logic?",
+   "source": "stackexchange",
+   "text": "When should I extract a shared module instead of duplicating a small piece of logic? I maintain a small internal tool with two parts that both need the same short piece of logic, about twenty lines, for formatting dates in reports. Duplicating it keeps each pa"
+  },
+  "card_c8dcf856": {
+   "name": "Upronix \u2013 Free uptime monitoring and visual status page builder",
+   "source": "hackernews",
+   "text": "Upronix \u2013 Free uptime monitoring and visual status page builder"
+  },
+  "card_c911560d": {
+   "name": "Mistfall \u2013 a free Mac screen saver inspired by Syntrillium's Snoqualmie",
+   "source": "hackernews",
+   "text": "Mistfall \u2013 a free Mac screen saver inspired by Syntrillium's Snoqualmie"
+  },
+  "card_ca55b965": {
+   "name": "RedPlanetHQ/tegon",
+   "source": "github",
+   "text": "RedPlanetHQ/tegon Tegon is an open-source, dev-first alternative to Jira, Linear ai issue-management issue-tracker issue-tracking-system jira jira-alternative kanban linear-alternative open-source product-management productivity project-management react typesc"
+  },
+  "card_cc2a2eaa": {
+   "name": "HugeCatLab/ChatTutor",
+   "source": "github",
+   "text": "HugeCatLab/ChatTutor \ud83d\udc68\ud83c\udfeb ChatTutor: Visual and Interactive AI Tutor ai ai-education education llm stem"
+  },
+  "card_cca8ee36": {
+   "name": "I built an anonymous real time status generator for anything?",
+   "source": "hackernews",
+   "text": "I built an anonymous real time status generator for anything? Basically what the title says, you create a status, get a QR code, set a password and share it, print it etc. You can change it anytime, from the page, if you have the password. It's a firebase proj"
+  },
+  "card_ce871d71": {
+   "name": "learning-commons-org/evaluators",
+   "source": "github",
+   "text": "learning-commons-org/evaluators Evaluation for AI outputs against trusted educational rubrics. Measure and improve content quality with research-backed rubrics \u2014 ensuring rigor, reliability, and alignment to classroom needs. ai-in-education edtech education ed"
+  },
+  "card_cf468c7b": {
+   "name": "Should you write your back-end as an API?",
+   "source": "stackexchange",
+   "text": "Should you write your back-end as an API? I had a heated discussion today about our MVC application. We have a website written in MVC (ASP.NET), and it usually follows the pattern of do something in the view -> hit the controller -> controller builds a model ("
+  },
+  "card_d1a674c2": {
+   "name": "TDD Red-Green-Refactor and if/how to test methods that become private",
+   "source": "stackexchange",
+   "text": "TDD Red-Green-Refactor and if/how to test methods that become private as far as I understand it, most people seem to agree that private methods should not be tested directly, but rather through whatever public methods call them. I can see their point, but I ha"
+  },
+  "card_d1b22711": {
+   "name": "Nemos \u2013 one searchable library for links, screenshots and notes (iOS)",
+   "source": "hackernews",
+   "text": "Nemos \u2013 one searchable library for links, screenshots and notes (iOS)"
+  },
+  "card_d23891e0": {
+   "name": "Company outsourced testing; how can we encourage programmers to stop overly relying on testers?",
+   "source": "stackexchange",
+   "text": "Company outsourced testing; how can we encourage programmers to stop overly relying on testers? A friend of mine is working in a 200-employee company. The company's business has nothing to do with IT, but they do have an IT department to work, among others, on"
+  },
+  "card_d2f4b48e": {
+   "name": "Hearthen, an app for building and keeping strong relationships",
+   "source": "hackernews",
+   "text": "Hearthen, an app for building and keeping strong relationships"
+  },
+  "card_d52ce190": {
+   "name": "Neui \u2013 Go web apps with a built-in AI agent",
+   "source": "hackernews",
+   "text": "Neui \u2013 Go web apps with a built-in AI agent Neui is an AI agent and a web framework built as one stack. The core is a server-driven Go web framework (https://github.com/doors-dev/doors); neui (https://github.com/doors-dev/neui) turns each page into an agent ha"
+  },
+  "card_d5ebb8ef": {
+   "name": "JudgePeach/math-question-bank",
+   "source": "github",
+   "text": "JudgePeach/math-question-bank \u672c\u5730\u5316\u9ad8\u4e2d\u6570\u5b66\u9898\u5e93\u7ba1\u7406\u7cfb\u7edf,\u652f\u6301 LaTeX \u5b9e\u65f6\u6e32\u67d3\u3001\u667a\u80fd\u5927\u6a21\u578b AI \u89e3\u6790\u4e0e OCR \u516c\u5f0f\u8bc6\u522b\u3002Localized High School Math Question Bank Management System, supporting real-time LaTeX rendering, smart LLM AI parsing & solving, and formula OCR recognition. edtech latex math-que"
+  },
+  "card_d66b31a8": {
+   "name": "Interactive map of Mars with \"Streets\" view",
+   "source": "hackernews",
+   "text": "Interactive map of Mars with \"Streets\" view"
+  },
+  "card_d6cfbb15": {
+   "name": "&quot;Everything is a Map&quot;, am I doing this right?",
+   "source": "stackexchange",
+   "text": "&quot;Everything is a Map&quot;, am I doing this right? I watched Stuart Sierra's talk \"Thinking In Data\" and took one of the ideas from it as a design principle in this game I'm making. The difference is he's working in Clojure and I'm working in JavaScript. "
+  },
+  "card_d6eb66fa": {
+   "name": "nickstenning/honcho",
+   "source": "github",
+   "text": "nickstenning/honcho Honcho: a python clone of Foreman. For managing Procfile-based applications. devtools operations python"
+  },
+  "card_d7d804d3": {
+   "name": "Outloud Reader \u2013 photograph a page and listen to it phrase by phrase",
+   "source": "hackernews",
+   "text": "Outloud Reader \u2013 photograph a page and listen to it phrase by phrase Hi HN, I built Outloud Reader, an iOS and Android app that reads any page aloud. You take a photo of a page, open a PDF, or paste text, and it reads it aloud in a natural voice, highlighting "
+  },
+  "card_dbb2dafd": {
+   "name": "HealthBar \u2013 Open-source macOS menu bar app that tracks status pages",
+   "source": "hackernews",
+   "text": "HealthBar \u2013 Open-source macOS menu bar app that tracks status pages"
+  },
+  "card_dbde08d8": {
+   "name": "Dependency &#39;:flutter_local_notifications&#39; requires core library desugaring to be enabled for :app",
+   "source": "stackexchange",
+   "text": "Dependency &#39;:flutter_local_notifications&#39; requires core library desugaring to be enabled for :app I'm trying to run this ready-made app, but it wasn't working, so I had to update the AGP. After doing that, I keep getting this error. I'm a novice with D"
+  },
+  "card_dc00316e": {
+   "name": "I built a tool that helps in marketing on Reddit without getting banned",
+   "source": "hackernews",
+   "text": "I built a tool that helps in marketing on Reddit without getting banned"
+  },
+  "card_dca59dce": {
+   "name": "Best practice or design patterns for retrieval of data for reporting and dashboards in a domain-rich application",
+   "source": "stackexchange",
+   "text": "Best practice or design patterns for retrieval of data for reporting and dashboards in a domain-rich application First, I want to say this seems to be a neglected question/area, so if this question needs improvement, help me make this a great question that can"
+  },
+  "card_dd4dc9dc": {
+   "name": "zoonk/uneebee",
+   "source": "github",
+   "text": "zoonk/uneebee Platform for creating interactive courses. education elixir flyio phoenix phoenix-liveview postgres resend-email tailwindcss"
+  },
+  "card_dd6b7410": {
+   "name": "A 307M encoder that flags 23 logical fallacies in 40ms on CPU",
+   "source": "hackernews",
+   "text": "A 307M encoder that flags 23 logical fallacies in 40ms on CPU"
+  },
+  "card_df5daade": {
+   "name": "Why does TDD work?",
+   "source": "stackexchange",
+   "text": "Why does TDD work? Test-driven development (TDD) is big these days. I often see it recommended as a solution for a wide range of problems here in Programmers SE and other venues. I wonder why it works. From an engineering point of view, it puzzles me for two r"
+  },
+  "card_df892378": {
+   "name": "Should a getter throw an exception if its object has invalid state?",
+   "source": "stackexchange",
+   "text": "Should a getter throw an exception if its object has invalid state? I often run into this problem, especially in Java, even if I think it's a general OOP issue. That is: raising an exception reveals a design problem. Suppose that I have a class that has a Stri"
+  },
+  "card_df985129": {
+   "name": "SirhanMacx/Claw-ED",
+   "source": "github",
+   "text": "SirhanMacx/Claw-ED Local-first AI teaching assistant for editable lesson drafts, student materials, and slides. Uses your curriculum and chosen model. Teacher-reviewed beta. ai ai-for-teachers ai-lesson-planner curriculum curriculum-generator edtech education "
+  },
+  "card_e0301835": {
+   "name": "TDD vs. Productivity",
+   "source": "stackexchange",
+   "text": "TDD vs. Productivity In my current project (a game, in C++), I decided that I would use Test Driven Development 100% during development. In terms of code quality, this has been great. My code has never been so well designed or so bug-free. I don't cringe when "
+  },
+  "card_e17e444f": {
+   "name": "App must target Android 14 (API level 34) or higher is showing even after update to API level 34",
+   "source": "stackexchange",
+   "text": "App must target Android 14 (API level 34) or higher is showing even after update to API level 34 I updated the target API level (targetsdkversion) of the project from 33 to 34. The build process was successful. Then I got some problems with the upload of the a"
+  },
+  "card_e1974810": {
+   "name": "Factoroids \u2013 Mental Maths Game",
+   "source": "hackernews",
+   "text": "Factoroids \u2013 Mental Maths Game"
+  },
+  "card_e1d844f6": {
+   "name": "sagefy/sagefy",
+   "source": "github",
+   "text": "sagefy/sagefy :telescope: Learn anything, adapted for you. Free. adaptive-learning edtech education educational javascript learn learning machine-learning mooc nodejs open open-content personalized-learning postgraphile"
+  },
+  "card_e24905af": {
+   "name": "AI agents can now call you",
+   "source": "hackernews",
+   "text": "AI agents can now call you"
+  },
+  "card_e35deb59": {
+   "name": "How do I prevent Scrum from turning great developers into average developers?",
+   "source": "stackexchange",
+   "text": "How do I prevent Scrum from turning great developers into average developers? I found this also happened in my team although he may have exaggerated the situation a little bit. Scrum is a way to take a below average or poor developer and turn them into an aver"
+  },
+  "card_e521d4bb": {
+   "name": "Open-Interpretability Explain",
+   "source": "hackernews",
+   "text": "Open-Interpretability Explain Made this after getting inspired by Neural Networks are Clean. I love seeing how these LLM&#x27;s work under the hood."
+  },
+  "card_e61eaa1a": {
+   "name": "Is it a good idea to have a fork of a library&#39;s public repo in my solution?",
+   "source": "stackexchange",
+   "text": "Is it a good idea to have a fork of a library&#39;s public repo in my solution? My company's project uses an open source library, of which I have made a fork for some customizations. My idea is to clone this fork into my solution and to keep pushing my changes"
+  },
+  "card_e63e9d2e": {
+   "name": "I made a free note-taking app that connects to your AI",
+   "source": "hackernews",
+   "text": "I made a free note-taking app that connects to your AI"
+  },
+  "card_e66750f9": {
+   "name": "Guess a London bus route or a World River from its shape on the map",
+   "source": "hackernews",
+   "text": "Guess a London bus route or a World River from its shape on the map I like geography and geo quizzes in all shapes and forms. I also moved to London and became a big fan of the TfL identity (not the reliability). So I made a daily game: one London bus route is"
+  },
+  "card_e6d07c4f": {
+   "name": "Game that determines which LLMs you can beat at Language Processing",
+   "source": "hackernews",
+   "text": "Game that determines which LLMs you can beat at Language Processing"
+  },
+  "card_e6df680f": {
+   "name": "Gmbrank \u2013 Google Business Profile rank tracking with geo-grid maps",
+   "source": "hackernews",
+   "text": "Gmbrank \u2013 Google Business Profile rank tracking with geo-grid maps Gmbrank tracks Google Business Profile rankings with geo-grid maps, showing how a business ranks for a keyword across locations in a city. It also tracks reviews and visibility over time for lo"
+  },
+  "card_e754c545": {
+   "name": "Coaxing requirements out of business people?",
+   "source": "stackexchange",
+   "text": "Coaxing requirements out of business people? What methods seem to work best to coax requirements out of non-tech business people? I am working with a team that\u2019s trying to get a spec together for a project. Every time we have met and it comes down to expectati"
+  },
+  "card_e7903b50": {
+   "name": "Finds posts by people with the problems your product solves",
+   "source": "hackernews",
+   "text": "Finds posts by people with the problems your product solves"
+  },
+  "card_e8221eed": {
+   "name": "Why prefer a package manager over a library folder?",
+   "source": "stackexchange",
+   "text": "Why prefer a package manager over a library folder? When I think about the pros and cons of a static library folder and a package manager I feel like the library folder is a better approach. Pros I see with a library folder: No need for an external tool to man"
+  },
+  "card_e89f6750": {
+   "name": "Efficient solution for the same-fringe problem for binary trees",
+   "source": "stackexchange",
+   "text": "Efficient solution for the same-fringe problem for binary trees The fringe of a binary tree is the sequence composed by its leaves, from left to right. The same-fringe problem [Hewitt & Patterson, 1970] consists of determining whether two binary trees have the"
+  },
+  "card_e8f952fb": {
+   "name": "Run LLM Benchmarks at 1/10th of the cost",
+   "source": "hackernews",
+   "text": "Run LLM Benchmarks at 1/10th of the cost Trying to build a product to simplify the hassle of running LLM benchmarks. We should not look at tweets but actually look at the trajectories!"
+  },
+  "card_e9d6601f": {
+   "name": "Sticky Notes for the Whole Web",
+   "source": "hackernews",
+   "text": "Sticky Notes for the Whole Web"
+  },
+  "card_ec1dcfc3": {
+   "name": "yhzhang0128/egos-2000",
+   "source": "github",
+   "text": "yhzhang0128/egos-2000 Envision a future where everyone can read all the code of an educational operating system. education operating-system"
+  },
+  "card_ed749b08": {
+   "name": "Daily open job postings for 925 US stocks, from their own career sites",
+   "source": "hackernews",
+   "text": "Daily open job postings for 925 US stocks, from their own career sites"
+  },
+  "card_ee3fe7a8": {
+   "name": "InukaAsith/TwinDesk",
+   "source": "github",
+   "text": "InukaAsith/TwinDesk All your computers and your phone/iPhone, working as one desk. Screens, apps, files, clipboard, calls, texts, notifications, mouse and keyboard, shared between Mac, Windows, Linux , Android, Web and ios / ipados . Free and open source. No a"
+  },
+  "card_ef20831a": {
+   "name": "Dear Website \u2013 make and change a small website by email",
+   "source": "hackernews",
+   "text": "Dear Website \u2013 make and change a small website by email"
+  },
+  "card_ef4800e1": {
+   "name": "hpcaitech/ColossalAI",
+   "source": "github",
+   "text": "hpcaitech/ColossalAI Making large AI models cheaper, faster and more accessible ai big-model data-parallelism deep-learning distributed-computing foundation-models heterogeneous-training hpc inference large-scale model-parallelism pipeline-parallelism"
+  },
+  "card_ef6a03ab": {
+   "name": "Dash, a desktop canvas where coding agents work beside your running app",
+   "source": "hackernews",
+   "text": "Dash, a desktop canvas where coding agents work beside your running app"
+  },
+  "card_f092689b": {
+   "name": "How do you ascertain the quality of a potential employer&#39;s code before you take a position?",
+   "source": "stackexchange",
+   "text": "How do you ascertain the quality of a potential employer&#39;s code before you take a position? In my experience before you start working for a company you have no opportunity to look at the code-base (I've asked and for reasons of confidentiality everyone has"
+  },
+  "card_f09c9962": {
+   "name": "Layerpool \u2013 library that combines your devices' memory to train models",
+   "source": "hackernews",
+   "text": "Layerpool \u2013 library that combines your devices' memory to train models"
+  },
+  "card_f2f2b26d": {
+   "name": "Issue: java.lang.IllegalStateException: Storage for [...] is already registered When Adding Type Converters with KSP",
+   "source": "stackexchange",
+   "text": "Issue: java.lang.IllegalStateException: Storage for [...] is already registered When Adding Type Converters with KSP Overview: When working with Room and KSP (Kotlin Symbol Processing) for type converters in an Android project, I encountered a recurring issue "
+  },
+  "card_f31c5f29": {
+   "name": "yh2072/ahafrog",
+   "source": "github",
+   "text": "yh2072/ahafrog AhaFrog: Turn any learning material into playable mini-games. Self-hosted, bring your own model. active-learning ai-agents ai-for-education ai-for-game ai-tutor edtech educational-game educational-technology game game-based-learning interactive-"
+  },
+  "card_f37c9ce9": {
+   "name": "BeforeYouMove \u2013 sourced reports on a street or neighborhood",
+   "source": "hackernews",
+   "text": "BeforeYouMove \u2013 sourced reports on a street or neighborhood"
+  },
+  "card_f38b7110": {
+   "name": "Flutter 3.24.3 problem with Android Studio Ladybug | 2024.2.1",
+   "source": "stackexchange",
+   "text": "Flutter 3.24.3 problem with Android Studio Ladybug | 2024.2.1 When I update Android studio to last version \"Ladybug 2024.2.1\" an error occur whenever I run application in android emulator or physical phone, this problem shows an error with a specific library b"
+  },
+  "card_f45002b9": {
+   "name": "Why do some programmers think there is a contrast between theory and practice?",
+   "source": "stackexchange",
+   "text": "Why do some programmers think there is a contrast between theory and practice? Comparing software engineering with civil engineering, I was surprised to observe a different way of thinking: any civil engineer knows that if you want to build a small hut in the "
+  },
+  "card_f46ea041": {
+   "name": "langchain-ai/langgraph",
+   "source": "github",
+   "text": "langchain-ai/langgraph Build resilient agents. agents ai ai-agents chatgpt deepagents enterprise framework gemini generative-ai langchain langgraph llm multiagent open-source openai pydantic python rag"
+  },
+  "card_f4e4126c": {
+   "name": "chadyi/StudyOnTV",
+   "source": "github",
+   "text": "chadyi/StudyOnTV StudyOnTV (Tiledaoti TV) \u2014 open-source Android TV app where kids unlock screen time by answering questions. Runs fully on the TV: no server, no account. Parents scan a QR code and manage questions from the LAN. Learn first. Watch later. androi"
+  },
+  "card_f516b9dd": {
+   "name": "A daily game where four LLMs try to predict your answer",
+   "source": "hackernews",
+   "text": "A daily game where four LLMs try to predict your answer"
+  },
+  "card_f68a8c3b": {
+   "name": "Luciole Mono \u2013 terminal font designed for legibility",
+   "source": "hackernews",
+   "text": "Luciole Mono \u2013 terminal font designed for legibility TLDR : Atkinson Hyperlegible Mono alternative Luciole Mono is a vibe-clauded derivative of Luciole.Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan Perez, at the Centre "
+  },
+  "card_f7a6b0dd": {
+   "name": "WCF Service reference must be recreated every time I reopen ASP.NET MVC project \u2014 how to fix that?",
+   "source": "stackexchange",
+   "text": "WCF Service reference must be recreated every time I reopen ASP.NET MVC project \u2014 how to fix that? I have an ASP.NET MVC application that communicates with a WCF service hosted locally. Currently, I consume the WCF service using a Service Reference added via V"
+  },
+  "card_f91598a6": {
+   "name": "FocusStreak \u2013 Fast, offline habit tracker without account walls",
+   "source": "hackernews",
+   "text": "FocusStreak \u2013 Fast, offline habit tracker without account walls"
+  },
+  "card_fb5c6857": {
+   "name": "ictinnovations/ICTSchool",
+   "source": "github",
+   "text": "ictinnovations/ICTSchool Open source school management software: admissions, attendance, exams, fees and multi-branch schools, with SMS and voice notifications. Laravel, by ICT Vision. edtech education laravel learning-management open-source php school school-"
+  },
+  "card_fbcf9e20": {
+   "name": "Guides by Mathematicians to the Lean RH proof, tied to a map",
+   "source": "hackernews",
+   "text": "Guides by Mathematicians to the Lean RH proof, tied to a map"
+  },
+  "card_fc613519": {
+   "name": "Automated Testing: Explaining its Business Value",
+   "source": "stackexchange",
+   "text": "Automated Testing: Explaining its Business Value To start I don't think this is a repeat of other questions on unit testing. What I'm looking for help with is articulating its value to a team of programmers, analysts, managers and testers. By automated tests, "
+  },
+  "card_fd2f8915": {
+   "name": "Charity-compliance \u2013 is this Canadian charity ready to file its T3010?",
+   "source": "hackernews",
+   "text": "Charity-compliance \u2013 is this Canadian charity ready to file its T3010?"
+  },
+  "card_fda9924b": {
+   "name": "How to Manage Automated WhatsApp Bots for Multiple Tenants with Unique Phone Numbers in a Multi-Tenant Application?",
+   "source": "stackexchange",
+   "text": "How to Manage Automated WhatsApp Bots for Multiple Tenants with Unique Phone Numbers in a Multi-Tenant Application? I have a multi-tenant application where each tenant (client) can manage their products and interact with their customers through WhatsApp. Here\u2019"
+  },
+  "card_ff878564": {
+   "name": "Effectiveness of &quot;what is your greatest strength/weakness&quot; interview questions",
+   "source": "stackexchange",
+   "text": "Effectiveness of &quot;what is your greatest strength/weakness&quot; interview questions As someone who is now finding himself on the other end of the interview table, I'm wondering how useful these questions are from an employer's perspective. Some of my cowo"
+  }
+ }
+}
