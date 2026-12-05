@@ -24,3 +24,5 @@ on ed.gov, ICO, HHS, Discord, CCPA): a hand-written card would be a made-up sour
 
 Delete a card: `DELETE` from `kb.chunks`, `kb.card_sources`, `kb.cards` where `source = 'policy'` (and the Qdrant
 points with those `card_id`). Do not mix with `first_seen_at` of other cards.
+
+Card titles carry added topic words in brackets, for example `Android: notification runtime permission (push notifications, mobile apps)`: the words were added by the team so the keyword and vector search can match an idea's topic; they are not part of the page text. The passages are.
