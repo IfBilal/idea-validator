@@ -1,0 +1,1567 @@
+{
+  "summary": {
+    "ideas_planned": 26,
+    "ideas_run": 26,
+    "ideas_ok": 26,
+    "ideas_not_run": 0,
+    "errors": {},
+    "error_rows": [],
+    "dimensions_scored": 27,
+    "dimensions_possible": 156,
+    "share_scored": 0.1731,
+    "scored_by_dimension": {
+      "demand_pain": 3,
+      "competition": 5,
+      "differentiation": 3,
+      "feasibility": 11,
+      "risk": 1,
+      "learning": 4
+    },
+    "abstentions_by_reason": {
+      "model_or_gate_no_evidence": 30,
+      "invalid_evidence_ids": 23,
+      "claim_removed": 76
+    },
+    "claims_removed_by_rule": {
+      "quote is not about this idea": 54,
+      "name not in cited evidence": 7,
+      "quote is not in the cited card": 3,
+      "competitor not in knowledge base": 12
+    },
+    "claims_total": 103,
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 14,
+      "NO-GO": 12
+    },
+    "seconds_mean": 174.1,
+    "tokens_mean": 34621,
+    "cost_usd_total": 0.0528,
+    "scorer_models": {
+      "hosted-kaggle": 143,
+      "hosted-qwen": 2,
+      "hosted-gemini-flash": 11
+    },
+    "ideas_sha256": "36c61bdec9cfd34a0118b4821309ba0992c030d6f577a244644057d3aab83ea9",
+    "image_tag": "6663d85",
+    "scorer_model": "hosted-kaggle",
+    "date": "2026-12-05"
+  },
+  "rows": [
+    {
+      "id": "D001",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_461bd1e9da31",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-qwen",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-qwen": 1
+      },
+      "seconds": 113.1,
+      "tokens": 26391,
+      "cost_usd": 0.0013899
+    },
+    {
+      "id": "D002",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_f8a4d10a8000",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": 4.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There is no direct competitor mentioned in the evidence for a browser extension that shows the real price history of a product on Pakistani online shops. [model 5.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": 2.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort exceeds the available hours, but there is a feasible amount of overlap in required skills and compute resources. The idea is similar to existing projects that track price historie"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "name not in cited evidence",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 137.2,
+      "tokens": 31687,
+      "cost_usd": 0.00062595
+    },
+    {
+      "id": "D003",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_dcf3c9705d81",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 117.0,
+      "tokens": 31829,
+      "cost_usd": 0.0027251
+    },
+    {
+      "id": "D004",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_cdcd3f02c93d",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": 2.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea of a shared grocery list for flatmates that splits the bill and sends a monthly summary is minorly differentiated from existing products such as Fattura, which focuses on splitting family bil"
+        },
+        "feasibility": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours exceeds the available 40 hours, but the project is feasible within the constraints of the student's available hours and skills. [model 4.0, prior 1.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 145.3,
+      "tokens": 32449,
+      "cost_usd": 0.0016609
+    },
+    {
+      "id": "D005",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_c5f2abaca768",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [
+        "quote is not in the cited card",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 129.1,
+      "tokens": 29375,
+      "cost_usd": 0.0013934
+    },
+    {
+      "id": "D006",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_ccd9c51fbf1e",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 3,
+      "claims_removed": [
+        "name not in cited evidence",
+        "name not in cited evidence",
+        "name not in cited evidence"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 129.1,
+      "tokens": 32951,
+      "cost_usd": 0.0013391
+    },
+    {
+      "id": "D007",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_64f353276a47",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 6,
+      "claims_removed": [
+        "quote is not in the cited card",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 229.8,
+      "tokens": 42634,
+      "cost_usd": 0.0016266
+    },
+    {
+      "id": "D008",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_d6a6b3ba0906",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": 2.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea teaches one wanted skill, specifically using Python to process scanned documents. However, it does not introduce any new skills or technologies beyond what the student already knows. [model 3"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "competitor not in knowledge base",
+        "competitor not in knowledge base"
+      ],
+      "scorer_models": {
+        "hosted-gemini-flash": 1,
+        "hosted-kaggle": 5
+      },
+      "seconds": 197.6,
+      "tokens": 40195,
+      "cost_usd": 0.0022328
+    },
+    {
+      "id": "D009",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_72418eecbf60",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 3,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 185.7,
+      "tokens": 36827,
+      "cost_usd": 0.0027194
+    },
+    {
+      "id": "D010",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_c1acfe2f4fd5",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 3,
+      "claims_removed": [
+        "competitor not in knowledge base",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 157.3,
+      "tokens": 33623,
+      "cost_usd": 0.0026534
+    },
+    {
+      "id": "D011",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_50457436bfc8",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea involves maintaining a map of public water refill points, which can be challenging to keep up to date. However, the estimated effort is within the available hours, and the required Python ski"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": 1.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea involves creating and maintaining a map, which is a common task but does not introduce many new skills. The cited evidence suggests that maintaining such a map can be challenging, indicating "
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 141.2,
+      "tokens": 24001,
+      "cost_usd": 0.0029135
+    },
+    {
+      "id": "D012",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_c254050b9d4f",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are two weak mentions of problems related to handling schedules and calendars, but they do not clearly indicate a recurring issue or demand for a tool to convert PDF timetables into calendar fil"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort is 75 hours, which is more than the available 40 hours, but the project is feasible with some overtime. The student has the required Python skills, and the compute fits. [model 4."
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 6,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "competitor not in knowledge base"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 193.6,
+      "tokens": 40416,
+      "cost_usd": 0.0024869
+    },
+    {
+      "id": "D013",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_dbe07c629c26",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 213.7,
+      "tokens": 43052,
+      "cost_usd": 0.00072705
+    },
+    {
+      "id": "D014",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_092a25679bcb",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 6,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "competitor not in knowledge base",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 290.2,
+      "tokens": 50111,
+      "cost_usd": 0.0039533
+    },
+    {
+      "id": "D015",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_442f6988e6cd",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "name not in cited evidence",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 270.1,
+      "tokens": 45072,
+      "cost_usd": 0.0012798
+    },
+    {
+      "id": "D016",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_143b3898e072",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are a few competitors that offer spaced repetition and flashcard functionalities, indicating that the niche is not entirely saturated but has several players. [model 3.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours is within the available hours of 240, making it feasible. There are existing projects that demonstrate the technical feasibility of creating a flashcard app, reducing "
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "competitor not in knowledge base",
+        "quote is not about this idea",
+        "competitor not in knowledge base"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 161.3,
+      "tokens": 33188,
+      "cost_usd": 0.0013407
+    },
+    {
+      "id": "D017",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_195a38e93b3b",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "competitor not in knowledge base",
+        "name not in cited evidence",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 161.4,
+      "tokens": 36435,
+      "cost_usd": 0.0013251
+    },
+    {
+      "id": "D018",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_cfee4fb37b5a",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours is within the available hours of 240, making it feasible. However, the idea requires skills in Python, React, and SQL, with some overlap in skills among the team membe"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "quote is not about this idea",
+        "competitor not in knowledge base",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 217.7,
+      "tokens": 39756,
+      "cost_usd": 0.0025967
+    },
+    {
+      "id": "D019",
+      "category": "crowded",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_fd0151d3eb4d",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There is only one weak mention of a to-do list app that does not create more work for users. [model 2.0, prior 4.0, alpha 0.6]"
+        },
+        "competition": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are several existing to-do list apps with similar features, indicating a competitive market but with room for differentiation. [model 3.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": 2.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The evidence suggests that there are existing to-do list apps, but none specifically mention the combination of reminders and tags. The closest match is a to-do list app that focuses on privacy. [mode"
+        },
+        "feasibility": {
+          "score": 3.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours exceeds the available 40 hours, but the project is feasible within the constraints of the student's available hours and skills. The project requires learning React and"
+        },
+        "risk": {
+          "score": 5.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea of a to-do list app with reminders and tags is supported by evidence showing existing apps with similar functionality. There are no legal, privacy, safety, or platform-dependency concerns men"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 6,
+      "claims_removed": [
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 185.5,
+      "tokens": 32461,
+      "cost_usd": 0.0013726
+    },
+    {
+      "id": "D020",
+      "category": "crowded",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_c6c379c042b2",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 1.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours exceeds the available hours of 40, making it difficult to complete within the given timeframe. Additionally, there is no clear indication of the required skills or exi"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 129.1,
+      "tokens": 24330,
+      "cost_usd": 0.0025787
+    },
+    {
+      "id": "D021",
+      "category": "crowded",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_7feb80a757bf",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": 4.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are a couple of early competitors, but they seem to be unfunded or have limited traction. [model 4.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours is within the available hours of 240, making it feasible. There are existing tools that provide similar functionality, indicating that the technical implementation is "
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "competitor not in knowledge base",
+        "competitor not in knowledge base"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 125.0,
+      "tokens": 28394,
+      "cost_usd": 0.0009964
+    },
+    {
+      "id": "D022",
+      "category": "crowded",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_fce385f3bdce",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are two sources mentioning the need for a searchable note-taking app, but there is no clear trend of growth or decline. [model 3.0, prior 4.0, alpha 0.6]"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": 2.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea of a note-taking app with folders and search is minorly differentiated from existing products, such as Nemos which also offers search functionality. [model 2.0, prior 3.0, alpha 0.6]"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 75 hours is within the available hours of 240. The project requires skills in Python, React, and SQL which are listed among the student's skills. There are existing projects th"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 6,
+      "claims_removed": [
+        "competitor not in knowledge base",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 181.7,
+      "tokens": 30932,
+      "cost_usd": 0.0031056
+    },
+    {
+      "id": "D023",
+      "category": "huge",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_88c8c6e8b351",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": 4.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "There are a few projects attempting to implement large language models from scratch, but none appear to be directly competing with the idea of training a model that beats the best open models on all b"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": 2.0,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The idea involves teaching the skills of implementing a large language model from scratch using PyTorch, which is a relevant and emerging field. [model 3.0, prior 1.0, alpha 0.6]"
+        }
+      },
+      "claims_total": 5,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-gemini-flash": 1
+      },
+      "seconds": 197.6,
+      "tokens": 35481,
+      "cost_usd": 0.0029506
+    },
+    {
+      "id": "D024",
+      "category": "huge",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_886fa2a0eace",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-gemini-flash",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": 1.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The evidence suggests that building an operating system involves learning about kernels, file systems, and possibly app stores, but it mostly repeats known skills. [model 2.0, prior 1.0, alpha 0.6]"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-gemini-flash": 1,
+        "hosted-kaggle": 5
+      },
+      "seconds": 213.7,
+      "tokens": 37861,
+      "cost_usd": 0.0018019
+    },
+    {
+      "id": "D025",
+      "category": "huge",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_62a8733a6b16",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 0.5,
+          "model": "hosted-kaggle",
+          "why": null,
+          "reason": "The estimated effort of 4000 hours exceeds the available 960 hours, making it infeasible within the given timeframe. [model 1.0, prior 0.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "invalid_evidence_ids",
+          "reason": "no valid evidence ids"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-qwen",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-kaggle": 5,
+        "hosted-qwen": 1
+      },
+      "seconds": 117.0,
+      "tokens": 23592,
+      "cost_usd": 0.0035675
+    },
+    {
+      "id": "D026",
+      "category": "huge",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_9ee58bbef529",
+      "verdict": "NO-GO",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-kaggle",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea",
+        "quote is not in the cited card",
+        "name not in cited evidence"
+      ],
+      "scorer_models": {
+        "hosted-kaggle": 6
+      },
+      "seconds": 185.5,
+      "tokens": 37110,
+      "cost_usd": 0.0014335
+    }
+  ]
+}
