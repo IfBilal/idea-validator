@@ -55,10 +55,7 @@ SERVICES: dict[str, dict[str, Any]] = {
             "GROQ_API_KEY",
             "GEMINI_API_KEY",
             "ZAI_API_KEY",
-            "CEREBRAS_API_KEY",
             "OPENROUTER_API_KEY",
-            "MISTRAL_API_KEY",
-            "GITHUB_MODELS_TOKEN",
         ],
     },
     "kb": {
@@ -398,10 +395,7 @@ OPTIONAL_SECRET_KEYS = frozenset(
     {
         "GEMINI_API_KEY",
         "ZAI_API_KEY",
-        "CEREBRAS_API_KEY",
         "OPENROUTER_API_KEY",
-        "MISTRAL_API_KEY",
-        "GITHUB_MODELS_TOKEN",
     }
 )
 

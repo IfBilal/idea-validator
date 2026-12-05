@@ -73,29 +73,11 @@ spec:
               name: app-secrets
               key: ZAI_API_KEY
               optional: true
-        - name: CEREBRAS_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: app-secrets
-              key: CEREBRAS_API_KEY
-              optional: true
         - name: OPENROUTER_API_KEY
           valueFrom:
             secretKeyRef:
               name: app-secrets
               key: OPENROUTER_API_KEY
-              optional: true
-        - name: MISTRAL_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: app-secrets
-              key: MISTRAL_API_KEY
-              optional: true
-        - name: GITHUB_MODELS_TOKEN
-          valueFrom:
-            secretKeyRef:
-              name: app-secrets
-              key: GITHUB_MODELS_TOKEN
               optional: true
         readinessProbe:
           httpGet:
