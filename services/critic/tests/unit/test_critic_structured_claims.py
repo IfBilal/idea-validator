@@ -322,3 +322,17 @@ async def test_names_beside_a_cited_card_are_still_competitors() -> None:
     ):
         r = await run(claim(text, [(C1, quote)], dimension="competition"))
         assert not r.supported, text
+
+
+async def test_the_students_own_stack_is_not_a_competitor_on_learning_but_a_product_is() -> None:
+    # audit of the 26-idea run: 'React, Python' removed 17 learning claims that named a competitor
+    quote = "SetScout - A Lego price tracker."
+    text = "It teaches React and reuses Python; competitors such as SetScout exist."
+    ok = await run(claim(text, [(C1, quote)], dimension="learning"))
+    assert ok.supported, ok.reason
+    bad = await run(claim(text.replace("SetScout", "Asana"), [(C1, quote)], dimension="learning"))
+    assert not bad.supported and "Asana" in bad.reason
+    comp = await run(
+        claim("Competitors such as React exist.", [(C1, quote)], dimension="competition")
+    )
+    assert not comp.supported  # on a competition claim a name still needs its card

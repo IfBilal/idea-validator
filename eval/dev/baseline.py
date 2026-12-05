@@ -162,12 +162,14 @@ async def main(argv: list[str]) -> int:
     cfg = RunConfig(concurrency=1, run_tag=time.strftime("%m%d%H%M%S"), max_cost_usd=0.05)
     async with httpx.AsyncClient(base_url=args.base_url, timeout=httpx.Timeout(30.0)) as client:
         gateway = Gateway(client, retries=2)
-        session = await sign_in(
-            gateway, slot_email(os.environ["EVAL_USER"], 0), os.environ["EVAL_PASSWORD"]
-        )
         for item in items:
             if latest.get(item.id, {}).get("status") == "ok":
                 continue
+            # a fresh token per idea: one sign-in at the start expired after about an hour and
+            # every idea after that was a GatewayError row (runs of 2026-12-04/05)
+            session = await sign_in(
+                gateway, slot_email(os.environ["EVAL_USER"], 0), os.environ["EVAL_PASSWORD"]
+            )
             row = await one(gateway, session, item, cfg)
             with rows_file.open("a") as f:
                 f.write(json.dumps(row) + "\n")
