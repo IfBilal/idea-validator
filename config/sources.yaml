@@ -118,10 +118,11 @@ sources:
     rate_limit_per_min: 20          # 300 requests/day/IP without a key: a run uses a handful
     cache_ttl_s: 43200
     schedule: "0 4 * * *"
-    # law, security and webmasters hold the legal, privacy and platform questions that the risk
-    # dimension needs as evidence (audit of the 26-idea run: risk scored in 0 of 22 cards)
-    sites: [stackoverflow, softwareengineering, academia, workplace, ux, law, security, webmasters]
-    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution", "is there an app", "frustrating workflow", "is it legal to", "terms of service", "gdpr personal data", "privacy policy required", "api access revoked", "account banned"]
+    # softwarerecs is the one site where people write "I am looking for an app that ..." (the demand
+    # evidence the dev-set audit of 2026-12-05 found missing in all 26 ideas)
+    # the programming sites are left out: their cards are how-to questions, not demand
+    sites: [softwarerecs]
+    queries: ["is there a tool", "looking for an alternative", "how to automate", "no good solution", "is there an app", "frustrating workflow", "habit tracker", "expense tracker", "personal finance app", "note taking app", "flashcards", "to do list app", "calendar app", "pdf tool", "receipts invoices", "health tracking app", "quiz maker for teachers", "school management", "rent landlord", "price tracker", "weather app", "map app", "reminder notifications", "time tracking", "resume job search", "chat app", "photo organizer", "file sync", "language learning app"]
     max_requests_per_run: 120
     max_items_per_run: 1500
   reddit:
