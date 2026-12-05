@@ -135,3 +135,26 @@ def test_evidence_labels_and_ids_are_not_competitors_but_a_real_name_next_to_the
     # planted: a name that is not a card is still found, with or without a label next to it
     assert extract_names("The same is done by Asana (E1).") == ["Asana"]
     assert extract_names("Competitors such as Asana (E1) and Trello (E2).") == ["Asana", "Trello"]
+
+
+def test_a_repo_named_like_a_domain_is_known_by_its_stem() -> None:
+    # Live run D021: the card was "operational-co/operational.co" and the claim said "Operational"
+    assert matches_any("Operational", ["operational-co/operational.co"])
+    assert not matches_any("Operations", ["operational-co/operational.co"])
+
+
+@pytest.mark.parametrize(
+    "card", ["Notion, but for small teams", "Obsidian, but open source", "Notion, but free"]
+)
+def test_a_card_that_only_starts_with_a_famous_name_does_not_make_that_product_a_kb_card(
+    card: str,
+) -> None:
+    # review of the C PR: "Notion, but for small teams" is not Notion
+    name = card.split(",")[0]
+    assert not matches_any(name, [card])
+
+
+def test_a_comma_lead_counts_when_the_rest_describes_the_card_itself() -> None:
+    assert matches_any("Kept", ["Kept, a local-first habit tracker"])
+    assert matches_any("Marginnote", ["Marginnote, an app for readers"])
+    assert matches_any("Typst", ["Typst, the markup typesetter"])

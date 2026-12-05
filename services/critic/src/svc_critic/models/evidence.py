@@ -11,6 +11,7 @@ class EvidenceRecord(BaseModel):
     evidence_id: EvidenceId
     card_id: CardId | None = None
     card_name: str | None = None
+    source: str | None = None
     text: str | None = None
     quote: str | None = None
 
