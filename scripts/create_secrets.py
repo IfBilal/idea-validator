@@ -45,6 +45,7 @@ OPTIONAL_KEYS = (
     "PRODUCTHUNT_TOKEN",
     "GEMINI_API_KEY",  # only for the hosted-gemini alias
     "ZAI_API_KEY",  # only for the hosted-zai fallback alias (optional: a missing key disables it)
+    "OPENROUTER_API_KEY",  # optional fallback provider of the M5 chain (#285): empty = that alias is skipped
 )
 
 
