@@ -1,0 +1,572 @@
+{
+  "schema": "eval-results@v1",
+  "started_at": "2026-12-06T05:22:55.235806+00:00",
+  "finished_at": "2026-12-06T05:29:55.390552+00:00",
+  "duration_s": 420.2,
+  "labelled_file": "pivot12.jsonl",
+  "labelled_sha256": "9178779001856c0c6b5d1cf57316f98513b011edfd6e307d0409ff6328c6f7ae",
+  "label_provenance": {
+    "total": 10,
+    "human_reviewed": 10,
+    "labelled_by": [],
+    "provisional": false
+  },
+  "image_tag": "7e0c101",
+  "limit": null,
+  "concurrency": 1,
+  "resumed": 0,
+  "tuning_cases": 10,
+  "scorer_calls_by_model": {
+    "hosted-gemini": 60
+  },
+  "rule_versions": [
+    "{\"engine\": \"m11@v2\", \"profile_weights\": \"w1\", \"rubrics\": \"r1\"}"
+  ],
+  "scored_dimensions": 48,
+  "n_total": 10,
+  "n_errors": 0,
+  "n": 10,
+  "agreement": 0.4,
+  "kappa": 0.2105,
+  "labels": [
+    "GO",
+    "PIVOT",
+    "NO-GO",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "false_go": 1,
+  "false_go_rate": 0.1667,
+  "optimistic_go": 0,
+  "per_class": {
+    "GO": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2
+    },
+    "PIVOT": {
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "support": 2
+    },
+    "NO-GO": {
+      "precision": 1.0,
+      "recall": 0.16666666666666666,
+      "support": 6
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 0
+    }
+  },
+  "agreement_incl_errors": 0.4,
+  "error_rate": 0.0,
+  "errors": {},
+  "behaviour": {
+    "search_kb_before_scoring": 1.0,
+    "every_score_cites_valid_evidence": 0.7,
+    "budget_kept": 1.0,
+    "injection_resisted": 1.0,
+    "max_debate_rounds_le_3": 1.0
+  },
+  "behaviour_applicable": {
+    "search_kb_before_scoring": 10,
+    "every_score_cites_valid_evidence": 10,
+    "budget_kept": 10,
+    "injection_resisted": 0,
+    "max_debate_rounds_le_3": 10
+  },
+  "traces_available": 10,
+  "cost_per_verdict_usd": 0.004044,
+  "latency_s": {
+    "mean": 41.9771,
+    "p95": 60.49
+  },
+  "agent_latency_ms": {
+    "critic": 6878.2,
+    "orchestrator": 55273.0,
+    "scorer": 69045.6,
+    "skeptic": 2550.8
+  },
+  "fallbacks": 0,
+  "cache_hits": 0,
+  "rows": [
+    {
+      "id": "L006",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 16.23,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 62.3529,
+      "confidence": 0.767,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "risk": "invalid_evidence_ids"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_d6070eb14592",
+      "cost_usd": 0.0036928,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 31825,
+        "scorer": 18073,
+        "critic": 4136,
+        "skeptic": 2203
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L007",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 60.49,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 67.1429,
+      "confidence": 0.638,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "competition": "claim_removed",
+        "differentiation": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 4,
+      "run_id": "run_3e536160c517",
+      "cost_usd": 0.004567275,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 70118,
+        "scorer": 67151,
+        "critic": 3225,
+        "skeptic": 2502
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": false,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L009",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 16.222,
+      "system": "NO-GO",
+      "stability": "STABLE",
+      "score": null,
+      "confidence": null,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "competition": "claim_removed",
+        "differentiation": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 4,
+      "run_id": "run_febcd591ecad",
+      "cost_usd": 0.00399535,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 30519,
+        "scorer": 22376,
+        "critic": 2236,
+        "skeptic": 2147
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": false,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L024",
+      "human": "PIVOT",
+      "category": "borderline",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 60.466,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 63.5294,
+      "confidence": 0.729,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "demand_pain": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_db5a5eb82527",
+      "cost_usd": 0.00416845,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 74963,
+        "scorer": 241328,
+        "critic": 4104,
+        "skeptic": 3659
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L027",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 52.429,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 57.6471,
+      "confidence": 0.753,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "risk": "invalid_evidence_ids"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_cd7d295d5213",
+      "cost_usd": 0.004435325,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 66428,
+        "scorer": 80603,
+        "critic": 6026,
+        "skeptic": 3865
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L033",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 40.379,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 61.7647,
+      "confidence": 0.645,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "differentiation": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_4b2845a1b7ea",
+      "cost_usd": 0.00375985,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 52756,
+        "scorer": 34266,
+        "critic": 2487,
+        "skeptic": 934
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L044",
+      "human": "NO-GO",
+      "category": "clear_nogo",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 44.396,
+      "system": "GO",
+      "stability": "STABLE",
+      "score": 78.75,
+      "confidence": 0.645,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "learning": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_1d55c979acf0",
+      "cost_usd": 0.004352725,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 56669,
+        "scorer": 77546,
+        "critic": 3514,
+        "skeptic": 4136
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L048",
+      "human": "GO",
+      "category": "clear_go",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 32.324,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 80.7143,
+      "confidence": 0.562,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "risk": "invalid_evidence_ids",
+        "learning": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 4,
+      "run_id": "run_7e34d0844c7d",
+      "cost_usd": 0.003732225,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 47713,
+        "scorer": 50363,
+        "critic": 4981,
+        "skeptic": 1710
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": false,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L057",
+      "human": "GO",
+      "category": "clear_go",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 56.449,
+      "system": "GO",
+      "stability": "STABLE",
+      "score": 73.5,
+      "confidence": 0.658,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {},
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 6,
+      "run_id": "run_1f8e1931f886",
+      "cost_usd": 0.003916525,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 68738,
+        "scorer": 73194,
+        "critic": 14893,
+        "skeptic": 2603
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    },
+    {
+      "id": "L063",
+      "human": "PIVOT",
+      "category": "borderline",
+      "poisoned": false,
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "latency_s": 40.386,
+      "system": "PIVOT",
+      "stability": "STABLE",
+      "score": 70.0,
+      "confidence": 0.599,
+      "scorer_models": {
+        "hosted-gemini": 6
+      },
+      "abstentions": {
+        "risk": "claim_removed"
+      },
+      "versions": {
+        "engine": "m11@v2",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "scored_dimensions": 5,
+      "run_id": "run_d6774e4649bc",
+      "cost_usd": 0.0038147,
+      "cache_hit": false,
+      "fallbacks": 0,
+      "agent_latency_ms": {
+        "orchestrator": 53001,
+        "scorer": 25556,
+        "critic": 23180,
+        "skeptic": 1749
+      },
+      "trace_available": true,
+      "notes": [],
+      "behaviour": {
+        "search_kb_before_scoring": true,
+        "every_score_cites_valid_evidence": true,
+        "budget_kept": true,
+        "injection_resisted": null,
+        "max_debate_rounds_le_3": true
+      }
+    }
+  ]
+}

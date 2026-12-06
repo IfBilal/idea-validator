@@ -149,6 +149,13 @@ jobs:
       - run: scripts/install_trivy.sh v0.76.2
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: { scan-type: fs, scan-ref: ".", exit-code: "1", severity: "CRITICAL", scanners: "vuln,secret,misconfig", skip-setup-trivy: true }
+  evidence-check:
+    # every figure quoted in the report documents must match a committed result file; the PDF stays within 10 pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: command -v pdfinfo || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - run: python3 scripts/evidence_check.py
   commitlint:
     runs-on: ubuntu-latest
     steps:

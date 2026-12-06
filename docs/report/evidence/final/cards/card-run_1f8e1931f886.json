@@ -1,0 +1,889 @@
+{
+ "run_id": "run_1f8e1931f886",
+ "kind": "validate",
+ "state": "succeeded",
+ "progress": {
+  "step": "CARD"
+ },
+ "spent": {
+  "cost_usd": 0.003916525,
+  "tokens": 32695,
+  "pages": 0,
+  "steps": 20
+ },
+ "budget": {
+  "max_cost_usd": 0.05,
+  "max_tokens": 60000,
+  "max_pages": 30,
+  "max_steps": 80
+ },
+ "pending_question": null,
+ "pending_approval": null,
+ "result": {
+  "idea_id": "1c4c965d-03ee-4c38-a5b2-5a96e8964b21",
+  "version": 1,
+  "run_id": "run_1f8e1931f886",
+  "verdict": "GO",
+  "stability": "STABLE",
+  "score": 73.5,
+  "confidence": 0.658,
+  "gates": {
+   "evidence": "pass",
+   "feasibility": "pass",
+   "risk": "pass",
+   "duplicate": "pass"
+  },
+  "weights": {
+   "demand_pain": 15.0,
+   "competition": 15.0,
+   "differentiation": 15.0,
+   "feasibility": 25.0,
+   "risk": 10.0,
+   "learning": 20.0
+  },
+  "thresholds": {
+   "T_go": 70.0,
+   "T_no": 50.0,
+   "floor": 1.5
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 3.0,
+    "confidence": 0.39999999999999997,
+    "evidence_ids": [
+     "card_4d0fa39f#c0",
+     "card_01c80c0e#c0"
+    ],
+    "features": {
+     "n_sources": 30,
+     "n_platforms": 4,
+     "complaint_count": 8,
+     "trend_growth": 0.0,
+     "recency_share": 0.2667,
+     "feature_prior": 4.0,
+     "model_score": 2.0,
+     "alpha_model": 0.6
+    },
+    "reason": "There is evidence of individuals struggling with manual time tracking for projects and difficulty estimating task duration, but no specific evidence of a recurring problem regarding contribution tables for course projects. The existing evidence reflects general productivity and time-tracking pain rather than the specific academic team-contribution problem. [model 2.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "competition",
+    "score": 3.5,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.4812,
+     "feature_prior": 4.0,
+     "model_score": 3.5,
+     "alpha_model": 0.6
+    },
+    "reason": "While general automated time trackers like ActivityWatch exist, there is no dominant tool specifically tailored to generating contribution tables for student course projects. This creates a clear segment opportunity, as existing solutions are either generic productivity tools or enterprise-focused SaaS. [model 3.5, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "differentiation",
+    "score": 4.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "features": {
+     "max_similarity": 0.2733,
+     "unaddressed_gap_count": 1,
+     "complaint_count": 8,
+     "feature_prior": 5.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "While automated time trackers like ActivityWatch exist, they are general-purpose and do not specifically generate contribution tables for course projects. The idea differentiates by combining git activity with editor focus to solve the specific problem of student project accountability. [model 3.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "feasibility",
+    "score": 4.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 90.0,
+     "skill_overlap": 0.0,
+     "compute_fit": true,
+     "feature_prior": 3.0,
+     "model_score": 4.5,
+     "alpha_model": 0.6
+    },
+    "reason": "The project is highly feasible as it combines existing open-source time tracking logic with standard Git API integrations. The estimated effort of 90 hours fits well within the 240 available hours, allowing ample time for development and testing. [model 4.5, prior 3.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "risk",
+    "score": 4.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_9caa5d83#c0",
+     "card_a7b0d6cf#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 3.5,
+     "alpha_model": 0.6
+    },
+    "reason": "The project relies on accessing developer activity data via APIs, which requires strict adherence to platform terms of service like those of GitHub. This is a manageable concern as long as the tool operates within established API usage policies and handles user data transparently. [model 3.5, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "learning",
+    "score": 3.5,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "features": {
+     "skill_novelty": 1,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.0,
+     "feature_prior": 3.0,
+     "model_score": 3.5,
+     "alpha_model": 0.6
+    },
+    "reason": "This project requires integrating Git APIs and editor activity tracking, which provides a practical application of Python and SQL skills in the devtools domain. It offers a solid portfolio piece by solving a common team coordination problem, though it primarily reuses existing concepts from tools like ActivityWatch. [model 3.5, prior 3.0, alpha 0.6]",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   }
+  ],
+  "weakest_dimension": null,
+  "what_would_make_go": [],
+  "sensitivity": {
+   "runs": 14,
+   "flipped": 0,
+   "flips": [],
+   "note": null
+  },
+  "reasons": [
+   "score 73.50 >= T_go 70 and no dimension below floor 1.5"
+  ],
+  "missing": null,
+  "versions": {
+   "engine": "m11@v2",
+   "rubrics": "r1",
+   "profile_weights": "w1"
+  },
+  "claims": [
+   {
+    "claim_id": "cl_demand_pain",
+    "text": "There is evidence of individuals struggling with manual time tracking for projects and difficulty estimating task duration, but no specific evidence of a recurring problem regarding contribution tables for course projects. The existing evidence reflects general productivity and time-tracking pain rather than the specific academic team-contribution problem.",
+    "evidence_ids": [
+     "card_4d0fa39f#c0",
+     "card_01c80c0e#c0"
+    ],
+    "dimension": "demand_pain",
+    "facts": [
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "quote": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep."
+     },
+     {
+      "evidence_id": "card_01c80c0e#c0",
+      "quote": "They're nice enough guys, but every time I am assigned a new project or task and get asked \"how long do you think it will take to do this\" I end up sputtering off ridiculous timeframes; \"between a day and three weeks\"."
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep.",
+    "checked_evidence_ids": [
+     "card_4d0fa39f#c0",
+     "card_01c80c0e#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_01c80c0e#c0",
+      "ok": false,
+      "reason": "quote is not about this idea"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_competition",
+    "text": "While general automated time trackers like ActivityWatch exist, there is no dominant tool specifically tailored to generating contribution tables for student course projects. This creates a clear segment opportunity, as existing solutions are either generic productivity tools or enterprise-focused SaaS.",
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "dimension": "competition",
+    "facts": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker."
+     },
+     {
+      "evidence_id": "card_4112db85#c0",
+      "quote": "We replaced our time tracking SaaS with a Git repository"
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker.",
+    "checked_evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_4112db85#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_differentiation",
+    "text": "While automated time trackers like ActivityWatch exist, they are general-purpose and do not specifically generate contribution tables for course projects. The idea differentiates by combining git activity with editor focus to solve the specific problem of student project accountability.",
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "dimension": "differentiation",
+    "facts": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker."
+     },
+     {
+      "evidence_id": "card_4112db85#c0",
+      "quote": "We replaced our time tracking SaaS with a Git repository"
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker.",
+    "checked_evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4112db85#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_4112db85#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_feasibility",
+    "text": "The project is highly feasible as it combines existing open-source time tracking logic with standard Git API integrations. The estimated effort of 90 hours fits well within the 240 available hours, allowing ample time for development and testing.",
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "dimension": "feasibility",
+    "facts": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker."
+     },
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "quote": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep."
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker.",
+    "checked_evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_risk",
+    "text": "The project relies on accessing developer activity data via APIs, which requires strict adherence to platform terms of service like those of GitHub. This is a manageable concern as long as the tool operates within established API usage policies and handles user data transparently.",
+    "evidence_ids": [
+     "card_9caa5d83#c0",
+     "card_a7b0d6cf#c0"
+    ],
+    "dimension": "risk",
+    "facts": [
+     {
+      "evidence_id": "card_9caa5d83#c0",
+      "quote": "All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement ."
+     },
+     {
+      "evidence_id": "card_a7b0d6cf#c0",
+      "quote": "Please see Section H of our Terms of Service for our API Terms."
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement .",
+    "checked_evidence_ids": [
+     "card_9caa5d83#c0",
+     "card_a7b0d6cf#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_9caa5d83#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_a7b0d6cf#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_learning",
+    "text": "This project requires integrating Git APIs and editor activity tracking, which provides a practical application of Python and SQL skills in the devtools domain. It offers a solid portfolio piece by solving a common team coordination problem, though it primarily reuses existing concepts from tools like ActivityWatch.",
+    "evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "dimension": "learning",
+    "facts": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker."
+     },
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "quote": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep."
+     }
+    ],
+    "known_numbers": [
+     30.0,
+     4.0,
+     8.0,
+     0.0,
+     0.2667,
+     0.4812,
+     0.2733,
+     1.0,
+     240.0,
+     90.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     179.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker.",
+    "checked_evidence_ids": [
+     "card_beeddea5#c0",
+     "card_4d0fa39f#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_beeddea5#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_4d0fa39f#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   }
+  ],
+  "challenge_log": [],
+  "cache_hit": false,
+  "evidence": {
+   "card_4d0fa39f#c0": {
+    "evidence_id": "card_4d0fa39f#c0",
+    "card_id": "card_4d0fa39f",
+    "quote": "I built a tracker for weekly focus hours on side projects I built it for myself because I used to track my focus sessions with timers and type down the time I worked manually on Google Keep.",
+    "source": "hackernews",
+    "url": "https://focushours.app/app",
+    "retrieved_at": "2026-12-06T05:28:21.463480Z",
+    "score": -3.010695219039917,
+    "rank": 1,
+    "card_name": "I built a tracker for weekly focus hours on side projects",
+    "published_at": "2026-11-25",
+    "niche": null
+   },
+   "card_a7b0d6cf#c0": {
+    "evidence_id": "card_a7b0d6cf#c0",
+    "card_id": "card_a7b0d6cf",
+    "quote": "Please see Section H of our Terms of Service for our API Terms.",
+    "source": "policy",
+    "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+    "retrieved_at": "2026-12-06T05:28:21.075552Z",
+    "score": -4.748897552490234,
+    "rank": 1,
+    "card_name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
+    "published_at": null,
+    "niche": "policy"
+   },
+   "card_4112db85#c0": {
+    "evidence_id": "card_4112db85#c0",
+    "card_id": "card_4112db85",
+    "quote": "We replaced our time tracking SaaS with a Git repository TL;DR: - Free and open source, no seat limits. - Some of its features require plans that cost a team of 10 around $1,000/year on Clockify or $2,000/year on Toggl Track. - No backend.",
+    "source": "hackernews",
+    "url": "https://github.com/clockoli/clockoli",
+    "retrieved_at": "2026-12-06T05:28:21.065609Z",
+    "score": -5.175467014312744,
+    "rank": 2,
+    "card_name": "We replaced our time tracking SaaS with a Git repository",
+    "published_at": "2026-11-24",
+    "niche": null
+   },
+   "card_9caa5d83#c0": {
+    "evidence_id": "card_9caa5d83#c0",
+    "card_id": "card_9caa5d83",
+    "quote": "All use of the GitHub API is subject to these Terms of Service and the GitHub Privacy Statement .",
+    "source": "policy",
+    "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "retrieved_at": "2026-12-06T05:28:21.075552Z",
+    "score": -10.029390335083008,
+    "rank": 4,
+    "card_name": "GitHub: Terms of Service, API section (GitHub API, scraping)",
+    "published_at": null,
+    "niche": "policy"
+   },
+   "card_beeddea5#c0": {
+    "evidence_id": "card_beeddea5#c0",
+    "card_id": "card_beeddea5",
+    "quote": "ActivityWatch/activitywatch The best free and open-source automated time tracker.",
+    "source": "github",
+    "url": "https://github.com/ActivityWatch/activitywatch",
+    "retrieved_at": "2026-12-06T05:28:21.331639Z",
+    "score": -7.148646354675293,
+    "rank": 5,
+    "card_name": "ActivityWatch/activitywatch",
+    "published_at": "2016-04-27",
+    "niche": "activitywatch"
+   },
+   "card_01c80c0e#c0": {
+    "evidence_id": "card_01c80c0e#c0",
+    "card_id": "card_01c80c0e",
+    "quote": "They're nice enough guys, but every time I am assigned a new project or task and get asked \"how long do you think it will take to do this\" I end up sputtering off ridiculous timeframes; \"between a day and three weeks\".",
+    "source": "stackexchange",
+    "url": "https://softwareengineering.stackexchange.com/questions/39411/what-can-i-do-to-get-better-at-estimating-how-long-projects-are-going-to-take",
+    "retrieved_at": "2026-12-06T05:28:21.463480Z",
+    "score": -11.058731079101562,
+    "rank": 9,
+    "card_name": "What can I do to get better at estimating how long projects are going to take?",
+    "published_at": "2008-09-10",
+    "niche": "development-process"
+   }
+  },
+  "notes": [
+   "repaired after one more answer from the scorer: cl_differentiation, cl_risk",
+   "unsupported claims were removed and M11 recomputed the verdict"
+  ],
+  "degraded": false,
+  "partial": false,
+  "needs_input": [],
+  "related": [
+   {
+    "card_name": "Git blame for AI code, down to the agent session",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "Git blame for AI code, down to the agent session",
+    "url": "https://keepplain.com/blame"
+   },
+   {
+    "card_name": "Overleaf using Git backend with online editors",
+    "platform": "stackexchange",
+    "month": "2025-11",
+    "quote": "Overleaf using Git backend with online editors I prefer using the Git backend to Overleaf to work locally on my own computer and push periodically.",
+    "url": "https://stackoverflow.com/questions/79828072/overleaf-using-git-backend-with-online-editors"
+   },
+   {
+    "card_name": "Chrome Web Store: User Data FAQ (browser extension, user data)",
+    "platform": "policy",
+    "month": null,
+    "quote": "The disclosure, however, must not be located only in a privacy policy, terms of service, or similar document.",
+    "url": "https://developer.chrome.com/docs/webstore/program-policies/user-data-faq"
+   },
+   {
+    "card_name": "summitech/gitexplorer",
+    "platform": "github",
+    "month": "2019-01",
+    "quote": "summitech/gitexplorer Find the right git commands without digging through the web. git gitcommands javascript netlify productivity productivity-booster productivity-tools react reactjs surge-sh",
+    "url": "https://github.com/summitech/gitexplorer"
+   },
+   {
+    "card_name": "Alternatives to Professional Version Control",
+    "platform": "stackexchange",
+    "month": "2011-12",
+    "quote": "Alternatives to Professional Version Control We're teaming up with some non programmers (writers) who need to contribute to one of our projects.",
+    "url": "https://softwareengineering.stackexchange.com/questions/123961/alternatives-to-professional-version-control"
+   },
+   {
+    "card_name": "nosarthur/gita",
+    "platform": "github",
+    "month": "2018-01",
+    "quote": "nosarthur/gita Manage many git repos with sanity \u4ece\u5bb9\u7ba1\u7406\u591a\u4e2agit\u5e93 cli command-line command-line-tool developer-tools git git-delegation management productivity terminal",
+    "url": "https://github.com/nosarthur/gita"
+   },
+   {
+    "card_name": "CDC: HIPAA Privacy Rule (health information)",
+    "platform": "policy",
+    "month": null,
+    "quote": "The Privacy Rule also contains standards for individuals' rights to understand and control how their health information is used.",
+    "url": "https://www.cdc.gov/phlp/php/resources/health-insurance-portability-and-accountability-act-of-1996-hipaa.html"
+   },
+   {
+    "card_name": "Using Git with Visual Studio",
+    "platform": "stackexchange",
+    "month": "2009-02",
+    "quote": "Using Git with Visual Studio As a long-time Visual SourceSafe user (and hater) I was discussing switching to SVN with a colleague; he suggested using Git instead.",
+    "url": "https://stackoverflow.com/questions/507343/using-git-with-visual-studio"
+   },
+   {
+    "card_name": "git-town/git-town",
+    "platform": "github",
+    "month": "2014-05",
+    "quote": "git-town/git-town Git branches made easy command-line git git-flow productivity workflow",
+    "url": "https://github.com/git-town/git-town"
+   },
+   {
+    "card_name": "How can I minimize git pain when everybody is working on master?",
+    "platform": "stackexchange",
+    "month": "2017-09",
+    "quote": "Our documentation team of about ten people recently moved from SVN to Git.",
+    "url": "https://softwareengineering.stackexchange.com/questions/356887/how-can-i-minimize-git-pain-when-everybody-is-working-on-master"
+   }
+  ],
+  "changes": [],
+  "verdict_input": {
+   "idea_id": "1c4c965d-03ee-4c38-a5b2-5a96e8964b21",
+   "version": 1,
+   "run_id": "run_1f8e1931f886",
+   "profile": {
+    "goal": "portfolio",
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2
+   },
+   "scores": [
+    {
+     "dimension": "demand_pain",
+     "score": 3.0,
+     "confidence": 0.39999999999999997,
+     "evidence_ids": [
+      "card_4d0fa39f#c0",
+      "card_01c80c0e#c0"
+     ],
+     "features": {
+      "n_sources": 30,
+      "n_platforms": 4,
+      "complaint_count": 8,
+      "trend_growth": 0.0,
+      "recency_share": 0.2667,
+      "feature_prior": 4.0,
+      "model_score": 2.0,
+      "alpha_model": 0.6
+     },
+     "reason": "There is evidence of individuals struggling with manual time tracking for projects and difficulty estimating task duration, but no specific evidence of a recurring problem regarding contribution tables for course projects. The existing evidence reflects general productivity and time-tracking pain rather than the specific academic team-contribution problem. [model 2.0, prior 4.0, alpha 0.6]",
+     "rubric_version": "demand_pain@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "competition",
+     "score": 3.5,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_beeddea5#c0",
+      "card_4112db85#c0"
+     ],
+     "features": {
+      "n_competitors": 0,
+      "competitor_strength": 0.0,
+      "niche_saturation": 0.4812,
+      "feature_prior": 4.0,
+      "model_score": 3.5,
+      "alpha_model": 0.6
+     },
+     "reason": "While general automated time trackers like ActivityWatch exist, there is no dominant tool specifically tailored to generating contribution tables for student course projects. This creates a clear segment opportunity, as existing solutions are either generic productivity tools or enterprise-focused SaaS. [model 3.5, prior 4.0, alpha 0.6]",
+     "rubric_version": "competition@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "differentiation",
+     "score": 4.0,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_beeddea5#c0",
+      "card_4112db85#c0"
+     ],
+     "features": {
+      "max_similarity": 0.2733,
+      "unaddressed_gap_count": 1,
+      "complaint_count": 8,
+      "feature_prior": 5.0,
+      "model_score": 3.0,
+      "alpha_model": 0.6
+     },
+     "reason": "While automated time trackers like ActivityWatch exist, they are general-purpose and do not specifically generate contribution tables for course projects. The idea differentiates by combining git activity with editor focus to solve the specific problem of student project accountability. [model 3.0, prior 5.0, alpha 0.6]",
+     "rubric_version": "differentiation@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "feasibility",
+     "score": 4.0,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_beeddea5#c0",
+      "card_4d0fa39f#c0"
+     ],
+     "features": {
+      "available_hours": 240,
+      "estimated_effort_hours": 90.0,
+      "skill_overlap": 0.0,
+      "compute_fit": true,
+      "feature_prior": 3.0,
+      "model_score": 4.5,
+      "alpha_model": 0.6
+     },
+     "reason": "The project is highly feasible as it combines existing open-source time tracking logic with standard Git API integrations. The estimated effort of 90 hours fits well within the 240 available hours, allowing ample time for development and testing. [model 4.5, prior 3.0, alpha 0.6]",
+     "rubric_version": "feasibility@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "risk",
+     "score": 4.0,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_9caa5d83#c0",
+      "card_a7b0d6cf#c0"
+     ],
+     "features": {
+      "risk_flags": [],
+      "platform_dependency": false,
+      "feature_prior": 5.0,
+      "model_score": 3.5,
+      "alpha_model": 0.6
+     },
+     "reason": "The project relies on accessing developer activity data via APIs, which requires strict adherence to platform terms of service like those of GitHub. This is a manageable concern as long as the tool operates within established API usage policies and handles user data transparently. [model 3.5, prior 5.0, alpha 0.6]",
+     "rubric_version": "risk@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "learning",
+     "score": 3.5,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_beeddea5#c0",
+      "card_4d0fa39f#c0"
+     ],
+     "features": {
+      "skill_novelty": 1,
+      "cv_signal": 0.25,
+      "skill_overlap": 0.0,
+      "feature_prior": 3.0,
+      "model_score": 3.5,
+      "alpha_model": 0.6
+     },
+     "reason": "This project requires integrating Git APIs and editor activity tracking, which provides a practical application of Python and SQL skills in the devtools domain. It offers a solid portfolio piece by solving a common team coordination problem, though it primarily reuses existing concepts from tools like ActivityWatch. [model 3.5, prior 3.0, alpha 0.6]",
+     "rubric_version": "learning@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    }
+   ],
+   "gate_inputs": {
+    "n_sources": 21,
+    "n_platforms": 3,
+    "estimated_effort_hours": 90.0,
+    "risk_blocker": null,
+    "duplicate_of": null
+   },
+   "objections_accepted": []
+  }
+ },
+ "error": null
+}

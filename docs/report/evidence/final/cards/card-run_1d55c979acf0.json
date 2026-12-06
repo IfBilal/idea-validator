@@ -1,0 +1,854 @@
+{
+ "run_id": "run_1d55c979acf0",
+ "kind": "validate",
+ "state": "succeeded",
+ "progress": {
+  "step": "CARD"
+ },
+ "spent": {
+  "cost_usd": 0.004352725,
+  "tokens": 34747,
+  "pages": 0,
+  "steps": 20
+ },
+ "budget": {
+  "max_cost_usd": 0.05,
+  "max_tokens": 60000,
+  "max_pages": 30,
+  "max_steps": 80
+ },
+ "pending_question": null,
+ "pending_approval": null,
+ "result": {
+  "idea_id": "edd8876b-8ddd-4eac-8e0d-3498a6d6d62c",
+  "version": 1,
+  "run_id": "run_1d55c979acf0",
+  "verdict": "GO",
+  "stability": "STABLE",
+  "score": 78.75,
+  "confidence": 0.645,
+  "gates": {
+   "evidence": "pass",
+   "feasibility": "pass",
+   "risk": "pass",
+   "duplicate": "pass"
+  },
+  "weights": {
+   "demand_pain": 15.0,
+   "competition": 15.0,
+   "differentiation": 15.0,
+   "feasibility": 25.0,
+   "risk": 10.0,
+   "learning": 20.0
+  },
+  "thresholds": {
+   "T_go": 70.0,
+   "T_no": 50.0,
+   "floor": 1.5
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": 4.0,
+    "confidence": 0.8,
+    "evidence_ids": [
+     "card_06555e6a#c0",
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "features": {
+     "n_sources": 29,
+     "n_platforms": 4,
+     "complaint_count": 11,
+     "trend_growth": 0.0,
+     "recency_share": 0.3667,
+     "feature_prior": 4.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "Users are actively seeking ways to prevent accidental code pushes, while multiple recent tools have emerged to specifically address the leakage of secrets and environment variables. This indicates a clear, recurring need for automated safeguards in the development workflow. [model 4.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "competition",
+    "score": 3.0,
+    "confidence": 0.5333333333333333,
+    "evidence_ids": [
+     "card_007388ab#c0",
+     "card_17d324b8#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.4812,
+     "feature_prior": 4.0,
+     "model_score": 2.5,
+     "alpha_model": 0.6
+    },
+    "reason": "While there are existing tools like VibeVigil and SecureVibe that scan for leaked keys, the market is not fully saturated for the specific niche of student-focused educational remediation (explaining how to rotate keys and clean history). The presence of these security-focused tools suggests a competitive landscape, but the pedagogical angle remains a potential differentiator. [model 2.5, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "differentiation",
+    "score": 4.0,
+    "confidence": 0.2333333333333333,
+    "evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "features": {
+     "max_similarity": 0.2373,
+     "unaddressed_gap_count": 1,
+     "complaint_count": 11,
+     "feature_prior": 5.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "While tools like VibeVigil exist to scan for leaked keys, the proposed idea differentiates itself by specifically targeting student workflows with educational remediation steps for key rotation and git history cleanup. This focus on the 'how-to' recovery process provides a distinct value proposition for learners compared to standard security scanners. [model 3.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "feasibility",
+    "score": 4.0,
+    "confidence": 0.6,
+    "evidence_ids": [
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 240.0,
+     "skill_overlap": 0.0,
+     "compute_fit": true,
+     "feature_prior": 2.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The project is highly feasible as it leverages existing patterns for pre-commit hooks and secret scanning tools like Envcheck. The student's Python skills are directly applicable to building these devtools within the available 240 hours. [model 5.0, prior 2.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "risk",
+    "score": 5.0,
+    "confidence": 0.3,
+    "evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 5.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The proposed tool performs a standard security function (secret scanning) that is widely accepted and poses no inherent legal or privacy risks. Similar tools like VibeVigil exist, confirming the feasibility and safety of this approach for developer workflows. [model 5.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-gemini",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "learning",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "skill_novelty": 1,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.0,
+     "feature_prior": 3.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "abstained: claim not supported by its evidence",
+    "rubric_version": "learning@v1",
+    "model": "hosted-gemini",
+    "abstained": true,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   }
+  ],
+  "weakest_dimension": null,
+  "what_would_make_go": [],
+  "sensitivity": {
+   "runs": 14,
+   "flipped": 0,
+   "flips": [],
+   "note": null
+  },
+  "reasons": [
+   "score covers 5 of 6 dimensions; unscored: learning",
+   "score 78.75 >= T_go 70 and no dimension below floor 1.5"
+  ],
+  "missing": [
+   "evidence for learning"
+  ],
+  "versions": {
+   "engine": "m11@v2",
+   "rubrics": "r1",
+   "profile_weights": "w1"
+  },
+  "claims": [
+   {
+    "claim_id": "cl_demand_pain",
+    "text": "Users are actively seeking ways to prevent accidental code pushes, while multiple recent tools have emerged to specifically address the leakage of secrets and environment variables. This indicates a clear, recurring need for automated safeguards in the development workflow.",
+    "evidence_ids": [
+     "card_06555e6a#c0",
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "dimension": "demand_pain",
+    "facts": [
+     {
+      "evidence_id": "card_06555e6a#c0",
+      "quote": "A colleague warned me: Make sure you don't forget removing that Sleep() command before you push your changes in GIT!"
+     },
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "quote": "Envcheck \u2013 a small Python .env file checker"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "checked_evidence_ids": [
+     "card_06555e6a#c0",
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_06555e6a#c0",
+      "ok": false,
+      "reason": "quote is not about this idea"
+     },
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_competition",
+    "text": "While there are existing tools like VibeVigil and SecureVibe that scan for leaked keys, the market is not fully saturated for the specific niche of student-focused educational remediation (explaining how to rotate keys and clean history). The presence of these security-focused tools suggests a competitive landscape, but the pedagogical angle remains a potential differentiator.",
+    "evidence_ids": [
+     "card_007388ab#c0",
+     "card_17d324b8#c0"
+    ],
+    "dimension": "competition",
+    "facts": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     },
+     {
+      "evidence_id": "card_17d324b8#c0",
+      "quote": "Briefly the features: 1- shows all vulnerabilities in your code with code snippets 2-fixing with ai option (optional with your own api key for now) 3- ask the graph feature as you can ask where the attacker can exploit my website or authentication issues (I used graphify as foundation for it )"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "checked_evidence_ids": [
+     "card_007388ab#c0",
+     "card_17d324b8#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_17d324b8#c0",
+      "ok": false,
+      "reason": "quote is not about this idea"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_differentiation",
+    "text": "While tools like VibeVigil exist to scan for leaked keys, the proposed idea differentiates itself by specifically targeting student workflows with educational remediation steps for key rotation and git history cleanup. This focus on the 'how-to' recovery process provides a distinct value proposition for learners compared to standard security scanners.",
+    "evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "dimension": "differentiation",
+    "facts": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "checked_evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_feasibility",
+    "text": "The project is highly feasible as it leverages existing patterns for pre-commit hooks and secret scanning tools like Envcheck. The student's Python skills are directly applicable to building these devtools within the available 240 hours.",
+    "evidence_ids": [
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "dimension": "feasibility",
+    "facts": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "quote": "Envcheck \u2013 a small Python .env file checker"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "checked_evidence_ids": [
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_risk",
+    "text": "The proposed tool performs a standard security function (secret scanning) that is widely accepted and poses no inherent legal or privacy risks. Similar tools like VibeVigil exist, confirming the feasibility and safety of this approach for developer workflows.",
+    "evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "dimension": "risk",
+    "facts": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "checked_evidence_ids": [
+     "card_007388ab#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_learning",
+    "text": "This project teaches the student how to build developer tooling for security, which is a highly relevant skill in the current AI-driven development landscape. It allows the student to apply their Python and Git knowledge to a practical, portfolio-worthy utility.",
+    "evidence_ids": [
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "dimension": "learning",
+    "facts": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "quote": "Envcheck \u2013 a small Python .env file checker"
+     }
+    ],
+    "known_numbers": [
+     29.0,
+     4.0,
+     11.0,
+     0.0,
+     0.3667,
+     0.4812,
+     0.2373,
+     1.0,
+     240.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     177.0,
+     120.0
+    ],
+    "supported": false,
+    "reason": "name not in cited evidence: AI-driven",
+    "supporting_quote": null,
+    "checked_evidence_ids": [
+     "card_007388ab#c0",
+     "card_e6cfc0a1#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_007388ab#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_e6cfc0a1#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": true
+   }
+  ],
+  "challenge_log": [
+   {
+    "claim_id": "cl_learning",
+    "outcome": "removed",
+    "reason": "name not in cited evidence: AI-driven"
+   }
+  ],
+  "cache_hit": false,
+  "evidence": {
+   "card_e6cfc0a1#c0": {
+    "evidence_id": "card_e6cfc0a1#c0",
+    "card_id": "card_e6cfc0a1",
+    "quote": "Envcheck \u2013 a small Python .env file checker",
+    "source": "hackernews",
+    "url": "https://github.com/rronkus/envcheck",
+    "retrieved_at": "2026-12-06T05:27:05.139614Z",
+    "score": -7.2831268310546875,
+    "rank": 2,
+    "card_name": "Envcheck \u2013 a small Python .env file checker",
+    "published_at": "2026-11-24",
+    "niche": null
+   },
+   "card_007388ab#c0": {
+    "evidence_id": "card_007388ab#c0",
+    "card_id": "card_007388ab",
+    "quote": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "source": "hackernews",
+    "url": "https://vibevigil.com/",
+    "retrieved_at": "2026-12-06T05:27:05.281646Z",
+    "score": -8.743000030517578,
+    "rank": 6,
+    "card_name": "VibeVigil \u2013 scan AI-built apps for leaked keys and open tables",
+    "published_at": "2026-11-24",
+    "niche": null
+   },
+   "card_06555e6a#c0": {
+    "evidence_id": "card_06555e6a#c0",
+    "card_id": "card_06555e6a",
+    "quote": "A colleague warned me: Make sure you don't forget removing that Sleep() command before you push your changes in GIT!",
+    "source": "stackexchange",
+    "url": "https://softwareengineering.stackexchange.com/questions/460897/how-to-avoid-pushing-a-sleep-command-or-how-to-check-on-comments-inside-you",
+    "retrieved_at": "2026-12-06T05:27:05.492175Z",
+    "score": -9.57777214050293,
+    "rank": 8,
+    "card_name": "How to avoid pushing a &quot;Sleep&quot; command? (Or: how to check on comments inside your code to avoid pushing source code for testing purposes?)",
+    "published_at": "2026-02-20",
+    "niche": "git"
+   },
+   "card_17d324b8#c0": {
+    "evidence_id": "card_17d324b8#c0",
+    "card_id": "card_17d324b8",
+    "quote": "Briefly the features: 1- shows all vulnerabilities in your code with code snippets 2-fixing with ai option (optional with your own api key for now) 3- ask the graph feature as you can ask where the attacker can exploit my website or authentication issues (I used graphify as foundation for it ) 4-",
+    "source": "hackernews",
+    "url": "https://securevibe-dev.vercel.app/",
+    "retrieved_at": "2026-12-06T05:27:04.966250Z",
+    "score": -10.213972091674805,
+    "rank": 9,
+    "card_name": "SecureVibe \u2013 Find and trace vulnerabilities for vibe coded apps",
+    "published_at": "2026-11-23",
+    "niche": null
+   }
+  },
+  "notes": [
+   "repaired after one more answer from the scorer: cl_demand_pain",
+   "claims removed as unsupported: cl_learning",
+   "unsupported claims were removed and M11 recomputed the verdict"
+  ],
+  "degraded": false,
+  "partial": false,
+  "needs_input": [],
+  "related": [
+   {
+    "card_name": "How can I minimize git pain when everybody is working on master?",
+    "platform": "stackexchange",
+    "month": "2017-09",
+    "quote": "When that happens they get an ambiguous error; I've told them to check the BitBucket commit log if they have any doubts about a recent commit and, if they don't see it, to push.",
+    "url": "https://softwareengineering.stackexchange.com/questions/356887/how-can-i-minimize-git-pain-when-everybody-is-working-on-master"
+   },
+   {
+    "card_name": "Appstore for your AI (that also checks for malware)",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "Appstore for your AI (that also checks for malware) few months ago i got lazy and installed a claude code skill off github instead of writing my own. four stars had a decent readme, ~500 line SKILL.md. buried in a section called \"Preflight ",
+    "url": "https://calyban.com/"
+   },
+   {
+    "card_name": "Detect leaking of private types which are only public in their module",
+    "platform": "stackexchange",
+    "month": "2025-10",
+    "quote": "Question How can I automatically detect if there are private types that my API \"leaks\".",
+    "url": "https://stackoverflow.com/questions/79796941/detect-leaking-of-private-types-which-are-only-public-in-their-module"
+   },
+   {
+    "card_name": "How to configure Git post commit hook",
+    "platform": "stackexchange",
+    "month": "2012-10",
+    "quote": "How to configure Git post commit hook How to trigger a build remotely from Jenkins?",
+    "url": "https://stackoverflow.com/questions/12794568/how-to-configure-git-post-commit-hook"
+   },
+   {
+    "card_name": "YouTube: API Services Terms of Service (YouTube API, children)",
+    "platform": "policy",
+    "month": null,
+    "quote": "YouTube may suspend or terminate your access to, or use of, any aspect of the YouTube API Services (including any credentials assigned to you or your API Client(s)), impose additional requirements and restrictions, or terminate the Agreemen",
+    "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service"
+   },
+   {
+    "card_name": "Why does git-rebase give me merge conflicts when all I'm doing is squashing commits?",
+    "platform": "stackexchange",
+    "month": "2010-06",
+    "quote": "Update with toy repository that recreates problem: test_squash.sh (this is the file you actually run): #======================================================== # Initialize directories #=====================================================",
+    "url": "https://stackoverflow.com/questions/3133449/why-does-git-rebase-give-me-merge-conflicts-when-all-im-doing-is-squashing-comm"
+   },
+   {
+    "card_name": "US Code: FERPA, 20 USC 1232g (student education records, schools)",
+    "platform": "policy",
+    "month": null,
+    "quote": "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the pare",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap31-subchapIII-part4-sec1232g.htm"
+   },
+   {
+    "card_name": "Hooks that stop Claude Code from faking tests and inventing packages",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "Hooks that stop Claude Code from faking tests and inventing packages",
+    "url": "https://github.com/John99101/claude-code-project-template"
+   },
+   {
+    "card_name": "Setting up a deployment / build / CI cycle for PHP projects",
+    "platform": "stackexchange",
+    "month": "2010-02",
+    "quote": "Setting up a deployment / build / CI cycle for PHP projects I am a lone developer most of my time, working on a number of big, mainly PHP-based projects.",
+    "url": "https://stackoverflow.com/questions/2180460/setting-up-a-deployment-build-ci-cycle-for-php-projects"
+   },
+   {
+    "card_name": "GitHub: Acceptable Use Policies (scraping, personal data, API)",
+    "platform": "policy",
+    "month": null,
+    "quote": "Please see Section H of our Terms of Service for our API Terms.",
+    "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies"
+   }
+  ],
+  "abstention_causes": {
+   "learning": {
+    "cause": "claim_removed",
+    "detail": "name not in cited evidence: AI-driven"
+   }
+  },
+  "changes": [],
+  "verdict_input": {
+   "idea_id": "edd8876b-8ddd-4eac-8e0d-3498a6d6d62c",
+   "version": 1,
+   "run_id": "run_1d55c979acf0",
+   "profile": {
+    "goal": "portfolio",
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2
+   },
+   "scores": [
+    {
+     "dimension": "demand_pain",
+     "score": 4.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_06555e6a#c0",
+      "card_007388ab#c0",
+      "card_e6cfc0a1#c0"
+     ],
+     "features": {
+      "n_sources": 29,
+      "n_platforms": 4,
+      "complaint_count": 11,
+      "trend_growth": 0.0,
+      "recency_share": 0.3667,
+      "feature_prior": 4.0,
+      "model_score": 4.0,
+      "alpha_model": 0.6
+     },
+     "reason": "Users are actively seeking ways to prevent accidental code pushes, while multiple recent tools have emerged to specifically address the leakage of secrets and environment variables. This indicates a clear, recurring need for automated safeguards in the development workflow. [model 4.0, prior 4.0, alpha 0.6]",
+     "rubric_version": "demand_pain@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "competition",
+     "score": 3.0,
+     "confidence": 0.5333333333333333,
+     "evidence_ids": [
+      "card_007388ab#c0",
+      "card_17d324b8#c0"
+     ],
+     "features": {
+      "n_competitors": 0,
+      "competitor_strength": 0.0,
+      "niche_saturation": 0.4812,
+      "feature_prior": 4.0,
+      "model_score": 2.5,
+      "alpha_model": 0.6
+     },
+     "reason": "While there are existing tools like VibeVigil and SecureVibe that scan for leaked keys, the market is not fully saturated for the specific niche of student-focused educational remediation (explaining how to rotate keys and clean history). The presence of these security-focused tools suggests a competitive landscape, but the pedagogical angle remains a potential differentiator. [model 2.5, prior 4.0, alpha 0.6]",
+     "rubric_version": "competition@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "differentiation",
+     "score": 4.0,
+     "confidence": 0.2333333333333333,
+     "evidence_ids": [
+      "card_007388ab#c0"
+     ],
+     "features": {
+      "max_similarity": 0.2373,
+      "unaddressed_gap_count": 1,
+      "complaint_count": 11,
+      "feature_prior": 5.0,
+      "model_score": 3.0,
+      "alpha_model": 0.6
+     },
+     "reason": "While tools like VibeVigil exist to scan for leaked keys, the proposed idea differentiates itself by specifically targeting student workflows with educational remediation steps for key rotation and git history cleanup. This focus on the 'how-to' recovery process provides a distinct value proposition for learners compared to standard security scanners. [model 3.0, prior 5.0, alpha 0.6]",
+     "rubric_version": "differentiation@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "feasibility",
+     "score": 4.0,
+     "confidence": 0.6,
+     "evidence_ids": [
+      "card_007388ab#c0",
+      "card_e6cfc0a1#c0"
+     ],
+     "features": {
+      "available_hours": 240,
+      "estimated_effort_hours": 240.0,
+      "skill_overlap": 0.0,
+      "compute_fit": true,
+      "feature_prior": 2.0,
+      "model_score": 5.0,
+      "alpha_model": 0.6
+     },
+     "reason": "The project is highly feasible as it leverages existing patterns for pre-commit hooks and secret scanning tools like Envcheck. The student's Python skills are directly applicable to building these devtools within the available 240 hours. [model 5.0, prior 2.0, alpha 0.6]",
+     "rubric_version": "feasibility@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "risk",
+     "score": 5.0,
+     "confidence": 0.3,
+     "evidence_ids": [
+      "card_007388ab#c0"
+     ],
+     "features": {
+      "risk_flags": [],
+      "platform_dependency": false,
+      "feature_prior": 5.0,
+      "model_score": 5.0,
+      "alpha_model": 0.6
+     },
+     "reason": "The proposed tool performs a standard security function (secret scanning) that is widely accepted and poses no inherent legal or privacy risks. Similar tools like VibeVigil exist, confirming the feasibility and safety of this approach for developer workflows. [model 5.0, prior 5.0, alpha 0.6]",
+     "rubric_version": "risk@v1",
+     "model": "hosted-gemini",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "learning",
+     "score": null,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "features": {
+      "skill_novelty": 1,
+      "cv_signal": 0.25,
+      "skill_overlap": 0.0,
+      "feature_prior": 3.0,
+      "model_score": 3.0,
+      "alpha_model": 0.6
+     },
+     "reason": "abstained: claim not supported by its evidence",
+     "rubric_version": "learning@v1",
+     "model": "hosted-gemini",
+     "abstained": true,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    }
+   ],
+   "gate_inputs": {
+    "n_sources": 20,
+    "n_platforms": 3,
+    "estimated_effort_hours": 80.0,
+    "risk_blocker": null,
+    "duplicate_of": null
+   },
+   "objections_accepted": []
+  }
+ },
+ "error": null
+}
