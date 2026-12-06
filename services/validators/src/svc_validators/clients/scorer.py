@@ -24,6 +24,7 @@ class ScorerClient:
             internal_token=internal_token,
             transport=transport,
             retry_rate_limit=False,
+            retry_timeouts=False,
         )
 
     async def aclose(self) -> None:

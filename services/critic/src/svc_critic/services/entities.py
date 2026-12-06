@@ -60,6 +60,9 @@ _COMMON = _words(
     go pivot insufficient verdict score scores
     however additionally moreover furthermore therefore thus hence overall similarly meanwhile
     instead otherwise consequently nevertheless nonetheless besides finally firstly secondly
+    specifically particularly generally typically notably essentially currently especially
+    primarily mainly ultimately importantly basically usually likewise accordingly namely indeed
+    occasionally frequently roughly approximately clearly arguably presumably evidently
     skills skill existing current several various multiple additional another others
     january february march april may june july august september october november december
     monday tuesday wednesday thursday friday saturday sunday

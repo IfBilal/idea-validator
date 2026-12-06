@@ -80,6 +80,8 @@ class StepOutcome:
 def _retries_after_failure(exc: BaseException, max_retries: int) -> int:
     """ServiceClient retries only timeouts, transport errors, 429/502/503/504 (never 4xx)."""
     if isinstance(exc, UpstreamTimeout | RateLimited):
+        if isinstance(exc, UpstreamTimeout) and (exc.details or {}).get("retried") is False:
+            return 0  # the client was told not to retry timeouts: nothing was repeated
         return max_retries
     if isinstance(exc, UpstreamError):
         status = exc.details.get("status")

@@ -104,3 +104,22 @@ async def test_an_admission_429_keeps_its_sentence_and_details_and_is_not_retrie
     assert caught.value.message == "busy now"
     assert caught.value.details["retry_after"] == 30
     assert route.call_count == 1
+
+
+@respx.mock
+async def test_a_client_that_must_not_retry_timeouts_asks_once() -> None:
+    """Scoring takes minutes: three attempts after a timeout were 12 minutes of waiting (seen live on 2026-12-06)."""
+    route = respx.get(f"{BASE}/x").mock(side_effect=httpx.ReadTimeout("slow"))
+    with pytest.raises(UpstreamTimeout):
+        await client(retry_timeouts=False).request("GET", "/x")
+    assert route.call_count == 1
+
+
+@respx.mock
+async def test_no_timeout_retry_still_retries_a_503() -> None:
+    route = respx.get(f"{BASE}/x").mock(
+        side_effect=[httpx.Response(503), httpx.Response(200, json={})]
+    )
+    response = await client(retry_timeouts=False).request("GET", "/x")
+    assert response.status_code == 200
+    assert route.call_count == 2

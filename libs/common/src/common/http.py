@@ -84,10 +84,14 @@ class ServiceClient:
         backoff_s: float = 0.2,
         transport: httpx.AsyncBaseTransport | None = None,
         retry_rate_limit: bool = True,
+        retry_timeouts: bool = True,
     ) -> None:
         # False on the model path: a provider rate limit is waited out in M5 only, so retries at
         # M3, M9 and M10 do not multiply into dozens of provider requests (issue #259, D3)
         self._retry_rate_limit = retry_rate_limit
+        # False for a call that already waits minutes (scoring): a second attempt repeats that wait,
+        # and three attempts turned one slow step into 12 minutes (seen live, 2026-12-06)
+        self._retry_timeouts = retry_timeouts
         self._base_url = base_url
         self._max_retries = max_retries
         self._internal_token = internal_token
@@ -154,7 +158,13 @@ class ServiceClient:
                 method, path, json=json, params=params, headers=self._headers(headers)
             )
         except httpx.TimeoutException as exc:
-            raise _Retryable(UpstreamTimeout(f"{self._base_url}{path} timed out")) from exc
+            # "retried": False tells the caller the attempts it would count were never made
+            timed_out = UpstreamTimeout(
+                f"{self._base_url}{path} timed out", {"retried": self._retry_timeouts}
+            )
+            if not self._retry_timeouts:
+                raise timed_out from exc
+            raise _Retryable(timed_out) from exc
         except httpx.TransportError as exc:
             raise _Retryable(UpstreamError(f"{self._base_url}{path} unreachable")) from exc
         if response.status_code in RETRY_STATUS and (

@@ -82,7 +82,9 @@ async def test_one_malformed_dimension_abstains_and_the_valid_ones_survive() -> 
     assert_ended_with_m11_card(state, "GO")
 
 
-@pytest.mark.parametrize("fault", ["timeout", 503])
+@pytest.mark.parametrize(
+    "fault", [502, 503]
+)  # a timeout is not retried for scoring: it repeats minutes of work
 async def test_a_retry_that_succeeds_gives_real_scores_and_a_clean_card(fault: int | str) -> None:
     world = FakeWorld()
     world.faults[SCORE_ALL] = [fault]
@@ -98,7 +100,7 @@ async def test_a_retry_that_succeeds_gives_real_scores_and_a_clean_card(fault: i
 
 async def test_a_persistent_failure_abstains_after_the_bounded_retries() -> None:
     world = FakeWorld()
-    world.faults[SCORE_ALL] = ["timeout"] * 10
+    world.faults[SCORE_ALL] = [503] * 10
     h = Harness(world)
     state = await run(h)
     assert world.count(*SCORE_ALL) == 3  # one try and two retries, never more
@@ -123,7 +125,8 @@ async def test_retry_boundaries(
     max_retries: int, failures: int, calls: int, abstains: bool
 ) -> None:
     world = FakeWorld()
-    world.faults[SCORE_ALL] = ["timeout"] * failures
+    # 503, not a timeout: a timeout is final for scoring (it repeats minutes of work), a 503 is retried
+    world.faults[SCORE_ALL] = [503] * failures
     state = await run(Harness(world, max_retries=max_retries))
     assert world.count(*SCORE_ALL) == calls
     assert all((s["score"] is None) is abstains for s in sent_scores(world))
@@ -225,3 +228,15 @@ async def test_a_failed_evidence_gate_keeps_its_reason_next_to_the_causes() -> N
     assert any("evidence gate: 2 of 3" in r for r in card["reasons"])  # the engine's reason stays
     assert "1 more independent source(s)" in card["missing"]
     assert any(m.startswith("demand pain") for m in card["missing"])  # and the cause is added
+
+
+async def test_a_scorer_timeout_abstains_at_once_without_a_second_wait() -> None:
+    world = FakeWorld()
+    world.faults[SCORE_ALL] = ["timeout"] * 10
+    h = Harness(world)
+    state = await run(h)
+    assert world.count(*SCORE_ALL) == 1
+    assert all(s["score"] is None and s["confidence"] == 0 for s in sent_scores(world))
+    assert state.degraded is True
+    record = next(r for r in h.records if r.tool == "m9.score_all")
+    assert record.retries == 0 and record.error is not None

@@ -531,12 +531,13 @@ async def test_a_scorer_that_returns_html_instead_of_json_makes_every_dimension_
     assert state.status is RunStatus.SUCCEEDED
 
 
-async def test_scorer_timeout_is_retried_twice_then_every_dimension_abstains() -> None:
+async def test_a_scorer_timeout_is_not_retried_and_every_dimension_abstains() -> None:
+    """Scoring takes minutes: a retry repeated the same wait (3 attempts were 12 minutes, seen live 2026-12-06)."""
     world = FakeWorld()
     world.faults[("validators", "POST /score-all")] = ["timeout"] * 3
     h = Harness(world)
     state = await run(h, overrides={"estimated_effort_hours": 50})
-    assert world.count("validators", "POST /score-all") == 3  # 1 try + 2 retries, no more
+    assert world.count("validators", "POST /score-all") == 1  # a timeout is final: no second wait
     sent = world.bodies(*VERDICT_ROUTE)[0]["scores"]
     assert all(s["score"] is None and s["abstained"] for s in sent)
     assert state.degraded is True
@@ -544,22 +545,22 @@ async def test_scorer_timeout_is_retried_twice_then_every_dimension_abstains() -
     assert state.card is not None
     assert state.card["degraded"] is True
     record = next(r for r in h.records if r.tool == "m9.score_all")
-    assert record.retries == 2
+    assert record.retries == 0
     assert record.error is not None
     assert world.cache == {}
 
 
-async def test_a_scorer_timeout_then_success_uses_the_retry() -> None:
+async def test_a_scorer_timeout_then_a_later_run_succeeds_without_a_hidden_retry() -> None:
     world = FakeWorld()
     world.faults[("validators", "POST /score-all")] = ["timeout"]
     h = Harness(world)
-    state = await run(h)
-    assert world.count("validators", "POST /score-all") == 2
+    state = await run(h, overrides={"estimated_effort_hours": 50})
+    assert world.count("validators", "POST /score-all") == 1
     sent = world.bodies(*VERDICT_ROUTE)[0]["scores"]
-    assert all(s["score"] is not None for s in sent)
-    assert state.degraded is False
+    assert all(s["score"] is None and s["abstained"] for s in sent)
+    assert state.degraded is True
     record = next(r for r in h.records if r.tool == "m9.score_all")
-    assert (record.retries, record.error) == (1, None)
+    assert record.retries == 0 and record.error is not None
 
 
 @pytest.mark.parametrize("status", [502, 503, 504])
@@ -590,7 +591,7 @@ async def test_scorer_that_always_hangs_is_bounded_by_the_timeout() -> None:
     world = FakeWorld()
     world.hang.add(("validators", "POST /score-all"))
     state = await run(Harness(world))
-    assert world.count("validators", "POST /score-all") == 3
+    assert world.count("validators", "POST /score-all") == 1
     assert state.degraded is True
 
 

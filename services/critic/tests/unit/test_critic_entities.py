@@ -429,3 +429,19 @@ def test_a_lower_case_name_after_tools_such_as_is_still_a_name_in_a_risk_claim()
     assert "notion" in [
         e.lower() for e in find_unsupported_entities(claim, ["consent and storage"], [], "risk")
     ]
+
+
+@pytest.mark.parametrize(
+    "word", ["Specifically", "Particularly", "Generally", "Typically", "Notably", "Currently"]
+)
+def test_sentence_opening_adverb_is_not_a_name(word: str) -> None:
+    """Seen live on 2026-12-06: "Specifically, ..." removed a competition claim as "name not in cited evidence"."""
+    claim = f"{word}, several open-source tools already cover this job."
+    assert find_unsupported_entities(claim, ["Several open-source tools cover this job."], []) == []
+
+
+def test_a_real_name_after_an_adverb_is_still_checked() -> None:
+    claim = "Specifically, Notion already covers this job."
+    assert find_unsupported_entities(claim, ["Several open-source tools cover this job."], []) == [
+        "Notion"
+    ]
