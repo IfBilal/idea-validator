@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { CornerDownLeft, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Modal } from "@/components/ui/modal";
+import { useIsAuthenticated } from "@/lib/auth";
 import { listIdeas } from "@/lib/history";
 
 export interface PaletteAction {
@@ -29,9 +30,10 @@ export function CommandPalette({ open, onClose, actions }: { open: boolean; onCl
 /** Mounted only while the palette is open, so its query and selection start fresh every time. */
 function PaletteBody({ onClose, actions }: { onClose: () => void; actions: PaletteAction[] }) {
   const router = useRouter();
+  const authed = useIsAuthenticated();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const ideas = useQuery({ queryKey: ["palette-ideas"], queryFn: () => listIdeas(null, 50), staleTime: 15_000 });
+  const ideas = useQuery({ queryKey: ["palette-ideas"], queryFn: () => listIdeas(null, 50), staleTime: 15_000, enabled: authed });
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();

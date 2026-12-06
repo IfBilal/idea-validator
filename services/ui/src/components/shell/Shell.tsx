@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
 import { BookOpen, Command, Menu, Moon, Sun } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -55,6 +56,7 @@ function useEngineStatus(): "checking" | "online" | "offline" {
 export function Shell() {
   const authed = useIsAuthenticated();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { theme, toggle } = useTheme();
   const status = useEngineStatus();
@@ -99,6 +101,7 @@ export function Shell() {
   const logout = () => {
     setConfirmLogout(false);
     clearSession();
+    queryClient.clear(); // the next account in this tab must not see this one's cached ideas, profile or history
     router.history.push("/login");
   };
 

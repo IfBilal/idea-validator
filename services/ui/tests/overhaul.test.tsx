@@ -211,3 +211,21 @@ describe("overview and pipeline view", () => {
     expect(screen.getAllByRole("link", { name: /create an account/i }).length).toBeGreaterThan(0);
   });
 });
+
+describe("logout", () => {
+  it("clears cached server data so the next account in this tab sees none of it", async () => {
+    setSession("tok", 3600);
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(["ideas"], { pages: [{ items: [{ title: "previous user's idea" }] }] });
+    const router = makeRouter(createMemoryHistory({ initialEntries: ["/"] }));
+    render(
+      <QueryClientProvider client={client}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+    await userEvent.click((await screen.findAllByRole("button", { name: /log out/i }))[0]!);
+    const dialog = await screen.findByRole("dialog", { name: /log out/i });
+    await userEvent.click(within(dialog).getByRole("button", { name: /^log out$/i }));
+    await waitFor(() => expect(client.getQueryData(["ideas"])).toBeUndefined());
+  });
+});
