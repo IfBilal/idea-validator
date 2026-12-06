@@ -31,8 +31,8 @@ The answer names `provider` and `model`; a call answered by a fallback has `fall
 One account per provider; no second accounts or projects to get around a limit.
 
 ### Recorded exception, 2026-12-06 (owner-approved, deliberate)
-Bilal decided, for the labelled-set run of 2026-12-06, to supply Gemini and Groq keys from additional accounts (his own
-second account, and accounts of other people who agreed) because one free account's daily request cap ended the run
+Bilal decided, for the labelled-set run of 2026-12-06, to supply Gemini and Groq keys from additional accounts (the owners are
+not named here) because one free account's daily request cap ended the run
 at 55 of 74 items. This goes against the rule above and against the providers' free-tier intent; the run records it
 (`docs/report/REPORT.md` section 3 and 8, `docs/report/evidence/final/INDEX.md`). It is an exception for that run
 only, not a way to operate the product: the product has one key slot per provider and no key rotation. Each key is
