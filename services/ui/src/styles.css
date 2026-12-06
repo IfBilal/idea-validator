@@ -32,3 +32,15 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Touch targets (issue #372): links and buttons in the navigation and inline text links reach 44 px on small or touch screens.
+   Measured before: 20 "Versions" links 19 px tall and the navigation 28 px on a 390 px phone (docs/report/evidence/final/ux/). */
+@media (max-width: 640px), (pointer: coarse) {
+  nav[aria-label="Main"] a,
+  nav[aria-label="Main"] button,
+  main a.underline {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
