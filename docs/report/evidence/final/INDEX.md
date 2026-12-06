@@ -32,7 +32,7 @@ knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this 
 | `rollout undo` after a bad image | shown | outputs/rollout-undo-1b1f69f.txt | |
 | Drift report Job, CronJobs | shown (no flags: no drift data yet) | outputs/drift-report-1b1f69f.txt | |
 | 74-idea run on one pinned model (`gemini-3.1-flash-lite`, tag `7e0c101`) | **74 of 74 valid**; agreement 33.8% (25 of 74), kappa 0.08, always-NO-GO 48.6%, GO recall 0 of 10 (never GO; "0 false GO" is vacuous), full metrics in eval-metrics-2026-12-06.md; several free-tier accounts used (exception in `docs/provider-keys.md`); tuner proposal T_no 60 not applied | `eval/results/run74-flashlite-2026-12-06/` | an after-run; a run on a stronger model |
-| Fine-tuned model as live scorer | **not done** | | requirement M10 stays partial |
+| Fine-tuned model (v1) as the live first-choice scorer | **shown in the proof run, partly**: 199 of 270 scorer calls answered by `scorer-lora@v1`, rest by hosted fallback; 45 labelled ideas, agreement 21/45 (46.7%), Gemini alone 19/45, always NO-GO 23/45; never GO; switched on by `kubectl set env`, not in git | `eval/results/run74-localfirst-2026-12-06/`, `eval-metrics-localfirst-2026-12-06.md` | not retrained; not shown better than hosted; only the first 45 of 74 ideas |
 
 Bugs found by this run and fixed: profile Save lost the click (#360); M5 answered 502 without trying when optional keys
 were unset (#361); the hours what-if could not change hours (#362); saved cards offered no challenge or what-if (#363).
