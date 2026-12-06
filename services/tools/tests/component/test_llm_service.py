@@ -710,6 +710,32 @@ async def test_a_429_on_the_first_provider_names_the_model_that_really_answered(
     assert poster.calls[1]["body"]["model"] == "model-b"
 
 
+async def test_cooling_aliases_before_an_unkeyed_tail_are_not_reported_as_not_configured() -> None:
+    # live on 2026-12-06: only GROQ_API_KEY was set, the keyed aliases were cooling, the chain ended in
+    # providers without a key, and every call was answered "model alias is not configured" without a try
+    config = three_chain()
+    config.aliases["a"].fallback[:] = ["c", "b"]  # b (OPENAI, no key) is the tail
+    limited = RawResponse(status=429, headers={"retry-after": "300"}, body=b"{}", truncated=False)
+    poster = FakePoster(limited, limited, reply('{"score": 2}'))
+    service = build(poster, keys={"GROQ_API_KEY": KEY}, config=config, clock=[100.0])
+    with pytest.raises(RateLimited):
+        await service.complete(request(model="a"))
+    out = await service.complete(request(model="a"))  # a and c are cooling now
+    assert (out.alias, out.fallback_from) == ("c", "a") and len(poster.calls) == 3
+
+
+async def test_availability_ignores_aliases_without_a_key() -> None:
+    # an alias with no key is never called, so it never cools: counted, it would always say "available"
+    config = three_chain()
+    config.aliases["a"].fallback[:] = ["c", "b"]
+    limited = RawResponse(status=429, headers={"retry-after": "300"}, body=b"{}", truncated=False)
+    service = build(FakePoster(limited), keys={"GROQ_API_KEY": KEY}, config=config, clock=[100.0])
+    assert service.availability() == 0
+    with pytest.raises(RateLimited):
+        await service.complete(request(model="a"))
+    assert service.availability() > 0
+
+
 async def test_when_no_key_of_the_chain_is_set_the_error_says_not_configured() -> None:
     with pytest.raises(UpstreamError, match="not configured"):
         await build(FakePoster(reply()), keys={}, config=three_chain()).complete(request(model="a"))
