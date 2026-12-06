@@ -236,7 +236,8 @@ class LlmService:
         Only what M5 has learned from refusals (a daily cap or a rate limit): a fresh process
         knows nothing and says 0.
         """
-        return int(min((self._cooling(name) for name in self._config.aliases), default=0.0))
+        usable = [name for name in self._config.aliases if self._has_key(name)]
+        return int(min((self._cooling(name) for name in usable), default=0.0))
 
     def _cooling(self, name: str) -> float:
         """Seconds until an alias may be tried again (0: now)."""
@@ -254,6 +255,10 @@ class LlmService:
             wait = FAILURE_COOLDOWN_S
         self._cooldown[name] = self._clock() + wait
 
+    def _has_key(self, name: str) -> bool:
+        entry = self._config.aliases.get(name)
+        return entry is not None and bool(self._keys.get(entry.api_key_env))
+
     async def _chain(self, req: LlmRequest) -> LlmResponse:
         """Try the alias, then its fallbacks in order, one attempt each (issue #285).
 
@@ -264,17 +269,19 @@ class LlmService:
         alias = self._config.aliases.get(req.model)
         if alias is None:
             raise ValidationFailed("unknown model alias", {"alias": req.model})
-        chain = [req.model, *(alias.fallback if req.allow_fallback else [])]
+        wanted = [req.model, *(alias.fallback if req.allow_fallback else [])]
+        # an optional provider without a key is not part of the chain: no call, no cooldown, and it
+        # must not count as the "last" entry, or a chain ending in one never tries a cooling alias
+        chain = [name for name in wanted if self._has_key(name)]
+        for name in wanted:
+            if name not in chain:
+                log.info("llm_skip_no_key", alias=name)
+        if not chain:
+            raise UpstreamError("model alias is not configured", {"alias": req.model})
         # a chain of one has no one to fall back to: no deadline, the in-entry timeouts apply
         deadline = self._clock() + CHAIN_BUDGET_S if len(chain) > 1 else None
         last: DomainError | None = None
-        skipped = False
         for position, name in enumerate(chain):
-            entry = self._config.aliases.get(name)
-            if entry is None or not self._keys.get(entry.api_key_env):
-                skipped = True  # an optional provider whose key is not set: no call, no cooldown
-                log.info("llm_skip_no_key", alias=name)
-                continue
             if self._cooling(name) > 0 and position < len(chain) - 1:
                 log.info("llm_skip_cooling", alias=name, wait_s=round(self._cooling(name), 1))
                 continue  # known to be refusing: do not spend a call on it
@@ -299,8 +306,6 @@ class LlmService:
                 update={"alias": name, "fallback_from": req.model if name != req.model else None}
             )
             return out
-        if last is None and skipped:
-            raise UpstreamError("model alias is not configured", {"alias": req.model})
         if last is None:
             raise UpstreamTimeout("the model providers did not answer within the chain budget")
         raise last
