@@ -1,0 +1,171 @@
+{
+  "scored_share": 0.3611111111111111,
+  "warning": "only 36% of dimension scores are numeric (thin evidence)",
+  "recommend": "apply",
+  "reason": "held-out cost fell 11% with no extra false GO",
+  "thresholds": {
+    "T_go": 70.0,
+    "T_no": 60.0,
+    "floor": 1.5
+  },
+  "weights": {
+    "startup": {
+      "demand_pain": 25.0,
+      "competition": 20.0,
+      "differentiation": 20.0,
+      "feasibility": 15.0,
+      "risk": 15.0,
+      "learning": 5.0
+    },
+    "portfolio": {
+      "demand_pain": 15.0,
+      "competition": 15.0,
+      "differentiation": 15.0,
+      "feasibility": 25.0,
+      "risk": 10.0,
+      "learning": 20.0
+    },
+    "course_project": {
+      "demand_pain": 10.0,
+      "competition": 10.0,
+      "differentiation": 15.0,
+      "feasibility": 35.0,
+      "risk": 10.0,
+      "learning": 20.0
+    }
+  },
+  "weights_version": "w2",
+  "thresholds_version": "t2",
+  "cv": {
+    "folds": 5,
+    "default_cost": 27.0,
+    "tuned_cost": 24.0,
+    "default_false_go": 0,
+    "tuned_false_go": 0,
+    "gain": 0.1111
+  },
+  "before": {
+    "n": 42,
+    "agreement": 0.381,
+    "kappa": 0.1165,
+    "labels": [
+      "GO",
+      "PIVOT",
+      "NO-GO",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        6
+      ],
+      [
+        0,
+        5,
+        7,
+        5
+      ],
+      [
+        0,
+        0,
+        3,
+        8
+      ]
+    ],
+    "false_go": 0,
+    "false_go_rate": 0.0,
+    "optimistic_go": 0,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 5
+      },
+      "PIVOT": {
+        "precision": 0.16666666666666666,
+        "recall": 0.1111111111111111,
+        "support": 9
+      },
+      "NO-GO": {
+        "precision": 0.5384615384615384,
+        "recall": 0.4117647058823529,
+        "support": 17
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.34782608695652173,
+        "recall": 0.7272727272727273,
+        "support": 11
+      }
+    }
+  },
+  "after": {
+    "n": 42,
+    "agreement": 0.4524,
+    "kappa": 0.203,
+    "labels": [
+      "GO",
+      "PIVOT",
+      "NO-GO",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        6
+      ],
+      [
+        0,
+        2,
+        10,
+        5
+      ],
+      [
+        0,
+        0,
+        3,
+        8
+      ]
+    ],
+    "false_go": 0,
+    "false_go_rate": 0.0,
+    "optimistic_go": 0,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 5
+      },
+      "PIVOT": {
+        "precision": 0.3333333333333333,
+        "recall": 0.1111111111111111,
+        "support": 9
+      },
+      "NO-GO": {
+        "precision": 0.625,
+        "recall": 0.5882352941176471,
+        "support": 17
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.34782608695652173,
+        "recall": 0.7272727272727273,
+        "support": 11
+      }
+    }
+  }
+}
