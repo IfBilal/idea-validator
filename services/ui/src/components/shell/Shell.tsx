@@ -146,23 +146,23 @@ export function Shell() {
         Skip to content
       </a>
       <ScrollChrome />
-      <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-2.5 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between gap-3 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-2.5 backdrop-blur-sm">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
             <Logo />
             Idea Validator
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {items}
           </nav>
         </div>
         <div className="flex items-center gap-1">
-          <span className="mono hidden items-center gap-1.5 pr-2 text-xs text-[var(--muted)] sm:flex" role="status" aria-label={`Engine ${status}`}>
+          <span className="mono hidden items-center gap-1.5 pr-2 text-xs text-[var(--muted)] xl:flex" role="status" aria-label={`Engine ${status}`}>
             <span className={`size-1.5 rounded-sm ${dot}`} aria-hidden /> {status === "checking" ? "checking" : `engine ${status}`}
           </span>
           <Button variant="ghost" className="min-h-9 px-2" onClick={() => setPalette(true)} aria-label="Search (Ctrl+K)">
             <Command size={16} strokeWidth={1.5} aria-hidden />
-            <kbd className="hidden text-xs sm:inline">Ctrl K</kbd>
+            <kbd className="hidden text-xs xl:inline">Ctrl K</kbd>
           </Button>
           <Button variant="ghost" className="min-h-9 px-2" onClick={() => setMethod(true)} aria-label="How the verdict is decided">
             <BookOpen size={16} strokeWidth={1.5} aria-hidden />
@@ -171,11 +171,11 @@ export function Shell() {
             {theme === "dark" ? <Sun size={16} strokeWidth={1.5} aria-hidden /> : <Moon size={16} strokeWidth={1.5} aria-hidden />}
           </Button>
           {authed && (
-            <Button variant="ghost" className="hidden min-h-9 md:inline-flex" onClick={() => setConfirmLogout(true)}>
+            <Button variant="ghost" className="hidden min-h-9 lg:inline-flex" onClick={() => setConfirmLogout(true)}>
               Log out
             </Button>
           )}
-          <Button variant="ghost" className="min-h-9 px-2 md:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
+          <Button variant="ghost" className="min-h-9 px-2 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
             <Menu size={18} strokeWidth={1.5} aria-hidden />
           </Button>
         </div>

@@ -139,7 +139,11 @@ function NextSteps({ card }: { card: SettledCard }) {
           const cause = card.abstention_causes?.[d]?.cause ?? "no_evidence";
           return (
             <li key={d}>
-              <strong>{DIMENSION_LABEL[d]}.</strong> {CAUSE_TEXT[cause] ?? CAUSE_TEXT.no_evidence}
+              <strong>{DIMENSION_LABEL[d]}.</strong>{" "}
+              <span title={abstainBadge(cause).detail} className="mono rounded-md border border-[var(--border-input)] px-2 text-[10px] tracking-wide text-[var(--muted)]">
+                {abstainBadge(cause).label}
+              </span>{" "}
+              {CAUSE_TEXT[cause] ?? CAUSE_TEXT.no_evidence}
               {cause !== "scoring_failed" && <> {NEXT_STEP[d]}</>}
             </li>
           );
