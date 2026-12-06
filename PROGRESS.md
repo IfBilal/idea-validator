@@ -3,6 +3,8 @@
 > Agents: read this second (after CLAUDE.md) at the start of every session and update it at the end of every task.
 > Humans: this is the single place to see where the project is.
 
+> **ALSO YOURS, SAME DEADLINE (Sunday 2026-12-06): the repository `T361/retro-level-generator` (Streamlit + Phaser level generator).** Taimoor returned the whole task to Bilal. Read GitHub issues #1 (your own handover, now assigned to you), #2 (underground generation, and underground with islands and pipes), #3 (front-end audit and refinement on the live deployment) and #4 (final audit document replacing `HANDOVER.md`) in that repository before anything else in this file; each has acceptance criteria. A push to its `main` redeploys the live app: post evidence on issue #1 before merging.
+
 > **2026-12-05 handover to Bilal:** the full state, blockers, open issues and plans are in `docs/handover/HANDOVER.md`. Where it disagrees with the rows below, the handover is newer.
 
 ## State on 2026-12-06 (newest; read this first)
