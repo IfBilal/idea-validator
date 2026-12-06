@@ -5,11 +5,13 @@
 
 > **2026-12-05 handover to Bilal:** the full state, blockers, open issues and plans are in `docs/handover/HANDOVER.md`. Where it disagrees with the rows below, the handover is newer.
 
-## State on 2026-12-06 (newest; read this first)
-- Taimoor handed the project to Bilal (#359). The cluster now runs on Bilal's laptop (one-node kind).
-- Proof run: `docs/report/evidence/final/INDEX.md`. 8 of 10 pinned validations clean; one PIVOT that did not repeat; no GO.
-- Fixed today: #360 profile save, #361 model fallback with unset keys, #362 hours what-if, #363 actions on saved cards.
-- Not done: Discover proof, live deep-search approval, 74-idea tuning run (#259), fine-tuned model as live scorer (#281).
+## State on 2026-12-06 (afternoon; newest, read this first)
+- Handover from Taimoor accepted (#359). The cluster runs on Bilal's laptop (one-node kind); every change since went through a PR reviewed by the other member.
+- Proof run and evidence: `docs/report/evidence/final/INDEX.md`. Metrics regenerated from files: `docs/report/evidence/final/eval-metrics-2026-12-06.md`; `scripts/evidence_check.py` verifies quoted figures in CI.
+- **Labelled set, 74 of 74 valid** on one pinned model: agreement 33.8% (kappa 0.08) against 48.6% for always NO-GO, GO recall 0 of 10. Worse than a constant answer. A repeat of the PIVOT items gave 7 of 10 identical verdicts and two GOs, one of them false.
+- Fixed today: profile save (#360), model fallback with unset keys (#361), hours what-if (#362), actions on saved cards (#363), Gemini model ids (#365), token-window queueing (#366), Gemini reply room (#368), touch targets (#374).
+- The old trained model (scorer-lora v1) is loaded in the cluster and answers first, hosted models as fallback; its 74-idea result is recorded when finished (`eval/results/run74-localfirst-2026-12-06/`).
+- Not done: a confirmed GO or PIVOT; retraining the model; the budget-approval step triggering live (it needs fewer than 3 sources); feasibility/learning search queries and a bigger corpus; a screen-reader pass.
 - The rows below predate this section.
 
 ## Status
