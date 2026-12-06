@@ -90,9 +90,9 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m9",
         "replicas": 2,
         "secrets": [],
-        # nested timeouts: scorer local 180 s + hosted chain 150 s = 330 s < this 360 s < the orchestrator's 420 s
+        # nested timeouts: scorer local 840 s + hosted chain 150 s = 990 s < this 1000 s < the orchestrator's 1100 s
         # (config/budgets.yaml timeouts_s.scorer). Equal timeouts made every layer give up at the same instant.
-        "extra_env": {"SCORER_TIMEOUT_S": "360"},
+        "extra_env": {"SCORER_TIMEOUT_S": "1000"},
     },
     "scorer": {
         "module": "m10",
@@ -105,11 +105,13 @@ SERVICES: dict[str, dict[str, Any]] = {
             # hosted-default, not hosted-qwen: under real use qwen answers 429 and the scorers abstain
             # (2026-11-30: with hosted-qwen every dimension abstained, with hosted-default 5 of 6 scored)
             "MODEL_NAME": "hosted-default",
-            # local-first only after a GGUF has been copied in (scripts/load_local_model.sh) and the
-            # CPU can decode it in time; on the 12-core laptop it could not, so hosted stays first
-            "LOCAL_LLM_URL": "",
-            "LOCAL_MODEL_NAME": "llama-3.2-3b-instruct-q4",
-            "LOCAL_TIMEOUT_S": "180",
+            # local-first (requirement M10): the fine-tuned model answers first, the hosted alias above is the
+            # fallback. The GGUF is copied in with scripts/load_local_model.sh; until it is there M10 sees
+            # "unavailable" at once and the hosted alias answers. 840 s: measured 2026-12-06, six scorer@v5 prompts
+            # of about 2,900 tokens cost about 125 s each on 10 CPUs (prompt 40 tokens/s, answer 5 tokens/s).
+            "LOCAL_LLM_URL": "http://llm-local:8080",
+            "LOCAL_MODEL_NAME": "scorer-lora@v1",
+            "LOCAL_TIMEOUT_S": "840",
         },
     },
     "verdict": {"module": "m11", "replicas": 2, "secrets": []},
@@ -704,7 +706,7 @@ def _statefulset(name: str) -> str:
             "args": [
                 "until [ -f /models/model.gguf ]; do sleep 5; done; "
                 "exec /app/llama-server -m /models/model.gguf --host 0.0.0.0 --port 8080 "
-                "-c 24576 -np 6 -t 4 --no-webui"
+                "-c 24576 -np 6 -t 10 --no-webui"
             ],
             "startupProbe": {  # liveness waits until the model has been copied in and has loaded
                 "httpGet": {"path": "/health", "port": 8080},
@@ -746,8 +748,10 @@ def _statefulset(name: str) -> str:
         "image": d["image"],
         "ports": [{"name": "data", "containerPort": d["port"]}],
         "resources": {
-            "requests": {"cpu": "50m", "memory": "128Mi"},
-            "limits": {"cpu": "4" if name == "llm-local" else "500m", "memory": memory},
+            "requests": {"cpu": "4" if name == "llm-local" else "50m", "memory": "128Mi"},
+            # measured 2026-12-06: one 2,700-token scoring prompt takes 95 s at 4 CPUs (29 tokens/s); the
+            # fine-tuned model is the scorer, so it gets the CPUs (10 of the laptop's 12)
+            "limits": {"cpu": "10" if name == "llm-local" else "500m", "memory": memory},
         },
         "securityContext": common_sc,
         **container,
