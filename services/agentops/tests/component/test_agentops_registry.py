@@ -47,7 +47,7 @@ async def test_registry_lists_every_version_with_hashes(tmp_path: Path) -> None:
         "rubric_set": "r1",
         "budgets": "b3",
         "prompts": "p9",
-        "llm": "l16",
+        "llm": "l17",
     }
     assert {m["alias"] for m in body["models"]} >= {"hosted-default"}
     assert all(len(m["sha256"]) == 64 and "api_key" not in str(m) for m in body["models"])
