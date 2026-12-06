@@ -146,7 +146,7 @@ export function Shell() {
         Skip to content
       </a>
       <ScrollChrome />
-      <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between gap-3 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-2.5 backdrop-blur-sm">
+      <header className="app-header sticky top-0 z-30 -mx-4 flex items-center justify-between gap-3 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-2.5 backdrop-blur-sm">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
             <Logo />
@@ -185,7 +185,7 @@ export function Shell() {
           <Outlet />
         </ErrorBoundary>
       </main>
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] py-4 text-xs text-[var(--muted)]">
+      <footer className="app-footer flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] py-4 text-xs text-[var(--muted)]">
         <span>Decision support, not a prediction of success.</span>
         <button type="button" className="underline" onClick={() => setMethod(true)}>
           How the verdict is decided

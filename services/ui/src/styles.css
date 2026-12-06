@@ -166,8 +166,8 @@
     --pivot: #78350f;
     --nogo: #7f1d1d;
   }
-  header,
-  footer,
+  .app-header,
+  .app-footer,
   .no-print,
   canvas,
   [data-no-print] {
