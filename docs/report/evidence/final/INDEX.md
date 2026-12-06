@@ -1,5 +1,43 @@
 # Proof index (PDF sections 2, 4 to 6 and Guide 7 to 9)
 
+## Proof run of 2026-12-06 (Bilal's laptop, newer than everything below)
+
+Run by Claude Code (an AI) for Bilal; no human has re-checked these rows. Cluster: one-node kind, built from a clean
+checkout of `main`: tag `1b1f69f`, then all services at `7dea7ed`; later single services were replaced for fixes
+(`tools` at the #361 fix, `ui` at a local merge of the #362 and #363 branches). Local scorer off, `ingest-raw` suspended,
+knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this folder.
+
+| Item | Status | File | What it does not show |
+|---|---|---|---|
+| Cluster from scratch: 14 services, smoke, network policy | shown | outputs/cluster-1b1f69f-up.txt, outputs/cluster-7dea7ed-up.txt | a second machine; Jenkins (not run) |
+| 10 validations back to back on one pinned model (`gpt-oss-120b`, no fallback) | **8 of 10 ok**, 2 `scorer_error` (daily limit); 7 INSUFFICIENT_EVIDENCE, 1 PIVOT; 12 of 48 dimensions scored on ok rows | `eval/results/proof10-1b1f69f-gptoss120b-2026-12-06.rows.jsonl` | 10 of 10 |
+| Repeat of the PIVOT (D016) on the same model | **did not repeat** (INSUFFICIENT_EVIDENCE) | handread-2026-12-06.md, cards/ | any confirmed GO or PIVOT |
+| D021, D022 on `main` | no result (rate limited) | `eval/results/repeat1-7dea7ed-2026-12-06.rows.jsonl` | |
+| U1 sign up, profile | shown; a Save bug was found and fixed (#360) | screens-2026-12-06/u1-profile.png | that a changed profile changes a later recommendation |
+| U2 Discover | **not shown**: free quota did not allow it | | everything |
+| U3 live run, trace | shown | screens-2026-12-06/u3-live.png, u-trace.png | |
+| U4 approval of a deep search | **not shown and practically unreachable**: a deeper search is offered only under 3 sources or 2 platforms, which this corpus does not produce; at default budgets the estimate (0.016 USD) is also under the approval threshold (0.05) | component tests only | a live approval |
+| U5 clarifying question | not seen in today's runs | `docs/screenshots/extra-clarifying-question.png` (earlier) | on this tag |
+| U6 verdict card | shown: PIVOT (unconfirmed) and NO-GO from the hours gate | screens-2026-12-06/u6-card-pivot-d016.png, nogo-card.png | a GO |
+| U7 what-if gives version 2 | shown; the hours what-if was found to be ineffective and removed (#362) | screens-2026-12-06/u7-versions.png, u7-v2-card.png | a what-if that changes a verdict |
+| U8 challenge a claim | shown on a saved card (needs #363): claim defended, verdict unchanged | screens-2026-12-06/u8-saved-pivot-card.png, u8-challenge-done.png | a successful challenge; the defended claim contains an absence statement |
+| U9 history and compare | shown | screens-2026-12-06/u9-history.png, u9-compare.png | |
+| U10 why there is no score | shown live: scoring failed, and claim removed | screens-2026-12-06/u10-scoring-failed-live.png, u10-claim-removed-live.png | |
+| lint, typecheck, verdict tests, 6,076 tests, 314 UI tests, retrieval gate | shown (exit 0, on `1b1f69f`) | outputs/tests-1b1f69f.txt | |
+| Fresh clone of `main` from GitHub | shown (exit 0) | outputs/fresh-clone-1b1f69f.txt | compose, kubeconform, kube-linter skipped (not installed) |
+| Search latency, idle cluster | hybrid+rerank p95 164 ms | outputs/search-latency-1b1f69f.json | under load |
+| Resources under load, HPA 2 to 4 | shown | outputs/resources-1b1f69f.txt, outputs/hpa-1b1f69f.txt | |
+| Seed run twice, no duplicates | shown (0 added, 2,837 unchanged) | outputs/seed-rerun-1b1f69f.txt | |
+| `rollout undo` after a bad image | shown | outputs/rollout-undo-1b1f69f.txt | |
+| Drift report Job, CronJobs | shown (no flags: no drift data yet) | outputs/drift-report-1b1f69f.txt | |
+| 74-idea tuning run, `make eval` | **not run** (about 1.1M tokens; free quota) | | before and after matrices |
+| Fine-tuned model as live scorer | **not done** | | requirement M10 stays partial |
+
+Bugs found by this run and fixed: profile Save lost the click (#360); M5 answered 502 without trying when optional keys
+were unset (#361); the hours what-if could not change hours (#362); saved cards offered no challenge or what-if (#363).
+
+## Earlier index (2026-12-05, Taimoor's cluster)
+
 One reader (Taimoor's agent). Tag on the cluster: **a92f244** (main + #325 + #328; all 14 deployments; config from git through `scripts/deploy.sh`; no Kaggle tunnel, no hand-patched ConfigMap). Status words: **shown** (a file or screenshot from this tag), **fails** (tried, did not work), **not tried**. The last column says what the evidence does not show. Rows are updated as steps finish; a row with no file is not shown.
 
 ## User features (PDF section 2), in the browser on the cluster

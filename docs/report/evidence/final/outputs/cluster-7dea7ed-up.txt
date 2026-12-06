@@ -1,0 +1,58 @@
+Redeploy of main 7dea7ed (1b1f69f plus the profile save fix #360) as one tag on every service, Bilal's laptop, 2026-12-06 02:09 PKT. Run by Claude Code.
+== smoke
+app-secrets: 0 key(s) created, 22 kept (names only: ADMIN_TOKEN, DATABASE_URL, EVAL_PASSWORD, EVAL_USER, GEMINI_API_KEY, GITHUB_TOKEN, GROQ_API_KEY, INGEST_TOKEN, INTERNAL_TOKEN, JWT_SECRET, OPENROUTER_API_KEY, POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, PRODUCTHUNT_TOKEN, REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDIS_PASSWORD, REDIS_URL, TOOLS_REDIS_PASSWORD, TOOLS_REDIS_URL, ZAI_API_KEY)
+PASS  save a profile (200)
+PASS  profile read back from Postgres: 10 course_project
+SMOKE TEST PASSED
+== images
+agentops localhost:5001/agentops:7dea7ed
+analyst localhost:5001/analyst:7dea7ed
+critic localhost:5001/critic:7dea7ed
+gateway localhost:5001/gateway:7dea7ed
+ideation localhost:5001/ideation:7dea7ed
+kb localhost:5001/kb:7dea7ed
+orchestrator localhost:5001/orchestrator:7dea7ed
+profile localhost:5001/profile:7dea7ed
+scorer localhost:5001/scorer:7dea7ed
+scouts localhost:5001/scouts:7dea7ed
+tools localhost:5001/tools:7dea7ed
+ui localhost:5001/ui:7dea7ed
+validators localhost:5001/validators:7dea7ed
+verdict localhost:5001/verdict:7dea7ed
+== network policy test
+== internet egress: only tools ==
+PASS  tools -> api.github.com (M5 may reach the internet)
+PASS  kb -> api.github.com blocked
+PASS  gateway -> api.github.com blocked
+PASS  validators -> api.github.com blocked
+PASS  scorer -> api.github.com blocked
+PASS  ideation -> api.github.com blocked
+== internal edges: closed unless on the call list ==
+PASS  gateway -> profile (reach)
+PASS  orchestrator -> verdict (reach)
+PASS  validators -> scorer (reach)
+PASS  scorer -> tools (reach)
+PASS  gateway -> verdict (block)
+PASS  scouts -> verdict (block)
+PASS  kb -> orchestrator (block)
+PASS  tools -> kb (block)
+PASS  critic -> scorer (block)
+PASS  control: a probe that cannot run is neither blocked nor reached
+NETPOL TEST PASS
+netpol rc 0
+== replicas
+deployment.apps/agentops 1/1 1
+deployment.apps/analyst 1/1 1
+deployment.apps/critic 1/1 1
+deployment.apps/gateway 2/2 2
+deployment.apps/ideation 1/1 1
+deployment.apps/kb 1/1 1
+deployment.apps/orchestrator 1/1 1
+deployment.apps/profile 1/1 1
+deployment.apps/scorer 1/1 1
+deployment.apps/scouts 1/1 1
+deployment.apps/tools 1/1 1
+deployment.apps/ui 1/1 1
+deployment.apps/validators 1/1 1
+deployment.apps/verdict 2/2 2
+horizontalpodautoscaler.autoscaling/gateway Deployment/gateway cpu:

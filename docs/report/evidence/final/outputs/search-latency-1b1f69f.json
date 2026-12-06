@@ -1,0 +1,15 @@
+{
+  "measured": "Bilal's laptop, one-node kind, tag 1b1f69f, 2026-12-06, idle cluster",
+  "hybrid": {
+    "calls": 54,
+    "p50_ms": 22,
+    "p95_ms": 27,
+    "max_ms": 28
+  },
+  "hybrid_rerank": {
+    "calls": 54,
+    "p50_ms": 140,
+    "p95_ms": 164,
+    "max_ms": 187
+  }
+}

@@ -1,0 +1,15 @@
+Bilal's laptop, one-node kind, image tag 1b1f69f (ui dc74322), 2026-12-06
+job.batch/drift-now created
+job.batch/drift-now condition met
+{"flags": [], "generated_at": "2026-12-05T20:40:15.065874+00:00"}
+
+NAME                  SCHEDULE        TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+agentops-retention    30 3 * * *      <none>     False     0        <none>          72m
+drift-report          20 5 * * *      <none>     False     0        <none>          72m
+ingest-raw            40 4 * * *      <none>     True      0        <none>          72m
+scout-github          30 */12 * * *   <none>     False     0        <none>          72m
+scout-hackernews      0 */6 * * *     <none>     False     0        <none>          72m
+scout-lobsters        45 */6 * * *    <none>     True      0        <none>          72m
+scout-producthunt     0 3 * * *       <none>     True      0        <none>          72m
+scout-reddit          15 */6 * * *    <none>     True      0        <none>          72m
+scout-stackexchange   0 4 * * *       <none>     False     0        <none>          72m

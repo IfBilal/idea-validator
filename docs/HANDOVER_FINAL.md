@@ -1,3 +1,5 @@
+> **Superseded** by `docs/handover/HANDOVER.md` (2026-12-05) and the 2026-12-06 section of `PROGRESS.md`.
+
 # Final handover, 2026-11-30: what is left, who it is on, and the exact state
 
 Read this together with `docs/HANDOFF_2026-11-29.md` (full context, access by name, lessons) and `docs/audits/2026-11-29/`.

@@ -1,0 +1,18 @@
+Bilal's laptop, one-node kind, image tag 1b1f69f (ui dc74322), 2026-12-06
+deployment.apps/verdict
+REVISION  CHANGE-CAUSE
+1         <none>
+
+deployment.apps/verdict image updated
+verdict-68d5d75cd8-4xjnp        0/1     ImagePullBackOff   0             25s
+verdict-895f9c6-5752f           1/1     Running            0             72m
+verdict-895f9c6-sc9ct           1/1     Running            0             72m
+-- smoke of verdict health while the bad rollout is pending
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+verdict   2/2     1            2           72m
+deployment.apps/verdict rolled back
+deployment "verdict" successfully rolled out
+verdict-68d5d75cd8-4xjnp        0/1     Terminating   0             25s
+verdict-895f9c6-5752f           1/1     Running       0             72m
+verdict-895f9c6-sc9ct           1/1     Running       0             72m
+localhost:5001/verdict:1b1f69f

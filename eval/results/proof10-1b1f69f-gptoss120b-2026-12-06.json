@@ -1,0 +1,610 @@
+{
+  "summary": {
+    "ideas_planned": 10,
+    "ideas_run": 10,
+    "ideas_ok": 8,
+    "ideas_not_run": 0,
+    "errors": {
+      "scorer_error": 2
+    },
+    "error_rows": [
+      {
+        "id": "D021",
+        "error": "scorer_error"
+      },
+      {
+        "id": "D022",
+        "error": "scorer_error"
+      }
+    ],
+    "dimensions_scored": 12,
+    "dimensions_possible": 48,
+    "share_scored": 0.25,
+    "scored_by_dimension": {
+      "demand_pain": 0,
+      "competition": 2,
+      "differentiation": 0,
+      "feasibility": 4,
+      "risk": 5,
+      "learning": 1
+    },
+    "abstentions_by_reason": {
+      "model_or_gate_no_evidence": 29,
+      "claim_removed": 7
+    },
+    "claims_removed_by_rule": {
+      "quote is not about this idea": 6,
+      "name not in cited evidence": 1
+    },
+    "claims_total": 19,
+    "verdicts": {
+      "INSUFFICIENT_EVIDENCE": 7,
+      "PIVOT": 1
+    },
+    "seconds_mean": 242.1,
+    "tokens_mean": 28064,
+    "cost_usd_total": 0.03803,
+    "scorer_models": {
+      "hosted-default": 48
+    },
+    "ideas_sha256": "f947aef2ad9521a36dfb378db51b6d57d0d8c216e1087d40204bfb6977452a20",
+    "image_tag": "1b1f69f",
+    "scorer_model": "hosted-default",
+    "date": "2026-12-06"
+  },
+  "rows": [
+    {
+      "id": "D001",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_b48aa17419a0",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The effort fits within ~90% of available hours and required skills are partially covered, with some learning needed. Existing habit\u2011tracking and health\u2011tracking apps show the technical approach is fea"
+        },
+        "risk": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The app handles personal health data, triggering compliance requirements (e.g., HIPAA) which constitute a significant risk. No platform\u2011specific API dependence reduces other concerns. [model 2.0, prio"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 189.4,
+      "tokens": 24032,
+      "cost_usd": 0.0040659
+    },
+    {
+      "id": "D003",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_557e9eaf4cd3",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "risk": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The tool would handle student lecture recordings, which may contain personal information protected by FERPA, creating a significant privacy risk. [model 2.0, prior 5.0, alpha 0.6]"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 241.6,
+      "tokens": 29564,
+      "cost_usd": 0.004985025
+    },
+    {
+      "id": "D005",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_31faeabe7ac9",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 245.6,
+      "tokens": 30151,
+      "cost_usd": 0.005048925
+    },
+    {
+      "id": "D006",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_61588943b82a",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [
+        "quote is not about this idea",
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 289.9,
+      "tokens": 31089,
+      "cost_usd": 0.0052473
+    },
+    {
+      "id": "D008",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_839de1144158",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": 4.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "There are a couple of small, niche tools that already address similar tasks, indicating limited early competition but no dominant player. [model 4.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Effort is well within available hours and the core tech exists, but the skill gap suggests learning one new area. [model 4.0, prior 3.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Processing scanned receipts involves personal financial data, raising compliance concerns. The evidence flags handling of sensitive personal information as a risk. [model 2.0, prior 5.0, alpha 0.6]"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [
+        "name not in cited evidence"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 241.6,
+      "tokens": 27802,
+      "cost_usd": 0.005058225
+    },
+    {
+      "id": "D010",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_e6f389479be0",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "claim_removed",
+          "reason": "abstained: claim not supported by its evidence"
+        },
+        "risk": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 1,
+      "claims_removed": [
+        "quote is not about this idea"
+      ],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 249.6,
+      "tokens": 31278,
+      "cost_usd": 0.00506445
+    },
+    {
+      "id": "D013",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_e250611981df",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 3.5,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Effort is well within available hours and compute fits, but the team lacks proven Urdu\u2011language generation experience, requiring modest learning. [model 4.0, prior 3.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": 4.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The service processes tenants' rent payment data, which is sensitive personal information, requiring consent and compliance with privacy policies. This creates a moderate risk that can be mitigated wi"
+        },
+        "learning": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        }
+      },
+      "claims_total": 2,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 237.6,
+      "tokens": 22715,
+      "cost_usd": 0.003825975
+    },
+    {
+      "id": "D016",
+      "category": "small",
+      "status": "ok",
+      "error": null,
+      "run_id": "run_4aef46f30e30",
+      "verdict": "PIVOT",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "There are several existing flashcard apps, indicating a competitive landscape but no single dominant player. [model 2.0, prior 4.0, alpha 0.6]"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": 4.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Existing open\u2011source flashcard projects demonstrate the technical feasibility, and the required skills match the profile. [model 5.0, prior 3.0, alpha 0.6]"
+        },
+        "risk": {
+          "score": 3.0,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "Handling student highlights may involve personal education records, triggering FERPA and COPPA requirements, which are significant legal concerns. [model 2.0, prior 5.0, alpha 0.6]"
+        },
+        "learning": {
+          "score": 1.5,
+          "model": "hosted-default",
+          "why": null,
+          "reason": "The idea reuses existing flashcard and markdown concepts, offering modest new learning for a portfolio but limited novelty. [model 2.0, prior 1.0, alpha 0.6]"
+        }
+      },
+      "claims_total": 4,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 6
+      },
+      "seconds": 241.5,
+      "tokens": 27879,
+      "cost_usd": 0.004734675
+    },
+    {
+      "id": "D021",
+      "category": "crowded",
+      "status": "error",
+      "error": "scorer_error",
+      "run_id": "run_43da3b68ac74",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "competition": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "hosted-default",
+          "why": "model_or_gate_no_evidence",
+          "reason": "no evidence"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "risk": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "learning": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        }
+      },
+      "claims_total": 0,
+      "claims_removed": [],
+      "scorer_models": {
+        "hosted-default": 2,
+        "unavailable": 4
+      },
+      "seconds": 181.2,
+      "tokens": 6046,
+      "cost_usd": 0.00096765
+    },
+    {
+      "id": "D022",
+      "category": "crowded",
+      "status": "error",
+      "error": "scorer_error",
+      "run_id": "run_afd3ea84d147",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "scores": {
+        "demand_pain": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "competition": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "differentiation": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "feasibility": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "risk": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        },
+        "learning": {
+          "score": null,
+          "model": "unavailable",
+          "why": "scoring_failed",
+          "reason": "scorer error: RATE_LIMITED: http://scorer:8000 returned HTTP 429"
+        }
+      },
+      "claims_total": 0,
+      "claims_removed": [],
+      "scorer_models": {
+        "unavailable": 6
+      },
+      "seconds": 177.1,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  ]
+}

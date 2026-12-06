@@ -1,0 +1,12 @@
+Bilal's laptop, one-node kind, image tag 1b1f69f (ui dc74322), 2026-12-06
+second run of the seed Job on a seeded KB
+job.batch "seed" deleted from idea-validator namespace
+sha256:c5da82609dc5e727b5347ca8e5e368481d19aa5e8dda66af783f1498cdd0dcc7
+localhost:5001/ingestion:1b1f69f
+deployment "kb" successfully rolled out
+job.batch/seed created
+job.batch/seed condition met
+{"added": 0, "added_by_source": {}, "dropped": 0, "duplicates": 0, "error": null, "id_mismatches": 0, "planned": 2837, "posted": 2837, "read": 2836, "rejected": 0, "rejection_examples": [], "resumed_from": 0, "run_id": "restore", "status": "ok", "unchanged": 2837, "updated": 0}
+job.batch/seed condition met
+{"added": 0, "added_by_source": {}, "dropped": 0, "duplicates": 0, "error": null, "id_mismatches": 0, "planned": 2837, "posted": 2837, "read": 2836, "rejected": 0, "rejection_examples": [], "resumed_from": 0, "run_id": "restore", "status": "ok", "unchanged": 2837, "updated": 0}
+{"cards":2850,"chunks":3231,"by_source":{"hackernews":1039,"github":1007,"stackexchange":790,"policy":14},"by_kind":{"complaint":6,"request":784,"product":1039,"discussion":14,"repo":1007},"last_ingested_at":{"hackernews":"2026-12-05T20:39:43.003176Z","github":"2026-12-05T20:39:43.010085Z","stackexc

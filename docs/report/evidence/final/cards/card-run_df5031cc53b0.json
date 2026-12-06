@@ -1,0 +1,702 @@
+{
+ "run_id": "run_df5031cc53b0",
+ "kind": "validate",
+ "state": "succeeded",
+ "progress": {
+  "step": "CARD"
+ },
+ "spent": {
+  "cost_usd": 0.004354575,
+  "tokens": 24779,
+  "pages": 0,
+  "steps": 18
+ },
+ "budget": {
+  "max_cost_usd": 0.05,
+  "max_tokens": 60000,
+  "max_pages": 30,
+  "max_steps": 80
+ },
+ "pending_question": null,
+ "pending_approval": null,
+ "result": {
+  "idea_id": "b72a87d9-f268-4073-adeb-fd300d775f77",
+  "version": 1,
+  "run_id": "run_df5031cc53b0",
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "stability": "STABLE",
+  "score": null,
+  "confidence": null,
+  "gates": {
+   "evidence": "pass",
+   "feasibility": "pass",
+   "risk": "pass",
+   "duplicate": "pass"
+  },
+  "weights": {
+   "demand_pain": 15.0,
+   "competition": 15.0,
+   "differentiation": 15.0,
+   "feasibility": 25.0,
+   "risk": 10.0,
+   "learning": 20.0
+  },
+  "thresholds": {
+   "T_go": 70.0,
+   "T_no": 50.0,
+   "floor": 1.5
+  },
+  "scores": [
+   {
+    "dimension": "demand_pain",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "n_sources": 27,
+     "n_platforms": 4,
+     "complaint_count": 5,
+     "trend_growth": 0.0,
+     "recency_share": 0.4286
+    },
+    "reason": "no evidence",
+    "rubric_version": "demand_pain@v1",
+    "model": "hosted-default",
+    "abstained": true,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "competition",
+    "score": 3.5,
+    "confidence": 0.78,
+    "evidence_ids": [
+     "card_dd49ace6#c0",
+     "card_edf73305#c0",
+     "card_adabf18f#c0"
+    ],
+    "features": {
+     "n_competitors": 0,
+     "competitor_strength": 0.0,
+     "niche_saturation": 0.7394,
+     "feature_prior": 4.0,
+     "model_score": 3.0,
+     "alpha_model": 0.6
+    },
+    "reason": "There are multiple existing flashcard tools, some open\u2011source and markdown\u2011based, indicating a competitive landscape but no single dominant player for the e\u2011book highlight use\u2011case. [model 3.0, prior 4.0, alpha 0.6]",
+    "rubric_version": "competition@v1",
+    "model": "hosted-default",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "differentiation",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "max_similarity": 0.273,
+     "unaddressed_gap_count": 0,
+     "complaint_count": 5
+    },
+    "reason": "no evidence",
+    "rubric_version": "differentiation@v1",
+    "model": "hosted-default",
+    "abstained": true,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "feasibility",
+    "score": 3.5,
+    "confidence": 0.6,
+    "evidence_ids": [
+     "card_adabf18f#c0",
+     "card_edf73305#c0"
+    ],
+    "features": {
+     "available_hours": 240,
+     "estimated_effort_hours": 75.0,
+     "skill_overlap": 0.5,
+     "compute_fit": true,
+     "feature_prior": 3.0,
+     "model_score": 4.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The effort (75\u202fh) is well within 70% of the 240\u202fh available and only modest new skills (e.g., e\u2011book parsing) are needed. Existing open\u2011source flashcard projects demonstrate technical feasibility. [model 4.0, prior 3.0, alpha 0.6]",
+    "rubric_version": "feasibility@v1",
+    "model": "hosted-default",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "risk",
+    "score": 3.0,
+    "confidence": 0.6,
+    "evidence_ids": [
+     "card_d1e6944b#c0",
+     "card_1a27579e#c0"
+    ],
+    "features": {
+     "risk_flags": [],
+     "platform_dependency": false,
+     "feature_prior": 5.0,
+     "model_score": 2.0,
+     "alpha_model": 0.6
+    },
+    "reason": "The app would process student highlights, which may contain copyrighted text and personal education records, raising FERPA and copyright concerns. [model 2.0, prior 5.0, alpha 0.6]",
+    "rubric_version": "risk@v1",
+    "model": "hosted-default",
+    "abstained": false,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   },
+   {
+    "dimension": "learning",
+    "score": null,
+    "confidence": 0.0,
+    "evidence_ids": [],
+    "features": {
+     "skill_novelty": 0,
+     "cv_signal": 0.25,
+     "skill_overlap": 0.5
+    },
+    "reason": "no evidence",
+    "rubric_version": "learning@v1",
+    "model": "hosted-default",
+    "abstained": true,
+    "adjusted_by_challenge": 0.0,
+    "fallback": false,
+    "facts": null,
+    "assessment": null
+   }
+  ],
+  "weakest_dimension": null,
+  "what_would_make_go": [],
+  "sensitivity": {
+   "runs": 0,
+   "flipped": 0,
+   "flips": [],
+   "note": "decided before scoring (gate / abstention / confidence)"
+  },
+  "reasons": [
+   "3 of 3 unscored dimensions: found nothing in the knowledge base that bears on it"
+  ],
+  "missing": [
+   "demand pain: found nothing in the knowledge base that bears on it",
+   "differentiation: found nothing in the knowledge base that bears on it",
+   "learning: found nothing in the knowledge base that bears on it"
+  ],
+  "versions": {
+   "engine": "m11@v2",
+   "rubrics": "r1",
+   "profile_weights": "w1"
+  },
+  "claims": [
+   {
+    "claim_id": "cl_competition",
+    "text": "There are multiple existing flashcard tools, some open\u2011source and markdown\u2011based, indicating a competitive landscape but no single dominant player for the e\u2011book highlight use\u2011case.",
+    "evidence_ids": [
+     "card_dd49ace6#c0",
+     "card_edf73305#c0",
+     "card_adabf18f#c0"
+    ],
+    "dimension": "competition",
+    "facts": [
+     {
+      "evidence_id": "card_dd49ace6#c0",
+      "quote": "Olumino, a Markdown notes and spaced repetition app I was inspired by Mochi and Anki, but wanted to make something that\u2019s a mix of the two."
+     },
+     {
+      "evidence_id": "card_edf73305#c0",
+      "quote": "kirill-markin/flashcards-open-source-app AI-powered flashcards app built for serious daily study on iOS, MacOS, Android, and the web."
+     },
+     {
+      "evidence_id": "card_adabf18f#c0",
+      "quote": "DecksMD \u2013 Native Markdown flashcards for your Markdown vault I built this app to train myself of languages and studies after being dissatisfied with current flashcards apps."
+     }
+    ],
+    "known_numbers": [
+     27.0,
+     4.0,
+     5.0,
+     0.0,
+     0.4286,
+     0.7394,
+     0.273,
+     0.5,
+     240.0,
+     75.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     11.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "Olumino, a Markdown notes and spaced repetition app I was inspired by Mochi and Anki, but wanted to make something that\u2019s a mix of the two.",
+    "checked_evidence_ids": [
+     "card_dd49ace6#c0",
+     "card_edf73305#c0",
+     "card_adabf18f#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_dd49ace6#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_edf73305#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_adabf18f#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_feasibility",
+    "text": "The effort (75\u202fh) is well within 70% of the 240\u202fh available and only modest new skills (e.g., e\u2011book parsing) are needed. Existing open\u2011source flashcard projects demonstrate technical feasibility.",
+    "evidence_ids": [
+     "card_adabf18f#c0",
+     "card_edf73305#c0"
+    ],
+    "dimension": "feasibility",
+    "facts": [
+     {
+      "evidence_id": "card_adabf18f#c0",
+      "quote": "DecksMD \u2013 Native Markdown flashcards for your Markdown vault I built this app to train myself of languages and studies after being dissatisfied with current flashcards apps."
+     },
+     {
+      "evidence_id": "card_edf73305#c0",
+      "quote": "kirill-markin/flashcards-open-source-app AI-powered flashcards app built for serious daily study on iOS, MacOS, Android, and the web."
+     }
+    ],
+    "known_numbers": [
+     27.0,
+     4.0,
+     5.0,
+     0.0,
+     0.4286,
+     0.7394,
+     0.273,
+     0.5,
+     240.0,
+     75.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     11.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "DecksMD \u2013 Native Markdown flashcards for your Markdown vault I built this app to train myself of languages and studies after being dissatisfied with current flashcards apps.",
+    "checked_evidence_ids": [
+     "card_adabf18f#c0",
+     "card_edf73305#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_adabf18f#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_edf73305#c0",
+      "ok": true,
+      "reason": "ok"
+     }
+    ],
+    "removed": false
+   },
+   {
+    "claim_id": "cl_risk",
+    "text": "The app would process student highlights, which may contain copyrighted text and personal education records, raising FERPA and copyright concerns.",
+    "evidence_ids": [
+     "card_d1e6944b#c0",
+     "card_1a27579e#c0"
+    ],
+    "dimension": "risk",
+    "facts": [
+     {
+      "evidence_id": "card_d1e6944b#c0",
+      "quote": "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student."
+     },
+     {
+      "evidence_id": "card_1a27579e#c0",
+      "quote": "Accordingly, you cannot claim copyright to another's work, no matter how much you change it, unless you have the owner's consent."
+     }
+    ],
+    "known_numbers": [
+     27.0,
+     4.0,
+     5.0,
+     0.0,
+     0.4286,
+     0.7394,
+     0.273,
+     0.5,
+     240.0,
+     75.0,
+     0.25,
+     10.0,
+     12.0,
+     2.0,
+     11.0,
+     120.0
+    ],
+    "supported": true,
+    "reason": "ok",
+    "supporting_quote": "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student.",
+    "checked_evidence_ids": [
+     "card_d1e6944b#c0",
+     "card_1a27579e#c0"
+    ],
+    "fact_results": [
+     {
+      "evidence_id": "card_d1e6944b#c0",
+      "ok": true,
+      "reason": "ok"
+     },
+     {
+      "evidence_id": "card_1a27579e#c0",
+      "ok": false,
+      "reason": "quote is not in the cited card"
+     }
+    ],
+    "removed": false
+   }
+  ],
+  "challenge_log": [],
+  "cache_hit": false,
+  "evidence": {
+   "card_dd49ace6#c0": {
+    "evidence_id": "card_dd49ace6#c0",
+    "card_id": "card_dd49ace6",
+    "quote": "Olumino, a Markdown notes and spaced repetition app I was inspired by Mochi and Anki, but wanted to make something that\u2019s a mix of the two.",
+    "source": "hackernews",
+    "url": "https://olumino.app/",
+    "retrieved_at": "2026-12-06T00:36:01.408002Z",
+    "score": -5.541633129119873,
+    "rank": 1,
+    "card_name": "Olumino, a Markdown notes and spaced repetition app",
+    "published_at": "2026-11-26",
+    "niche": null
+   },
+   "card_edf73305#c0": {
+    "evidence_id": "card_edf73305#c0",
+    "card_id": "card_edf73305",
+    "quote": "kirill-markin/flashcards-open-source-app AI-powered flashcards app built for serious daily study on iOS, MacOS, Android, and the web.",
+    "source": "github",
+    "url": "https://github.com/kirill-markin/flashcards-open-source-app",
+    "retrieved_at": "2026-12-06T00:36:01.087005Z",
+    "score": -2.0336062908172607,
+    "rank": 1,
+    "card_name": "kirill-markin/flashcards-open-source-app",
+    "published_at": "2026-03-02",
+    "niche": "android"
+   },
+   "card_d1e6944b#c0": {
+    "evidence_id": "card_d1e6944b#c0",
+    "card_id": "card_d1e6944b",
+    "quote": "(B) With respect to this subsection, personal information shall only be transferred to a third party on the condition that such party will not permit any other party to have access to such information without the written consent of the parents of the student. shall be prohibited from permitting",
+    "source": "policy",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title20/html/USCODE-2023-title20-chap31-subchapIII-part4-sec1232g.htm",
+    "retrieved_at": "2026-12-06T00:36:01.310248Z",
+    "score": -8.96023941040039,
+    "rank": 1,
+    "card_name": "US Code: FERPA, 20 USC 1232g (student education records, schools)",
+    "published_at": null,
+    "niche": "policy"
+   },
+   "card_adabf18f#c0": {
+    "evidence_id": "card_adabf18f#c0",
+    "card_id": "card_adabf18f",
+    "quote": "DecksMD \u2013 Native Markdown flashcards for your Markdown vault I built this app to train myself of languages and studies after being dissatisfied with current flashcards apps.",
+    "source": "hackernews",
+    "url": "https://decksmd.app/",
+    "retrieved_at": "2026-12-06T00:36:01.213892Z",
+    "score": -2.3448486328125,
+    "rank": 2,
+    "card_name": "DecksMD \u2013 Native Markdown flashcards for your Markdown vault",
+    "published_at": "2026-11-28",
+    "niche": null
+   },
+   "card_1a27579e#c0": {
+    "evidence_id": "card_1a27579e#c0",
+    "card_id": "card_1a27579e",
+    "quote": "Gravity, a notes app built on Karpathy's append-and-review note",
+    "source": "hackernews",
+    "url": "https://www.gravitynotes.app/",
+    "retrieved_at": "2026-12-06T00:36:01.408002Z",
+    "score": -9.759742736816406,
+    "rank": 7,
+    "card_name": "Gravity, a notes app built on Karpathy's append-and-review note",
+    "published_at": "2026-11-23",
+    "niche": null
+   }
+  },
+  "notes": [
+   "abstained: demand_pain, differentiation, learning"
+  ],
+  "degraded": false,
+  "partial": false,
+  "needs_input": [],
+  "related": [
+   {
+    "card_name": "hwgilbert16/scholarsome",
+    "platform": "github",
+    "month": "2022-09",
+    "quote": "hwgilbert16/scholarsome Web-based interactive flashcard learning software education flashcards learning self-hosted web",
+    "url": "https://github.com/hwgilbert16/scholarsome"
+   },
+   {
+    "card_name": "luumlabs/aula",
+    "platform": "github",
+    "month": "2026-10",
+    "quote": "luumlabs/aula Free, open-source AI tutor and study app.",
+    "url": "https://github.com/luumlabs/aula"
+   },
+   {
+    "card_name": "YouTube: API Services Terms of Service (YouTube API, children)",
+    "platform": "policy",
+    "month": null,
+    "quote": "Children's Online Privacy (COPPA) and E.U.",
+    "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service"
+   },
+   {
+    "card_name": "I built a tool that helps you build cute online cards for your partners",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "I built a tool that helps you build cute online cards for your partners",
+    "url": "https://www.yourdatingassistant.com/anniversary-calculator"
+   },
+   {
+    "card_name": "US Copyright Office: fair use FAQ (copyright, books, content)",
+    "platform": "policy",
+    "month": null,
+    "quote": "Accordingly, you cannot claim copyright to another's work, no matter how much you change it, unless you have the owner's consent.",
+    "url": "https://www.copyright.gov/help/faq/faq-fairuse.html"
+   },
+   {
+    "card_name": "What is the standard/modern way to use CAC/PIV card authentication in Java/Tomcat web applications?",
+    "platform": "stackexchange",
+    "month": "2024-04",
+    "quote": "javax.smartcardio: this library, Smart Card IO [20], has some useful functions, but there are two downsides: 1) there is no requirement for all smart cards to follow the same APDU commands/formats, and 2) it's having challenges working prop",
+    "url": "https://stackoverflow.com/questions/78387597/what-is-the-standard-modern-way-to-use-cac-piv-card-authentication-in-java-tomca"
+   },
+   {
+    "card_name": "Chrome Web Store: program policies (browser extension, payments, health)",
+    "platform": "policy",
+    "month": null,
+    "quote": "You must make the policy accessible by providing a link in the designated Chrome Web Store Developer Dashboard field.",
+    "url": "https://developer.chrome.com/docs/webstore/program-policies/policies"
+   },
+   {
+    "card_name": "Cardsto, group greeting cards on a shared canvas",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "Cardsto, group greeting cards on a shared canvas",
+    "url": "https://cardsto.com/"
+   },
+   {
+    "card_name": "Android: notification runtime permission (push notifications, mobile apps)",
+    "platform": "policy",
+    "month": null,
+    "quote": "Your app must wait to send notifications until after you request the new permission and the user grants that permission to your app.",
+    "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission"
+   },
+   {
+    "card_name": "I made a free note-taking app that connects to your AI",
+    "platform": "hackernews",
+    "month": "2026-11",
+    "quote": "I made a free note-taking app that connects to your AI",
+    "url": "https://news.ycombinator.com/item?id=50667549"
+   }
+  ],
+  "abstention_causes": {
+   "demand_pain": {
+    "cause": "no_evidence",
+    "detail": "no evidence"
+   },
+   "differentiation": {
+    "cause": "no_evidence",
+    "detail": "no evidence"
+   },
+   "learning": {
+    "cause": "no_evidence",
+    "detail": "no evidence"
+   }
+  },
+  "engine_reasons": [
+   "abstained (no evidence): demand_pain, differentiation, learning; 3 of 6 scored, at least 4 needed"
+  ],
+  "changes": [],
+  "verdict_input": {
+   "idea_id": "b72a87d9-f268-4073-adeb-fd300d775f77",
+   "version": 1,
+   "run_id": "run_df5031cc53b0",
+   "profile": {
+    "goal": "portfolio",
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2
+   },
+   "scores": [
+    {
+     "dimension": "demand_pain",
+     "score": null,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "features": {
+      "n_sources": 27,
+      "n_platforms": 4,
+      "complaint_count": 5,
+      "trend_growth": 0.0,
+      "recency_share": 0.4286
+     },
+     "reason": "no evidence",
+     "rubric_version": "demand_pain@v1",
+     "model": "hosted-default",
+     "abstained": true,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "competition",
+     "score": 3.5,
+     "confidence": 0.78,
+     "evidence_ids": [
+      "card_dd49ace6#c0",
+      "card_edf73305#c0",
+      "card_adabf18f#c0"
+     ],
+     "features": {
+      "n_competitors": 0,
+      "competitor_strength": 0.0,
+      "niche_saturation": 0.7394,
+      "feature_prior": 4.0,
+      "model_score": 3.0,
+      "alpha_model": 0.6
+     },
+     "reason": "There are multiple existing flashcard tools, some open\u2011source and markdown\u2011based, indicating a competitive landscape but no single dominant player for the e\u2011book highlight use\u2011case. [model 3.0, prior 4.0, alpha 0.6]",
+     "rubric_version": "competition@v1",
+     "model": "hosted-default",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "differentiation",
+     "score": null,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "features": {
+      "max_similarity": 0.273,
+      "unaddressed_gap_count": 0,
+      "complaint_count": 5
+     },
+     "reason": "no evidence",
+     "rubric_version": "differentiation@v1",
+     "model": "hosted-default",
+     "abstained": true,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "feasibility",
+     "score": 3.5,
+     "confidence": 0.6,
+     "evidence_ids": [
+      "card_adabf18f#c0",
+      "card_edf73305#c0"
+     ],
+     "features": {
+      "available_hours": 240,
+      "estimated_effort_hours": 75.0,
+      "skill_overlap": 0.5,
+      "compute_fit": true,
+      "feature_prior": 3.0,
+      "model_score": 4.0,
+      "alpha_model": 0.6
+     },
+     "reason": "The effort (75\u202fh) is well within 70% of the 240\u202fh available and only modest new skills (e.g., e\u2011book parsing) are needed. Existing open\u2011source flashcard projects demonstrate technical feasibility. [model 4.0, prior 3.0, alpha 0.6]",
+     "rubric_version": "feasibility@v1",
+     "model": "hosted-default",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "risk",
+     "score": 3.0,
+     "confidence": 0.6,
+     "evidence_ids": [
+      "card_d1e6944b#c0",
+      "card_1a27579e#c0"
+     ],
+     "features": {
+      "risk_flags": [],
+      "platform_dependency": false,
+      "feature_prior": 5.0,
+      "model_score": 2.0,
+      "alpha_model": 0.6
+     },
+     "reason": "The app would process student highlights, which may contain copyrighted text and personal education records, raising FERPA and copyright concerns. [model 2.0, prior 5.0, alpha 0.6]",
+     "rubric_version": "risk@v1",
+     "model": "hosted-default",
+     "abstained": false,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    },
+    {
+     "dimension": "learning",
+     "score": null,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "features": {
+      "skill_novelty": 0,
+      "cv_signal": 0.25,
+      "skill_overlap": 0.5
+     },
+     "reason": "no evidence",
+     "rubric_version": "learning@v1",
+     "model": "hosted-default",
+     "abstained": true,
+     "adjusted_by_challenge": null,
+     "fallback": false
+    }
+   ],
+   "gate_inputs": {
+    "n_sources": 17,
+    "n_platforms": 3,
+    "estimated_effort_hours": 75.0,
+    "risk_blocker": null,
+    "duplicate_of": null
+   },
+   "objections_accepted": []
+  }
+ },
+ "error": null
+}
