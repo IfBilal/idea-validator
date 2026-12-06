@@ -14,3 +14,6 @@ export function fmtConfidence(value: number): string {
   if (value < 1 && rounded >= 1) return "0.999";
   return String(rounded);
 }
+
+/** One stroke weight for every lucide icon (DESIGN.md). */
+export const ICON_STROKE = 1.5;

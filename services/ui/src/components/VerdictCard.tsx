@@ -1,6 +1,8 @@
+import { Check, Minus, Printer, X } from "lucide-react";
 import { isMissingProfile, NO_PROFILE_TEXT } from "@/lib/runLabels";
 import { Button } from "@/components/ui/button";
-import { fmtConfidence } from "@/lib/utils";
+import { CopyButton } from "@/components/ui/copy-button";
+import { fmtConfidence, ICON_STROKE } from "@/lib/utils";
 import {
   DIMENSIONS,
   CAUSE_TEXT,
@@ -15,6 +17,8 @@ import {
   MISSING_TEXT,
   hoursAdvice,
   hoursGap,
+  abstainBadge,
+  markdownSummary,
   parseCard,
   safeHref,
   type Claim,
@@ -30,10 +34,10 @@ import {
  * the UI never decides which gate blocked, what the thresholds are, or what the verdict is.
  */
 const BADGE: Record<string, string> = {
-  GO: "border-green-600 text-green-700 dark:text-green-300",
-  PIVOT: "border-amber-500 text-amber-700 dark:text-amber-300",
-  "NO-GO": "border-red-600 text-red-700 dark:text-red-300",
-  INSUFFICIENT_EVIDENCE: "border-[var(--border)] text-[var(--muted)]",
+  GO: "border-[var(--go)] text-[var(--go)]",
+  PIVOT: "border-[var(--pivot)] text-[var(--pivot)]",
+  "NO-GO": "border-[var(--nogo)] text-[var(--nogo)]",
+  INSUFFICIENT_EVIDENCE: "border-[var(--insufficient)] text-[var(--insufficient)]",
 };
 
 function EvidenceLinks({ ids, card }: { ids: string[]; card: SettledCard }) {
@@ -47,11 +51,11 @@ function EvidenceLinks({ ids, card }: { ids: string[]; card: SettledCard }) {
         return (
           <span key={`${i}-${id}`} className="inline-flex flex-wrap items-center gap-1">
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded border border-[var(--border)] px-1 text-xs underline">
+              <a href={href} target="_blank" rel="noopener noreferrer" className="rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 text-xs underline">
                 {label}↗
               </a>
             ) : (
-              <span className="rounded border border-[var(--border)] px-1 text-xs">{label}</span>
+              <span className="rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 text-xs">{label}</span>
             )}
             {quote && (
               <details className="text-xs">
@@ -73,7 +77,7 @@ function ClaimRow({ claim, card, onChallenge }: { claim: Claim; card: SettledCar
       <div className="flex flex-wrap items-center gap-2">
         <EvidenceLinks ids={claim.evidence_ids} card={card} />
         {claim.evidence_ids.length === 0 && (
-          <span role="note" className="text-xs text-amber-700 dark:text-amber-300">
+          <span role="note" className="text-xs text-[var(--pivot)]">
             No evidence attached to this claim
           </span>
         )}
@@ -112,7 +116,7 @@ function ScoreSummary({ card }: { card: SettledCard }) {
             const quote = quoteFor(card, d);
             return (
               <li key={d}>
-                <strong>{DIMENSION_LABEL[d]}</strong> {String(card.scores.find((s) => s.dimension === d)?.score)} / 5
+                <strong>{DIMENSION_LABEL[d]}</strong> <span className="mono">{String(card.scores.find((s) => s.dimension === d)?.score)} / 5</span>
                 {quote && <blockquote className="max-w-prose text-[var(--muted)]">&ldquo;{quote}&rdquo;</blockquote>}
               </li>
             );
@@ -135,7 +139,11 @@ function NextSteps({ card }: { card: SettledCard }) {
           const cause = card.abstention_causes?.[d]?.cause ?? "no_evidence";
           return (
             <li key={d}>
-              <strong>{DIMENSION_LABEL[d]}.</strong> {CAUSE_TEXT[cause] ?? CAUSE_TEXT.no_evidence}
+              <strong>{DIMENSION_LABEL[d]}.</strong>{" "}
+              <span title={abstainBadge(cause).detail} className="mono rounded-md border border-[var(--border-input)] px-2 text-[10px] tracking-wide text-[var(--muted)]">
+                {abstainBadge(cause).label}
+              </span>{" "}
+              {CAUSE_TEXT[cause] ?? CAUSE_TEXT.no_evidence}
               {cause !== "scoring_failed" && <> {NEXT_STEP[d]}</>}
             </li>
           );
@@ -215,7 +223,7 @@ function PartialView({ card }: { card: PartialCard }) {
   const needsInput = card.needs_input.length > 0;
   const missing = card.missing ?? [];
   return (
-    <section aria-label="Result" className="space-y-3 rounded-lg border border-[var(--border)] p-4">
+    <section aria-label="Result" className="panel space-y-3 p-5">
       <h2 className="text-lg font-semibold">{needsInput ? "Needs your input" : "No verdict this time"}</h2>
       {needsInput && (
         <>
@@ -255,7 +263,7 @@ function Gates({ card }: { card: SettledCard }) {
           const state = card.gates[gate];
           return (
             <li key={gate} aria-label={`${GATE_LABEL[gate]}: ${state.replace("_", " ")}`}>
-              <span aria-hidden>{state === "pass" ? "✔" : state === "fail" ? "✖" : "–"}</span> {GATE_LABEL[gate]}
+              <span aria-hidden className="mr-1 inline-block align-text-bottom">{state === "pass" ? <Check size={14} strokeWidth={ICON_STROKE} /> : state === "fail" ? <X size={14} strokeWidth={ICON_STROKE} /> : <Minus size={14} strokeWidth={ICON_STROKE} />}</span> {GATE_LABEL[gate]}
               <span className="text-[var(--muted)]"> ({state === "not_evaluated" ? "not evaluated" : state}): {gateMeaning(gate, state, riskScored)}</span>
             </li>
           );
@@ -282,11 +290,19 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
               <div className="flex flex-wrap items-center gap-3">
                 <span className="w-40 font-medium">{DIMENSION_LABEL[d]}</span>
                 {!s || s.score === null ? (
-                  <span className="text-[var(--muted)]">Not enough evidence to score</span>
+                  <span className="flex flex-wrap items-center gap-2 text-[var(--muted)]">
+                    <span>Not enough evidence to score</span>
+                    <span
+                      title={abstainBadge(card.abstention_causes?.[d]?.cause).detail}
+                      className="mono rounded-md border border-[var(--border-input)] px-2 py-0 text-[10px] tracking-wide"
+                    >
+                      {abstainBadge(card.abstention_causes?.[d]?.cause).label}
+                    </span>
+                  </span>
                 ) : (
                   <>
-                    <span>{String(s.score)} / 5</span>
-                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded bg-[var(--border-input)]">
+                    <span className="mono">{String(s.score)} / 5</span>
+                    <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded-md bg-[var(--panel-2)]">
                       <div className="h-full bg-[var(--accent)]" style={{ width: `${(s.score / 5) * 100}%` }} />
                     </div>
                   </>
@@ -337,7 +353,7 @@ export function VerdictCard({
   const parsed = parseCard(raw);
   if (parsed.kind === "invalid") {
     return (
-      <p role="alert" className="rounded-lg border border-red-500 p-4">
+      <p role="alert" className="panel border-[var(--nogo)] p-4">
         The result could not be displayed. Please run the validation again.
       </p>
     );
@@ -354,29 +370,36 @@ export function VerdictCard({
   const reasons = card.reasons ?? [];
   const missing = card.missing ?? [];
   return (
-    <section aria-label="Verdict" className="space-y-5 rounded-lg border border-[var(--border)] p-4">
+    <section aria-label="Verdict" className="panel space-y-5 p-5">
       <header className="space-y-1">
         <div className="flex flex-wrap items-center gap-3">
-          <span className={`rounded border-2 px-3 py-1 text-lg font-bold ${BADGE[card.verdict] ?? ""}`}>
+          <span className={`mono rounded-md border-2 px-3 py-1 text-lg font-bold tracking-wide ${BADGE[card.verdict] ?? ""}`}>
             {insufficient ? "NOT ENOUGH EVIDENCE" : card.verdict}
           </span>
           {!insufficient && card.stability && (
-            <span className="rounded border border-[var(--border)] px-2 py-0.5 text-xs">{card.stability}</span>
+            <span className="mono rounded-md border border-[var(--border)] px-2 py-0.5 text-xs">{card.stability}</span>
           )}
           {!insufficient && card.score !== null && (
             <span>
-              Score <strong>{String(card.score)}</strong> / 100
+              Score <strong className="mono">{String(card.score)}</strong> / 100
             </span>
           )}
           {card.confidence !== null && (
             <span>
-              Confidence <strong>{fmtConfidence(card.confidence)}</strong>
+              Confidence <strong className="mono">{fmtConfidence(card.confidence)}</strong>
             </span>
           )}
           {card.version !== undefined && <span className="text-sm text-[var(--muted)]">v{card.version}</span>}
           {card.cache_hit && <span className="text-xs text-[var(--muted)]">cached</span>}
         </div>
         <p className="text-sm text-[var(--muted)]">Decision support, not a prediction of success.</p>
+        <div className="no-print flex flex-wrap items-center gap-2 pt-1">
+          <CopyButton text={markdownSummary(card)} label="Copy summary" />
+          {card.run_id && <CopyButton text={card.run_id} label="Copy run ID" />}
+          <Button variant="outline" className="min-h-8 px-2 py-1 text-xs" onClick={() => window.print()}>
+            <Printer size={14} strokeWidth={ICON_STROKE} aria-hidden /> Print report
+          </Button>
+        </div>
       </header>
 
       {insufficient && outage && (
@@ -405,7 +428,9 @@ export function VerdictCard({
       )}
       {insufficient && !outage && (
         <p className="text-sm text-[var(--muted)]">
-          A deeper search is offered while the run is still going. You can also add more details to the idea and validate again.
+          {card.gates.evidence === "pass"
+            ? "Enough different sources were found, so a deeper search was not offered: the gap is in how closely they match your idea. Add concrete detail (who it is for, what exactly it does) and validate again."
+            : "A deeper search is offered while the run is still going. You can also add more details to the idea and validate again."}
         </p>
       )}
 
@@ -509,7 +534,7 @@ export function VerdictCard({
       {card.notes.length > 0 && (
         <ul aria-label="Notes" className="list-disc pl-5 text-xs text-[var(--muted)]">
           {card.notes.map((n, i) => (
-            <li key={`${i}-${n}`}>{n}</li>
+            <li key={`${i}-${n}`}>{sentence(n)}</li>
           ))}
         </ul>
       )}

@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -90,7 +91,7 @@ function Node({ node, level }: { node: TraceNode; level: number }) {
         ) : (
           <span className="w-5" aria-hidden="true" />
         )}
-        <span className="rounded bg-[var(--border)] px-1.5 text-xs">{r.kind}</span>
+        <span className="rounded-md bg-[var(--panel-2)] px-2 text-xs">{r.kind}</span>
         <span className="font-medium">{name}</span>
         <span className="text-[var(--muted)]">{r.agent}</span>
         <span>{ms(r.latency_ms)}</span>
@@ -98,7 +99,7 @@ function Node({ node, level }: { node: TraceNode; level: number }) {
           {r.tokens_in} in / {r.tokens_out} out
         </span>
         <span>{usd(r.cost_usd)}</span>
-        <span className={r.error === null ? "" : "text-red-700 dark:text-red-300"}>{r.error === null ? "ok" : `error: ${r.error}`}</span>
+        <span className={r.error === null ? "" : "text-[var(--nogo)]"}>{r.error === null ? "ok" : `error: ${r.error}`}</span>
         {node.orphan && <span className="text-xs text-[var(--muted)]">parent step not recorded</span>}
       </div>
       {parent && open && (
@@ -118,7 +119,7 @@ export function TracePage({ runId }: { runId: string }) {
     <section className="space-y-4">
       <h1 className="text-2xl font-semibold">Run trace</h1>
       <p className="text-xs text-[var(--muted)]">Run {runId}</p>
-      {query.isPending && <p role="status">Loading the trace…</p>}
+      {query.isPending && <Skeleton lines={8} label="Loading the trace" />}
       {query.isError && <Alert>{traceError(query.error)}</Alert>}
       {query.data && (
         <>

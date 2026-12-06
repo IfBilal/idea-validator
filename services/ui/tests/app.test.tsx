@@ -20,7 +20,7 @@ describe("app shell", () => {
 
   it("shows the home screen with the honesty line", async () => {
     renderAt("/");
-    expect(await screen.findByRole("heading", { name: /should you build it/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /check a project idea against public evidence/i })).toBeInTheDocument();
     expect(screen.getByText(/decision support, not a prediction of success/i)).toBeInTheDocument();
   });
 

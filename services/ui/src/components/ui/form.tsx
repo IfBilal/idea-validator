@@ -1,8 +1,9 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useId, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-md border bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 border-[var(--border-input)] aria-[invalid=true]:border-red-500";
+  "w-full rounded-md border bg-[var(--panel)] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 border-[var(--border-input)] aria-[invalid=true]:border-[var(--nogo)]";
 
 interface FieldProps {
   label: string;
@@ -29,7 +30,7 @@ export function Field({ label, hint, error, children }: FieldProps) {
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs text-red-700 dark:text-red-300">
+        <p id={errorId} role="alert" className="text-xs text-[var(--nogo)]">
           {error}
         </p>
       )}
@@ -41,6 +42,25 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return <input className={cn(control, className)} {...props} />;
 }
 
+/** A password box with a show/hide toggle (the toggle never changes the value, only how it is drawn). */
+export function PasswordInput({ className, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="relative">
+      <input type={shown ? "text" : "password"} className={cn(control, "pr-10", className)} {...props} />
+      <button
+        type="button"
+        aria-label={shown ? "Hide password" : "Show password"}
+        aria-pressed={shown}
+        onClick={() => setShown((v) => !v)}
+        className="absolute inset-y-0 right-0 inline-flex w-10 items-center justify-center text-[var(--muted)] hover:text-[var(--fg)]"
+      >
+        {shown ? <EyeOff size={16} strokeWidth={1.5} aria-hidden /> : <Eye size={16} strokeWidth={1.5} aria-hidden />}
+      </button>
+    </div>
+  );
+}
+
 export function Alert({ children, tone = "error" }: { children: ReactNode; tone?: "error" | "info" }) {
   return (
     <div
@@ -48,8 +68,8 @@ export function Alert({ children, tone = "error" }: { children: ReactNode; tone?
       className={cn(
         "rounded-md border px-3 py-2 text-sm",
         tone === "error"
-          ? "border-red-500 text-red-700 dark:text-red-300"
-          : "border-[var(--border)] text-[var(--muted)]",
+          ? "border-[var(--nogo)] text-[var(--nogo)]"
+          : "border-[var(--border)] bg-[var(--panel)] text-[var(--muted)]",
       )}
     >
       {children}
@@ -91,7 +111,7 @@ export function TagInput({ id, describedBy, invalid, value, onChange, max, place
     <div className="space-y-2">
       <ul className="flex flex-wrap gap-2" aria-label="Selected">
         {value.map((tag) => (
-          <li key={tag} className="flex items-center gap-1 rounded-full border border-[var(--border)] px-2 py-0.5 text-xs">
+          <li key={tag} className="flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-0.5 text-xs">
             {tag}
             <button
               type="button"

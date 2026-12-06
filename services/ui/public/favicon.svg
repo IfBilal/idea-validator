@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Idea Validator">
+  <rect width="32" height="32" rx="6" fill="#090a0d"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
+  <path d="M8 9 L16 15 L24 9" fill="none" stroke="#5b94f5" stroke-width="1.8" stroke-linecap="square"/>
+  <path d="M16 15 V24" fill="none" stroke="#5b94f5" stroke-width="1.8" stroke-linecap="square"/>
+  <rect x="13.4" y="12.4" width="5.2" height="5.2" transform="rotate(45 16 15)" fill="#090a0d" stroke="#e8eaf0" stroke-width="1.4"/>
+  <circle cx="8" cy="9" r="1.6" fill="#e8eaf0"/>
+  <circle cx="24" cy="9" r="1.6" fill="#e8eaf0"/>
+  <circle cx="16" cy="24" r="1.6" fill="#34d399"/>
+</svg>

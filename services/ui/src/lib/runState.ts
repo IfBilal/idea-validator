@@ -104,6 +104,10 @@ export function runReducer(state: RunState, event: RunEvent): RunState {
   if (event.seq <= state.lastSeq) return state;
   const p = event.payload;
   const next: RunState = { ...state, lastSeq: event.seq };
+  // Activity proves the run is going even when the run_started event was missed (a reconnect, a replay cut off):
+  // seen live on 2026-12-06, a run sat on "Starting" for 12 minutes while its tool calls scrolled by.
+  const alive = state.phase === "starting" && (event.type === "tool_call" || event.type === "agent_started" || event.type === "spend_update");
+  if (alive) next.phase = "running";
 
   switch (event.type) {
     case "run_started":

@@ -1,40 +1,103 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
-:root {
-  --bg: #ffffff;
-  --fg: #111827;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --border-input: #8a8f9a;
-  --accent: #2563eb;
-  --accent-fg: #ffffff;
+/* Dark is the default; the toggle writes data-theme on <html>. Tailwind's dark: variant follows the attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* one corner radius everywhere (DESIGN.md): no pills, no mixed radii */
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1020;
-    --fg: #e5e7eb;
-    --muted: #9ca3af;
-    --border: #1f2937;
-    --border-input: #5f6877;
-    --accent: #60a5fa;
-    --accent-fg: #0b1020;
+/* ---- tokens: light (calibrated, high contrast) ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #eef0f4;
+  --fg: #0b0d12;
+  --muted: #475066;
+  --border: #d5d9e2;
+  --border-input: #6b7385;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --go: #047857;
+  --pivot: #92400e;
+  --nogo: #b91c1c;
+  --insufficient: #475066;
+  --scrim: rgba(11, 13, 18, 0.45);
+}
+
+/* ---- tokens: dark (default): obsidian canvas, elevated panels, 1px hairlines ---- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090a0d;
+  --panel: #111318;
+  --panel-2: #161922;
+  --fg: #e8eaf0;
+  --muted: #9aa2b2;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-input: #626a7c;
+  --accent: #5b94f5;
+  --accent-fg: #05070c;
+  --go: #34d399;
+  --pivot: #fbbf24;
+  --nogo: #fca5a5;
+  --insufficient: #9aa2b2;
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* numbers that must line up (scores, ids, latency) use the mono face */
+  .mono,
+  code,
+  kbd {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* a pointer click on a dialog scrim must not leave a ring on <main> */
+  main:focus {
+    outline: none;
   }
 }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+/* panels: one surface language */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.panel-2 {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Touch targets (issue #372): links and buttons in the navigation and inline text links reach 44 px on small or touch screens.
-   Measured before: 20 "Versions" links 19 px tall and the navigation 28 px on a 390 px phone (docs/report/evidence/final/ux/). */
+/* Touch targets (issue #372): links and buttons in the navigation and inline text links reach 44 px on small or touch screens. */
 @media (max-width: 640px), (pointer: coarse) {
   header a,
   nav[aria-label="Main"] button,
@@ -43,5 +106,90 @@ body {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
+  }
+}
+
+/* Motion: weighted, purposeful, never looping on its own (DESIGN.md). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes sweep {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+/* skeleton: geometry-matched blocks with a slow sweep */
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--panel-2) 25%, var(--border) 50%, var(--panel-2) 75%);
+  background-size: 200% 100%;
+  animation: sweep 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Print: a verdict dossier prints as a clean, high-contrast report. */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #ffffff;
+    --fg: #000000;
+    --muted: #333333;
+    --border: #999999;
+    --go: #065f46;
+    --pivot: #78350f;
+    --nogo: #7f1d1d;
+  }
+  .app-header,
+  .app-footer,
+  .no-print,
+  canvas,
+  [data-no-print] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  main {
+    padding: 0 !important;
+  }
+  details > :not(summary) {
+    display: block !important;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+  .panel,
+  .panel-2 {
+    break-inside: avoid;
   }
 }
