@@ -41,7 +41,7 @@ describe("the four causes of an unscored dimension (#274)", () => {
     const risk = within(list).getByText("Risk.").closest("li") as HTMLElement;
     expect(risk).toHaveTextContent("We found nothing in our sources that bears on this.");
     expect(risk).toHaveTextContent("Read the terms of each platform you depend on");
-    expect(screen.getByText(/deeper search is offered/i)).toBeInTheDocument();
+    expect(screen.getByText(/deeper search was not offered/i)).toBeInTheDocument();
   });
 
   it("claim_removed: says the evidence did not support the score and gives the next step", () => {

@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Alert, Field, Input } from "@/components/ui/form";
+import { Alert, Field, Input, PasswordInput } from "@/components/ui/form";
 import { safeRedirect, setSession } from "@/lib/auth";
 import { focusFirstInvalid } from "@/lib/focus";
 import { login, register } from "@/lib/endpoints";
@@ -49,7 +49,7 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
   }
 
   return (
-    <section className="mx-auto max-w-sm space-y-4">
+    <section className="panel mx-auto max-w-sm space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Log in</h1>
       <form onSubmit={submit} noValidate className="space-y-4">
         <Field label="Email" error={errors.email}>
@@ -67,9 +67,8 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
         </Field>
         <Field label="Password" error={errors.password}>
           {({ id, describedBy, invalid }) => (
-            <Input
+            <PasswordInput
               id={id}
-              type="password"
               autoComplete="current-password"
               aria-describedby={describedBy}
               aria-invalid={invalid}
@@ -118,7 +117,7 @@ export function RegisterPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm space-y-4">
+    <section className="panel mx-auto max-w-sm space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Create your account</h1>
       <form onSubmit={submit} noValidate className="space-y-4">
         <Field label="Email" error={errors.email}>
@@ -136,9 +135,8 @@ export function RegisterPage() {
         </Field>
         <Field label="Password" hint="At least 10 characters." error={errors.password}>
           {({ id, describedBy, invalid }) => (
-            <Input
+            <PasswordInput
               id={id}
-              type="password"
               autoComplete="new-password"
               aria-describedby={describedBy}
               aria-invalid={invalid}

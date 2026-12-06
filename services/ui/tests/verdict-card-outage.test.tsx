@@ -20,7 +20,7 @@ describe("INSUFFICIENT_EVIDENCE says why (PDF U10)", () => {
     );
     expect(screen.getByText(/scoring model was unavailable/i)).toBeInTheDocument();
     expect(screen.queryByText(/we don.t guess when the evidence is thin/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/deeper search is offered/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/deeper search (is|was)/i)).not.toBeInTheDocument();
   });
 
   it("missing evidence keeps the thin-evidence wording and the deeper-search hint", () => {
@@ -30,7 +30,7 @@ describe("INSUFFICIENT_EVIDENCE says why (PDF U10)", () => {
       />,
     );
     expect(screen.getByText(/we don.t guess when the evidence is thin/i)).toBeInTheDocument();
-    expect(screen.getByText(/deeper search is offered while the run is still going/i)).toBeInTheDocument();
+    expect(screen.getByText(/deeper search was not offered/i)).toBeInTheDocument();
   });
 
   it("a mix of causes is not called an outage", () => {

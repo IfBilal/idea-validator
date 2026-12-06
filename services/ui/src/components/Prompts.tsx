@@ -23,7 +23,7 @@ export function QuestionCard({ runId, question }: { runId: string; question: Que
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label="Question" className="space-y-3 rounded-lg border border-[var(--accent)] p-4">
+    <form onSubmit={submit} noValidate aria-label="Question" className="space-y-3 panel border-[var(--accent)] p-4">
       <Field label={question.text} error={error}>
         {({ id, describedBy, invalid }) => (
           <Input
@@ -55,7 +55,7 @@ export function ApprovalDialog({ runId, approval }: { runId: string; approval: A
     mutationFn: (decision: "approve" | "decline") => decideApproval(runId, approval.approvalId, decision),
   });
   return (
-    <div role="dialog" aria-modal="false" aria-label="Approval needed" className="space-y-3 rounded-lg border border-amber-500 p-4">
+    <div role="dialog" aria-modal="false" aria-label="Approval needed" className="space-y-3 panel border-[var(--pivot)] p-4">
       <p>
         {approval.description || approval.action} would cost about <strong>${approval.estimatedCostUsd.toFixed(2)}</strong>{" "}
         (spent ${approval.spentUsd.toFixed(2)} of ${approval.budgetUsd.toFixed(2)}).

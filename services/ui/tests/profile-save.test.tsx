@@ -41,6 +41,7 @@ describe("saving a profile with a tag typed but not confirmed", () => {
       </QueryClientProvider>,
     );
     const user = userEvent.setup();
+    await user.type(await screen.findByRole("textbox", { name: "Skills" }), "python{Enter}");
     const interests = await screen.findByRole("textbox", { name: "Interests" });
     await user.type(interests, "education");
     const save = screen.getByRole("button", { name: "Save profile" });

@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Alert } from "@/components/ui/form";
@@ -24,7 +25,7 @@ export function IdeaPage({ ideaId, version }: { ideaId: string; version: number 
       <h1 className="text-2xl font-semibold">
         Idea card <span className="text-base font-normal text-[var(--muted)]">v{version}</span>
       </h1>
-      {query.isPending && <p role="status">Loading the card…</p>}
+      {query.isPending && <Skeleton lines={5} label="Loading the card" />}
       {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
       {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <ResultActions key={`${ideaId}-${version}`} ideaId={ideaId} version={version} raw={card} />)}
       <Link to="/history" className="text-sm underline">

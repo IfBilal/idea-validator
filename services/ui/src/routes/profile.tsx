@@ -1,5 +1,6 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent, type MouseEvent } from "react";
+import { useMemo, useState, type FormEvent, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, Select, TagInput } from "@/components/ui/form";
 import { ApiError } from "@/lib/api";
@@ -70,7 +71,7 @@ export function ProfilePage() {
     retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 1,
   });
   const isNew = query.isError && query.error instanceof ApiError && query.error.status === 404;
-  if (query.isPending) return <p role="status">Loading your profile…</p>;
+  if (query.isPending) return <Skeleton lines={6} label="Loading your profile" />;
   if (query.isError && !isNew) return <Alert>{errorMessage(query.error)}</Alert>;
   return <ProfileForm saved_profile={query.data} />;
 }
@@ -80,12 +81,16 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
   const [draft, setDraft] = useState<Draft>(() => draftFrom(saved_profile));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const baseline = useMemo(() => JSON.stringify(draftFrom(saved_profile)), [saved_profile]);
+  const dirty = JSON.stringify(draft) !== baseline;
 
   const save = useMutation({
     mutationFn: putProfile,
     onSuccess: (profile) => {
       client.setQueryData(["profile"], profile);
       setSaved(true);
+      setSavedAt(new Date());
     },
   });
 
@@ -122,17 +127,29 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
       focusFirstInvalid();
       return;
     }
+    // Stricter than the stored schema on purpose: 0 hours or no skills saves fine but makes every verdict meaningless.
+    const strict: Record<string, string> = {};
+    if (parsed.data.hours_per_week < 1) strict.hours_per_week = "At least 1 hour a week: with 0 hours no idea can fit";
+    if (parsed.data.skills.length < 1) strict.skills = "Add at least one skill: feasibility and learning scores depend on it";
+    if (Object.keys(strict).length > 0) {
+      setErrors(strict);
+      focusFirstInvalid();
+      return;
+    }
     setErrors({});
     save.mutate(parsed.data);
   }
 
   return (
-    <section className="max-w-xl space-y-4">
+    <section className="panel max-w-xl space-y-4 p-6">
       <div>
-        <h1 className="text-2xl font-semibold">Your profile</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Your profile</h1>
         <p className="text-sm text-[var(--muted)]">
           {saved_profile ? `Version ${saved_profile.version}. ` : "Not saved yet. "}
           Changes affect future recommendations, not verdicts you already have.
+        </p>
+        <p className="mono mt-1 text-xs text-[var(--muted)]" role="status" aria-live="polite">
+          {dirty ? "Unsaved changes" : savedAt ? `Last saved ${savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : saved_profile ? "No changes" : ""}
         </p>
       </div>
       <form onSubmit={submit} noValidate className="space-y-4">
