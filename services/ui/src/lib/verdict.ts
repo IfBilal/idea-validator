@@ -310,6 +310,16 @@ export const CAUSE_TEXT: Record<string, string> = {
   scoring_failed: "The scoring model failed (limit or outage), not your idea. Run it again later.",
 };
 
+/** The most hours per week a profile accepts. */
+export const MAX_HOURS_PER_WEEK = 80;
+
+/** The hours delta in words. A what-if cannot change profile hours, and more than the profile takes is no way out. */
+export function hoursAdvice(from: number, to: number, alt: string): string {
+  const cut = alt.replace(/^or /, "");
+  if (to > MAX_HOURS_PER_WEEK) return `More hours will not close the gap (it would take ${to} a week)${cut ? `: ${cut}` : ""}.`;
+  return `Raise your hours per week from ${from} to ${to} in your profile and validate again${cut ? `, or ${cut}` : ""}.`;
+}
+
 /** The hours gap of a failed feasibility gate, read from the engine's reason line and its delta. */
 export function hoursGap(card: {
   reasons?: string[] | null;
@@ -320,7 +330,7 @@ export function hoursGap(card: {
     if (!m) continue;
     const gate = card.what_would_make_go.find((w) => w.dimension === "feasibility_gate");
     const raise =
-      gate && typeof gate.from === "number" && typeof gate.to === "number"
+      gate && typeof gate.from === "number" && typeof gate.to === "number" && gate.to <= MAX_HOURS_PER_WEEK
         ? `raise your hours per week from ${gate.from} to ${gate.to}`
         : undefined;
     const cut = typeof gate?.alt === "string" ? gate.alt.replace(/^or /, "") : undefined;
