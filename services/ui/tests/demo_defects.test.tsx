@@ -1,13 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { RunPanel } from "@/components/RunPanel";
 import { VerdictCard } from "@/components/VerdictCard";
 import { errorMessage } from "@/lib/errors";
 import { ApiError } from "@/lib/api";
 import { failureText, toolLabel } from "@/lib/runLabels";
 import { initialRunState, type RunState } from "@/lib/runState";
-import { evidenceLabel, plainText, sentence } from "@/lib/verdict";
+import { hoursAdvice, evidenceLabel, plainText, sentence } from "@/lib/verdict";
 import nogoFeasibility from "./fixtures/m11_nogo_gate_feasibility.json";
 
 const st = (over: Partial<RunState>): RunState => ({ ...initialRunState, phase: "running", ...over });
@@ -30,13 +29,18 @@ describe("D3 plain words", () => {
     expect(toolLabel("m8.zzz", "skeptic")).toBe("Challenging the idea");
     expect(toolLabel("m8.zzz")).toBe("m8.zzz");
   });
-  it("renders the hours hint as a sentence with a one-click what-if", async () => {
-    const onTryText = vi.fn();
-    render(<VerdictCard raw={nogoFeasibility} onTryText={onTryText} />);
+  it("renders the hours hint as a sentence and offers no what-if that cannot change profile hours", () => {
+    // 2026-12-06, live: the one-click change only rewrote the idea text; version 2 still had the old hours
+    render(<VerdictCard raw={nogoFeasibility} />);
     expect(screen.queryByText(/feasibility_gate/)).not.toBeInTheDocument();
     expect(screen.queryByText(/re-evaluate/)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Try this change" }));
-    expect(onTryText).toHaveBeenCalledWith("Raise your hours per week from 20 to 30.");
+    expect(screen.getByText(/Raise your hours per week from 20 to 30 in your profile and validate again/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try this change" })).not.toBeInTheDocument();
+  });
+  it("does not offer more hours than a profile accepts", () => {
+    expect(hoursAdvice(10, 167, "or cut scope by 3760 h")).toBe(
+      "More hours will not close the gap (it would take 167 a week): cut scope by 3760 h.",
+    );
   });
 });
 

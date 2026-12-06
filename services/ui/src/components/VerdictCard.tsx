@@ -12,6 +12,7 @@ import {
   sentence,
   evidenceLabel,
   MISSING_TEXT,
+  hoursAdvice,
   hoursGap,
   parseCard,
   safeHref,
@@ -152,11 +153,14 @@ function HoursGap({ card }: { card: SettledCard }) {
       <h3 className="mb-1 font-medium">Why it does not fit your hours</h3>
       <p className="text-sm">
         It needs about {gap.needed} h and you have {gap.available} h: a gap of {gap.gap} h.
-        {gap.raise || gap.cut ? " Two ways out: " : ""}
+        {gap.raise || gap.cut ? " Ways out: " : ""}
         {gap.raise}
         {gap.raise && gap.cut ? ", or " : ""}
         {gap.cut}.{" "}
-        <span className="text-[var(--muted)]">Try either one with &ldquo;what if&rdquo; to see the new result.</span>
+        <span className="text-[var(--muted)]">
+          Hours come from your profile: change them there and validate again. To try a smaller scope, describe the cut
+          under &ldquo;Try your own change&rdquo;.
+        </span>
       </p>
     </div>
   );
@@ -323,14 +327,11 @@ export function VerdictCard({
   raw,
   onChallenge,
   onApplyChange,
-  onTryText,
 }: {
   raw: unknown;
   onChallenge?: (claim: Claim) => void;
   /** Called with a concrete suggested change (M8 text for one of M11's deltas); shown only when not GO. */
   onApplyChange?: (change: SuggestedChange) => void;
-  /** Called with a plain-English change for a what-if hint that has no suggested-change id (the hours gate). */
-  onTryText?: (text: string) => void;
 }) {
   const parsed = parseCard(raw);
   if (parsed.kind === "invalid") {
@@ -470,21 +471,10 @@ export function VerdictCard({
               <ul className="space-y-1 text-sm">
                 {card.what_would_make_go.map((w, i) => {
                   const hours = w.dimension === "feasibility_gate" && typeof w.from === "number" && typeof w.to === "number";
-                  const hoursText = hours ? `Raise your hours per week from ${String(w.from)} to ${String(w.to)}` : "";
                   return (
                     <li key={`${i}-${w.dimension ?? ""}-${w.to ?? ""}`} className="space-y-1">
                       {hours ? (
-                        <>
-                          <span>
-                            {hoursText}
-                            {typeof w.alt === "string" ? `, ${w.alt}` : ""}. The verdict is then worked out again.
-                          </span>
-                          {onTryText && (
-                            <Button variant="outline" className="ml-2 min-h-6 px-2 py-0.5 text-xs" onClick={() => onTryText(`${hoursText}.`)}>
-                              Try this change
-                            </Button>
-                          )}
-                        </>
+                        <span>{hoursAdvice(Number(w.from), Number(w.to), typeof w.alt === "string" ? w.alt : "")}</span>
                       ) : (
                         <>
                           {w.change && <span>{w.change}. </span>}
