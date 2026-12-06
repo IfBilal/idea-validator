@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Alert } from "@/components/ui/form";
-import { VerdictCard } from "@/components/VerdictCard";
+import { ResultActions } from "@/components/ResultActions";
 import { getIdeaVersion } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 
@@ -26,7 +26,7 @@ export function IdeaPage({ ideaId, version }: { ideaId: string; version: number 
       </h1>
       {query.isPending && <p role="status">Loading the card…</p>}
       {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
-      {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <VerdictCard raw={card} />)}
+      {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <ResultActions key={`${ideaId}-${version}`} ideaId={ideaId} version={version} raw={card} />)}
       <Link to="/discover" className="text-sm underline">
         Back to discover
       </Link>

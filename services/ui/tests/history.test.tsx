@@ -123,6 +123,12 @@ describe("Versions", () => {
     expect(await screen.findByText("GO")).toBeInTheDocument();
   });
 
+  it("offers the follow-up actions on a stored card, not only on a freshly finished run", async () => {
+    server.use(http.get(`${API}/ideas/${A}/versions/2`, () => json(fixtures.card_b)));
+    renderAt(`/ideas/${A}?v=2`);
+    expect(await screen.findByRole("form", { name: "Try your own change" })).toBeInTheDocument();
+  });
+
   it("shows error and fails closed on malformed data", async () => {
     server.use(http.get(`${API}/ideas/${A}/versions`, () => json([{ ...fixtures.versions[0], version: "two" }])));
     renderAt(`/ideas/${A}`);
