@@ -11,6 +11,7 @@ knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this 
 |---|---|---|---|
 | Cluster from scratch: 14 services, smoke, network policy | shown | outputs/cluster-1b1f69f-up.txt, outputs/cluster-7dea7ed-up.txt | a second machine; Jenkins (not run) |
 | 10 validations back to back on one pinned model (`gpt-oss-120b`, no fallback) | **8 of 10 ok**, 2 `scorer_error` (daily limit); 7 INSUFFICIENT_EVIDENCE, 1 PIVOT; 12 of 48 dimensions scored on ok rows | `eval/results/proof10-1b1f69f-gptoss120b-2026-12-06.rows.jsonl` | 10 of 10 |
+| Repeat of 10 PIVOT items of the 74-idea run (same model) | 7 of 10 identical; **2 became GO (one agrees with the human label, one is a false GO)**; none confirmed | handread-2026-12-06.md, `eval/results/repeat-pivots-2026-12-06/` | a third run |
 | Repeat of the PIVOT (D016) on the same model | **did not repeat** (INSUFFICIENT_EVIDENCE) | handread-2026-12-06.md, cards/ | any confirmed GO or PIVOT |
 | D021, D022 on `main` | no result (rate limited) | `eval/results/repeat1-7dea7ed-2026-12-06.rows.jsonl` | |
 | U1 sign up, profile | shown; a Save bug was found and fixed (#360) | screens-2026-12-06/u1-profile.png | that a changed profile changes a later recommendation |
