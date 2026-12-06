@@ -74,7 +74,6 @@ export function ResultActions({ ideaId, version, raw }: { ideaId: string; versio
       <VerdictCard
         raw={raw}
         onChallenge={busy ? undefined : (claim) => (beginAction(), challenge.mutate(claim))}
-        onTryText={busy ? undefined : (text) => (beginAction(), whatIf.mutate({ custom_change: text }))}
         onApplyChange={busy ? undefined : (change: SuggestedChange) => (beginAction(), whatIf.mutate({ change_id: change.change_id }))}
       />
       {challenge.isError && <Alert>{errorMessage(challenge.error)}</Alert>}
