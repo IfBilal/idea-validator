@@ -4,7 +4,7 @@ import { RunPanel } from "@/components/RunPanel";
 import { VerdictCard } from "@/components/VerdictCard";
 import { errorMessage } from "@/lib/errors";
 import { ApiError } from "@/lib/api";
-import { failureText, toolLabel } from "@/lib/runLabels";
+import { failureText, isMissingProfile, NO_PROFILE_TEXT, toolLabel } from "@/lib/runLabels";
 import { initialRunState, type RunState } from "@/lib/runState";
 import { hoursAdvice, evidenceLabel, plainText, sentence } from "@/lib/verdict";
 import nogoFeasibility from "./fixtures/m11_nogo_gate_feasibility.json";
@@ -41,6 +41,21 @@ describe("D3 plain words", () => {
     expect(hoursAdvice(10, 167, "or cut scope by 3760 h")).toBe(
       "More hours will not close the gap (it would take 167 a week): cut scope by 3760 h.",
     );
+  });
+});
+
+describe("a missing profile", () => {
+  it("is named in plain words instead of 'HTTP 404'", () => {
+    const raw = "INTAKE: http://profile:8000 returned HTTP 404";
+    expect(isMissingProfile(raw)).toBe(true);
+    expect(failureText(raw, "failed")).toBe(NO_PROFILE_TEXT);
+    expect(failureText("http://scouts:8000 returned HTTP 404", "failed")).not.toBe(NO_PROFILE_TEXT);
+    expect(isMissingProfile(undefined)).toBe(false);
+  });
+  it("shows the same sentence on the no-verdict card", () => {
+    render(<VerdictCard raw={{ verdict: null, partial: true, needs_input: [], error: "INTAKE: http://profile:8000 returned HTTP 404" }} />);
+    expect(screen.getByText(/You have not saved a profile yet/)).toBeInTheDocument();
+    expect(screen.queryByText(/HTTP 404/)).not.toBeInTheDocument();
   });
 });
 

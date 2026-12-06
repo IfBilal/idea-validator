@@ -28,8 +28,16 @@ export function toolLabel(tool: string, agent?: string): string {
   return TOOLS[tool] ?? (agent ? agentLabel(agent) : tool);
 }
 
+export const NO_PROFILE_TEXT = "You have not saved a profile yet. Open Profile, add your skills and hours, save it, then validate again.";
+
+/** The profile service answered "not found": the student has no saved profile (seen live on 2026-12-06 as "INTAKE: http://profile:8000 returned HTTP 404"). */
+export function isMissingProfile(reason: string | null | undefined): boolean {
+  return /profile[^\n]{0,40}\b404\b|\b404\b[^\n]{0,40}profile/i.test(reason ?? "");
+}
+
 /** Why a run did not finish, in a sentence a student can act on. Never shows the raw reason. */
 export function failureText(reason: string | undefined, phase: "failed" | "stopped"): string {
+  if (isMissingProfile(reason)) return NO_PROFILE_TEXT;
   if (/rate.?limit|quota|\b429\b|resource.?exhausted|too many requests/i.test(reason ?? "")) {
     return "The free model quota is used up for now. Try again in a few minutes.";
   }

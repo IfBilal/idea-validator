@@ -1,3 +1,4 @@
+import { isMissingProfile, NO_PROFILE_TEXT } from "@/lib/runLabels";
 import { Button } from "@/components/ui/button";
 import { fmtConfidence } from "@/lib/utils";
 import {
@@ -230,7 +231,7 @@ function PartialView({ card }: { card: PartialCard }) {
         <p>
           {needsInput ? "The run also stopped early." : "The run stopped before a verdict could be given."}
           {card.stop_reason ? ` Reason: ${plainText(card.stop_reason)}.` : ""}
-          {card.error ? ` Problem: ${plainText(card.error)}.` : ""}
+          {card.error ? (isMissingProfile(card.error) ? ` ${NO_PROFILE_TEXT}` : ` Problem: ${plainText(card.error)}.`) : ""}
         </p>
       )}
       {missing.length > 0 && (
