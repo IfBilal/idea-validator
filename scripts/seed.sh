@@ -32,8 +32,11 @@ POLICY=Always
 if [[ "$TAG" =~ ^[0-9a-f]{7,40}$ ]]; then POLICY=IfNotPresent; fi
 sed -e "s#image: idea-validator/ingestion:unset#image: ${IMAGE}#" \
     -e "s#imagePullPolicy: Always#imagePullPolicy: ${POLICY}#" k8s/jobs/seed.yaml | kubectl apply -f -
-if ! kubectl -n "$NS" wait --for=condition=complete job/seed --timeout=900s; then
+if ! kubectl -n "$NS" wait --for=condition=complete job/seed --timeout=2400s; then
   kubectl -n "$NS" logs job/seed --tail=30 >&2 || true
   exit 1
 fi
 kubectl -n "$NS" logs job/seed --tail=1
+# M7 clusters the cards once at start-up: on a fresh cluster it started on an empty KB, so Discover found
+# no niches or gaps until a recompute (seen on 2026-12-06: 0 niches, then 214 niches and 34 gaps).
+kubectl -n "$NS" exec deploy/analyst -- python -c "import os,urllib.request as u; r=u.Request('http://localhost:8000/recompute',data=b'{}',method='POST',headers={'x-internal-token':os.environ['INTERNAL_TOKEN'],'content-type':'application/json'}); print(u.urlopen(r,timeout=600).read().decode())"
