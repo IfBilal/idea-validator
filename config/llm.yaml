@@ -6,7 +6,7 @@
 # before a demo or release. Prices are from 2026 public listings, not Groq's own page: re-check them there.
 # Both models are reasoning models: their thinking tokens count against max_tokens, so callers must ask for at
 # least 400 (the scorer uses 800); at 120 the 120b model got cut off and Groq answered 400 json_validate_failed.
-version: "l15"
+version: "l16"
 aliases:
   hosted-default:
     provider: groq
@@ -66,7 +66,7 @@ aliases:
   hosted-gemini:
     provider: gemini
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
-    model: gemini-2.5-flash-lite
+    model: gemini-3.1-flash-lite   # l16: Google answers 404 "no longer available to new users" for the 2.5 ids
     api_key_env: GEMINI_API_KEY
     price_in_per_mtok: 0.10   # estimates from memory; the free tier costs 0
     price_out_per_mtok: 0.40
@@ -80,7 +80,7 @@ aliases:
   hosted-gemini-flash:
     provider: gemini
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
-    model: gemini-2.5-flash
+    model: gemini-3.5-flash   # l16, called with a new key on 2026-12-06; the notes above are about 2.5-flash
     api_key_env: GEMINI_API_KEY
     price_in_per_mtok: 0.30   # estimates; the free tier costs 0
     price_out_per_mtok: 2.50
