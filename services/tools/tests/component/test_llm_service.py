@@ -736,6 +736,34 @@ async def test_availability_ignores_aliases_without_a_key() -> None:
     assert service.availability() > 0
 
 
+async def test_a_full_token_window_hands_the_call_to_the_fallback_instead_of_queueing() -> None:
+    # live on 2026-12-06: scorer calls queued behind Groq's tokens-per-minute cap until the chain budget
+    # ran out (Discover: 720 s, nothing scored) while a later provider had room
+    config = chain_config()
+    primary = config.aliases["hosted-default"]
+    config.aliases["hosted-default"] = primary.model_copy(update={"tokens_per_minute": 1})
+    sleeps: list[float] = []
+    poster = FakePoster(reply('{"score": 1}'))
+    service = build(poster, config=config, sleeps=sleeps, clock=[100.0])
+    first = await service.complete(request())
+    second = await service.complete(request())
+    assert (first.alias, second.alias) == ("hosted-default", "hosted-cheap")
+    assert sleeps == [], "it did not wait for the primary's window"
+
+
+async def test_a_pinned_call_still_queues_for_its_own_token_window() -> None:
+    config = chain_config()
+    primary = config.aliases["hosted-default"]
+    config.aliases["hosted-default"] = primary.model_copy(update={"tokens_per_minute": 1})
+    sleeps: list[float] = []
+    service = build(FakePoster(reply()), config=config, sleeps=sleeps, clock=[100.0])
+    pinned = request(allow_fallback=False)
+    await service.complete(pinned)
+    with pytest.raises(RateLimited, match="token budget"):
+        await service.complete(pinned)  # the fake clock never moves: it waits, then gives up
+    assert sleeps, "a pinned run waits for its model"
+
+
 async def test_when_no_key_of_the_chain_is_set_the_error_says_not_configured() -> None:
     with pytest.raises(UpstreamError, match="not configured"):
         await build(FakePoster(reply()), keys={}, config=three_chain()).complete(request(model="a"))
