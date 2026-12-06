@@ -14,7 +14,7 @@ knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this 
 | Repeat of the PIVOT (D016) on the same model | **did not repeat** (INSUFFICIENT_EVIDENCE) | handread-2026-12-06.md, cards/ | any confirmed GO or PIVOT |
 | D021, D022 on `main` | no result (rate limited) | `eval/results/repeat1-7dea7ed-2026-12-06.rows.jsonl` | |
 | U1 sign up, profile | shown; a Save bug was found and fixed (#360) | screens-2026-12-06/u1-profile.png | that a changed profile changes a later recommendation |
-| U2 Discover | **not shown**: free quota did not allow it | | everything |
+| U2 Discover | shown (second attempt, scorer on Gemini first): 2 ideas proposed from gaps, scored in about 50 s, 1 dropped by the skeptic; both ended INSUFFICIENT_EVIDENCE (no evidence for 3 dimensions each). The first attempt scored nothing: calls queued behind a token window (fixed in #366) | screens-2026-12-06/u2-discover-live.png, u2-discover-result.png | a Discover idea with a GO or PIVOT; the effect of a changed profile on the ranking |
 | U3 live run, trace | shown | screens-2026-12-06/u3-live.png, u-trace.png | |
 | U4 approval of a deep search | **not shown and practically unreachable**: a deeper search is offered only under 3 sources or 2 platforms, which this corpus does not produce; at default budgets the estimate (0.016 USD) is also under the approval threshold (0.05) | component tests only | a live approval |
 | U5 clarifying question | not seen in today's runs | `docs/screenshots/extra-clarifying-question.png` (earlier) | on this tag |
@@ -30,7 +30,7 @@ knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this 
 | Seed run twice, no duplicates | shown (0 added, 2,837 unchanged) | outputs/seed-rerun-1b1f69f.txt | |
 | `rollout undo` after a bad image | shown | outputs/rollout-undo-1b1f69f.txt | |
 | Drift report Job, CronJobs | shown (no flags: no drift data yet) | outputs/drift-report-1b1f69f.txt | |
-| 74-idea tuning run, `make eval` | **not run** (about 1.1M tokens; free quota) | | before and after matrices |
+| 74-idea run on one pinned model (`gemini-3.1-flash-lite`, tag `7e0c101`) | **42 of 74 valid**, 32 `scorer_error` (daily cap); agreement 38.1%, kappa 0.12, always-NO-GO 40.5%, 0 false GO, never GO; tuner proposal T_no 60 not applied | `eval/results/run74-flashlite-2026-12-06/` | 74 of 74; an after-run |
 | Fine-tuned model as live scorer | **not done** | | requirement M10 stays partial |
 
 Bugs found by this run and fixed: profile Save lost the click (#360); M5 answered 502 without trying when optional keys
