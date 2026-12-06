@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createMemoryHistory } from "@tanstack/react-router";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -254,7 +254,10 @@ describe("profile", () => {
   it("log out clears the session", async () => {
     server.use(http.get(`${API}/profile`, () => HttpResponse.json(PROFILE)));
     renderAt("/profile");
-    await userEvent.click(await screen.findByRole("button", { name: /log out/i }));
+    await userEvent.click((await screen.findAllByRole("button", { name: /log out/i }))[0]!);
+    // a confirmation guards the action: Cancel is the focused, safe choice
+    const dialog = await screen.findByRole("dialog", { name: /log out/i });
+    await userEvent.click(within(dialog).getByRole("button", { name: /^log out$/i }));
     expect(getToken()).toBeNull();
     expect(await screen.findByRole("heading", { name: /log in/i })).toBeInTheDocument();
   });

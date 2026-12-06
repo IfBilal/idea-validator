@@ -1,3 +1,5 @@
+import { Check, Circle, Clock } from "lucide-react";
+import { useEffect, useState } from "react";
 import { agentLabel, failureText, toolLabel } from "@/lib/runLabels";
 import type { RunPhase, RunState, Spend } from "@/lib/runState";
 import type { StreamStatus } from "@/lib/sse";
@@ -27,6 +29,21 @@ const PHASE_LABEL: Record<RunPhase, string> = {
   stopped: "Stopped (budget reached)",
 };
 
+/** Seconds since the run started (or since this panel appeared when the start time is unknown). Stops when the run ends. */
+function useElapsed(startedAt: string | undefined, endedAt: string | undefined): number {
+  const [origin] = useState(() => Date.now());
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (endedAt) return;
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [endedAt]);
+  const start = startedAt ? Date.parse(startedAt) : origin;
+  const end = endedAt ? Date.parse(endedAt) : now;
+  return Math.max(0, Math.round((end - (Number.isNaN(start) ? origin : start)) / 1000));
+}
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
 const money = (n: number | undefined) => (n === undefined ? "—" : `$${n.toFixed(3)}`);
 
 function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partial<Spend> }) {
@@ -39,7 +56,7 @@ function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partia
   return (
     <div aria-label="Spend" className="space-y-1">
       <p className="text-sm">
-        <span className={warn ? "font-semibold text-amber-700 dark:text-amber-400" : ""}>
+        <span className={warn ? "font-semibold text-[var(--pivot)]" : ""}>
           {money(used)} / {money(cap)}
         </span>
         <span className="text-[var(--muted)]">
@@ -53,10 +70,10 @@ function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partia
         aria-valuemax={100}
         aria-valuenow={Math.min(100, Math.round(ratio * 100))}
         aria-label="Budget used"
-        className="h-2 overflow-hidden rounded bg-[var(--border-input)]"
+        className="h-2 overflow-hidden rounded-md bg-[var(--panel-2)]"
       >
         <div
-          className={warn ? "h-full bg-amber-500" : "h-full bg-[var(--accent)]"}
+          className={warn ? "h-full bg-[var(--pivot)]" : "h-full bg-[var(--accent)]"}
           style={{ width: `${Math.min(100, ratio * 100)}%` }}
         />
       </div>
@@ -67,11 +84,18 @@ function SpendMeter({ spent, budget }: { spent?: Partial<Spend>; budget?: Partia
 /** `collapseWhenDone`: once the run is done the steps fold into a one-line summary that opens on demand. */
 export function RunPanel({ state, status, collapseWhenDone = false }: { state: RunState; status: StreamStatus; collapseWhenDone?: boolean }) {
   const reconnecting = status === "reconnecting";
+  const elapsed = useElapsed(state.startedAt, state.endedAt);
+  const last = state.toolCalls.at(-1);
+  // the orchestrator is the agent for every step; the latest tool call says what is really happening
+  const stage = state.currentAgent === "orchestrator" && last ? toolLabel(last.tool, last.agent) : state.currentAgent ? agentLabel(state.currentAgent) : undefined;
+  const running = state.phase === "running" || state.phase === "starting";
+  const slow = running && elapsed > 90 && (last?.tool === "m9.score_all" || last?.tool === "m6.search" || !last);
+  const failedCalls = state.toolCalls.filter((c) => c.error).length;
   if (collapseWhenDone && state.phase === "done") {
     const minutes = state.startedAt && state.endedAt ? Math.max(1, Math.round((Date.parse(state.endedAt) - Date.parse(state.startedAt)) / 60000)) : undefined;
     const steps = state.spent?.steps ?? state.steps.length;
     return (
-      <details aria-label="Live run" className="rounded-lg border border-[var(--border)] p-3">
+      <details aria-label="Live run" className="panel p-3">
         <summary className="cursor-pointer text-sm font-medium">
           Run finished{minutes !== undefined ? ` in ${minutes} min` : ""}, {steps} step{steps === 1 ? "" : "s"}
         </summary>
@@ -82,29 +106,43 @@ export function RunPanel({ state, status, collapseWhenDone = false }: { state: R
     );
   }
   return (
-    <section aria-label="Live run" className="space-y-4 rounded-lg border border-[var(--border)] p-4">
+    <section aria-label="Live run" className="panel space-y-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div role="status" aria-live="polite">
           <h2 className="text-lg font-semibold">{PHASE_LABEL[state.phase]}</h2>
         </div>
-        <span className="text-xs text-[var(--muted)]">
-          {state.kind ? `${state.kind} run` : ""}
+        <span className="mono flex items-center gap-2 text-xs text-[var(--muted)]">
+          <Clock size={14} strokeWidth={1.5} aria-hidden />
+          <span aria-label="Elapsed time">{clock(elapsed)}</span>
+          {state.kind ? `· ${state.kind} run` : ""}
           {reconnecting ? " · reconnecting…" : ""}
         </span>
       </header>
-      {state.currentAgent && (
+      {stage && (
         <p role="status" aria-live="polite">
-          Now: <strong>{agentLabel(state.currentAgent)}</strong>
+          Now: <strong>{stage}</strong>
           {state.round ? ` (round ${state.round})` : ""}
         </p>
       )}
       <p className="text-sm text-[var(--muted)]">This usually takes a few minutes.</p>
+      {slow && (
+        <p role="note" className="panel-2 p-2 text-sm text-[var(--muted)]">
+          This step is waiting on the language model provider. Free-tier limits queue requests, so scoring can take several minutes. Nothing is stuck and the run keeps going.
+        </p>
+      )}
+      {failedCalls > 0 && running && (
+        <p role="note" className="panel-2 p-2 text-sm text-[var(--pivot)]">
+          {failedCalls} step{failedCalls === 1 ? "" : "s"} reported an error and may be retried or left unscored (quota or evidence limit).
+        </p>
+      )}
       <SpendMeter spent={state.spent} budget={state.budget} />
       {state.steps.length > 0 && (
         <ol aria-label="Steps" aria-live="off" className="space-y-1 text-sm">
           {stepGroups(state.steps).map((g) => (
             <li key={g.key} className="flex gap-2">
-              <span aria-hidden>{g.status === "done" ? "✔" : "…"}</span>
+              <span aria-hidden className="mt-0.5">
+                {g.status === "done" ? <Check size={14} strokeWidth={1.5} /> : <Circle size={14} strokeWidth={1.5} />}
+              </span>
               <span>
                 {agentLabel(g.agent)}
                 {g.count > 1 ? ` ×${g.count}` : ""}
@@ -117,14 +155,14 @@ export function RunPanel({ state, status, collapseWhenDone = false }: { state: R
       {state.toolCalls.length > 0 && (
         <div>
           <h3 className="text-sm font-medium">Tool calls</h3>
-          <ul aria-label="Tool calls" className="max-h-48 space-y-1 overflow-auto text-xs">
+          <ul aria-label="Tool calls" className="mono max-h-48 space-y-1 overflow-auto text-xs">
             {state.toolCalls.slice(-20).map((c) => (
               <li key={c.seq} className="flex flex-wrap gap-2">
                 <span title={c.tool}>{toolLabel(c.tool, c.agent)}</span>
                 <span className="text-[var(--muted)]">{c.summary}</span>
                 {c.latencyMs !== undefined && <span>{c.latencyMs} ms</span>}
-                {c.cacheHit && <span className="rounded border border-[var(--border)] px-1">cache</span>}
-                {c.error && <span className="rounded border border-red-500 px-1 text-red-700 dark:text-red-300">error</span>}
+                {c.cacheHit && <span className="rounded-md border border-[var(--border)] px-1">cache</span>}
+                {c.error && <span className="rounded-md border border-[var(--nogo)] px-1 text-[var(--nogo)]">error</span>}
               </li>
             ))}
           </ul>

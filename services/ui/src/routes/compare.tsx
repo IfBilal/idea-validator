@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
@@ -68,7 +69,7 @@ function Result({ a, b }: { a: string; b: string }) {
     enabled: ra !== null && rb !== null,
   });
   if (ra === null || rb === null) return <Alert>This comparison link is not valid. Pick the two ideas again.</Alert>;
-  if (query.isPending) return <p role="status">Loading the comparison…</p>;
+  if (query.isPending) return <Skeleton lines={6} label="Loading the comparison" />;
   if (query.isError) return <Alert>{errorMessage(query.error)}</Alert>;
   return <CompareTable a={query.data[0]} b={query.data[1]} />;
 }

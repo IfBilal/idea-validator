@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApprovalDialog, QuestionCard } from "@/components/Prompts";
@@ -90,7 +91,7 @@ export function ResultActions({ ideaId, version, raw }: { ideaId: string; versio
                 aria-invalid={invalid}
                 value={custom}
                 onChange={(e) => setCustom(e.target.value)}
-                className="w-full rounded-md border border-[var(--border)] bg-transparent px-3 py-2 text-sm aria-[invalid=true]:border-red-500"
+                className="w-full rounded-md border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm aria-[invalid=true]:border-[var(--nogo)]"
               />
             )}
           </Field>
@@ -118,12 +119,12 @@ function ActionRun({ ideaId, version, active, onClose }: { ideaId: string; versi
   const title = active.kind === "challenge" ? `Challenging: “${active.claimText}”` : `Trying ${active.label}`;
 
   return (
-    <section ref={panel} tabIndex={-1} aria-label={active.kind === "challenge" ? "Challenge" : "What-if"} className="space-y-3 outline-none rounded-lg border border-[var(--border)] p-4">
+    <section ref={panel} tabIndex={-1} aria-label={active.kind === "challenge" ? "Challenge" : "What-if"} className="space-y-3 outline-none panel p-4">
       <h3 className="font-medium">{title}</h3>
       <RunPanel state={state} status={status} />
       {state.phase === "waiting_answer" && state.question && <QuestionCard key={state.question.questionId} runId={active.runId} question={state.question} />}
       {state.phase === "waiting_approval" && state.approval && <ApprovalDialog key={state.approval.approvalId} runId={active.runId} approval={state.approval} />}
-      {done && result.isPending && <p role="status">Loading the outcome…</p>}
+      {done && result.isPending && <Skeleton lines={3} label="Loading the outcome" />}
       {done && result.isError && <Alert>{errorMessage(result.error)}</Alert>}
       {done && result.isSuccess && (
         <Outcome kind={active.kind} ideaId={ideaId} version={version} raw={result.data} stopReason={state.reason} />

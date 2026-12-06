@@ -3,8 +3,14 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(join(__dirname, "../src/styles.css"), "utf8");
-const light = css.split("@media")[0] ?? "";
-const dark = css.split("@media")[1] ?? "";
+// the theme tokens live in two blocks: `:root[data-theme="light"] {...}` and `:root, :root[data-theme="dark"] {...}`
+const block = (opener: string): string => {
+  const start = css.indexOf(opener);
+  if (start < 0) throw new Error(`token block ${opener} not found`);
+  return css.slice(start, css.indexOf("}", start));
+};
+const light = block(':root[data-theme="light"] {');
+const dark = block(':root[data-theme="dark"] {');
 
 const token = (block: string, name: string): string => {
   const m = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(block);
@@ -24,6 +30,7 @@ const ratio = (a: string, b: string) => {
 // Tailwind palette values used for coloured text (amber-700, amber-400, red-700, red-300)
 const TEXT_ON_LIGHT = { "amber-700": "#b45309", "red-700": "#b91c1c" };
 const TEXT_ON_DARK = { "amber-400": "#fbbf24", "red-300": "#fca5a5" };
+const VERDICT_TOKENS = ["go", "pivot", "nogo", "insufficient"];
 
 describe("colour contrast of the theme tokens", () => {
   for (const [mode, block, texts] of [
@@ -32,7 +39,7 @@ describe("colour contrast of the theme tokens", () => {
   ] as const) {
     const bg = token(block, "bg");
     it(`${mode}: text tokens and warning/error text are at least 4.5:1`, () => {
-      for (const name of ["fg", "muted", "accent"]) expect(ratio(token(block, name), bg), name).toBeGreaterThanOrEqual(4.5);
+      for (const name of ["fg", "muted", "accent", ...VERDICT_TOKENS]) expect(ratio(token(block, name), bg), name).toBeGreaterThanOrEqual(4.5);
       expect(ratio(token(block, "accent-fg"), token(block, "accent")), "button text").toBeGreaterThanOrEqual(4.5);
       for (const [name, hex] of Object.entries(texts)) expect(ratio(hex, bg), name).toBeGreaterThanOrEqual(4.5);
     });

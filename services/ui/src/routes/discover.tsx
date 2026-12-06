@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { RunPanel } from "@/components/RunPanel";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/form";
+import { Skeleton } from "@/components/ui/skeleton";
 import { DROP_REASON, parseDiscoverResult, type DiscoverIdea, type DiscoverResult } from "@/lib/discover";
 import { getRunResult, startDiscover } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
@@ -12,6 +13,12 @@ import { isTerminal, type RunState } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
 
 const DEFAULT_COUNT = 5;
+const TONE: Record<string, string> = {
+  GO: "border-[var(--go)] text-[var(--go)]",
+  PIVOT: "border-[var(--pivot)] text-[var(--pivot)]",
+  "NO-GO": "border-[var(--nogo)] text-[var(--nogo)]",
+  INSUFFICIENT_EVIDENCE: "border-[var(--insufficient)] text-[var(--insufficient)]",
+};
 
 export function DiscoverPage() {
   const [niche, setNiche] = useState("");
@@ -48,13 +55,13 @@ export function DiscoverPage() {
   }
 
   return (
-    <section className="max-w-2xl space-y-4">
-      <h1 className="text-2xl font-semibold">Discover ideas</h1>
+    <section className="panel max-w-2xl space-y-4 p-6">
+      <h1 className="text-2xl font-semibold tracking-tight">Discover ideas</h1>
       <p className="text-sm text-[var(--muted)]">
         We look for gaps in real evidence, propose ideas that fit your profile, and let a skeptic challenge each one.
       </p>
       <form onSubmit={submit} noValidate className="space-y-4">
-        <Field label="Niche (optional)" hint="For example devtools or education. Leave empty to use your interests.">
+        <Field label="Niche (optional)" hint="For example devtools. The evidence base is mostly developer tools, so other niches may find no gaps. Leave empty to use your interests.">
           {({ id, describedBy }) => (
             <Input id={id} aria-describedby={describedBy} value={niche} maxLength={200} onChange={(e) => setNiche(e.target.value)} />
           )}
@@ -86,7 +93,7 @@ function RunView({ runId, onRetry, retrying, retryError }: { runId: string; onRe
   const didNotFinish = state.phase === "failed" || state.phase === "stopped";
   return (
     <section className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold">Discovering ideas</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Discovering ideas</h1>
       <RunPanel state={state} status={status} />
       {didNotFinish && (
         <div className="space-y-2">
@@ -125,10 +132,10 @@ function FinalResult({ runId, state }: { runId: string; state: RunState }) {
     },
     refetchInterval: (q) => (q.state.data == null && state.phase === "done" && tries < 8 ? 1500 : false),
   });
-  if (query.isPending) return <p role="status">Loading your ideas…</p>;
+  if (query.isPending) return <Skeleton lines={4} label="Loading your ideas" />;
   const streamedDropped = state.dropped.map((d) => ({ title: d.title, round: d.round ?? null, defeated_by_evidence_ids: [] as string[] }));
   if (query.isError) return <Alert>{errorMessage(query.error)}</Alert>;
-  if ((query.data === null || query.data === undefined) && state.phase === "done" && tries < 8) return <p role="status">Loading your ideas…</p>;
+  if ((query.data === null || query.data === undefined) && state.phase === "done" && tries < 8) return <Skeleton lines={4} label="Loading your ideas" />;
   if (query.data === null || query.data === undefined) {
     return (
       <div className="space-y-3">
@@ -142,8 +149,25 @@ function FinalResult({ runId, state }: { runId: string; state: RunState }) {
   return <ResultView result={result} stopped={state.phase !== "done"} />;
 }
 
+const FILTERS = [
+  ["all", "All"],
+  ["GO", "GO"],
+  ["PIVOT", "PIVOT"],
+  ["NO-GO", "NO-GO"],
+  ["INSUFFICIENT_EVIDENCE", "Not enough evidence"],
+] as const;
+
+/** Ideas with a real verdict come before ideas with none; M3's order is kept inside each group (the UI ranks nothing itself). */
+function decidedFirst(ideas: DiscoverIdea[]): DiscoverIdea[] {
+  const group = (i: DiscoverIdea) => (i.verdict === "GO" || i.verdict === "PIVOT" || i.verdict === "NO-GO" ? 0 : 1);
+  return ideas.map((idea, index) => ({ idea, index })).sort((a, b) => group(a.idea) - group(b.idea) || a.index - b.index).map((x) => x.idea);
+}
+
 function ResultView({ result, stopped }: { result: DiscoverResult; stopped: boolean }) {
   const unvalidated = result.ideas.some((i) => i.verdict == null);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>("all");
+  const ordered = decidedFirst(result.ideas);
+  const shown = filter === "all" ? ordered : ordered.filter((i) => i.verdict === filter);
   return (
     <div className="space-y-4">
       {(result.partial === true || stopped) && (
@@ -163,11 +187,29 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
           )}
         </div>
       ) : (
-        <ol aria-label="Ranked ideas" className="space-y-3">
-          {result.ideas.map((idea) => (
-            <IdeaItem key={`${idea.idea_id}-${idea.version}`} idea={idea} />
-          ))}
-        </ol>
+        <>
+          {result.ideas.length > 1 && (
+            <div role="group" aria-label="Filter by verdict" className="flex flex-wrap gap-1">
+              {FILTERS.map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={filter === value}
+                  onClick={() => setFilter(value)}
+                  className={`mono rounded-md border px-2 py-1 text-xs ${filter === value ? "border-[var(--accent)] bg-[var(--panel-2)]" : "border-[var(--border)] text-[var(--muted)]"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <ol aria-label="Ranked ideas" className="space-y-3">
+            {shown.map((idea) => (
+              <IdeaItem key={`${idea.idea_id}-${idea.version}`} idea={idea} />
+            ))}
+          </ol>
+          {shown.length === 0 && <p className="text-sm text-[var(--muted)]">No idea has this verdict. Choose All to see every idea.</p>}
+        </>
       )}
       <DroppedList items={result.dropped} />
     </div>
@@ -177,24 +219,30 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
 function IdeaItem({ idea }: { idea: DiscoverIdea }) {
   const validated = idea.verdict != null;
   return (
-    <li className="space-y-2 rounded-lg border border-[var(--border)] p-4">
+    <li className="panel space-y-2 p-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h3 className="text-lg font-semibold">{idea.title}</h3>
-        {idea.niche && <span className="text-xs text-[var(--muted)]">{idea.niche}</span>}
+        <h3 className="text-lg font-semibold tracking-tight">{idea.title}</h3>
+        {idea.niche && <span className="mono text-xs text-[var(--muted)]">{idea.niche}</span>}
+        {idea.gap_evidence_ids.length > 0 && (
+          <span className="mono rounded-md border border-[var(--border)] px-2 text-xs text-[var(--muted)]" title="Evidence items for the gap this idea is built on">
+            {idea.gap_evidence_ids.length} gap evidence
+          </span>
+        )}
       </div>
       {idea.summary && <p>{idea.summary}</p>}
       {validated ? (
         <p className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="rounded border-2 px-2 py-0.5 font-bold">{idea.verdict === "INSUFFICIENT_EVIDENCE" ? "NOT ENOUGH EVIDENCE" : idea.verdict}</span>
-          {idea.stability && <span className="rounded border border-[var(--border)] px-2 py-0.5 text-xs">{idea.stability}</span>}
-          {idea.score != null && (
+          <span className={`mono rounded-md border-2 px-2 py-0.5 font-bold ${TONE[idea.verdict ?? ""] ?? ""}`}>{idea.verdict === "INSUFFICIENT_EVIDENCE" ? "NOT ENOUGH EVIDENCE" : idea.verdict}</span>
+          {idea.stability && idea.verdict !== "INSUFFICIENT_EVIDENCE" && <span className="mono rounded-md border border-[var(--border)] px-2 py-0.5 text-xs">{idea.stability}</span>}
+          {/* a score next to "not enough evidence" reads like a result: the card hides it, so does the list */}
+          {idea.score != null && idea.verdict !== "INSUFFICIENT_EVIDENCE" && (
             <span>
-              Score <strong>{String(idea.score)}</strong> / 100
+              Score <strong className="mono">{String(idea.score)}</strong> / 100
             </span>
           )}
           {idea.confidence != null && (
             <span>
-              Confidence <strong>{fmtConfidence(idea.confidence)}</strong>
+              Confidence <strong className="mono">{fmtConfidence(idea.confidence)}</strong>
             </span>
           )}
         </p>
@@ -231,7 +279,7 @@ const SAVED_IDEA_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 function DroppedList({ items }: { items: { title: string; round?: number | null; reason?: string | null; defeated_by_evidence_ids: string[] }[] }) {
   if (items.length === 0) return null;
   return (
-    <details className="rounded-lg border border-[var(--border)] p-4" open>
+    <details className="panel p-4" open>
       <summary className="cursor-pointer font-medium">Dropped by the skeptic ({items.length})</summary>
       <ul aria-label="Dropped ideas" className="mt-2 space-y-2 text-sm">
         {items.map((d, i) => (

@@ -47,7 +47,43 @@ export function plainText(text: string): string {
     .replace(/between T_no and T_go/g, "between the NO-GO and GO thresholds")
     .replace(/this text was refused by the input check/gi, "this text did not pass the input check, so please reword it")
     .replace(/weakest dimension: (\w+)/gi, (_m, d: string) => `weakest dimension: ${DIMENSION_LABEL[d as Dimension]?.toLowerCase() ?? d}`)
+    .replace(/\bcl_([a-z_]+)/g, (_m, d: string) => (DIMENSION_LABEL[d as Dimension] ?? "a claim").toLowerCase())
     .replace(SNAKE, (code) => CODE_TEXT[code] ?? "an internal problem");
+}
+
+/** Why a dimension has no score, as a short badge text. The cause comes from the card; nothing is guessed. */
+export function abstainBadge(cause: string | undefined): { label: string; detail: string } {
+  switch (cause) {
+    case "scoring_failed":
+      return { label: "ABSTAINED (quota / model limit)", detail: "The scoring model was rate limited or unavailable. This says nothing about your idea; run it again later." };
+    case "claim_removed":
+      return { label: "ABSTAINED (evidence did not support it)", detail: "A score was proposed, but the claim check could not match its reason to the cited text, so it was removed." };
+    default:
+      return { label: "ABSTAINED (no evidence)", detail: "Nothing in the sources bears on this dimension. The engine never invents a score." };
+  }
+}
+
+/** A markdown summary of a settled card for pasting into notes or a chat. Only what the card says, no extra claims. */
+export function markdownSummary(card: SettledCard, title?: string): string {
+  const lines: string[] = [];
+  lines.push(`# ${title ?? "Idea"} (v${card.version ?? 1})`);
+  lines.push("");
+  lines.push(`**Verdict:** ${card.verdict === "INSUFFICIENT_EVIDENCE" ? "NOT ENOUGH EVIDENCE" : card.verdict}${card.stability && card.verdict !== "INSUFFICIENT_EVIDENCE" ? ` (${card.stability})` : ""}`);
+  if (card.verdict !== "INSUFFICIENT_EVIDENCE" && card.score !== null) lines.push(`**Score:** ${card.score} / 100`);
+  if (card.confidence !== null) lines.push(`**Confidence:** ${card.confidence}`);
+  lines.push("");
+  lines.push("| Dimension | Score | Confidence |");
+  lines.push("|---|---|---|");
+  for (const d of DIMENSIONS) {
+    const sc = card.scores.find((x) => x.dimension === d);
+    lines.push(`| ${DIMENSION_LABEL[d]} | ${sc?.score == null ? "abstained" : `${sc.score} / 5`} | ${sc?.confidence ?? "-"} |`);
+  }
+  const reasons = (card.reasons ?? []).map((r) => `- ${sentence(r)}`);
+  if (reasons.length) lines.push("", "**Why**", ...reasons);
+  lines.push("", `Gates: ${GATES.map((g) => `${GATE_LABEL[g]} ${card.gates[g]}`).join(", ")}`);
+  if (card.run_id) lines.push(`Run: ${card.run_id}`);
+  lines.push("", "_Decision support, not a prediction of success._");
+  return lines.join("\n");
 }
 
 /** Plain text with a capital first letter, for a line the student reads on its own. */

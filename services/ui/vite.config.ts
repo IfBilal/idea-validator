@@ -22,5 +22,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./tests/setup.ts"],
     css: false,
+    // the keyboard walks press Tab once per control through the whole shell; they pass in 3 s alone and need room on a busy CI runner
+    testTimeout: 15_000,
   },
 });

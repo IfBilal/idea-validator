@@ -62,7 +62,7 @@ describe("2 and 4: titles, focus and the skip link", () => {
     setSession("tok", 3600);
     server.use(http.get(`${API}/profile`, () => HttpResponse.json({ detail: "none" }, { status: 404 })));
     const { router } = renderAt("/");
-    await waitFor(() => expect(document.title).toBe("Should you build it? - Idea Validator"));
+    await waitFor(() => expect(document.title).toBe("Overview - Idea Validator"));
     await act(() => router.navigate({ to: "/profile" }));
     await waitFor(() => expect(document.title).toBe("Your profile - Idea Validator"));
     expect(screen.getByRole("main")).toHaveFocus();
@@ -73,8 +73,8 @@ describe("2 and 4: titles, focus and the skip link", () => {
     const link = await screen.findByRole("link", { name: "Skip to content" });
     await userEvent.setup().tab();
     expect(link).toHaveFocus();
-    expect(link).toHaveAttribute("href", "#main");
-    expect(screen.getByRole("main")).toHaveAttribute("id", "main");
+    expect(link).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
   });
 });
 
@@ -147,7 +147,7 @@ describe("8: student-facing wording", () => {
     const { container } = render(<VerdictCard raw={raw} />);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/\b[a-z]+_[a-z]+\b/);
-    expect(text).not.toMatch(/abstained/i);
+    expect(text).not.toMatch(/abstained/); // the engine's lower-case code; the uppercase ABSTAINED badge is deliberate
   });
 
   it("explains the gates and says 'Not enough evidence to score'", () => {

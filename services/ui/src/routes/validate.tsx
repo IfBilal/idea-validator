@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
@@ -44,8 +45,8 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
   if (runId && start.data) return <RunView runId={runId} ideaId={start.data.idea_id} version={start.data.version} />;
 
   return (
-    <section className="max-w-2xl space-y-4">
-      <h1 className="text-2xl font-semibold">Validate an idea</h1>
+    <section className="panel max-w-2xl space-y-4 p-6">
+      <h1 className="text-2xl font-semibold tracking-tight">Validate an idea</h1>
       {noProfile && (
         <Alert tone="info">
           You have not saved a profile yet. Your skills and hours decide whether an idea fits you, so{" "}
@@ -73,7 +74,7 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
                 setIdea(e.target.value);
                 writeDraft(DRAFT_KEY, e.target.value);
               }}
-              className="w-full rounded-md border border-[var(--border-input)] bg-transparent px-3 py-2 text-sm aria-[invalid=true]:border-red-500"
+              className="w-full rounded-md border border-[var(--border-input)] bg-[var(--panel)] px-3 py-2 text-sm aria-[invalid=true]:border-[var(--nogo)]"
             />
           )}
         </Field>
@@ -112,7 +113,7 @@ function RunView({ runId, ideaId, version }: { runId: string; ideaId: string; ve
 function FinalResult({ runId, ideaId, version, streamed, reason }: { runId: string; ideaId: string; version: number; streamed: unknown; reason?: string }) {
   const result = useQuery({ queryKey: ["run-result", runId], queryFn: () => getRunResult(runId), enabled: streamed === undefined });
   if (streamed !== undefined) return <ResultActions ideaId={ideaId} version={version} raw={streamed} />;
-  if (result.isPending) return <p role="status">Loading your result…</p>;
+  if (result.isPending) return <Skeleton lines={5} label="Loading your result" />;
   const unavailable = result.isError || result.data === null || result.data === undefined;
   if (unavailable && reason !== undefined) {
     return <VerdictCard raw={{ verdict: null, partial: true, needs_input: [], stop_reason: reason }} />;
