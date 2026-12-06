@@ -90,7 +90,9 @@ SERVICES: dict[str, dict[str, Any]] = {
         "module": "m9",
         "replicas": 2,
         "secrets": [],
-        "extra_env": {"SCORER_TIMEOUT_S": "240"},
+        # nested timeouts: scorer local 180 s + hosted chain 150 s = 330 s < this 360 s < the orchestrator's 420 s
+        # (config/budgets.yaml timeouts_s.scorer). Equal timeouts made every layer give up at the same instant.
+        "extra_env": {"SCORER_TIMEOUT_S": "360"},
     },
     "scorer": {
         "module": "m10",

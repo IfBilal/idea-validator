@@ -50,7 +50,13 @@ def build_clients(
     """One ``ServiceClient`` per target, each with the timeout the workflow table gives it."""
     created: list[ServiceClient] = []
 
-    def make(service: str, timeout_s: float, *, retry_rate_limit: bool = True) -> ServiceClient:
+    def make(
+        service: str,
+        timeout_s: float,
+        *,
+        retry_rate_limit: bool = True,
+        retry_timeouts: bool = True,
+    ) -> ServiceClient:
         client = ServiceClient(
             urls[service],
             timeout_s=timeout_s,
@@ -59,6 +65,7 @@ def build_clients(
             backoff_s=backoff_s,
             transport=transport,
             retry_rate_limit=retry_rate_limit,
+            retry_timeouts=retry_timeouts,
         )
         created.append(client)
         return client
@@ -69,7 +76,9 @@ def build_clients(
         kb=KbClient(make("kb", t.kb_search)),
         analyst=AnalystClient(make("analyst", t.features)),
         scouts=ScoutsClient(make("scouts", t.scout)),
-        validators=ValidatorsClient(make("validators", t.scorer, retry_rate_limit=False)),
+        validators=ValidatorsClient(
+            make("validators", t.scorer, retry_rate_limit=False, retry_timeouts=False)
+        ),
         verdict=VerdictClient(make("verdict", t.verdict)),
         critic=CriticClient(make("critic", max(t.critic, t.approval), retry_rate_limit=False)),
         ideation=IdeationClient(make("ideation", t.llm, retry_rate_limit=False)),
