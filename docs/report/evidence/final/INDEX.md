@@ -31,7 +31,7 @@ knowledge base 2,850 cards. Only a Groq key was set. Paths are relative to this 
 | Seed run twice, no duplicates | shown (0 added, 2,837 unchanged) | outputs/seed-rerun-1b1f69f.txt | |
 | `rollout undo` after a bad image | shown | outputs/rollout-undo-1b1f69f.txt | |
 | Drift report Job, CronJobs | shown (no flags: no drift data yet) | outputs/drift-report-1b1f69f.txt | |
-| 74-idea run on one pinned model (`gemini-3.1-flash-lite`, tag `7e0c101`) | **74 of 74 valid**; agreement 33.8% (25 of 74), kappa 0.08, always-NO-GO 48.6%, 0 false GO, never GO; several free-tier accounts used (exception in `docs/provider-keys.md`); tuner proposal T_no 60 not applied | `eval/results/run74-flashlite-2026-12-06/` | an after-run; a run on a stronger model |
+| 74-idea run on one pinned model (`gemini-3.1-flash-lite`, tag `7e0c101`) | **74 of 74 valid**; agreement 33.8% (25 of 74), kappa 0.08, always-NO-GO 48.6%, GO recall 0 of 10 (never GO; "0 false GO" is vacuous), full metrics in eval-metrics-2026-12-06.md; several free-tier accounts used (exception in `docs/provider-keys.md`); tuner proposal T_no 60 not applied | `eval/results/run74-flashlite-2026-12-06/` | an after-run; a run on a stronger model |
 | Fine-tuned model as live scorer | **not done** | | requirement M10 stays partial |
 
 Bugs found by this run and fixed: profile Save lost the click (#360); M5 answered 502 without trying when optional keys
