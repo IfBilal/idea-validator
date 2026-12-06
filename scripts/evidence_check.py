@@ -79,6 +79,19 @@ def repeat_text() -> str:
     return f"{same} identical verdicts"
 
 
+def localfirst() -> dict:
+    return newest("eval/results/run74-localfirst-2026-12-06/2*Z.json")
+
+
+def localfirst_text() -> str:
+    d = localfirst()
+    ok = [r for r in d["rows"] if r["status"] == "ok"]
+    k = sum(r["human"] == r["system"] for r in ok)
+    calls = d["scorer_calls_by_model"]
+    local = calls.get("scorer-lora@v1", 0)
+    return f"answered {local} of {sum(calls.values())} scorer calls (74 percent), hosted `gemini-3.1-flash-lite` the rest; {d['scored_dimensions']} of {6 * len(ok)} dimensions scored (Gemini alone on the same items: 95); agreement with the human label {k} of {len(ok)} = {100 * k / len(ok):.1f} percent"
+
+
 def latency_text() -> str:
     d = json.loads(
         (ROOT / "docs/report/evidence/final/outputs/search-latency-1b1f69f.json").read_text()
@@ -94,6 +107,7 @@ CHECKS: list[tuple[str, str, Callable[[], str]]] = [
     ("docs/report/REPORT.md", "calls", calls_text),
     ("docs/report/REPORT.md", "go", go_recall_text),
     ("docs/report/REPORT.md", "repeat", repeat_text),
+    ("docs/report/REPORT.md", "local-first run", localfirst_text),
 ]
 # (document, label, text) pairs for figures that live in other documents; the label is only for messages
 EXTRA: list[tuple[str, str, Callable[[], str]]] = [

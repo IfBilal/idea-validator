@@ -19,7 +19,7 @@ FILES = [
     "docs/report/MARKS_TABLE.md",
     "docs/report/evidence/final/outputs/search-latency-1b1f69f.json",
 ]
-DIRS = [ec.RUN74, ec.REPEAT]
+DIRS = [ec.RUN74, ec.REPEAT, "eval/results/run74-localfirst-2026-12-06"]
 
 
 def copy_repo(dst: Path) -> None:
