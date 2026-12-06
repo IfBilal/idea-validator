@@ -297,4 +297,4 @@ Status: built (code and tests), partial, not built.
 | Screenshots with captions | see `docs/screenshots/CHECKLIST.md` for the numbered list and what each shows | `docs/report/SCREENSHOTS_CHECKLIST.md` |
 | AI-usage log | built, one row per AI-assisted change | `docs/ai-usage-log.md` |
 | >= 3 ADRs | built | `docs/decisions/` |
-| Signed contribution table matching git | table filled from git and the PR history; signed with typed names, as the members decided | `docs/contribution.md` (verify with `git shortlog -sne main` and the `gh` commands at its top) |
+| Signed contribution table matching git | table filled from git and the PR history; the signature row holds typed names; who decided that is not recorded here | `docs/contribution.md` (verify with `git shortlog -sne main` and the `gh` commands at its top) |

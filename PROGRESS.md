@@ -6,7 +6,7 @@
 > **2026-12-05 handover to Bilal:** the full state, blockers, open issues and plans are in `docs/handover/HANDOVER.md`. Where it disagrees with the rows below, the handover is newer.
 
 ## State on 2026-12-06 (afternoon; newest, read this first)
-- Handover from Taimoor accepted (#359). The cluster runs on Bilal's laptop (one-node kind); every change since went through a PR reviewed by the other member.
+- Handover from Taimoor accepted (#359). The cluster runs on Bilal's laptop (one-node kind); every change since went through a PR with CI. Reviews recorded under the `T361` account include reviews written by Claude Code on his behalf, not only reviews he read line by line.
 - Proof run and evidence: `docs/report/evidence/final/INDEX.md`. Metrics regenerated from files: `docs/report/evidence/final/eval-metrics-2026-12-06.md`; `scripts/evidence_check.py` verifies quoted figures in CI.
 - **Labelled set, 74 of 74 valid** on one pinned model: agreement 33.8% (kappa 0.08) against 48.6% for always NO-GO, GO recall 0 of 10. Worse than a constant answer. A repeat of the PIVOT items gave 7 of 10 identical verdicts and two GOs, one of them false.
 - Fixed today: profile save (#360), model fallback with unset keys (#361), hours what-if (#362), actions on saved cards (#363), Gemini model ids (#365), token-window queueing (#366), Gemini reply room (#368), touch targets (#374).
