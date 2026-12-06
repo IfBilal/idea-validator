@@ -8,7 +8,8 @@ import { VerdictCard } from "@/components/VerdictCard";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/form";
 import { focusFirstInvalid, readDraft, writeDraft } from "@/lib/focus";
-import { getRunResult, startValidate } from "@/lib/endpoints";
+import { ApiError } from "@/lib/api";
+import { getProfile, getRunResult, startValidate } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
@@ -21,6 +22,9 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
   const [idea, setIdea] = useState(() => prefill?.idea ?? readDraft(DRAFT_KEY));
   const [errors, setErrors] = useState<{ title?: string; idea?: string }>({});
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
+  // a validation needs the student's profile; without one the run fails in its first step (seen live on 2026-12-06)
+  const profile = useQuery({ queryKey: ["profile"], queryFn: getProfile, retry: false });
+  const noProfile = profile.isError && profile.error instanceof ApiError && profile.error.status === 404;
   const start = useMutation({ mutationFn: () => startValidate({ title: title.trim(), idea_text: idea.trim(), idea_id: null }, key.current) });
 
   function submit(event: FormEvent) {
@@ -42,6 +46,15 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
   return (
     <section className="max-w-2xl space-y-4">
       <h1 className="text-2xl font-semibold">Validate an idea</h1>
+      {noProfile && (
+        <Alert tone="info">
+          You have not saved a profile yet. Your skills and hours decide whether an idea fits you, so{" "}
+          <Link to="/profile" className="underline">
+            save your profile first
+          </Link>
+          , then come back.
+        </Alert>
+      )}
       <form onSubmit={submit} noValidate className="space-y-4">
         <Field label="Title" error={errors.title}>
           {({ id, describedBy, invalid }) => (
@@ -65,7 +78,7 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
           )}
         </Field>
         {start.isError && <Alert>{errorMessage(start.error)}</Alert>}
-        <Button type="submit" disabled={start.isPending}>
+        <Button type="submit" disabled={start.isPending || noProfile}>
           {start.isPending ? "Starting…" : "Validate"}
         </Button>
       </form>

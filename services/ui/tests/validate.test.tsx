@@ -45,6 +45,23 @@ async function submitIdea() {
   await userEvent.click(screen.getByRole("button", { name: /^validate$/i }));
 }
 
+describe("validate page without a saved profile", () => {
+  it("says so, links to Profile and does not start a run", async () => {
+    server.use(http.get(`${API}/profile`, () => HttpResponse.json({ error: { code: "NOT_FOUND", message: "no profile" } }, { status: 404 })));
+    renderValidate();
+    expect(await screen.findByText(/You have not saved a profile yet/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /save your profile first/i })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("button", { name: /^validate$/i })).toBeDisabled();
+  });
+  it("shows nothing extra when the profile exists", async () => {
+    server.use(http.get(`${API}/profile`, () => HttpResponse.json({ user_id: "u", version: 1, skills: ["python"], hours_per_week: 10, weeks_available: 8, team_size: 1, compute: "laptop", goal: "portfolio", interests: [] })));
+    renderValidate();
+    await screen.findByLabelText("Title");
+    expect(screen.queryByText(/You have not saved a profile yet/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^validate$/i })).toBeEnabled();
+  });
+});
+
 describe("validate page", () => {
   it("prefills the form from the link a Discover idea offers", async () => {
     const router = makeRouter(
