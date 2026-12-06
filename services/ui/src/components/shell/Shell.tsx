@@ -1,27 +1,38 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Command, Menu, Moon, Sun } from "lucide-react";
+import { ArrowLeftRight, BookOpen, ChevronDown, ClipboardCheck, Command, Compass, Lightbulb, LogOut, Menu, Moon, Sun, UserRound, type LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm";
+import { IconSwap } from "@/components/ui/icon-swap";
 import { Modal } from "@/components/ui/modal";
 import { clearSession, useIsAuthenticated } from "@/lib/auth";
 import { loadConfig } from "@/lib/config";
 import { useTheme } from "@/lib/theme";
+import { ICON_STROKE } from "@/lib/utils";
 import { CommandPalette, type PaletteAction } from "./CommandPalette";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Logo } from "./Logo";
 import { Methodology } from "./Methodology";
 import { ScrollChrome } from "./ScrollChrome";
 
-const NAV = [
-  { to: "/validate", label: "Validate" },
-  { to: "/discover", label: "Discover" },
-  { to: "/ideas", label: "My ideas" },
-  { to: "/history", label: "History" },
-  { to: "/compare", label: "Compare" },
-  { to: "/profile", label: "Profile" },
-] as const;
+interface NavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+}
+/** Two groups: do something (check, find) and look back (ideas, compare). Profile and Log out live in the account menu. */
+const GROUPS: NavItem[][] = [
+  [
+    { to: "/validate", label: "Validate", icon: ClipboardCheck },
+    { to: "/discover", label: "Discover", icon: Compass },
+  ],
+  [
+    { to: "/ideas", label: "Ideas", icon: Lightbulb },
+    { to: "/compare", label: "Compare", icon: ArrowLeftRight },
+  ],
+];
+const NAV = GROUPS.flat();
 
 /** Reads the gateway's /health once a minute: a plain dot and word, never a promise about the models. */
 function useEngineStatus(): "checking" | "online" | "offline" {
@@ -51,6 +62,46 @@ function useEngineStatus(): "checking" | "online" | "offline" {
     };
   }, []);
   return status;
+}
+
+/** Profile and Log out in one place at the right edge: a menu button with a real menu, closed by Esc or an outside click. */
+function AccountMenu({ onLogout }: { onLogout: () => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+  return (
+    <div ref={box} className="relative hidden lg:block" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+      <Button variant="ghost" className="min-h-9 gap-1.5 px-2" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <UserRound size={16} strokeWidth={ICON_STROKE} aria-hidden /> Account
+        <ChevronDown size={14} strokeWidth={ICON_STROKE} aria-hidden className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </Button>
+      {open && (
+        <div role="menu" aria-label="Account" className="enter-pop panel absolute right-0 top-full z-40 mt-1 w-44 p-1 shadow-xl">
+          <Link to="/profile" role="menuitem" className="flex min-h-10 items-center gap-2 rounded-md px-3 text-sm hover:bg-[var(--panel-2)]" onClick={() => setOpen(false)}>
+            <UserRound size={15} strokeWidth={ICON_STROKE} aria-hidden /> Profile
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            className="flex min-h-10 w-full items-center gap-2 rounded-md px-3 text-left text-sm hover:bg-[var(--panel-2)]"
+            onClick={() => {
+              setOpen(false);
+              onLogout();
+            }}
+          >
+            <LogOut size={15} strokeWidth={ICON_STROKE} aria-hidden /> Log out
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function Shell() {
@@ -108,7 +159,7 @@ export function Shell() {
   const actions = useMemo<PaletteAction[]>(() => {
     const go = (to: string) => () => router.history.push(to);
     const pages: PaletteAction[] = authed
-      ? NAV.map((n) => ({ id: `go-${n.to}`, label: n.label, hint: "Page", run: go(n.to) }))
+      ? [...NAV, { to: "/profile", label: "Profile", icon: UserRound }].map((n) => ({ id: `go-${n.to}`, label: n.label, hint: "Page", run: go(n.to) }))
       : [
           { id: "go-login", label: "Log in", hint: "Page", run: go("/login") },
           { id: "go-register", label: "Create account", hint: "Page", run: go("/register") },
@@ -122,23 +173,29 @@ export function Shell() {
     ];
   }, [authed, router, theme, toggle]);
 
-  const link = (to: string, label: string, extra = "") => (
+  const link = (to: string, label: string, extra = "", Icon?: LucideIcon) => (
     <Link
       key={to}
       to={to}
       search={to === "/compare" || to === "/login" ? ({} as never) : undefined}
-      className={`rounded-md px-2.5 py-1.5 text-sm text-[var(--muted)] hover:bg-[var(--panel-2)] hover:text-[var(--fg)] ${extra}`}
-      activeProps={{ className: "bg-[var(--panel-2)] !text-[var(--fg)]", "aria-current": "page" }}
+      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-[var(--muted)] hover:bg-[var(--panel-2)] hover:text-[var(--fg)] ${extra}`}
+      activeProps={{ className: "bg-[var(--panel-2)] !text-[var(--fg)] shadow-[inset_0_-2px_0_var(--accent)]", "aria-current": "page" }}
     >
+      {Icon && <Icon size={15} strokeWidth={ICON_STROKE} aria-hidden />}
       {label}
     </Link>
   );
 
-  const items = authed ? NAV.map((n) => link(n.to, n.label)) : [link("/login", "Log in"), link("/register", "Create account")];
+  const items = authed
+    ? GROUPS.flatMap((group, gi) => [
+        ...(gi > 0 ? [<span key={`sep-${gi}`} aria-hidden className="mx-1.5 h-4 w-px bg-[var(--border-input)] opacity-50" />] : []),
+        ...group.map((n) => link(n.to, n.label, "", n.icon)),
+      ])
+    : [link("/login", "Log in"), link("/register", "Create account")];
   const dot = status === "online" ? "bg-[var(--go)]" : status === "offline" ? "bg-[var(--nogo)]" : "bg-[var(--muted)]";
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl px-4">
+    <div className="mx-auto min-h-dvh max-w-6xl px-4">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:text-[var(--accent-fg)]"
@@ -168,13 +225,9 @@ export function Shell() {
             <BookOpen size={16} strokeWidth={1.5} aria-hidden />
           </Button>
           <Button variant="ghost" className="min-h-9 px-2" onClick={toggle} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
-            {theme === "dark" ? <Sun size={16} strokeWidth={1.5} aria-hidden /> : <Moon size={16} strokeWidth={1.5} aria-hidden />}
+            <IconSwap on={theme === "dark"} a={<Sun size={16} strokeWidth={ICON_STROKE} />} b={<Moon size={16} strokeWidth={ICON_STROKE} />} />
           </Button>
-          {authed && (
-            <Button variant="ghost" className="hidden min-h-9 lg:inline-flex" onClick={() => setConfirmLogout(true)}>
-              Log out
-            </Button>
-          )}
+          {authed && <AccountMenu onLogout={() => setConfirmLogout(true)} />}
           <Button variant="ghost" className="min-h-9 px-2 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
             <Menu size={18} strokeWidth={1.5} aria-hidden />
           </Button>
@@ -194,10 +247,10 @@ export function Shell() {
 
       <Modal open={drawer} onClose={() => setDrawer(false)} title="Menu" placement="left">
         <nav aria-label="Menu" className="flex flex-col gap-1 p-3" onClick={() => setDrawer(false)}>
-          {authed ? NAV.map((n) => link(n.to, n.label, "!py-3")) : [link("/login", "Log in", "!py-3"), link("/register", "Create account", "!py-3")]}
+          {authed ? [...NAV.map((n) => link(n.to, n.label, "!py-3", n.icon)), link("/profile", "Profile", "!py-3", UserRound)] : [link("/login", "Log in", "!py-3"), link("/register", "Create account", "!py-3")]}
           {authed && (
-            <button type="button" className="rounded-md px-2.5 py-3 text-left text-sm text-[var(--muted)] hover:bg-[var(--panel-2)]" onClick={() => setConfirmLogout(true)}>
-              Log out
+            <button type="button" className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-3 text-left text-sm text-[var(--muted)] hover:bg-[var(--panel-2)]" onClick={() => setConfirmLogout(true)}>
+              <LogOut size={15} strokeWidth={ICON_STROKE} aria-hidden /> Log out
             </button>
           )}
         </nav>

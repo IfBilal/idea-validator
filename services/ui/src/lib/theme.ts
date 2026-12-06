@@ -15,7 +15,11 @@ export function readTheme(): Theme {
 }
 
 export function applyTheme(theme: Theme): void {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  // switch with transitions off for one frame: otherwise every colour animates at once and looks glitchy
+  root.classList.add("theme-switching");
+  root.dataset.theme = theme;
+  window.requestAnimationFrame(() => window.requestAnimationFrame(() => root.classList.remove("theme-switching")));
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#090a0d" : "#f6f7f9");
 }
 

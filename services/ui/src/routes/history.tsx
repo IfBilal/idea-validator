@@ -38,7 +38,7 @@ const day = (stamp: string) => (
   </time>
 );
 
-export function HistoryPage({ title = "History" }: { title?: string }) {
+export function HistoryPage({ title = "Ideas" }: { title?: string }) {
   const query = useInfiniteQuery({
     queryKey: ["ideas"],
     queryFn: ({ pageParam }) => listIdeas(pageParam),
@@ -65,7 +65,7 @@ export function HistoryPage({ title = "History" }: { title?: string }) {
         </div>
       )}
       {items.length > 0 && (
-        <ul aria-label="Your ideas" className="space-y-3">
+        <ul aria-label="Your ideas" className="stagger space-y-3">
           {items.map((i) => (
             <li key={i.idea_id} className="panel space-y-2 p-4">
               <div className="flex flex-wrap items-center gap-3">
@@ -102,7 +102,7 @@ export function VersionsPage({ ideaId }: { ideaId: string }) {
       {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
       {query.isSuccess && query.data.length === 0 && <p>This idea has no versions.</p>}
       {query.isSuccess && query.data.length > 0 && (
-        <ul aria-label="Versions" className="space-y-3">
+        <ul aria-label="Versions" className="stagger space-y-3">
           {query.data.map((v: VersionSummary) => (
             <li key={v.version} className="panel space-y-2 p-4">
               <div className="flex flex-wrap items-center gap-3">

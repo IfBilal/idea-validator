@@ -16,6 +16,12 @@ import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
 
 const MAX_IDEA = 4000;
+// the evidence base is mostly developer tools, so the examples are too: they are ideas it can actually say something about
+const EXAMPLES = [
+  { title: "Duplicate issue grouper", idea: "A command line tool that reads a project's GitHub issues and groups duplicate bug reports by the stack trace they contain, so maintainers can close duplicates faster." },
+  { title: "Highlight to flashcards", idea: "A browser extension that turns the text a student highlights on a web page into spaced-repetition flashcards, because students lose their highlights and never review them." },
+  { title: "Android test flake finder", idea: "A Gradle plugin that reruns failing Android instrumented tests and reports which ones are flaky, so teams stop ignoring red builds." },
+];
 const DRAFT_KEY = "iv.draft.idea"; // the idea text only; a Discover prefill wins over a stored draft
 
 export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: string } } = {}) {
@@ -56,6 +62,18 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
           , then come back.
         </Alert>
       )}
+      {profile.data && (
+        <p className="panel-2 p-3 text-sm" aria-label="Your build budget">
+          Your budget is <strong className="mono">{profile.data.hours_per_week * profile.data.weeks_available * profile.data.team_size} h</strong>{" "}
+          <span className="mono text-xs text-[var(--muted)]">
+            ({profile.data.hours_per_week} h/week x {profile.data.weeks_available} weeks x {profile.data.team_size})
+          </span>
+          . An idea estimated above that fails the hours check before any scoring.{" "}
+          <Link to="/profile" className="underline">
+            Edit profile
+          </Link>
+        </p>
+      )}
       <form onSubmit={submit} noValidate className="space-y-4">
         <Field label="Title" error={errors.title}>
           {({ id, describedBy, invalid }) => (
@@ -78,6 +96,24 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
             />
           )}
         </Field>
+        <div className="flex flex-wrap items-center gap-2 text-xs" aria-label="Examples">
+          <span className="text-[var(--muted)]">Try an example:</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex.title}
+              type="button"
+              className="mono rounded-md border border-[var(--border)] px-2 py-1 hover:bg-[var(--panel-2)]"
+              onClick={() => {
+                setTitle(ex.title);
+                setIdea(ex.idea);
+                writeDraft(DRAFT_KEY, ex.idea);
+              }}
+            >
+              {ex.title}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-[var(--muted)]">A validation usually takes 3 to 5 minutes: the free model tier answers a few requests a minute.</p>
         {start.isError && <Alert>{errorMessage(start.error)}</Alert>}
         <Button type="submit" disabled={start.isPending || noProfile}>
           {start.isPending ? "Starting…" : "Validate"}

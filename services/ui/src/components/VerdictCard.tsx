@@ -19,6 +19,7 @@ import {
   hoursGap,
   abstainBadge,
   markdownSummary,
+  takeaway,
   parseCard,
   safeHref,
   type Claim,
@@ -108,7 +109,7 @@ function quoteFor(card: SettledCard, d: Dimension): string | undefined {
 function ScoreSummary({ card }: { card: SettledCard }) {
   const scored = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score != null);
   return (
-    <div>
+    <div className="tile span-7">
       <h3 className="mb-1 font-medium">{scored.length} of 6 dimensions scored</h3>
       {scored.length > 0 && (
         <ul aria-label="Scored dimensions" className="space-y-1 text-sm">
@@ -132,7 +133,7 @@ function NextSteps({ card }: { card: SettledCard }) {
   const open = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score == null);
   if (open.length === 0) return null;
   return (
-    <div>
+    <div className="tile span-12">
       <h3 className="mb-1 font-medium">What to do next</h3>
       <ul aria-label="What to do next" className="space-y-2 text-sm">
         {open.map((d) => {
@@ -158,7 +159,7 @@ function HoursGap({ card }: { card: SettledCard }) {
   const gap = card.gates.feasibility === "fail" ? hoursGap(card) : undefined;
   if (!gap) return null;
   return (
-    <div>
+    <div className="tile span-12">
       <h3 className="mb-1 font-medium">Why it does not fit your hours</h3>
       <p className="text-sm">
         It needs about {gap.needed} h and you have {gap.available} h: a gap of {gap.gap} h.
@@ -185,7 +186,7 @@ function Related({ card }: { card: SettledCard }) {
     groups.set(key, [...(groups.get(key) ?? []), it]);
   }
   return (
-    <div>
+    <div className="tile span-12">
       <h3 className="mb-1 font-medium">What we found</h3>
       <p className="text-xs text-[var(--muted)]">
         Related items we found. Not all of them were judged relevant to your idea, and none of them is counted as evidence.
@@ -256,7 +257,7 @@ function PartialView({ card }: { card: PartialCard }) {
 function Gates({ card }: { card: SettledCard }) {
   const riskScored = card.scores.some((s) => s.dimension === "risk" && s.score !== null);
   return (
-    <div>
+    <div className="tile span-5">
       <h3 className="mb-1 font-medium">Must-pass checks</h3>
       <ul aria-label="Must-pass checks" className="space-y-1 text-sm">
         {GATES.map((gate) => {
@@ -278,15 +279,15 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
   const known = new Set<string>(DIMENSIONS);
   const other = card.claims.filter((c) => !c.dimension || !known.has(c.dimension));
   return (
-    <div>
+    <div className="tile span-12">
       <h3 className="mb-2 font-medium">Six dimensions</h3>
-      <ul className="space-y-3">
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {DIMENSIONS.map((d: Dimension) => {
           const s = byDimension.get(d);
           const claims = card.claims.filter((c) => c.dimension === d);
           const weight = card.weights[d];
           return (
-            <li key={d} className="space-y-1" aria-label={DIMENSION_LABEL[d]}>
+            <li key={d} className="tile-quiet space-y-1 rounded-md border border-[var(--border)] p-3" aria-label={DIMENSION_LABEL[d]}>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="w-40 font-medium">{DIMENSION_LABEL[d]}</span>
                 {!s || s.score === null ? (
@@ -303,7 +304,7 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
                   <>
                     <span className="mono">{String(s.score)} / 5</span>
                     <div role="img" aria-label={`${s.score} out of 5`} className="h-2 w-28 overflow-hidden rounded-md bg-[var(--panel-2)]">
-                      <div className="h-full bg-[var(--accent)]" style={{ width: `${(s.score / 5) * 100}%` }} />
+                      <div className="bar-fill h-full bg-[var(--accent)]" style={{ width: `${(s.score / 5) * 100}%` }} />
                     </div>
                   </>
                 )}
@@ -370,10 +371,10 @@ export function VerdictCard({
   const reasons = card.reasons ?? [];
   const missing = card.missing ?? [];
   return (
-    <section aria-label="Verdict" className="panel space-y-5 p-5">
-      <header className="space-y-1">
+    <section aria-label="Verdict" className="bento stagger">
+      <header className="tile span-12 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
-          <span className={`mono rounded-md border-2 px-3 py-1 text-lg font-bold tracking-wide ${BADGE[card.verdict] ?? ""}`}>
+          <span className={`verdict-reveal mono inline-block rounded-md border-2 px-3 py-1 text-lg font-bold tracking-wide ${BADGE[card.verdict] ?? ""}`}>
             {insufficient ? "NOT ENOUGH EVIDENCE" : card.verdict}
           </span>
           {!insufficient && card.stability && (
@@ -393,6 +394,9 @@ export function VerdictCard({
           {card.cache_hit && <span className="text-xs text-[var(--muted)]">cached</span>}
         </div>
         <p className="text-sm text-[var(--muted)]">Decision support, not a prediction of success.</p>
+        <p className="panel-2 p-3 text-sm" aria-label="In one line">
+          {takeaway(card)}
+        </p>
         <div className="no-print flex flex-wrap items-center gap-2 pt-1">
           <CopyButton text={markdownSummary(card)} label="Copy summary" />
           {card.run_id && <CopyButton text={card.run_id} label="Copy run ID" />}
@@ -402,36 +406,40 @@ export function VerdictCard({
         </div>
       </header>
 
-      {insufficient && outage && (
-        <p className="font-medium">
-          The scoring model was unavailable. This is not a verdict about your idea: run it again
-          later.
-        </p>
-      )}
-      {insufficient && !outage && <p className="font-medium">We don&apos;t guess when the evidence is thin.</p>}
-      {reasons.length > 0 && (
-        <ul aria-label="Why" className="list-disc pl-5 text-sm">
-          {reasons.map((r, i) => (
-            <li key={`${i}-${r}`}>{sentence(r)}</li>
-          ))}
-        </ul>
-      )}
-      {missing.length > 0 && (
-        <div>
-          <h3 className="mb-1 font-medium">What was missing</h3>
-          <ul aria-label="What was missing" className="list-disc pl-5">
-            {missing.map((m, i) => (
-              <li key={`${i}-${m}`}>{sentence(m)}</li>
+      {(reasons.length > 0 || missing.length > 0 || insufficient) && (
+        <div className="tile span-7 space-y-3">
+        {insufficient && outage && (
+          <p className="font-medium">
+            The scoring model was unavailable. This is not a verdict about your idea: run it again
+            later.
+          </p>
+        )}
+        {insufficient && !outage && <p className="font-medium">We don&apos;t guess when the evidence is thin.</p>}
+        {reasons.length > 0 && (
+          <ul aria-label="Why" className="list-disc pl-5 text-sm">
+            {reasons.map((r, i) => (
+              <li key={`${i}-${r}`}>{sentence(r)}</li>
             ))}
           </ul>
+        )}
+        {missing.length > 0 && (
+          <div>
+            <h3 className="mb-1 font-medium">What was missing</h3>
+            <ul aria-label="What was missing" className="list-disc pl-5">
+              {missing.map((m, i) => (
+                <li key={`${i}-${m}`}>{sentence(m)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {insufficient && !outage && (
+          <p className="text-sm text-[var(--muted)]">
+            {card.gates.evidence === "pass"
+              ? "Enough different sources were found, so a deeper search was not offered: the gap is in how closely they match your idea. Add concrete detail (who it is for, what exactly it does) and validate again."
+              : "A deeper search is offered while the run is still going. You can also add more details to the idea and validate again."}
+          </p>
+        )}
         </div>
-      )}
-      {insufficient && !outage && (
-        <p className="text-sm text-[var(--muted)]">
-          {card.gates.evidence === "pass"
-            ? "Enough different sources were found, so a deeper search was not offered: the gap is in how closely they match your idea. Add concrete detail (who it is for, what exactly it does) and validate again."
-            : "A deeper search is offered while the run is still going. You can also add more details to the idea and validate again."}
-        </p>
       )}
 
       <HoursGap card={card} />
@@ -444,7 +452,7 @@ export function VerdictCard({
         <>
           <Dimensions card={card} onChallenge={onChallenge} />
 
-          <div>
+          <div className="tile span-6">
             <h3 className="mb-1 font-medium">How it was decided</h3>
             <p className="text-sm text-[var(--muted)]">
               Thresholds from the engine: GO at {String(card.thresholds.T_go)}, NO-GO below {String(card.thresholds.T_no)}, minimum
@@ -454,7 +462,7 @@ export function VerdictCard({
           </div>
 
           {card.sensitivity && (
-            <div>
+            <div className="tile span-6">
               <h3 className="mb-1 font-medium">Stability</h3>
               <p className="text-sm">
                 {card.sensitivity.flipped} of {card.sensitivity.runs} checks change the verdict.
@@ -473,7 +481,7 @@ export function VerdictCard({
           )}
 
           {card.verdict !== "GO" && card.changes.length > 0 && (
-            <div>
+            <div className="tile span-6">
               <h3 className="mb-1 font-medium">Suggested changes</h3>
               <ul className="space-y-2 text-sm">
                 {card.changes.map((c, i) => (
@@ -492,7 +500,7 @@ export function VerdictCard({
           )}
 
           {card.verdict !== "GO" && card.what_would_make_go.length > 0 && (
-            <div>
+            <div className="tile span-6">
               <h3 className="mb-1 font-medium">What would make this GO?</h3>
               <ul className="space-y-1 text-sm">
                 {card.what_would_make_go.map((w, i) => {
@@ -532,14 +540,14 @@ export function VerdictCard({
       <Related card={card} />
 
       {card.notes.length > 0 && (
-        <ul aria-label="Notes" className="list-disc pl-5 text-xs text-[var(--muted)]">
+        <ul aria-label="Notes" className="tile tile-quiet span-12 list-disc pl-8 text-xs text-[var(--muted)]">
           {card.notes.map((n, i) => (
             <li key={`${i}-${n}`}>{sentence(n)}</li>
           ))}
         </ul>
       )}
       {card.versions && (
-        <p className="text-xs text-[var(--muted)]">
+        <p className="span-12 text-xs text-[var(--muted)]">
           Engine {card.versions.engine ?? "?"} · rubrics {card.versions.rubrics ?? "?"} · weights {card.versions.profile_weights ?? "?"}
         </p>
       )}

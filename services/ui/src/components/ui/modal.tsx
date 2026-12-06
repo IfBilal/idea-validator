@@ -63,10 +63,10 @@ export function Modal({ open, onClose, title, placement = "center", children, cl
     left: "items-stretch justify-start",
   }[placement];
   const size = {
-    center: "w-full max-w-md rounded-md",
-    top: "w-full max-w-xl rounded-md",
-    right: "h-full w-full max-w-md overflow-y-auto",
-    left: "h-full w-full max-w-xs overflow-y-auto",
+    center: "enter-pop w-full max-w-md rounded-md",
+    top: "enter-pop w-full max-w-xl rounded-md",
+    right: "enter-right h-dvh w-full max-w-md overflow-y-auto",
+    left: "enter-left h-dvh w-full max-w-xs overflow-y-auto",
   }[placement];
 
   return (
@@ -78,7 +78,7 @@ export function Modal({ open, onClose, title, placement = "center", children, cl
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={cn("panel relative rise shadow-2xl", size, className)}
+        className={cn("panel relative shadow-2xl", size, className)}
       >
         <div className={cn("flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3", hideTitle && "sr-only")}>
           <h2 className="text-sm font-semibold tracking-wide">{title}</h2>
