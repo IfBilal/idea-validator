@@ -1,0 +1,26 @@
+{
+ "pivot-card-desktop": {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "smallerThan24": 2,
+  "buttonsLinksUnder44h": 10
+ },
+ "history-desktop": {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "smallerThan24": 22,
+  "buttonsLinksUnder44h": 31
+ },
+ "pivot-card-mobile": {
+  "scrollW": 390,
+  "innerW": 390,
+  "smallerThan24": 1,
+  "buttonsLinksUnder44h": 1
+ },
+ "history-mobile": {
+  "scrollW": 390,
+  "innerW": 390,
+  "smallerThan24": 1,
+  "buttonsLinksUnder44h": 1
+ }
+}
