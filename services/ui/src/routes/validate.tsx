@@ -113,7 +113,7 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
             </button>
           ))}
         </div>
-        <p className="text-xs text-[var(--muted)]">A validation usually takes 3 to 5 minutes: the free model tier answers a few requests a minute.</p>
+        <p className="text-xs text-[var(--muted)]">A validation takes a few minutes with the hosted free tier and up to about 15 when the fine-tuned model scores on this machine's CPU.</p>
         {start.isError && <Alert>{errorMessage(start.error)}</Alert>}
         <Button type="submit" disabled={start.isPending || noProfile}>
           {start.isPending ? "Starting…" : "Validate"}

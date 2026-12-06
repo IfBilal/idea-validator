@@ -127,7 +127,7 @@ export function RunPanel({ state, status, collapseWhenDone = false }: { state: R
       <p className="text-sm text-[var(--muted)]">This usually takes a few minutes.</p>
       {slow && (
         <p role="note" className="panel-2 p-2 text-sm text-[var(--muted)]">
-          This step is waiting on the language model provider. Free-tier limits queue requests, so scoring can take several minutes. Nothing is stuck and the run keeps going.
+          This step is the language model scoring each dimension. A small model on a CPU, or a free-tier provider that queues requests, takes several minutes (up to about 15 on a CPU-only machine). Nothing is stuck and the run keeps going.
         </p>
       )}
       {failedCalls > 0 && running && (
