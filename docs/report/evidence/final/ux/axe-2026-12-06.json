@@ -1,0 +1,18 @@
+{
+ "login-desktop": [],
+ "register-desktop": [],
+ "profile-desktop": [],
+ "validate-desktop": [],
+ "discover-desktop": [],
+ "history-desktop": [],
+ "compare-desktop": [],
+ "login-mobile": [],
+ "register-mobile": [],
+ "profile-mobile": [],
+ "validate-mobile": [],
+ "discover-mobile": [],
+ "history-mobile": [],
+ "compare-mobile": [],
+ "pivot-card-desktop": [],
+ "pivot-card-mobile": []
+}

@@ -252,3 +252,12 @@ describe("Navigation", () => {
     expect(within(nav).getByRole("link", { name: "Compare" })).toHaveAttribute("href", "/compare");
   });
 });
+
+describe("Idea card page navigation", () => {
+  it("links back to History, where a student came from, not to Discover", async () => {
+    server.use(http.get(`${API}/ideas/${A}/versions/2`, () => json(fixtures.card_a)));
+    renderAt(`/ideas/${A}?v=2`);
+    expect(await screen.findByRole("link", { name: "Back to history" })).toHaveAttribute("href", "/history");
+    expect(screen.queryByRole("link", { name: /back to discover/i })).not.toBeInTheDocument();
+  });
+});

@@ -27,8 +27,8 @@ export function IdeaPage({ ideaId, version }: { ideaId: string; version: number 
       {query.isPending && <p role="status">Loading the card…</p>}
       {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
       {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <ResultActions key={`${ideaId}-${version}`} ideaId={ideaId} version={version} raw={card} />)}
-      <Link to="/discover" className="text-sm underline">
-        Back to discover
+      <Link to="/history" className="text-sm underline">
+        Back to history
       </Link>
     </section>
   );
