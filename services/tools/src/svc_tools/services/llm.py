@@ -46,6 +46,8 @@ MAX_RATE_WAITS = 3
 REPLY_TOKENS_LOW_EFFORT = 400  # typical reply of a reasoning model asked for low effort
 PACE_WINDOW_S = 60.0
 PACE_MAX_WAIT_S = 240.0  # a call that would wait longer is refused as rate limited
+# with another provider still to try, queueing for a full token window only eats the chain budget
+PACE_YIELD_WAIT_S = 15.0
 MAX_REPLY_BYTES = 2_000_000
 MAX_COUNT = 10_000_000
 MILLION = Decimal(1_000_000)
@@ -124,7 +126,8 @@ class TokenPacer:
         self._limit, self._sleep, self._clock = limit, sleep, clock
         self._sent: deque[list[float]] = deque()  # [time, tokens]
 
-    async def acquire(self, tokens: int) -> list[float]:
+    async def acquire(self, tokens: int, max_wait: float | None = None) -> list[float]:
+        limit_s = PACE_MAX_WAIT_S if max_wait is None else max_wait
         waited = 0.0
         while True:
             now = self._clock()
@@ -137,7 +140,7 @@ class TokenPacer:
                 return entry
             wait = max(0.5, PACE_WINDOW_S - (now - self._sent[0][0]))
             waited += wait
-            if waited > PACE_MAX_WAIT_S:
+            if waited > limit_s:
                 raise RateLimited(
                     "the token budget of the model provider is used up for now",
                     {"retry_after": int(wait) + 1},
@@ -288,7 +291,12 @@ class LlmService:
             try:
                 if position and deadline is not None and self._clock() >= deadline - MIN_ATTEMPT_S:
                     break  # not enough time left for another attempt: do not start one
-                out = await self._complete(req.model_copy(update={"model": name}), deadline)
+                more = position < len(chain) - 1
+                out = await self._complete(
+                    req.model_copy(update={"model": name}),
+                    deadline,
+                    PACE_YIELD_WAIT_S if more else None,
+                )
             except (RateLimited, UpstreamError, UpstreamTimeout) as exc:
                 if _our_fault(exc):
                     raise  # another provider would refuse the same request: keep the quota
@@ -323,7 +331,9 @@ class LlmService:
             )
             return out
 
-    async def _complete(self, req: LlmRequest, deadline: float | None = None) -> LlmResponse:
+    async def _complete(
+        self, req: LlmRequest, deadline: float | None = None, pace_wait: float | None = None
+    ) -> LlmResponse:
         alias = self._config.aliases.get(req.model)
         if alias is None:
             raise ValidationFailed("unknown model alias", {"alias": req.model})
@@ -346,7 +356,7 @@ class LlmService:
             # English is ~4 bytes per token; with reasoning_effort set the reply stays far below the
             # cap, so reserve a typical reply, not the cap. The real usage replaces it afterwards.
             reply_tokens = REPLY_TOKENS_LOW_EFFORT if alias.reasoning_effort else sent
-            reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, sent))
+            reservation = await pacer.acquire(est_in // 4 + min(reply_tokens, sent), pace_wait)
         started = self._clock()
         if alias.max_concurrency:
             sem = self._sems.setdefault(req.model, asyncio.Semaphore(alias.max_concurrency))
