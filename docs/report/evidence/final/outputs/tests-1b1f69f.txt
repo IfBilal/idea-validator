@@ -1,0 +1,17 @@
+main 1b1f69f on Bilal's laptop, 2026-12-06, run by Claude Code
+=== make lint
+exit 0
+All checks passed!
+=== make typecheck
+exit 0
+Success: no issues found in 674 source files
+=== make test-verdict
+exit 0
+=== make test
+exit 0
+6076 passed, 3 skipped, 217 deselected, 3 warnings in 121.53s (0:02:01)
+ Test Files  29 passed (29)
+      Tests  314 passed (314)
+=== make test-retrieval
+exit 0
+retrieval gate: 19 passed (eval/retrieval, includes hybrid+rerank against the committed baseline)

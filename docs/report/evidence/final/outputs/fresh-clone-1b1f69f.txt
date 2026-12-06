@@ -1,0 +1,61 @@
+Fresh clone of main (1b1f69f) from GitHub on Bilal's laptop, 2026-12-06, run by Claude Code.
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+...............................                                          [100%]
+=============================== warnings summary ===============================
+services/gateway/tests/unit/test_gateway_security.py::test_another_signing_algorithm_is_refused
+  ~/idea-validator-gpu/work/idea-validator-fresh.SnQjKl/repo/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 40 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+services/kb/tests/component/test_kb_api.py::test_every_endpoint_needs_the_internal_token
+  ~/idea-validator-gpu/work/idea-validator-fresh.SnQjKl/repo/services/kb/src/svc_kb/services/search.py:132: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    await self._c.create_payload_index(
+
+services/orchestrator/tests/component/test_orch_recovery.py::test_a_state_built_without_validation_is_revalidated_and_refused
+  ~/idea-validator-gpu/work/idea-validator-fresh.SnQjKl/repo/.venv/lib/python3.12/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='idea_id', input_value=12345, input_type=int])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+=== verdict engine tests (golden vectors)
+........................................................................ [ 50%]
+.......................................................................  [100%]
+
+=== schema drift
+...................                                                      [100%]
+
+=== generated Kubernetes manifests match the generator
+k8s manifests are up to date
+
+=== make dev-env creates a git-ignored .env without credentials from outside
+uv run python scripts/create_secrets.py --dev-env
+.env: 5 key(s) added (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, DATABASE_URL, REDIS_URL)
+
+=== docker compose config
+SKIPPED: compose-config (no docker compose or podman compose)
+
+=== kustomize build + kubeconform + kube-linter
+SKIPPED: kubeconform (not installed)
+SKIPPED: kube-linter (not installed)
+
+PASSED : clone sync lint typecheck unit-tests verdict-tests schema-drift gen-k8s-check dev-env kustomize-build
+SKIPPED: compose-config (no docker compose or podman compose) kubeconform (not installed) kube-linter (not installed)
+FRESH CLONE CHECK OK
+exit 0

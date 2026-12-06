@@ -1,0 +1,14 @@
+Bilal's laptop, tag 1b1f69f, 2026-12-06. HPA during and just after the 90 s load test (scripts/load_test.sh, 8 workers):
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       4 current / 4 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  60s   horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target

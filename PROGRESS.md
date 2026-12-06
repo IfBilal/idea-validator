@@ -5,6 +5,13 @@
 
 > **2026-12-05 handover to Bilal:** the full state, blockers, open issues and plans are in `docs/handover/HANDOVER.md`. Where it disagrees with the rows below, the handover is newer.
 
+## State on 2026-12-06 (newest; read this first)
+- Taimoor handed the project to Bilal (#359). The cluster now runs on Bilal's laptop (one-node kind).
+- Proof run: `docs/report/evidence/final/INDEX.md`. 8 of 10 pinned validations clean; one PIVOT that did not repeat; no GO.
+- Fixed today: #360 profile save, #361 model fallback with unset keys, #362 hours what-if, #363 actions on saved cards.
+- Not done: Discover proof, live deep-search approval, 74-idea tuning run (#259), fine-tuned model as live scorer (#281).
+- The rows below predate this section.
+
 ## Status
 | Field | Value |
 |---|---|

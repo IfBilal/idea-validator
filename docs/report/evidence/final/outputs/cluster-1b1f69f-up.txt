@@ -1,0 +1,66 @@
+Cluster bring-up on Bilal's laptop (Fedora, 20 threads, 16 GB RAM; one-node kind, k8s/kind-config-1node.yaml).
+Image tag 1b1f69f (main). Recorded 2026-12-06 00:42 PKT. llm-local scaled to 0, ingest-raw suspended. Run by Claude Code.
+
+== pods
+deployment.apps/agentops 1/1
+deployment.apps/analyst 1/1
+deployment.apps/critic 1/1
+deployment.apps/gateway 2/2
+deployment.apps/ideation 1/1
+deployment.apps/kb 1/1
+deployment.apps/orchestrator 1/1
+deployment.apps/profile 1/1
+deployment.apps/scorer 1/1
+deployment.apps/scouts 1/1
+deployment.apps/tools 1/1
+deployment.apps/ui 1/1
+deployment.apps/validators 1/1
+deployment.apps/verdict 2/2
+statefulset.apps/llm-local 0/0
+statefulset.apps/postgres 1/1
+statefulset.apps/qdrant 1/1
+statefulset.apps/redis 1/1
+statefulset.apps/redis-tools 1/1
+== kb stats
+{"cards":2850,"chunks":3231,"by_source":{"hackernews":1039,"github":1007,"stackexchange":790,"policy":14},"by_kind":{"complaint":6,"request":784,"product":1039,"discussion":14,"repo":1007},"last_ingested_at":{"hackernews":"2026-12-05T19:41:18.026128Z","github":"2026-12-05T19:41:18.172012Z","stackexchange":"2026-12-05T19:41:17.898932Z","policy":"2026-12-05T19:41:24.068857Z"},"fresh_90d_share":0.38469675599435826,"snapshot_date":"2026-12-05"}
+== health
+{"status":"ok","service":"gateway","module":"M1","version":"0.1.0"}
+== smoke
+PASS  StatefulSet qdrant ready
+PASS  migrate Job succeeded
+PASS  migrate-kb Job succeeded
+PASS  migrate-scouts Job succeeded
+PASS  migrate-agentops Job succeeded
+PASS  GET /api/health through the ingress (200)
+PASS  GET /api/metrics does not expose ops output
+PASS  GET /api/ready does not expose ops output
+PASS  GET /api/profile without a token is refused (401)
+PASS  register a new user (201)
+PASS  login with a wrong password is refused (401)
+PASS  login returns a token
+PASS  save a profile (200)
+PASS  profile read back from Postgres: 10 course_project
+SMOKE TEST PASSED
+smoke rc 0
+== netpol
+PASS  validators -> api.github.com blocked
+PASS  scorer -> api.github.com blocked
+PASS  ideation -> api.github.com blocked
+== internal edges: closed unless on the call list ==
+PASS  gateway -> profile (reach)
+PASS  orchestrator -> verdict (reach)
+PASS  validators -> scorer (reach)
+PASS  scorer -> tools (reach)
+PASS  gateway -> verdict (block)
+PASS  scouts -> verdict (block)
+PASS  kb -> orchestrator (block)
+PASS  tools -> kb (block)
+PASS  critic -> scorer (block)
+PASS  control: a probe that cannot run is neither blocked nor reached
+NETPOL TEST PASS
+netpol rc 0
+== verdict tests
+uv run pytest services/verdict -q
+........................................................................ [ 50%]
+.......................................................................  [100%]
+verdict rc 0

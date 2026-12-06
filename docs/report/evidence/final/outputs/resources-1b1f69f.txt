@@ -1,0 +1,344 @@
+{
+  "agentops": {
+    "cpu_m": {
+      "max": 4,
+      "p95": 4
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 64,
+      "p95": 64
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "80Mi"
+    },
+    "samples": 18
+  },
+  "analyst": {
+    "cpu_m": {
+      "max": 3,
+      "p95": 3
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 46,
+      "p95": 46
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "critic": {
+    "cpu_m": {
+      "max": 3,
+      "p95": 3
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 45,
+      "p95": 45
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "gateway": {
+    "cpu_m": {
+      "max": 571,
+      "p95": 571
+    },
+    "limits": {
+      "cpu": "1150m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 59,
+      "p95": 59
+    },
+    "requests": {
+      "cpu": "690m",
+      "memory": "80Mi"
+    },
+    "samples": 46
+  },
+  "ideation": {
+    "cpu_m": {
+      "max": 5,
+      "p95": 5
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 52,
+      "p95": 52
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "kb": {
+    "cpu_m": {
+      "max": 6,
+      "p95": 6
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "3152Mi"
+    },
+    "mem_mi": {
+      "max": 1569,
+      "p95": 1569
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "1888Mi"
+    },
+    "samples": 18
+  },
+  "orchestrator": {
+    "cpu_m": {
+      "max": 4,
+      "p95": 4
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "208Mi"
+    },
+    "mem_mi": {
+      "max": 100,
+      "p95": 100
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "128Mi"
+    },
+    "samples": 18
+  },
+  "postgres": {
+    "cpu_m": {
+      "max": 27,
+      "p95": 27
+    },
+    "limits": {
+      "cpu": "60m",
+      "memory": "192Mi"
+    },
+    "mem_mi": {
+      "max": 92,
+      "p95": 92
+    },
+    "requests": {
+      "cpu": "40m",
+      "memory": "112Mi"
+    },
+    "samples": 18
+  },
+  "profile": {
+    "cpu_m": {
+      "max": 173,
+      "p95": 173
+    },
+    "limits": {
+      "cpu": "350m",
+      "memory": "288Mi"
+    },
+    "mem_mi": {
+      "max": 139,
+      "p95": 139
+    },
+    "requests": {
+      "cpu": "210m",
+      "memory": "176Mi"
+    },
+    "samples": 18
+  },
+  "qdrant": {
+    "cpu_m": {
+      "max": 1,
+      "p95": 1
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 32,
+      "p95": 32
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "redis": {
+    "cpu_m": {
+      "max": 33,
+      "p95": 33
+    },
+    "limits": {
+      "cpu": "70m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 5,
+      "p95": 5
+    },
+    "requests": {
+      "cpu": "40m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "redis-tools": {
+    "cpu_m": {
+      "max": 20,
+      "p95": 20
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 4,
+      "p95": 4
+    },
+    "requests": {
+      "cpu": "30m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "scorer": {
+    "cpu_m": {
+      "max": 5,
+      "p95": 5
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 44,
+      "p95": 44
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "scouts": {
+    "cpu_m": {
+      "max": 3,
+      "p95": 3
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "144Mi"
+    },
+    "mem_mi": {
+      "max": 65,
+      "p95": 65
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "80Mi"
+    },
+    "samples": 18
+  },
+  "tools": {
+    "cpu_m": {
+      "max": 5,
+      "p95": 5
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 60,
+      "p95": 60
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "80Mi"
+    },
+    "samples": 18
+  },
+  "ui": {
+    "cpu_m": {
+      "max": 1,
+      "p95": 1
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 15,
+      "p95": 15
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "validators": {
+    "cpu_m": {
+      "max": 4,
+      "p95": 4
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 46,
+      "p95": 46
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 18
+  },
+  "verdict": {
+    "cpu_m": {
+      "max": 3,
+      "p95": 3
+    },
+    "limits": {
+      "cpu": "40m",
+      "memory": "128Mi"
+    },
+    "mem_mi": {
+      "max": 41,
+      "p95": 41
+    },
+    "requests": {
+      "cpu": "20m",
+      "memory": "64Mi"
+    },
+    "samples": 36
+  }
+}
