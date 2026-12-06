@@ -3,7 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { setUnauthorizedHandler } from "./lib/api";
-import { clearSession } from "./lib/auth";
+import { clearSession, setSessionEndedHandler } from "./lib/auth";
 import { loadConfig } from "./lib/config";
 import { makeRouter } from "./router";
 import "./styles.css";
@@ -17,6 +17,8 @@ try {
     defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
   });
   const router = makeRouter();
+  // log out, an expired token and a rejected token all end the session: forget every account's cached data
+  setSessionEndedHandler(() => queryClient.clear());
   // an expired or revoked session (401 on a request that carried a token) sends the user to /login
   setUnauthorizedHandler(() => {
     clearSession();

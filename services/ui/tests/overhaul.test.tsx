@@ -229,3 +229,17 @@ describe("logout", () => {
     await waitFor(() => expect(client.getQueryData(["ideas"])).toBeUndefined());
   });
 });
+
+describe("session end", () => {
+  it("an expired token runs the same teardown as a log out (cache hook and drafts)", async () => {
+    const { getToken, setSessionEndedHandler } = await import("@/lib/auth");
+    const ended = vi.fn();
+    setSessionEndedHandler(ended);
+    window.sessionStorage.setItem("iv.draft.idea", "typed by the previous user");
+    setSession("tok", -1); // already expired
+    expect(getToken()).toBeNull();
+    expect(ended).toHaveBeenCalledTimes(1);
+    expect(window.sessionStorage.getItem("iv.draft.idea")).toBeNull();
+    setSessionEndedHandler(null);
+  });
+});

@@ -50,8 +50,7 @@ function emit(): void {
 
 export function getToken(): string | null {
   if (current && current.expiresAt <= Date.now()) {
-    current = null;
-    writeStored(null);
+    endSession(); // an expired session is torn down exactly like a log out: token, drafts and cached data
     queueMicrotask(emit);
   }
   return current?.token ?? null;
@@ -74,10 +73,22 @@ function dropDrafts(): void {
   }
 }
 
-export function clearSession(): void {
+let sessionEnded: (() => void) | null = null;
+
+/** The app registers what must be forgotten when a session ends (the query cache), so no path can skip it. */
+export function setSessionEndedHandler(handler: (() => void) | null): void {
+  sessionEnded = handler;
+}
+
+function endSession(): void {
   current = null;
   writeStored(null);
   dropDrafts();
+  sessionEnded?.();
+}
+
+export function clearSession(): void {
+  endSession();
   emit();
 }
 
