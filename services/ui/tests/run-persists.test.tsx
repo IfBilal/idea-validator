@@ -68,3 +68,18 @@ describe("a run survives leaving its page", () => {
     expect(loadActiveRun("discover")).toBeUndefined();
   });
 });
+
+describe("a challenge keeps its place on the card", () => {
+  it("is restored from the tab session for the same idea version", async () => {
+    saveActiveRun("action:idea1:1", { runId: "run_c1", meta: { kind: "challenge", runId: "run_c1", claimText: "students never review" } });
+    server.use(
+      http.get(`${API}/ideas/idea1/versions/1`, async () => {
+        const card = (await import("./fixtures/m11_go.json")).default;
+        return HttpResponse.json({ idea_id: "idea1", version: 1, card });
+      }),
+      http.get(`${API}/runs/run_c1/events`, () => new HttpResponse("", { headers: { "Content-Type": "text/event-stream" } })),
+    );
+    renderAt("/ideas/idea1?v=1");
+    expect(await screen.findByText(/Challenging: “students never review”/)).toBeInTheDocument();
+  });
+});
