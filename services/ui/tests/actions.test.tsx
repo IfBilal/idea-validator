@@ -83,7 +83,7 @@ describe("challenge a claim", () => {
     );
     renderActions();
     await userEvent.click(screen.getByRole("button", { name: "Challenge" }));
-    expect(await screen.findByText("Defended")).toBeInTheDocument();
+    expect(await screen.findByText(/^Defended/)).toBeInTheDocument();
     expect(screen.getByText("exports are slow")).toBeInTheDocument();
     expect(body).toEqual({ version: 1, claim_id: "cl_competition" });
     expect(key).toMatch(/^[0-9a-f-]{36}$/);
@@ -130,7 +130,7 @@ describe("challenge a claim", () => {
     renderActions();
     await userEvent.click(screen.getByRole("button", { name: "Challenge" }));
     expect(await screen.findByText(/outcome could not be displayed/i)).toBeInTheDocument();
-    expect(screen.queryByText("Defended")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Defended/)).not.toBeInTheDocument();
   });
 
   it("hides the other actions while one is running and shows a plain error when the start is refused", async () => {
