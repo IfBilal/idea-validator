@@ -208,11 +208,13 @@ function rawCard(result: unknown): unknown {
   return typeof result === "object" && result !== null ? (result as { card?: unknown }).card : undefined;
 }
 
+export const verdictName = (v: string | null | undefined) => (v ? v.replace("INSUFFICIENT_EVIDENCE", "NOT ENOUGH EVIDENCE") : "—");
+
 function DiffView({ diff }: { diff: NonNullable<ReturnType<typeof parseWhatIfResult>["diff"]> }) {
   return (
     <div className="space-y-1 text-sm">
       <p>
-        Verdict: {diff.verdict_from ?? "—"} → {diff.verdict_to ?? "—"}
+        Verdict: {verdictName(diff.verdict_from)} → {verdictName(diff.verdict_to)}
         {diff.verdict_changed ? " (changed)" : " (unchanged)"}
         {diff.score_from != null && diff.score_to != null ? ` · score ${String(diff.score_from)} → ${String(diff.score_to)}` : ""}
       </p>

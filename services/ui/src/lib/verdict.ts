@@ -45,6 +45,7 @@ const CODE_TEXT: Record<string, string> = {
 export function plainText(text: string): string {
   return text
     .replace(/used the scorer's estimate instead \(result not cached\)/gi, "used our own estimate instead")
+    .replace(/verdict not cached: a fallback model answered, not the configured one/gi, "this result was not saved for reuse because a backup model answered")
     .replace(/(?:the )?knowledge base/gi, "our sources")
     .replace(/\babstained:/gi, "not scored:")
     .replace(/repaired after one more answer from the scorer/gi, "scored again because the first answer could not be used")
