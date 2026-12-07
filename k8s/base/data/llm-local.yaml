@@ -39,7 +39,7 @@ spec:
             memory: 128Mi
           limits:
             cpu: '10'
-            memory: 4Gi
+            memory: 6Gi
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
