@@ -62,6 +62,13 @@ describe("a run survives leaving its page", () => {
     expect(link).toBeInTheDocument();
   });
 
+  it("another page says the run is still going and links back to it", async () => {
+    saveActiveRun("discover", { runId: "run_d1" });
+    renderAt("/ideas");
+    expect(await screen.findByText(/Your discover run is still going/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "go back to it" })).toHaveAttribute("href", "/discover");
+  });
+
   it("signing out forgets the run", async () => {
     saveActiveRun("discover", { runId: "run_d1" });
     clearSession();
