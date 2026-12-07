@@ -53,7 +53,7 @@ describe("1: the live run panel is announced", () => {
     expect(phase).toHaveAttribute("aria-live", "polite");
     expect(screen.getByText(/Now:/).closest("p")).toHaveAttribute("role", "status");
     expect(screen.getByRole("list", { name: "Steps" })).toHaveAttribute("aria-live", "off");
-    expect(screen.getByText(/^This usually takes a few minutes\./)).toBeInTheDocument();
+    expect(screen.getByText("This usually takes a few minutes.")).toBeInTheDocument();
   });
 });
 

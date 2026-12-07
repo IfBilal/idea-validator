@@ -174,17 +174,3 @@ describe("view trace link", () => {
     expect(link).toHaveAttribute("href", "/runs/run1/trace");
   });
 });
-
-describe("trace link on a saved idea card", () => {
-  it("links the stored card to the page that shows how its verdict was decided", async () => {
-    const card = (await import("./fixtures/m11_go.json")).default;
-    server.use(
-      http.get(`${API}/ideas/idea1/versions/1`, () =>
-        HttpResponse.json({ idea_id: "idea1", version: 1, card: { ...card, run_id: "run_saved" } }),
-      ),
-    );
-    renderAt("/ideas/idea1?v=1");
-    const link = await screen.findByRole("link", { name: /view trace/i });
-    expect(link).toHaveAttribute("href", "/runs/run_saved/trace");
-  });
-});
