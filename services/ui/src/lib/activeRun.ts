@@ -5,11 +5,13 @@ import { useSyncExternalStore } from "react";
  * the run itself lives on the server, this remembers which one to show again. Cleared on sign-out (see auth.ts).
  */
 export const RUN_KEY_PREFIX = "iv.run.";
-export type RunKind = "discover" | "validate";
+/** "discover", "validate", or `action:<idea>:<version>` for a challenge or what-if on a stored card. */
+export type RunKind = string;
 export interface ActiveRun {
   runId: string;
   ideaId?: string;
   version?: number;
+  meta?: Record<string, unknown>; // what the page needs to describe the run (e.g. the challenged claim)
 }
 
 const listeners = new Set<() => void>();

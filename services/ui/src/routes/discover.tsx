@@ -128,7 +128,7 @@ function RunView({ runId, onNew, onRetry, retrying, retryError }: { runId: strin
       {isTerminal(state.phase) ? <FinalResult runId={runId} state={state} /> : <Streaming state={state} />}
       {isTerminal(state.phase) && (
         <Button variant="outline" onClick={onNew}>
-          Discover again
+          {didNotFinish ? "Start over with another topic" : "Discover again"}
         </Button>
       )}
     </section>
