@@ -48,6 +48,11 @@ export function setUnauthorizedHandler(handler: () => void): void {
   unauthorizedHandler = handler;
 }
 
+/** The session is over (the server said 401, or the hour ran out): send the person to the login page. */
+export function reportUnauthorized(): void {
+  unauthorizedHandler();
+}
+
 function retryAfter(response: Response): number | undefined {
   const raw = response.headers.get("Retry-After");
   const seconds = raw === null ? Number.NaN : Number.parseInt(raw, 10);

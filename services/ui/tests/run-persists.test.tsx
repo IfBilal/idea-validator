@@ -83,3 +83,17 @@ describe("a challenge keeps its place on the card", () => {
     expect(await screen.findByText(/Challenging: “students never review”/)).toBeInTheDocument();
   });
 });
+
+describe("an expired session keeps the run, a log out forgets it", () => {
+  it("keeps the remembered run when the session expires", () => {
+    saveActiveRun("discover", { runId: "run_d1" });
+    clearSession({ keepRuns: true });
+    expect(loadActiveRun("discover")?.runId).toBe("run_d1");
+  });
+  it("tells the login page why, even after a reload", async () => {
+    const { markSessionExpired, sessionExpired } = await import("@/lib/auth");
+    markSessionExpired();
+    expect(window.sessionStorage.getItem("iv.expired")).toBe("1");
+    expect(sessionExpired()).toBe(true);
+  });
+});

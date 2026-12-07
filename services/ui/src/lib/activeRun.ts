@@ -55,6 +55,13 @@ export const clearActiveRun = (kind: RunKind): void => write(kind, null);
 /** Called when the session ends: the next person on this tab must not see the last person's run. */
 export function dropActiveRuns(): void {
   memory.clear();
+  try {
+    for (const key of Object.keys(window.sessionStorage)) {
+      if (key.startsWith(RUN_KEY_PREFIX)) window.sessionStorage.removeItem(key);
+    }
+  } catch {
+    /* storage unavailable: nothing was kept */
+  }
   listeners.forEach((l) => l());
 }
 
