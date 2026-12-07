@@ -46,7 +46,7 @@ export function plainText(text: string): string {
   return text
     .replace(/used the scorer's estimate instead \(result not cached\)/gi, "used our own estimate instead")
     .replace(/(?:the )?knowledge base/gi, "our sources")
-    .replace(/\bAbstained:/g, "Not scored:")
+    .replace(/\babstained:/gi, "not scored:")
     .replace(/repaired after one more answer from the scorer/gi, "scored again because the first answer could not be used")
     .replace(/abstained \(no evidence\)/gi, "not enough evidence to score")
     .replace(/between T_no and T_go/g, "between the NO-GO and GO thresholds")

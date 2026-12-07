@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { PasswordInput } from "@/components/ui/form";
 import { clearSession, resetAuthForTests, setSession } from "@/lib/auth";
 import { initialRunState, runReducer } from "@/lib/runState";
-import { abstainBadge, markdownSummary, parseCard, plainText, takeaway } from "@/lib/verdict";
+import { abstainBadge, markdownSummary, parseCard, plainText, sentence, takeaway } from "@/lib/verdict";
 import { makeRouter } from "@/router";
 import pivot from "./fixtures/m11_pivot_risk_unscored.json";
 import insufficient from "./fixtures/m11_insufficient_risk_abstained.json";
@@ -281,7 +281,7 @@ describe("workspace, takeaway and discover guidance", () => {
 
 describe("plainText jargon", () => {
   it("says sources, not knowledge base, and names the build hours", () => {
-    expect(plainText("Abstained: demand and pain")).toBe("Not scored: demand and pain");
+    expect(sentence("abstained: demand and pain")).toBe("Not scored: demand and pain");
     expect(plainText("found nothing in the knowledge base that bears on it")).toBe("found nothing in our sources that bears on it");
     expect(plainText("no answer for build_hours: used the scorer's estimate instead (result not cached)")).toBe(
       "no answer for the build hours: used our own estimate instead",
