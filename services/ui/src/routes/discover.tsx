@@ -69,7 +69,7 @@ export function DiscoverPage() {
         We look for gaps in real evidence, propose ideas that fit your profile, and let a skeptic challenge each one.
       </p>
       <form onSubmit={submit} noValidate className="space-y-4">
-        <Field label="Niche (optional)" hint="For example devtools. The evidence base is mostly developer tools, so other niches may find no gaps. Leave empty to use your interests.">
+        <Field label="Niche (optional)" hint="For example devtools. Our sources are mostly about developer tools, so other niches may find no gaps. Leave empty to use your interests.">
           {({ id, describedBy }) => (
             <Input id={id} aria-describedby={describedBy} value={niche} maxLength={200} onChange={(e) => setNiche(e.target.value)} />
           )}
@@ -96,7 +96,10 @@ export function DiscoverPage() {
               aria-describedby={describedBy}
               aria-invalid={invalid}
               value={count}
-              onChange={(e) => setCount(e.target.value)}
+              onChange={(e) => {
+                setCount(e.target.value);
+                setCountError(undefined);
+              }}
               className="w-24"
             />
           )}
@@ -208,7 +211,7 @@ function ResultView({ result, stopped, cause }: { result: DiscoverResult; stoppe
       {result.ideas.length === 0 ? (
         <div className="space-y-1">
           {/* niche advice only when the run succeeded: a failed or stopped run says nothing about the niche */}
-          <p>{cause ?? (stopped || result.partial === true ? "No ideas were produced." : "No ideas this time. Try one of the suggested niches: the evidence base has gaps only for developer topics.")}</p>
+          <p>{cause ?? (stopped || result.partial === true ? "No ideas were produced." : "No ideas this time. Try one of the suggested niches: our sources have gaps only for developer topics.")}</p>
           {result.notes.length > 0 && (
             <ul aria-label="Why there are no ideas" className="list-disc pl-5 text-sm text-[var(--muted)]">
               {result.notes.map((n, i) => (
