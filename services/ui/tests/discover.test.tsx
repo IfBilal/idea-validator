@@ -284,6 +284,18 @@ describe("discover page", () => {
     expect(await screen.findByText("Streamed drop")).toBeInTheDocument();
   });
 
+  it("does not call an empty failed run partial", async () => {
+    server.use(
+      accept(),
+      finish(frame(2, "run_failed", { reason: "provider rate limit (429)" })),
+      http.get(`${API}/runs/run1`, () => HttpResponse.json({ state: "failed", result: { ideas: [], dropped: [], partial: true } })),
+    );
+    renderAt();
+    await run();
+    expect(await screen.findByText(/quota is used up/i)).toBeInTheDocument();
+    expect(screen.queryByText(/results are partial/i)).not.toBeInTheDocument();
+  });
+
   it("explains a budget stop and still shows the partial results", async () => {
     server.use(
       accept(),
