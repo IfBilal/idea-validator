@@ -39,10 +39,14 @@ const CODE_TEXT: Record<string, string> = {
   claim_removed: "the evidence did not support the claim",
   feasibility_gate: "Feasibility",
   demand_pain: "demand and pain",
+  build_hours: "the build hours",
 };
 /** Turns machine codes (snake_case) in a stop reason or error into plain words; unknown codes become a generic phrase. */
 export function plainText(text: string): string {
   return text
+    .replace(/used the scorer's estimate instead \(result not cached\)/gi, "used our own estimate instead")
+    .replace(/(?:the )?knowledge base/gi, "our sources")
+    .replace(/\babstained:/gi, "not scored:")
     .replace(/repaired after one more answer from the scorer/gi, "scored again because the first answer could not be used")
     .replace(/abstained \(no evidence\)/gi, "not enough evidence to score")
     .replace(/between T_no and T_go/g, "between the NO-GO and GO thresholds")
@@ -56,11 +60,11 @@ export function plainText(text: string): string {
 export function abstainBadge(cause: string | undefined): { label: string; detail: string } {
   switch (cause) {
     case "scoring_failed":
-      return { label: "ABSTAINED (quota / model limit)", detail: "The scoring model was rate limited or unavailable. This says nothing about your idea; run it again later." };
+      return { label: "NOT SCORED (quota / model limit)", detail: "The scoring model was rate limited or unavailable. This says nothing about your idea; run it again later." };
     case "claim_removed":
-      return { label: "ABSTAINED (evidence did not support it)", detail: "A score was proposed, but the claim check could not match its reason to the cited text, so it was removed." };
+      return { label: "NOT SCORED (evidence did not support it)", detail: "A score was proposed, but the claim check could not match its reason to the cited text, so it was removed." };
     default:
-      return { label: "ABSTAINED (no evidence)", detail: "Nothing in the sources bears on this dimension. The engine never invents a score." };
+      return { label: "NOT SCORED (no evidence)", detail: "Nothing in the sources bears on this dimension. We never invent a score." };
   }
 }
 
@@ -77,7 +81,7 @@ export function markdownSummary(card: SettledCard, title?: string): string {
   lines.push("|---|---|---|");
   for (const d of DIMENSIONS) {
     const sc = card.scores.find((x) => x.dimension === d);
-    lines.push(`| ${DIMENSION_LABEL[d]} | ${sc?.score == null ? "abstained" : `${sc.score} / 5`} | ${sc?.confidence ?? "-"} |`);
+    lines.push(`| ${DIMENSION_LABEL[d]} | ${sc?.score == null ? "not scored" : `${sc.score} / 5`} | ${sc?.confidence ?? "-"} |`);
   }
   const reasons = (card.reasons ?? []).map((r) => `- ${sentence(r)}`);
   if (reasons.length) lines.push("", "**Why**", ...reasons);

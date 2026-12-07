@@ -85,7 +85,7 @@ export function Topology() {
             <TopologyFallback selected={selected} onSelect={setSelected} />
           </div>
         )}
-        <div className="mono pointer-events-none absolute bottom-2 left-3 text-[11px] text-[var(--muted)]">sample run · portfolio goal · engine m11@v2</div>
+        <div className="mono pointer-events-none absolute bottom-2 left-3 text-[11px] text-[var(--muted)]">sample run · portfolio goal · rules m11@v2</div>
       </div>
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
@@ -127,7 +127,7 @@ export function Topology() {
                 className={`mono rounded-md border px-2 py-1 text-xs ${selected === d.id ? "border-[var(--accent)] bg-[var(--panel-2)]" : "border-[var(--border)]"}`}
               >
                 {d.label}
-                <span className="ml-1 text-[var(--muted)]">{d.score === null ? "abstained" : d.score}</span>
+                <span className="ml-1 text-[var(--muted)]">{d.score === null ? "not scored" : d.score}</span>
               </button>
             ))}
           </div>
@@ -136,7 +136,7 @@ export function Topology() {
           <div className="panel-2 space-y-1 p-3 text-xs" aria-live="polite">
             {dim.score === null ? (
               <p>
-                <strong>{dim.label}: abstained.</strong> No passage in the sources bore on it, so the engine has no score for it and does not invent one.
+                <strong>{dim.label}: not scored.</strong> No passage in the sources bore on it, so there is no score for it and we do not invent one.
               </p>
             ) : (
               <>

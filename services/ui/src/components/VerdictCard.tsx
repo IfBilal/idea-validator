@@ -552,7 +552,7 @@ export function VerdictCard({
       )}
       {card.versions && (
         <p className="span-12 text-xs text-[var(--muted)]">
-          Scoring version: engine {card.versions.engine ?? "?"} · rubrics {card.versions.rubrics ?? "?"} · weights {card.versions.profile_weights ?? "?"}
+          Scoring rules version: {card.versions.engine ?? "?"} / {card.versions.rubrics ?? "?"} / {card.versions.profile_weights ?? "?"}
         </p>
       )}
     </section>

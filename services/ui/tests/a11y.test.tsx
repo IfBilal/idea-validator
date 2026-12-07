@@ -147,7 +147,7 @@ describe("8: student-facing wording", () => {
     const { container } = render(<VerdictCard raw={raw} />);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/\b[a-z]+_[a-z]+\b/);
-    expect(text).not.toMatch(/abstained/); // the engine's lower-case code; the uppercase ABSTAINED badge is deliberate
+    expect(text).not.toMatch(/abstained/i);
   });
 
   it("explains the gates and says 'Not enough evidence to score'", () => {
