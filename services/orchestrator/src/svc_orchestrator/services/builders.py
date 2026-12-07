@@ -466,7 +466,7 @@ def _phrase(field: str) -> str:
 
 
 def _shown(verdict: str) -> str:
-    """The verdict as the student sees it (the engine's INSUFFICIENT_EVIDENCE is a code, not words)."""
+    """The verdict as the student sees it (the engine's INSUFFICIENT_EVIDENCE is a code)."""
     return "NOT ENOUGH EVIDENCE" if verdict == "INSUFFICIENT_EVIDENCE" else verdict
 
 
@@ -734,7 +734,9 @@ def explain_abstentions(causes: dict[str, dict[str, str]]) -> tuple[list[str], l
     ]
     counts = {k: sum(1 for c in causes.values() if c["cause"] == k) for k in label}
     reasons = [
-        f"For {n} of the {len(causes)} dimensions without a score, {label[k]}" for k, n in counts.items() if n
+        f"For {n} of the {len(causes)} dimensions without a score, {label[k]}"
+        for k, n in counts.items()
+        if n
     ]
     return reasons, missing
 
