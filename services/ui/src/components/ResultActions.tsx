@@ -148,9 +148,14 @@ function Outcome({ kind, ideaId, version, raw, stopReason }: { kind: "challenge"
     if (out.kind === "defended") {
       return (
         <div role="status" className="space-y-1">
-          <p className="font-medium">Defended</p>
-          {out.quote && <blockquote className="border-l-2 border-[var(--border)] pl-3 text-sm">{out.quote}</blockquote>}
-          {out.reason && <p className="text-sm text-[var(--muted)]">{out.reason}</p>}
+          <p className="font-medium">Defended: the claim holds up</p>
+          {out.quote && (
+            <>
+              <p className="text-sm text-[var(--muted)]">The passage that backs it:</p>
+              <blockquote className="border-l-2 border-[var(--border)] pl-3 text-sm">{out.quote}</blockquote>
+            </>
+          )}
+          {out.reason && out.reason !== "ok" && <p className="text-sm text-[var(--muted)]">{out.reason}</p>}
           <p className="text-sm">The claim stays and the verdict is unchanged.</p>
         </div>
       );

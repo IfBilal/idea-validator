@@ -3,7 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, PasswordInput } from "@/components/ui/form";
-import { safeRedirect, setSession } from "@/lib/auth";
+import { safeRedirect, sessionExpired, setSession } from "@/lib/auth";
 import { focusFirstInvalid } from "@/lib/focus";
 import { login, register } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
@@ -86,6 +86,11 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
             />
           )}
         </Field>
+        {sessionExpired() && !mutation.isError && (
+          <p role="status" className="rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-3 text-sm">
+            Your session ended (sessions last one hour). Log in again and you will come back to where you were.
+          </p>
+        )}
         {mutation.isError && <Alert>{errorMessage(mutation.error)}</Alert>}
         <Button type="submit" disabled={mutation.isPending} className="w-full">
           {mutation.isPending ? "Logging in…" : "Log in"}

@@ -1,7 +1,8 @@
 import { Check, Circle, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
+import { formatDuration } from "@/lib/utils";
 import { agentLabel, failureText, toolLabel } from "@/lib/runLabels";
-import type { RunPhase, RunState, Spend } from "@/lib/runState";
+import { isTerminal, type RunPhase, type RunState, type Spend } from "@/lib/runState";
 import type { StreamStatus } from "@/lib/sse";
 
 /** Consecutive steps of the same agent are one line with a count ("Coordinating the run x16"). */
@@ -124,7 +125,7 @@ export function RunPanel({ state, status, collapseWhenDone = false }: { state: R
           {state.round ? ` (round ${state.round})` : ""}
         </p>
       )}
-      <p className="text-sm text-[var(--muted)]">This usually takes a few minutes.</p>
+      {!isTerminal(state.phase) && <p className="text-sm text-[var(--muted)]">This usually takes a few minutes. You can leave this page open; it keeps updating.</p>}
       {slow && (
         <p role="note" className="panel-2 p-2 text-sm text-[var(--muted)]">
           This step is the language model scoring each dimension. A small model on a CPU, or a free-tier provider that queues requests, takes several minutes (up to about 15 on a CPU-only machine). Nothing is stuck and the run keeps going.
@@ -160,7 +161,7 @@ export function RunPanel({ state, status, collapseWhenDone = false }: { state: R
               <li key={c.seq} className="flex flex-wrap gap-2">
                 <span title={c.tool}>{toolLabel(c.tool, c.agent)}</span>
                 <span className="text-[var(--muted)]">{c.summary}</span>
-                {c.latencyMs !== undefined && <span>{c.latencyMs} ms</span>}
+                {c.latencyMs !== undefined && <span>{formatDuration(c.latencyMs)}</span>}
                 {c.cacheHit && <span className="rounded-md border border-[var(--border)] px-1">cache</span>}
                 {c.error && <span className="rounded-md border border-[var(--nogo)] px-1 text-[var(--nogo)]">error</span>}
               </li>
