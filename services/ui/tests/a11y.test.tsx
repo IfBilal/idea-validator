@@ -150,10 +150,10 @@ describe("8: student-facing wording", () => {
     expect(text).not.toMatch(/abstained/i);
   });
 
-  it("explains the gates and says 'Not enough evidence to score'", () => {
+  it("explains the gates and labels an unscored dimension as NOT SCORED", () => {
     render(<VerdictCard raw={pivot} />);
     expect(screen.getByRole("heading", { name: "Must-pass checks" })).toBeInTheDocument();
-    expect(screen.getAllByText("Not enough evidence to score").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/NOT SCORED\b/).length).toBeGreaterThan(0);
   });
 
   it("a missing idea page does not say 'check what you entered'", async () => {
