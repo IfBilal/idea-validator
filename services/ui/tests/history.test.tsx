@@ -146,6 +146,17 @@ describe("Compare", () => {
   const cards = () =>
     http.get(`${API}/ideas/:id/versions/:v`, ({ params }) => json(cardOf(String(params.id))));
 
+  it("tells two ideas with the same title apart by date in the pickers", async () => {
+    const first = fixtures.page.items[0]!;
+    server.use(
+      http.get(`${API}/ideas`, () =>
+        json({ items: [first, { ...first, idea_id: B, updated_at: "2026-12-02T09:30:00Z" }], next_cursor: null }),
+      ),
+    );
+    renderAt("/compare");
+    expect(await screen.findAllByRole("option", { name: new RegExp(`${first.title} \\(2026-12-02 09:30\\)`) })).not.toHaveLength(0);
+  });
+
   it("compares two ideas side by side and marks the differences", async () => {
     let ids = "";
     server.use(

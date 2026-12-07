@@ -2,10 +2,10 @@ import { Modal } from "@/components/ui/modal";
 
 const STEPS: Array<[string, string]> = [
   ["Evidence", "Public posts and repositories (Hacker News, GitHub, Stack Exchange) plus official policy pages are searched and cited by passage. Fewer than 3 sources on 2 platforms ends the run as NOT ENOUGH EVIDENCE."],
-  ["Scores", "A language model reads only the cited passages and proposes a 0 to 5 score per dimension, with word-for-word quotes. With no usable passage it abstains: a missing score is never replaced by a guess."],
+  ["Scores", "A language model reads only the cited passages and proposes a 0 to 5 score per dimension, with word-for-word quotes. With no usable passage it leaves the dimension unscored: a missing score is never replaced by a guess."],
   ["Claim check", "Plain code checks every quote is in the cited card, every product name is a known card, every number is in the evidence or your profile. Claims that fail are removed."],
-  ["Verdict", "A deterministic program (engine m11) combines the scores. No model sees or changes the verdict. The same input always gives the same output."],
-  ["Stability", "The engine reruns 14 times with each weight moved 20 percent and the least confident score moved by 1. If any run changes the verdict the card says BORDERLINE."],
+  ["Verdict", "A deterministic program (rules m11) combines the scores. No model sees or changes the verdict. The same input always gives the same output."],
+  ["Stability", "The rules are rerun 14 times with each weight moved 20 percent and the least confident score moved by 1. If any run changes the verdict the card says BORDERLINE."],
 ];
 
 const RULES: Array<[string, string]> = [
@@ -32,7 +32,7 @@ export function Methodology({ open, onClose }: { open: boolean; onClose: () => v
           ))}
         </ol>
         <div className="space-y-2">
-          <h3 className="font-medium">Rules (engine m11@v2)</h3>
+          <h3 className="font-medium">Rules (version m11@v2)</h3>
           <dl className="space-y-2">
             {RULES.map(([term, def]) => (
               <div key={term}>
