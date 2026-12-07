@@ -97,3 +97,22 @@ describe("an expired session keeps the run, a log out forgets it", () => {
     expect(sessionExpired()).toBe(true);
   });
 });
+
+describe("remembered runs belong to the account that started them", () => {
+  const jwt = (sub: string) => `h.${btoa(JSON.stringify({ sub })).replace(/=/g, "")}.s`;
+  it("keeps them for the same account and drops them for another", () => {
+    setSession(jwt("user_a"), 3600);
+    saveActiveRun("discover", { runId: "run_d1" });
+    clearSession({ keepRuns: true });
+    setSession(jwt("user_a"), 3600);
+    expect(loadActiveRun("discover")?.runId).toBe("run_d1");
+    clearSession({ keepRuns: true });
+    setSession(jwt("user_b"), 3600);
+    expect(loadActiveRun("discover")).toBeUndefined();
+  });
+  it("drops them when the account cannot be told", () => {
+    saveActiveRun("discover", { runId: "run_d1" });
+    setSession("not-a-jwt", 3600);
+    expect(loadActiveRun("discover")).toBeUndefined();
+  });
+});

@@ -80,7 +80,31 @@ export function getToken(): string | null {
   return current?.token ?? null;
 }
 
+const OWNER_KEY = "iv.runowner";
+
+/** The user id inside the access token (only to tell two accounts apart; the gateway is what trusts the token). */
+function subjectOf(token: string): string | null {
+  try {
+    const payload = JSON.parse(atob((token.split(".")[1] ?? "").replace(/-/g, "+").replace(/_/g, "/"))) as { sub?: unknown };
+    return typeof payload.sub === "string" ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Remembered runs belong to whoever started them: a different account (or an unknown one) starts clean. */
+function dropRunsOfOtherUser(token: string): void {
+  const sub = subjectOf(token);
+  try {
+    if (window.sessionStorage.getItem(OWNER_KEY) !== sub || sub === null) dropActiveRuns();
+    if (sub !== null) window.sessionStorage.setItem(OWNER_KEY, sub);
+  } catch {
+    dropActiveRuns();
+  }
+}
+
 export function setSession(token: string, expiresInSeconds: number): void {
+  dropRunsOfOtherUser(token);
   current = { token, expiresAt: Date.now() + expiresInSeconds * 1000 };
   writeStored(current);
   expiredNotice = false;
