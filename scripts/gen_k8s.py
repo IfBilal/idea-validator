@@ -725,7 +725,7 @@ def _statefulset(name: str) -> str:
             ],
         }
         extra_volumes = [{"name": "tmp", "emptyDir": {}}]
-        memory = "4Gi"
+        memory = "6Gi"
     else:  # qdrant
         user = 1000
         container = {
