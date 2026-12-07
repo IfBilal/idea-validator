@@ -23,7 +23,7 @@ export function TopologyFallback({ selected, onSelect }: { selected: Dim | null;
             role="button"
             tabIndex={0}
             aria-pressed={on}
-            aria-label={`${d.label}: ${d.score === null ? "abstained" : `score ${d.score}`}`}
+            aria-label={`${d.label}: ${d.score === null ? "not scored" : `score ${d.score}`}`}
             onClick={() => onSelect(d.id)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -42,7 +42,7 @@ export function TopologyFallback({ selected, onSelect }: { selected: Dim | null;
               strokeDasharray={d.score === null ? "4 3" : undefined}
             />
             <text x="70" y="21" textAnchor="middle" fontSize="11" fontFamily="var(--font-mono)" fill={on ? "var(--accent-fg)" : "var(--fg)"}>
-              {d.label} {d.score === null ? "abstained" : d.score}
+              {d.label} {d.score === null ? "not scored" : d.score}
             </text>
             <path d={`M140 17 L${280 - 0} ${150 - y}`} stroke="var(--border-input)" />
           </g>

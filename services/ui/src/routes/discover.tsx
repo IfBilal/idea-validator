@@ -114,7 +114,7 @@ function RunView({ runId, onNew, onRetry, retrying, retryError }: { runId: strin
   const { state, status } = useRun(runId);
   const didNotFinish = state.phase === "failed" || state.phase === "stopped";
   return (
-    <section className="max-w-3xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold tracking-tight">Discovering ideas</h1>
       <RunPanel state={state} status={status} />
       {didNotFinish && (

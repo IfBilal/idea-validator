@@ -167,7 +167,7 @@ describe("run state", () => {
 describe("verdict card dossier", () => {
   it("names the cause of an abstained dimension and keeps the engine's lower-case code out", () => {
     render(<VerdictCard raw={pivot} />);
-    expect(screen.getAllByText(/ABSTAINED \(/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/NOT SCORED \(/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/abstained \(no evidence\)/)).not.toBeInTheDocument();
   });
   it("offers copy actions and a printable report", () => {
@@ -276,5 +276,15 @@ describe("workspace, takeaway and discover guidance", () => {
     expect(within(group).getByRole("button", { name: "agent" })).toBeInTheDocument();
     await userEvent.click(within(group).getByRole("button", { name: "api" }));
     expect(screen.getByRole("textbox", { name: /niche/i })).toHaveValue("api");
+  });
+});
+
+describe("plainText jargon", () => {
+  it("says sources, not knowledge base, and names the build hours", () => {
+    expect(plainText("Abstained: demand and pain")).toBe("Not scored: demand and pain");
+    expect(plainText("found nothing in the knowledge base that bears on it")).toBe("found nothing in our sources that bears on it");
+    expect(plainText("no answer for build_hours: used the scorer's estimate instead (result not cached)")).toBe(
+      "no answer for the build hours: used our own estimate instead",
+    );
   });
 });

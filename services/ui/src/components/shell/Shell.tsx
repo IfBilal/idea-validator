@@ -237,8 +237,8 @@ export function Shell() {
           </nav>
         </div>
         <div className="flex items-center gap-1">
-          <span className="mono hidden items-center gap-1.5 pr-2 text-xs text-[var(--muted)] xl:flex" role="status" aria-label={`Engine ${status}`}>
-            <span className={`size-1.5 rounded-sm ${dot}`} aria-hidden /> {status === "checking" ? "checking" : `engine ${status}`}
+          <span className="mono hidden items-center gap-1.5 pr-2 text-xs text-[var(--muted)] xl:flex" role="status" aria-label={`Service ${status}`}>
+            <span className={`size-1.5 rounded-sm ${dot}`} aria-hidden /> {status === "checking" ? "checking" : `service ${status}`}
           </span>
           <Button variant="ghost" className="min-h-9 px-2" onClick={() => setPalette(true)} aria-label="Search (Ctrl+K)">
             <Command size={16} strokeWidth={1.5} aria-hidden />

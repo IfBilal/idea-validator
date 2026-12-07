@@ -99,7 +99,7 @@ export function HistoryPage({ title = "Ideas" }: { title?: string }) {
 export function VersionsPage({ ideaId }: { ideaId: string }) {
   const query = useQuery({ queryKey: ["versions", ideaId], queryFn: () => listVersions(ideaId) });
   return (
-    <section className="max-w-3xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold tracking-tight">Versions</h1>
       {query.isPending && <Skeleton lines={3} label="Loading the versions" />}
       {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
