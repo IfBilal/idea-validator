@@ -693,7 +693,9 @@ class ValidateNodes:
 
     async def recompute(self, state: ValidateState) -> Update:
         update = await self._verdict(state, "verdict_recompute", recomputed=True)
-        update["notes"] = ["unsupported claims were removed and the verdict was recomputed without them"]
+        update["notes"] = [
+            "unsupported claims were removed and the verdict was recomputed without them"
+        ]
         return update
 
     async def _verdict(self, state: ValidateState, step: str, *, recomputed: bool) -> Update:
@@ -921,7 +923,9 @@ class ValidateNodes:
             DomainError
         ) as exc:  # the skeptic is extra scrutiny: failing it must not lose a verdict
             update["degraded"] = True
-            update["notes"].append(f"the skeptic check could not run ({_why(exc)}), so no objections were applied")
+            update["notes"].append(
+                f"the skeptic check could not run ({_why(exc)}), so no objections were applied"
+            )
             return
         accepted = [o for o in raised.value if o["objection_id"] in set(kept.value)]
         if accepted:
