@@ -296,7 +296,6 @@ function Dimensions({ card, onChallenge }: { card: SettledCard; onChallenge?: (c
                 <span className="w-40 font-medium">{DIMENSION_LABEL[d]}</span>
                 {!s || s.score === null ? (
                   <span className="flex flex-wrap items-center gap-2 text-[var(--muted)]">
-                    <span>Not enough evidence to score</span>
                     <span
                       title={abstainBadge(card.abstention_causes?.[d]?.cause).detail}
                       className="mono rounded-md border border-[var(--border-input)] px-2 py-0 text-[10px] tracking-wide"
@@ -459,7 +458,7 @@ export function VerdictCard({
           <div className="tile span-6">
             <h3 className="mb-1 font-medium">How it was decided</h3>
             <p className="text-sm text-[var(--muted)]">
-              Thresholds from the engine: GO at {String(card.thresholds.T_go)}, NO-GO below {String(card.thresholds.T_no)}, minimum
+              Thresholds: GO at {String(card.thresholds.T_go)}, NO-GO below {String(card.thresholds.T_no)}, minimum
               dimension score {String(card.thresholds.floor)}.
               {card.weakest_dimension ? ` Weakest dimension: ${DIMENSION_LABEL[card.weakest_dimension as Dimension] ?? card.weakest_dimension}.` : ""}
             </p>

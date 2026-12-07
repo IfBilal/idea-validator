@@ -9,7 +9,7 @@ import { Modal } from "@/components/ui/modal";
 import { clearSession, useIsAuthenticated } from "@/lib/auth";
 import { loadConfig } from "@/lib/config";
 import { useActiveRun, type RunKind } from "@/lib/activeRun";
-import { getRunState } from "@/lib/endpoints";
+import { getRunState, TERMINAL_RUN_STATES } from "@/lib/endpoints";
 import { useTheme } from "@/lib/theme";
 import { ICON_STROKE } from "@/lib/utils";
 import { CommandPalette, type PaletteAction } from "./CommandPalette";
@@ -36,17 +36,22 @@ const GROUPS: NavItem[][] = [
 ];
 const NAV = GROUPS.flat();
 
-/** A pulsing dot on a menu item while that page's run is still going, so leaving the page never feels like losing it. */
-function RunningDot({ kind }: { kind: RunKind }) {
+/** True while the run this page remembers is still going on the server. */
+function useRunning(kind: RunKind): boolean {
   const active = useActiveRun(kind);
   const state = useQuery({
     queryKey: ["run-state", active?.runId],
     queryFn: () => getRunState(active!.runId),
     enabled: !!active,
     retry: false,
-    refetchInterval: (q) => (q.state.data && TERMINAL_STATES.has(q.state.data) ? false : 10_000),
+    refetchInterval: (q) => (q.state.data && TERMINAL_RUN_STATES.has(q.state.data) ? false : 10_000),
   });
-  if (!active || !state.data || TERMINAL_STATES.has(state.data)) return null;
+  return !!active && !!state.data && !TERMINAL_RUN_STATES.has(state.data);
+}
+
+/** A pulsing dot on a menu item while that page's run is still going, so leaving the page never feels like losing it. */
+function RunningDot({ kind }: { kind: RunKind }) {
+  if (!useRunning(kind)) return null;
   return (
     <span className="ml-0.5 inline-flex items-center" role="status">
       <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
@@ -54,7 +59,20 @@ function RunningDot({ kind }: { kind: RunKind }) {
     </span>
   );
 }
-const TERMINAL_STATES = new Set(["succeeded", "failed", "budget_stopped", "cancelled", "completed", "stopped"]);
+
+/** On any other page: say a run is still going and link back to it (the page itself already shows it). */
+function RunBanner({ kind, pathname }: { kind: "validate" | "discover"; pathname: string }) {
+  const running = useRunning(kind);
+  if (!running || pathname === `/${kind}`) return null;
+  return (
+    <p role="status" className="mb-4 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm">
+      Your {kind} run is still going:{" "}
+      <Link to={`/${kind}`} className="underline">
+        go back to it
+      </Link>
+    </p>
+  );
+}
 
 /** Reads the gateway's /health once a minute: a plain dot and word, never a promise about the models. */
 function useEngineStatus(): "checking" | "online" | "offline" {
@@ -257,6 +275,8 @@ export function Shell() {
         </div>
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1} className="py-8 focus:outline-none">
+        <RunBanner kind="validate" pathname={pathname} />
+        <RunBanner kind="discover" pathname={pathname} />
         <ErrorBoundary key={pathname}>
           <Outlet />
         </ErrorBoundary>

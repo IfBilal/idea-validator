@@ -11,6 +11,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { PasswordInput } from "@/components/ui/form";
 import { clearSession, resetAuthForTests, setSession } from "@/lib/auth";
 import { initialRunState, runReducer } from "@/lib/runState";
+import { verdictName } from "@/components/ResultActions";
 import { abstainBadge, markdownSummary, parseCard, plainText, sentence, takeaway } from "@/lib/verdict";
 import { makeRouter } from "@/router";
 import pivot from "./fixtures/m11_pivot_risk_unscored.json";
@@ -281,6 +282,11 @@ describe("workspace, takeaway and discover guidance", () => {
 
 describe("plainText jargon", () => {
   it("says sources, not knowledge base, and names the build hours", () => {
+    expect(plainText("verdict not cached: a fallback model answered, not the configured one")).toMatch(/backup model/);
+    expect(verdictName("INSUFFICIENT_EVIDENCE")).toBe("NOT ENOUGH EVIDENCE");
+    expect(plainText("For 4 of the 4 dimensions without a score, x")).toBe("For all 4 dimensions without a score, x");
+    expect(plainText("For 2 of the 4 dimensions without a score, x")).toBe("For 2 of the 4 dimensions without a score, x");
+    expect(sentence("demand pain: a score was proposed")).toBe("Demand & pain: a score was proposed");
     expect(sentence("abstained: demand and pain")).toBe("Not scored: demand and pain");
     expect(plainText("found nothing in the knowledge base that bears on it")).toBe("found nothing in our sources that bears on it");
     expect(plainText("no answer for build_hours: used the scorer's estimate instead (result not cached)")).toBe(

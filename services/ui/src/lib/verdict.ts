@@ -44,7 +44,10 @@ const CODE_TEXT: Record<string, string> = {
 /** Turns machine codes (snake_case) in a stop reason or error into plain words; unknown codes become a generic phrase. */
 export function plainText(text: string): string {
   return text
+    .replace(/\bFor (\d+) of the (\d+) dimensions without a score/g, (m, n, all) => (n === all ? `For all ${all} dimensions without a score` : m))
+    .replace(/\bdemand pain\b/gi, "demand & pain")
     .replace(/used the scorer's estimate instead \(result not cached\)/gi, "used our own estimate instead")
+    .replace(/verdict not cached: a fallback model answered, not the configured one/gi, "this result was not saved for reuse because a backup model answered")
     .replace(/(?:the )?knowledge base/gi, "our sources")
     .replace(/\babstained:/gi, "not scored:")
     .replace(/repaired after one more answer from the scorer/gi, "scored again because the first answer could not be used")

@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApprovalDialog, QuestionCard } from "@/components/Prompts";
 import { RunPanel } from "@/components/RunPanel";
 import { ResultActions } from "@/components/ResultActions";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/form";
 import { focusFirstInvalid, readDraft, writeDraft } from "@/lib/focus";
 import { ApiError } from "@/lib/api";
-import { getProfile, getRunResult, startValidate } from "@/lib/endpoints";
+import { getProfile, getRunResult, getRunState, startValidate, TERMINAL_RUN_STATES } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
@@ -74,6 +74,18 @@ export function ValidatePage({
   }
 
   const active = useActiveRun("validate"); // the run stays put when the user visits another page and comes back
+  // "Validate this idea" from Discover brings a prefill: a finished run from earlier must not hide the form it asked for
+  const hasPrefill = !!(prefill?.title || prefill?.idea);
+  const earlier = useQuery({
+    queryKey: ["run-state", active?.runId],
+    queryFn: () => getRunState(active!.runId),
+    enabled: hasPrefill && !!active,
+    retry: false,
+  });
+  useEffect(() => {
+    if (hasPrefill && active && earlier.data && TERMINAL_RUN_STATES.has(earlier.data)) clearActiveRun("validate");
+  }, [hasPrefill, active, earlier.data]);
+  if (hasPrefill && active && earlier.isPending) return null; // wait for the state: no flash of the old result
   if (active) {
     writeDraft(DRAFT_KEY, ""); // submitted: the draft is spent
     return (

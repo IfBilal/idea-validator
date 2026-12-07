@@ -158,6 +158,8 @@ function SidePicker({ name, value, onChange }: { name: string; value: string; on
   const [id = "", version = ""] = value.split(":");
   const ideas = useQuery({ queryKey: ["ideas-picker"], queryFn: () => listIdeas(null, 50) });
   const versions = useQuery({ queryKey: ["versions", id], queryFn: () => listVersions(id), enabled: id !== "" });
+  const items = ideas.data?.items ?? [];
+  const sameTitle = (t: string) => items.filter((i) => i.title === t).length > 1; // tell identical titles apart by date
   const join = (i: string, v: string) => (i === "" ? "" : v === "" ? i : `${i}:${v}`);
   return (
     <div className="grid gap-3">
@@ -165,8 +167,11 @@ function SidePicker({ name, value, onChange }: { name: string; value: string; on
         {({ id: fid, describedBy }) => (
           <Select id={fid} aria-describedby={describedBy} value={id} onChange={(e) => onChange(join(e.target.value, ""))}>
             <option value="">Choose an idea</option>
-            {ideas.data?.items.map((i) => (
-              <option key={i.idea_id} value={i.idea_id}>{i.title}</option>
+            {items.map((i) => (
+              <option key={i.idea_id} value={i.idea_id}>
+                {i.title}
+                {sameTitle(i.title) ? ` (${i.updated_at.slice(0, 10)} ${i.updated_at.slice(11, 16)})` : ""}
+              </option>
             ))}
           </Select>
         )}
