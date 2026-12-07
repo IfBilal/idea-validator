@@ -22,7 +22,7 @@ try {
   // an expired or revoked session (401 on a request that carried a token) sends the user to /login
   setUnauthorizedHandler(() => {
     markSessionExpired();
-    clearSession();
+    clearSession({ keepRuns: true }); // the run goes on server-side; it is shown again after the next log in
     queryClient.clear();
     const here = window.location.pathname + window.location.search;
     router.history.push(here.startsWith("/login") ? "/login" : `/login?redirect=${encodeURIComponent(here)}`);

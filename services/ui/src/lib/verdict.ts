@@ -43,6 +43,7 @@ const CODE_TEXT: Record<string, string> = {
 /** Turns machine codes (snake_case) in a stop reason or error into plain words; unknown codes become a generic phrase. */
 export function plainText(text: string): string {
   return text
+    .replace(/repaired after one more answer from the scorer/gi, "scored again because the first answer could not be used")
     .replace(/abstained \(no evidence\)/gi, "not enough evidence to score")
     .replace(/between T_no and T_go/g, "between the NO-GO and GO thresholds")
     .replace(/this text was refused by the input check/gi, "this text did not pass the input check, so please reword it")

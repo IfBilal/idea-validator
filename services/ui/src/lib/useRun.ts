@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
-import { clearSession, getToken } from "./auth";
+import { reportUnauthorized } from "./api";
+import { getToken } from "./auth";
 import { initialRunState, isTerminal, runReducer } from "./runState";
 import { streamRun, type StreamStatus } from "./sse";
 
@@ -17,7 +18,7 @@ export function useRun(runId: string | null) {
       signal: controller.signal,
       onEvent: dispatch,
       onStatus: setStatus,
-      onUnauthorized: clearSession,
+      onUnauthorized: reportUnauthorized,
     });
     return () => controller.abort();
   }, [runId]);
