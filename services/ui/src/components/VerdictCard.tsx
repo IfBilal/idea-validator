@@ -109,7 +109,7 @@ function quoteFor(card: SettledCard, d: Dimension): string | undefined {
 function ScoreSummary({ card }: { card: SettledCard }) {
   const scored = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score != null);
   return (
-    <div className="tile span-7">
+    <div className="tile span-12">
       <h3 className="mb-1 font-medium">{scored.length} of 6 dimensions scored</h3>
       {scored.length > 0 && (
         <ul aria-label="Scored dimensions" className="space-y-1 text-sm">
@@ -257,7 +257,7 @@ function PartialView({ card }: { card: PartialCard }) {
 function Gates({ card }: { card: SettledCard }) {
   const riskScored = card.scores.some((s) => s.dimension === "risk" && s.score !== null);
   return (
-    <div className="tile span-5">
+    <div className="tile span-12">
       <h3 className="mb-1 font-medium">Must-pass checks</h3>
       <ul aria-label="Must-pass checks" className="space-y-1 text-sm">
         {GATES.map((gate) => {
@@ -407,7 +407,7 @@ export function VerdictCard({
       </header>
 
       {(reasons.length > 0 || missing.length > 0 || insufficient) && (
-        <div className="tile span-7 space-y-3">
+        <div className="tile span-12 space-y-3">
         {insufficient && outage && (
           <p className="font-medium">
             The scoring model was unavailable. This is not a verdict about your idea: run it again
