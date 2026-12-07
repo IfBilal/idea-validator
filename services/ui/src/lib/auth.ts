@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { setTokenProvider } from "./api";
+import { reportUnauthorized, setTokenProvider } from "./api";
+import { dropActiveRuns } from "./activeRun";
 
 /**
  * The access token lives in memory and in sessionStorage (cleared when the tab closes, never in
@@ -43,15 +44,26 @@ function writeStored(session: Session | null): void {
 
 let current: Session | null = readStored();
 let expiredNotice = false;
+const EXPIRED_KEY = "iv.expired"; // survives a page reload, so the login page can still say why
 
 /** True when the last sign-out was the clock or the server, not the user: the login page then says why. */
 export function sessionExpired(): boolean {
-  return expiredNotice;
+  if (expiredNotice) return true;
+  try {
+    return window.sessionStorage.getItem(EXPIRED_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 /** The server refused our token: same as an expiry for the person looking at the screen. */
 export function markSessionExpired(): void {
   expiredNotice = true;
+  try {
+    window.sessionStorage.setItem(EXPIRED_KEY, "1");
+  } catch {
+    /* storage blocked: the in-memory flag still works until reload */
+  }
 }
 const listeners = new Set<() => void>();
 
@@ -61,18 +73,56 @@ function emit(): void {
 
 export function getToken(): string | null {
   if (current && current.expiresAt <= Date.now()) {
-    expiredNotice = true;
-    endSession(); // an expired session is torn down exactly like a log out: token, drafts and cached data
+    markSessionExpired();
+    endSession(true); // torn down like a log out (token, drafts, cached data), but a running run is remembered
     queueMicrotask(emit);
   }
   return current?.token ?? null;
 }
 
+const OWNER_KEY = "iv.runowner";
+
+/** The user id inside the access token (only to tell two accounts apart; the gateway is what trusts the token). */
+function subjectOf(token: string): string | null {
+  try {
+    const payload = JSON.parse(atob((token.split(".")[1] ?? "").replace(/-/g, "+").replace(/_/g, "/"))) as { sub?: unknown };
+    return typeof payload.sub === "string" ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Remembered runs belong to whoever started them: a different account (or an unknown one) starts clean. */
+function dropRunsOfOtherUser(token: string): void {
+  const sub = subjectOf(token);
+  try {
+    if (window.sessionStorage.getItem(OWNER_KEY) !== sub || sub === null) dropActiveRuns();
+    if (sub !== null) window.sessionStorage.setItem(OWNER_KEY, sub);
+  } catch {
+    dropActiveRuns();
+  }
+}
+
 export function setSession(token: string, expiresInSeconds: number): void {
+  dropRunsOfOtherUser(token);
   current = { token, expiresAt: Date.now() + expiresInSeconds * 1000 };
   writeStored(current);
   expiredNotice = false;
+  try {
+    window.sessionStorage.removeItem(EXPIRED_KEY);
+  } catch {
+    /* nothing was kept */
+  }
+  scheduleExpiry();
   emit();
+}
+
+let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+/** The hour can run out while the person watches a run and no request is made: say so when it does. */
+function scheduleExpiry(): void {
+  clearTimeout(expiryTimer);
+  if (!current) return;
+  expiryTimer = setTimeout(() => reportUnauthorized(), Math.max(0, current.expiresAt - Date.now()) + 500);
 }
 
 /** Drafts typed by the previous user must not outlive the session (shared computer, next sign-in). */
@@ -93,15 +143,20 @@ export function setSessionEndedHandler(handler: (() => void) | null): void {
   sessionEnded = handler;
 }
 
-function endSession(): void {
+/**
+ * `keepRuns`: an expired session keeps the remembered runs (they are still running on the server and the same
+ * person logs back in); a log out forgets them like drafts, so the next person on this tab sees nothing.
+ */
+function endSession(keepRuns = false): void {
   current = null;
   writeStored(null);
   dropDrafts();
+  if (!keepRuns) dropActiveRuns();
   sessionEnded?.();
 }
 
-export function clearSession(): void {
-  endSession();
+export function clearSession(opts: { keepRuns?: boolean } = {}): void {
+  endSession(opts.keepRuns);
   emit();
 }
 
@@ -121,6 +176,7 @@ export function resetAuthForTests(): void {
 }
 
 setTokenProvider(getToken);
+scheduleExpiry();
 
 /** Only same-site absolute paths are allowed as a post-login destination (no open redirect). */
 export function safeRedirect(target: unknown): string {
