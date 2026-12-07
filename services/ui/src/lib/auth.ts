@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { setTokenProvider } from "./api";
+import { dropActiveRuns, RUN_KEY_PREFIX } from "./activeRun";
 
 /**
  * The access token lives in memory and in sessionStorage (cleared when the tab closes, never in
@@ -79,7 +80,7 @@ export function setSession(token: string, expiresInSeconds: number): void {
 function dropDrafts(): void {
   try {
     for (const key of Object.keys(window.sessionStorage)) {
-      if (key.startsWith("iv.draft.")) window.sessionStorage.removeItem(key);
+      if (key.startsWith("iv.draft.") || key.startsWith(RUN_KEY_PREFIX)) window.sessionStorage.removeItem(key);
     }
   } catch {
     /* storage unavailable: nothing was kept */
@@ -97,6 +98,7 @@ function endSession(): void {
   current = null;
   writeStored(null);
   dropDrafts();
+  dropActiveRuns();
   sessionEnded?.();
 }
 
