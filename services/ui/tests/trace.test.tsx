@@ -94,6 +94,13 @@ describe("trace page", () => {
     expect(within(failed).getByText("error: timeout")).toBeInTheDocument();
   });
 
+  it("does not show internal host names in an error", async () => {
+    const text = JSON.stringify(fixture).replace('"timeout"', '"RateLimited: http://ideation:8000 returned HTTP 429"');
+    server.use(http.get(`${API}/runs/run_abc/trace`, () => HttpResponse.json(JSON.parse(text))));
+    renderAt();
+    expect(await screen.findByText("error: RateLimited: a service returned HTTP 429")).toBeInTheDocument();
+  });
+
   it("collapses and expands with the keyboard", async () => {
     server.use(http.get(`${API}/runs/run_abc/trace`, () => HttpResponse.json(fixture)));
     renderAt();

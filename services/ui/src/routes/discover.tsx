@@ -259,7 +259,7 @@ function IdeaItem({ idea }: { idea: DiscoverIdea }) {
         {idea.niche && <span className="mono text-xs text-[var(--muted)]">{idea.niche}</span>}
         {idea.gap_evidence_ids.length > 0 && (
           <span className="mono rounded-md border border-[var(--border)] px-2 text-xs text-[var(--muted)]" title="Evidence items for the gap this idea is built on">
-            {idea.gap_evidence_ids.length} gap evidence
+            {idea.gap_evidence_ids.length === 1 ? "1 source for the gap" : `${idea.gap_evidence_ids.length} sources for the gap`}
           </span>
         )}
       </div>

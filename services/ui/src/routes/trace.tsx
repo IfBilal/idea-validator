@@ -1,6 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Alert } from "@/components/ui/form";
 import { ApiError } from "@/lib/api";
@@ -99,7 +98,7 @@ function Node({ node, level }: { node: TraceNode; level: number }) {
           {r.tokens_in} in / {r.tokens_out} out
         </span>
         <span>{usd(r.cost_usd)}</span>
-        <span className={r.error === null ? "" : "text-[var(--nogo)]"}>{r.error === null ? "ok" : `error: ${r.error}`}</span>
+        <span className={r.error === null ? "" : "text-[var(--nogo)]"}>{r.error === null ? "ok" : `error: ${r.error.replace(/https?:\/\/[\w.-]+(:\d+)?/g, "a service")}`}</span>
         {node.orphan && <span className="text-xs text-[var(--muted)]">parent step not recorded</span>}
       </div>
       {parent && open && (
@@ -136,9 +135,9 @@ export function TracePage({ runId }: { runId: string }) {
           )}
         </>
       )}
-      <Link to="/validate" className="text-sm underline">
-        Back to Validate
-      </Link>
+      <button type="button" className="text-sm underline" onClick={() => (window.history.length > 1 ? window.history.back() : window.location.assign("/validate"))}>
+        Back
+      </button>
     </section>
   );
 }
