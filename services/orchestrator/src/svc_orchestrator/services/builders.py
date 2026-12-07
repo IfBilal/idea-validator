@@ -465,6 +465,11 @@ def _phrase(field: str) -> str:
     return _FIELD_PHRASES.get(field, field.replace("_", " "))
 
 
+def _shown(verdict: str) -> str:
+    """The verdict as the student sees it (the engine's INSUFFICIENT_EVIDENCE is a code, not words)."""
+    return "NOT ENOUGH EVIDENCE" if verdict == "INSUFFICIENT_EVIDENCE" else verdict
+
+
 def question_payload(
     spec: UnknownSpec, *, low: tuple[str, float], high: tuple[str, float]
 ) -> dict[str, Any]:
@@ -476,8 +481,8 @@ def question_payload(
         "text": spec.question or f"What is the value of {spec.field}?",
         "range": list(FIELD_RANGES[spec.field]),  # what the user may answer, not the VOI probe
         "why_it_matters": (
-            f"The verdict is {low[0]} if {_phrase(spec.field)} is {low[1]:g} "
-            f"but {high[0]} if it is {high[1]:g}."
+            f"Your answer can change the verdict: it is {_shown(low[0])} if {_phrase(spec.field)} "
+            f"is {low[1]:g}, but {_shown(high[0])} if it is {high[1]:g}."
         ),
     }
 
@@ -729,7 +734,7 @@ def explain_abstentions(causes: dict[str, dict[str, str]]) -> tuple[list[str], l
     ]
     counts = {k: sum(1 for c in causes.values() if c["cause"] == k) for k in label}
     reasons = [
-        f"{n} of {len(causes)} unscored dimensions: {label[k]}" for k, n in counts.items() if n
+        f"For {n} of the {len(causes)} dimensions without a score, {label[k]}" for k, n in counts.items() if n
     ]
     return reasons, missing
 

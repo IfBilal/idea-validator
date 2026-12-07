@@ -23,3 +23,8 @@ def test_the_question_explains_itself_in_words_not_field_names() -> None:
     q = question_payload(spec, low=("PIVOT", 100.0), high=("NO-GO", 400.0))
     assert "your build time (in hours)" in q["why_it_matters"]
     assert "estimated_effort_hours" not in q["why_it_matters"]
+
+
+def test_a_rate_limit_is_said_in_words() -> None:
+    err = UpstreamError("http://critic:8000 returned HTTP 429")
+    assert "rate limit" in _why(err) and "429" not in _why(err)

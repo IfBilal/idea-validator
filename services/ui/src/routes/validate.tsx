@@ -19,10 +19,6 @@ const MAX_IDEA = 4000;
 // the evidence base is mostly developer tools, so the examples are too: they are ideas it can actually say something about
 const EXAMPLES = [
   {
-    title: "Duplicate issue grouper",
-    idea: "A command line tool that reads a project's GitHub issues and groups duplicate bug reports by the stack trace they contain, so maintainers can close duplicates faster.",
-  },
-  {
     title: "Highlight to flashcards",
     idea: "A browser extension that turns the text a student highlights on a web page into spaced-repetition flashcards, because students lose their highlights and never review them.",
   },

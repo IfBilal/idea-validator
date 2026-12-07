@@ -17,3 +17,11 @@ export function fmtConfidence(value: number): string {
 
 /** One stroke weight for every lucide icon (DESIGN.md). */
 export const ICON_STROKE = 1.5;
+
+/** A latency a person can read: 3224 -> "3.2 s", 911385 -> "15 min 11 s". */
+export function formatDuration(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)} ms`;
+  const s = ms / 1000;
+  if (s < 60) return `${s < 10 ? s.toFixed(1) : Math.round(s)} s`;
+  return `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`;
+}

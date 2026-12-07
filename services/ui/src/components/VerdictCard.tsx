@@ -83,7 +83,7 @@ function ClaimRow({ claim, card, onChallenge }: { claim: Claim; card: SettledCar
           </span>
         )}
         {claim.supported === false && !claim.removed && <span className="text-xs">Not supported by its evidence</span>}
-        {claim.removed && <span className="text-xs">Removed after a challenge</span>}
+        {claim.removed && <span className="text-xs">Removed: its reason was not backed by the cited text</span>}
         {onChallenge && claim.claim_id && !claim.removed && (
           <Button variant="outline" className="min-h-6 px-2 py-0.5 text-xs" onClick={() => onChallenge(claim)}>
             Challenge
@@ -108,6 +108,7 @@ function quoteFor(card: SettledCard, d: Dimension): string | undefined {
 /** V4: how many of the six dimensions have a score, and the quote behind each one that does. */
 function ScoreSummary({ card }: { card: SettledCard }) {
   const scored = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score != null);
+  const seen = new Set<string>(); // one source quote often backs several dimensions: show it once
   return (
     <div className="tile span-12">
       <h3 className="mb-1 font-medium">{scored.length} of 6 dimensions scored</h3>
@@ -115,10 +116,13 @@ function ScoreSummary({ card }: { card: SettledCard }) {
         <ul aria-label="Scored dimensions" className="space-y-1 text-sm">
           {scored.map((d) => {
             const quote = quoteFor(card, d);
+            const repeated = quote !== undefined && seen.has(quote);
+            if (quote) seen.add(quote);
             return (
               <li key={d}>
                 <strong>{DIMENSION_LABEL[d]}</strong> <span className="mono">{String(card.scores.find((s) => s.dimension === d)?.score)} / 5</span>
-                {quote && <blockquote className="max-w-prose text-[var(--muted)]">&ldquo;{quote}&rdquo;</blockquote>}
+                {quote && !repeated && <blockquote className="max-w-prose text-[var(--muted)]">&ldquo;{quote}&rdquo;</blockquote>}
+                {repeated && <p className="text-xs text-[var(--muted)]">Backed by the same quote as above.</p>}
               </li>
             );
           })}

@@ -42,6 +42,17 @@ function writeStored(session: Session | null): void {
 }
 
 let current: Session | null = readStored();
+let expiredNotice = false;
+
+/** True when the last sign-out was the clock or the server, not the user: the login page then says why. */
+export function sessionExpired(): boolean {
+  return expiredNotice;
+}
+
+/** The server refused our token: same as an expiry for the person looking at the screen. */
+export function markSessionExpired(): void {
+  expiredNotice = true;
+}
 const listeners = new Set<() => void>();
 
 function emit(): void {
@@ -50,6 +61,7 @@ function emit(): void {
 
 export function getToken(): string | null {
   if (current && current.expiresAt <= Date.now()) {
+    expiredNotice = true;
     endSession(); // an expired session is torn down exactly like a log out: token, drafts and cached data
     queueMicrotask(emit);
   }
@@ -59,6 +71,7 @@ export function getToken(): string | null {
 export function setSession(token: string, expiresInSeconds: number): void {
   current = { token, expiresAt: Date.now() + expiresInSeconds * 1000 };
   writeStored(current);
+  expiredNotice = false;
   emit();
 }
 

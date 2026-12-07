@@ -3,7 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { setUnauthorizedHandler } from "./lib/api";
-import { clearSession, setSessionEndedHandler } from "./lib/auth";
+import { clearSession, markSessionExpired, setSessionEndedHandler } from "./lib/auth";
 import { loadConfig } from "./lib/config";
 import { makeRouter } from "./router";
 import "./styles.css";
@@ -21,9 +21,11 @@ try {
   setSessionEndedHandler(() => queryClient.clear());
   // an expired or revoked session (401 on a request that carried a token) sends the user to /login
   setUnauthorizedHandler(() => {
+    markSessionExpired();
     clearSession();
     queryClient.clear();
-    router.history.push("/login");
+    const here = window.location.pathname + window.location.search;
+    router.history.push(here.startsWith("/login") ? "/login" : `/login?redirect=${encodeURIComponent(here)}`);
   });
   createRoot(root).render(
     <StrictMode>

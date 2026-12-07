@@ -47,7 +47,7 @@ export function HistoryPage({ title = "Ideas" }: { title?: string }) {
   });
   const items = query.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <section className="max-w-3xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         <Link to="/compare" search={{}} className="text-sm underline">
@@ -65,7 +65,7 @@ export function HistoryPage({ title = "Ideas" }: { title?: string }) {
         </div>
       )}
       {items.length > 0 && (
-        <ul aria-label="Your ideas" className="stagger space-y-3">
+        <ul aria-label="Your ideas" className="stagger grid gap-3 lg:grid-cols-2">
           {items.map((i) => (
             <li key={i.idea_id} className="panel space-y-2 p-4">
               <div className="flex flex-wrap items-center gap-3">
@@ -74,9 +74,12 @@ export function HistoryPage({ title = "Ideas" }: { title?: string }) {
                 {day(i.updated_at)}
               </div>
               <Outcome verdict={i.latest_verdict} score={i.score} />
-              <div>
-                <Link to="/ideas/$ideaId" params={{ ideaId: i.idea_id }} search={{}} className="text-sm underline" aria-label={`Versions of ${i.title}`}>
-                  Versions
+              <div className="flex flex-wrap gap-4">
+                <Link to="/ideas/$ideaId" params={{ ideaId: i.idea_id }} search={{ v: i.latest_version }} className="text-sm font-medium underline" aria-label={`Open the result of ${i.title}`}>
+                  Open result
+                </Link>
+                <Link to="/ideas/$ideaId" params={{ ideaId: i.idea_id }} search={{}} className="text-sm text-[var(--muted)] underline" aria-label={`Versions of ${i.title}`}>
+                  All versions
                 </Link>
               </div>
             </li>
