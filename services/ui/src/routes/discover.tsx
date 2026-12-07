@@ -204,7 +204,7 @@ function ResultView({ result, stopped, cause }: { result: DiscoverResult; stoppe
   const shown = filter === "all" ? ordered : ordered.filter((i) => i.verdict === filter);
   return (
     <div className="space-y-4">
-      {(result.partial === true || stopped) && (
+      {(result.partial === true || stopped) && result.ideas.length > 0 && (
         <Alert tone="info">The results are partial: the run did not finish everything it planned.</Alert>
       )}
       {unvalidated && <Alert tone="info">Some ideas are not fully validated yet and have no verdict.</Alert>}
