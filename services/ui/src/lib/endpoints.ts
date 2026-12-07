@@ -59,7 +59,3 @@ export const startWhatIf = (
   body: { version: number; change_id: string } | { version: number; custom_change: string },
   key: string,
 ) => apiFetch(`${ideaPath(ideaId)}/whatif`, RunAccepted, { method: "POST", json: body, headers: { "Idempotency-Key": key } });
-
-/** Where a run is now ("running", "succeeded"...), for the running dot in the menu. */
-export const getRunState = async (runId: string): Promise<string> =>
-  (await apiFetch(`/runs/${encodeURIComponent(runId)}`, z.object({ state: z.string() }).passthrough())).state;

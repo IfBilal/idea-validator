@@ -14,7 +14,6 @@ import { getProfile, getRunResult, startValidate } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
-import { clearActiveRun, saveActiveRun, useActiveRun } from "@/lib/activeRun";
 
 const MAX_IDEA = 4000;
 // the evidence base is mostly developer tools, so the examples are too: they are ideas it can actually say something about
@@ -53,10 +52,6 @@ export function ValidatePage({
         { title: title.trim(), idea_text: idea.trim(), idea_id: null },
         key.current,
       ),
-    onSuccess: (r) => {
-      key.current = crypto.randomUUID(); // the next submitted form is a new request
-      saveActiveRun("validate", { runId: r.run_id, ideaId: r.idea_id, version: r.version });
-    },
   });
 
   function submit(event: FormEvent) {
@@ -73,22 +68,16 @@ export function ValidatePage({
     else focusFirstInvalid();
   }
 
-  const active = useActiveRun("validate"); // the run stays put when the user visits another page and comes back
-  if (active) {
-    writeDraft(DRAFT_KEY, ""); // submitted: the draft is spent
+  const runId = start.data?.run_id ?? null;
+  if (runId) writeDraft(DRAFT_KEY, ""); // submitted: the draft is spent
+  if (runId && start.data)
     return (
       <RunView
-        key={active.runId}
-        runId={active.runId}
-        ideaId={active.ideaId ?? ""}
-        version={active.version ?? 1}
-        onNew={() => {
-          clearActiveRun("validate");
-          start.reset();
-        }}
+        runId={runId}
+        ideaId={start.data.idea_id}
+        version={start.data.version}
       />
     );
-  }
 
   return (
     <section className="panel max-w-2xl space-y-4 p-6">
@@ -195,12 +184,10 @@ function RunView({
   runId,
   ideaId,
   version,
-  onNew,
 }: {
   runId: string;
   ideaId: string;
   version: number;
-  onNew: () => void;
 }) {
   const { state, status } = useRun(runId);
   return (
@@ -240,13 +227,6 @@ function RunView({
         >
           View trace
         </Link>
-      )}
-      {isTerminal(state.phase) && (
-        <div>
-          <Button variant="outline" onClick={onNew}>
-            Validate another idea
-          </Button>
-        </div>
       )}
     </section>
   );

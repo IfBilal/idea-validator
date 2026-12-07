@@ -12,7 +12,6 @@ import { failureText } from "@/lib/runLabels";
 import { fmtConfidence } from "@/lib/utils";
 import { isTerminal, type RunState } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
-import { clearActiveRun, loadActiveRun, saveActiveRun } from "@/lib/activeRun";
 
 const DEFAULT_COUNT = 5;
 // Niches that have at least one gap in the current evidence base (read from the analyst on 2026-12-06: 34 gaps in 14 niches,
@@ -30,14 +29,11 @@ export function DiscoverPage() {
   const [count, setCount] = useState(String(DEFAULT_COUNT));
   const [countError, setCountError] = useState<string>();
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
-  const [runId, setRunId] = useState<string | undefined>(() => loadActiveRun("discover")?.runId); // survives leaving the page
+  const [runId, setRunId] = useState<string>();
   const lastCount = useRef(DEFAULT_COUNT);
   const start = useMutation({
     mutationFn: (n: number) => startDiscover({ niche: niche.trim() === "" ? null : niche.trim(), count: n, deep_search: false }, key.current),
-    onSuccess: (r) => {
-      saveActiveRun("discover", { runId: r.run_id });
-      setRunId(r.run_id);
-    },
+    onSuccess: (r) => setRunId(r.run_id),
   });
 
   function retry() {
@@ -59,7 +55,7 @@ export function DiscoverPage() {
   }
 
   if (runId) {
-    return <RunView key={runId} runId={runId} onNew={() => { clearActiveRun("discover"); start.reset(); setRunId(undefined); }} onRetry={retry} retrying={start.isPending} retryError={start.isError ? errorMessage(start.error) : undefined} />;
+    return <RunView key={runId} runId={runId} onRetry={retry} retrying={start.isPending} retryError={start.isError ? errorMessage(start.error) : undefined} />;
   }
 
   return (
@@ -110,7 +106,7 @@ export function DiscoverPage() {
   );
 }
 
-function RunView({ runId, onNew, onRetry, retrying, retryError }: { runId: string; onNew: () => void; onRetry: () => void; retrying: boolean; retryError?: string }) {
+function RunView({ runId, onRetry, retrying, retryError }: { runId: string; onRetry: () => void; retrying: boolean; retryError?: string }) {
   const { state, status } = useRun(runId);
   const didNotFinish = state.phase === "failed" || state.phase === "stopped";
   return (
@@ -126,11 +122,6 @@ function RunView({ runId, onNew, onRetry, retrying, retryError }: { runId: strin
         </div>
       )}
       {isTerminal(state.phase) ? <FinalResult runId={runId} state={state} /> : <Streaming state={state} />}
-      {isTerminal(state.phase) && (
-        <Button variant="outline" onClick={onNew}>
-          Discover again
-        </Button>
-      )}
     </section>
   );
 }
