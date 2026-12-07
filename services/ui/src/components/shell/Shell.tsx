@@ -9,7 +9,7 @@ import { Modal } from "@/components/ui/modal";
 import { clearSession, useIsAuthenticated } from "@/lib/auth";
 import { loadConfig } from "@/lib/config";
 import { useActiveRun, type RunKind } from "@/lib/activeRun";
-import { getRunState } from "@/lib/endpoints";
+import { getRunState, TERMINAL_RUN_STATES } from "@/lib/endpoints";
 import { useTheme } from "@/lib/theme";
 import { ICON_STROKE } from "@/lib/utils";
 import { CommandPalette, type PaletteAction } from "./CommandPalette";
@@ -44,9 +44,9 @@ function useRunning(kind: RunKind): boolean {
     queryFn: () => getRunState(active!.runId),
     enabled: !!active,
     retry: false,
-    refetchInterval: (q) => (q.state.data && TERMINAL_STATES.has(q.state.data) ? false : 10_000),
+    refetchInterval: (q) => (q.state.data && TERMINAL_RUN_STATES.has(q.state.data) ? false : 10_000),
   });
-  return !!active && !!state.data && !TERMINAL_STATES.has(state.data);
+  return !!active && !!state.data && !TERMINAL_RUN_STATES.has(state.data);
 }
 
 /** A pulsing dot on a menu item while that page's run is still going, so leaving the page never feels like losing it. */
@@ -73,7 +73,6 @@ function RunBanner({ kind, pathname }: { kind: "validate" | "discover"; pathname
     </p>
   );
 }
-const TERMINAL_STATES = new Set(["succeeded", "failed", "budget_stopped", "cancelled", "completed", "stopped"]);
 
 /** Reads the gateway's /health once a minute: a plain dot and word, never a promise about the models. */
 function useEngineStatus(): "checking" | "online" | "offline" {

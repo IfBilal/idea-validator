@@ -62,6 +62,14 @@ describe("a run survives leaving its page", () => {
     expect(link).toBeInTheDocument();
   });
 
+  it("a Discover prefill shows its form, not the finished validation from earlier", async () => {
+    saveActiveRun("validate", { runId: "run_old", ideaId: "i0", version: 1 });
+    server.use(http.get(`${API}/runs/run_old`, () => HttpResponse.json({ run_id: "run_old", kind: "validate", state: "succeeded" })));
+    renderAt("/validate?title=Notion%20exporter&idea=Export%20pages%20to%20Markdown%20cleanly.");
+    expect(await screen.findByLabelText("Title")).toHaveValue("Notion exporter");
+    expect(loadActiveRun("validate")).toBeUndefined();
+  });
+
   it("another page says the run is still going and links back to it", async () => {
     saveActiveRun("discover", { runId: "run_d1" });
     renderAt("/ideas");
