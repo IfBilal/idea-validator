@@ -53,11 +53,11 @@ spec:
         - name: MODEL_NAME
           value: hosted-default
         - name: LOCAL_LLM_URL
-          value: ''
+          value: http://llm-local:8080
         - name: LOCAL_MODEL_NAME
-          value: llama-3.2-3b-instruct-q4
+          value: scorer-lora@v1
         - name: LOCAL_TIMEOUT_S
-          value: '180'
+          value: '840'
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:

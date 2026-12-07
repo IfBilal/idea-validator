@@ -53,7 +53,7 @@ spec:
         - name: TOOLS_URL
           value: http://tools:8000
         - name: SCORER_TIMEOUT_S
-          value: '360'
+          value: '1000'
         - name: INTERNAL_TOKEN
           valueFrom:
             secretKeyRef:

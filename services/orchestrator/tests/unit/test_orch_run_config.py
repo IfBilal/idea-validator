@@ -29,7 +29,7 @@ def test_repo_budgets_yaml_loads_for_validate() -> None:
     cfg = load_run_config("validate", config_dir=REPO_CONFIG)
     assert cfg.max_retries == 2
     assert (
-        cfg.timeouts.scorer == 420
+        cfg.timeouts.scorer == 1100
     )  # outermost of the nested scorer timeouts (see libs/common/tests/test_timeouts_nest.py)
     assert cfg.timeouts.kb_search == 20
     assert cfg.timeouts.verdict == 2
