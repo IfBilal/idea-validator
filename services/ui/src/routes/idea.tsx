@@ -34,6 +34,7 @@ export function IdeaPage({
     queryFn: () => getIdeaVersion(ideaId, version),
   });
   const card = query.data === undefined ? undefined : cardOf(query.data);
+  const runId = (card as { run_id?: unknown } | null | undefined)?.run_id;
   return (
     <section className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold">
@@ -59,9 +60,16 @@ export function IdeaPage({
             raw={card}
           />
         ))}
-      <Link to="/history" className="text-sm underline">
-        Back to history
-      </Link>
+      <div className="flex flex-wrap gap-4 text-sm">
+        {typeof runId === "string" && runId !== "" && (
+          <Link to="/runs/$runId/trace" params={{ runId }} className="underline">
+            View trace: how this was decided
+          </Link>
+        )}
+        <Link to="/history" className="underline">
+          Back to history
+        </Link>
+      </div>
     </section>
   );
 }
