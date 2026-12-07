@@ -18,29 +18,55 @@ import { useRun } from "@/lib/useRun";
 const MAX_IDEA = 4000;
 // the evidence base is mostly developer tools, so the examples are too: they are ideas it can actually say something about
 const EXAMPLES = [
-  { title: "Duplicate issue grouper", idea: "A command line tool that reads a project's GitHub issues and groups duplicate bug reports by the stack trace they contain, so maintainers can close duplicates faster." },
-  { title: "Highlight to flashcards", idea: "A browser extension that turns the text a student highlights on a web page into spaced-repetition flashcards, because students lose their highlights and never review them." },
-  { title: "Android test flake finder", idea: "A Gradle plugin that reruns failing Android instrumented tests and reports which ones are flaky, so teams stop ignoring red builds." },
+  {
+    title: "Duplicate issue grouper",
+    idea: "A command line tool that reads a project's GitHub issues and groups duplicate bug reports by the stack trace they contain, so maintainers can close duplicates faster.",
+  },
+  {
+    title: "Highlight to flashcards",
+    idea: "A browser extension that turns the text a student highlights on a web page into spaced-repetition flashcards, because students lose their highlights and never review them.",
+  },
+  {
+    title: "Android test flake finder",
+    idea: "A Gradle plugin that reruns failing Android instrumented tests and reports which ones are flaky, so teams stop ignoring red builds.",
+  },
 ];
 const DRAFT_KEY = "iv.draft.idea"; // the idea text only; a Discover prefill wins over a stored draft
 
-export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: string } } = {}) {
+export function ValidatePage({
+  prefill,
+}: { prefill?: { title?: string; idea?: string } } = {}) {
   const [title, setTitle] = useState(prefill?.title ?? "");
   const [idea, setIdea] = useState(() => prefill?.idea ?? readDraft(DRAFT_KEY));
   const [errors, setErrors] = useState<{ title?: string; idea?: string }>({});
   const key = useRef<string>(crypto.randomUUID()); // one key per submitted form: a retry starts one run
   // a validation needs the student's profile; without one the run fails in its first step (seen live on 2026-12-06)
-  const profile = useQuery({ queryKey: ["profile"], queryFn: getProfile, retry: false });
-  const noProfile = profile.isError && profile.error instanceof ApiError && profile.error.status === 404;
-  const start = useMutation({ mutationFn: () => startValidate({ title: title.trim(), idea_text: idea.trim(), idea_id: null }, key.current) });
+  const profile = useQuery({
+    queryKey: ["profile"],
+    queryFn: getProfile,
+    retry: false,
+  });
+  const noProfile =
+    profile.isError &&
+    profile.error instanceof ApiError &&
+    profile.error.status === 404;
+  const start = useMutation({
+    mutationFn: () =>
+      startValidate(
+        { title: title.trim(), idea_text: idea.trim(), idea_id: null },
+        key.current,
+      ),
+  });
 
   function submit(event: FormEvent) {
     event.preventDefault();
     const next: typeof errors = {};
     if (title.trim() === "") next.title = "Give your idea a short title";
     else if (title.trim().length > 200) next.title = "At most 200 characters";
-    if (idea.trim().length < 10) next.idea = "Describe the idea in at least a sentence";
-    else if (idea.trim().length > MAX_IDEA) next.idea = `At most ${MAX_IDEA} characters`;
+    if (idea.trim().length < 10)
+      next.idea = "Describe the idea in at least a sentence";
+    else if (idea.trim().length > MAX_IDEA)
+      next.idea = `At most ${MAX_IDEA} characters`;
     setErrors(next);
     if (Object.keys(next).length === 0) start.mutate();
     else focusFirstInvalid();
@@ -48,14 +74,24 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
 
   const runId = start.data?.run_id ?? null;
   if (runId) writeDraft(DRAFT_KEY, ""); // submitted: the draft is spent
-  if (runId && start.data) return <RunView runId={runId} ideaId={start.data.idea_id} version={start.data.version} />;
+  if (runId && start.data)
+    return (
+      <RunView
+        runId={runId}
+        ideaId={start.data.idea_id}
+        version={start.data.version}
+      />
+    );
 
   return (
     <section className="panel max-w-2xl space-y-4 p-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Validate an idea</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Validate an idea
+      </h1>
       {noProfile && (
         <Alert tone="info">
-          You have not saved a profile yet. Your skills and hours decide whether an idea fits you, so{" "}
+          You have not saved a profile yet. Your skills and hours decide whether
+          an idea fits you, so{" "}
           <Link to="/profile" className="underline">
             save your profile first
           </Link>
@@ -64,11 +100,19 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
       )}
       {profile.data && (
         <p className="panel-2 p-3 text-sm" aria-label="Your build budget">
-          Your budget is <strong className="mono">{profile.data.hours_per_week * profile.data.weeks_available * profile.data.team_size} h</strong>{" "}
+          Your budget is{" "}
+          <strong className="mono">
+            {profile.data.hours_per_week *
+              profile.data.weeks_available *
+              profile.data.team_size}{" "}
+            h
+          </strong>{" "}
           <span className="mono text-xs text-[var(--muted)]">
-            ({profile.data.hours_per_week} h/week x {profile.data.weeks_available} weeks x {profile.data.team_size})
+            ({profile.data.hours_per_week} h/week x{" "}
+            {profile.data.weeks_available} weeks x {profile.data.team_size})
           </span>
-          . An idea estimated above that fails the hours check before any scoring.{" "}
+          . An idea estimated above that fails the hours check before any
+          scoring.{" "}
           <Link to="/profile" className="underline">
             Edit profile
           </Link>
@@ -77,10 +121,21 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
       <form onSubmit={submit} noValidate className="space-y-4">
         <Field label="Title" error={errors.title}>
           {({ id, describedBy, invalid }) => (
-            <Input id={id} aria-describedby={describedBy} aria-invalid={invalid} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
+            <Input
+              id={id}
+              aria-describedby={describedBy}
+              aria-invalid={invalid}
+              value={title}
+              maxLength={200}
+              onChange={(e) => setTitle(e.target.value)}
+            />
           )}
         </Field>
-        <Field label="Your idea" hint={`${idea.length} / ${MAX_IDEA}`} error={errors.idea}>
+        <Field
+          label="Your idea"
+          hint={`${idea.length} / ${MAX_IDEA}`}
+          error={errors.idea}
+        >
           {({ id, describedBy, invalid }) => (
             <textarea
               id={id}
@@ -96,7 +151,10 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
             />
           )}
         </Field>
-        <div className="flex flex-wrap items-center gap-2 text-xs" aria-label="Examples">
+        <div
+          className="flex flex-wrap items-center gap-2 text-xs"
+          aria-label="Examples"
+        >
           <span className="text-[var(--muted)]">Try an example:</span>
           {EXAMPLES.map((ex) => (
             <button
@@ -113,7 +171,10 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
             </button>
           ))}
         </div>
-        <p className="text-xs text-[var(--muted)]">A validation takes a few minutes with the hosted free tier and up to about 15 when the fine-tuned model scores on this machine's CPU.</p>
+        <p className="text-xs text-[var(--muted)]">
+          A validation takes a few minutes with the hosted free tier and up to
+          about 15 when the fine-tuned model scores on this machine's CPU.
+        </p>
         {start.isError && <Alert>{errorMessage(start.error)}</Alert>}
         <Button type="submit" disabled={start.isPending || noProfile}>
           {start.isPending ? "Starting…" : "Validate"}
@@ -123,17 +184,51 @@ export function ValidatePage({ prefill }: { prefill?: { title?: string; idea?: s
   );
 }
 
-function RunView({ runId, ideaId, version }: { runId: string; ideaId: string; version: number }) {
+function RunView({
+  runId,
+  ideaId,
+  version,
+}: {
+  runId: string;
+  ideaId: string;
+  version: number;
+}) {
   const { state, status } = useRun(runId);
   return (
-    <section className="max-w-2xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold">Validating your idea</h1>
-      <RunPanel state={state} status={status} collapseWhenDone />
-      {state.phase === "waiting_answer" && state.question && <QuestionCard key={state.question.questionId} runId={runId} question={state.question} />}
-      {state.phase === "waiting_approval" && state.approval && <ApprovalDialog key={state.approval.approvalId} runId={runId} approval={state.approval} />}
-      {isTerminal(state.phase) && <FinalResult runId={runId} ideaId={ideaId} version={version} streamed={state.verdictCard} reason={state.reason} />}
+      <div className="max-w-2xl space-y-4">
+        <RunPanel state={state} status={status} collapseWhenDone />
+        {state.phase === "waiting_answer" && state.question && (
+          <QuestionCard
+            key={state.question.questionId}
+            runId={runId}
+            question={state.question}
+          />
+        )}
+        {state.phase === "waiting_approval" && state.approval && (
+          <ApprovalDialog
+            key={state.approval.approvalId}
+            runId={runId}
+            approval={state.approval}
+          />
+        )}
+      </div>
       {isTerminal(state.phase) && (
-        <Link to="/runs/$runId/trace" params={{ runId }} className="text-sm underline">
+        <FinalResult
+          runId={runId}
+          ideaId={ideaId}
+          version={version}
+          streamed={state.verdictCard}
+          reason={state.reason}
+        />
+      )}
+      {isTerminal(state.phase) && (
+        <Link
+          to="/runs/$runId/trace"
+          params={{ runId }}
+          className="text-sm underline"
+        >
           View trace
         </Link>
       )}
@@ -146,13 +241,41 @@ function RunView({ runId, ideaId, version }: { runId: string; ideaId: string; ve
  * Failed and stopped runs show it too. If the stored result is unavailable, a failed or stopped run
  * shows a no-verdict card built from the stop reason (never a verdict).
  */
-function FinalResult({ runId, ideaId, version, streamed, reason }: { runId: string; ideaId: string; version: number; streamed: unknown; reason?: string }) {
-  const result = useQuery({ queryKey: ["run-result", runId], queryFn: () => getRunResult(runId), enabled: streamed === undefined });
-  if (streamed !== undefined) return <ResultActions ideaId={ideaId} version={version} raw={streamed} />;
-  if (result.isPending) return <Skeleton lines={5} label="Loading your result" />;
-  const unavailable = result.isError || result.data === null || result.data === undefined;
+function FinalResult({
+  runId,
+  ideaId,
+  version,
+  streamed,
+  reason,
+}: {
+  runId: string;
+  ideaId: string;
+  version: number;
+  streamed: unknown;
+  reason?: string;
+}) {
+  const result = useQuery({
+    queryKey: ["run-result", runId],
+    queryFn: () => getRunResult(runId),
+    enabled: streamed === undefined,
+  });
+  if (streamed !== undefined)
+    return <ResultActions ideaId={ideaId} version={version} raw={streamed} />;
+  if (result.isPending)
+    return <Skeleton lines={5} label="Loading your result" />;
+  const unavailable =
+    result.isError || result.data === null || result.data === undefined;
   if (unavailable && reason !== undefined) {
-    return <VerdictCard raw={{ verdict: null, partial: true, needs_input: [], stop_reason: reason }} />;
+    return (
+      <VerdictCard
+        raw={{
+          verdict: null,
+          partial: true,
+          needs_input: [],
+          stop_reason: reason,
+        }}
+      />
+    );
   }
   if (result.isError) return <Alert>{errorMessage(result.error)}</Alert>;
   if (unavailable) return <Alert>No result was produced for this run.</Alert>;

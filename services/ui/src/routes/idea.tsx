@@ -11,23 +11,54 @@ import { errorMessage } from "@/lib/errors";
  * verdict card (null until validated). A bare card (no `card` key) is accepted too.
  */
 export function cardOf(raw: unknown): unknown {
-  if (typeof raw === "object" && raw !== null && !Array.isArray(raw) && "card" in raw) {
+  if (
+    typeof raw === "object" &&
+    raw !== null &&
+    !Array.isArray(raw) &&
+    "card" in raw
+  ) {
     return (raw as { card: unknown }).card;
   }
   return raw;
 }
 
-export function IdeaPage({ ideaId, version }: { ideaId: string; version: number }) {
-  const query = useQuery({ queryKey: ["idea-version", ideaId, version], queryFn: () => getIdeaVersion(ideaId, version) });
+export function IdeaPage({
+  ideaId,
+  version,
+}: {
+  ideaId: string;
+  version: number;
+}) {
+  const query = useQuery({
+    queryKey: ["idea-version", ideaId, version],
+    queryFn: () => getIdeaVersion(ideaId, version),
+  });
   const card = query.data === undefined ? undefined : cardOf(query.data);
   return (
-    <section className="max-w-3xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold">
-        Idea card <span className="text-base font-normal text-[var(--muted)]">v{version}</span>
+        Idea card{" "}
+        <span className="text-base font-normal text-[var(--muted)]">
+          v{version}
+        </span>
       </h1>
       {query.isPending && <Skeleton lines={5} label="Loading the card" />}
-      {query.isError && <Alert>{errorMessage(query.error, { lookup: true })}</Alert>}
-      {query.isSuccess && (card === null || card === undefined ? <Alert tone="info">No verdict card is stored for this version yet.</Alert> : <ResultActions key={`${ideaId}-${version}`} ideaId={ideaId} version={version} raw={card} />)}
+      {query.isError && (
+        <Alert>{errorMessage(query.error, { lookup: true })}</Alert>
+      )}
+      {query.isSuccess &&
+        (card === null || card === undefined ? (
+          <Alert tone="info">
+            No verdict card is stored for this version yet.
+          </Alert>
+        ) : (
+          <ResultActions
+            key={`${ideaId}-${version}`}
+            ideaId={ideaId}
+            version={version}
+            raw={card}
+          />
+        ))}
       <Link to="/history" className="text-sm underline">
         Back to history
       </Link>
