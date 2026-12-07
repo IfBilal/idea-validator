@@ -40,11 +40,11 @@ function renderAt(path: string) {
 const json = (body: unknown, status = 200) => HttpResponse.json(body as object, { status });
 const cardOf = (id: string) => (id === A ? fixtures.card_a : fixtures.card_b);
 
-describe("My ideas", () => {
+describe("Ideas", () => {
   it("is the list of the user's saved ideas, not a placeholder", async () => {
     server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
     renderAt("/ideas");
-    expect(await screen.findByRole("heading", { name: /my ideas/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /your ideas/i })).toBeInTheDocument();
     const list = await screen.findByRole("list", { name: /your ideas/i });
     expect(within(list).getByText("Notion exporter")).toBeInTheDocument();
     expect(screen.queryByText(/later slice/i)).not.toBeInTheDocument();
@@ -244,11 +244,12 @@ describe("Compare", () => {
 });
 
 describe("Navigation", () => {
-  it("has History and Compare entries", async () => {
+  it("has one Ideas entry (history and my ideas were the same page) and a Compare entry", async () => {
     server.use(http.get(`${API}/ideas`, () => json(fixtures.page)));
     renderAt("/history");
     const nav = await screen.findByRole("navigation", { name: /main/i });
-    expect(within(nav).getByRole("link", { name: "History" })).toHaveAttribute("href", "/history");
+    expect(within(nav).getByRole("link", { name: "Ideas" })).toHaveAttribute("href", "/ideas");
+    expect(within(nav).queryByRole("link", { name: "History" })).not.toBeInTheDocument();
     expect(within(nav).getByRole("link", { name: "Compare" })).toHaveAttribute("href", "/compare");
   });
 });

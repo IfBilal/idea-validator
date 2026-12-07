@@ -122,7 +122,7 @@ export const routeTree =rootRoute.addChildren([
   protectedRoute("/history", () => <HistoryPage />),
   compareRoute,
   traceRoute,
-  protectedRoute("/ideas", () => <HistoryPage title="My ideas" />),
+  protectedRoute("/ideas", () => <HistoryPage title="Your ideas" />),
 ]);
 export function makeRouter(history?: RouterHistory) {
   return createRouter({ routeTree, history });

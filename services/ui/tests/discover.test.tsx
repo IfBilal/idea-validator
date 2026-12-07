@@ -333,11 +333,11 @@ describe("discover page", () => {
     expect(bodies[1]).toEqual(bodies[0]);
   });
 
-  it("a finished run with zero ideas keeps the niche advice", async () => {
+  it("a finished run with zero ideas points to the suggested niches", async () => {
     server.use(accept(), finish(frame(2, "run_completed", {})), result({ ideas: [], dropped: [] }));
     renderAt();
     await run();
-    expect(await screen.findByText(/try another niche or a different count/i)).toBeInTheDocument();
+    expect(await screen.findByText(/try one of the suggested niches/i)).toBeInTheDocument();
   });
 
   it("a malformed result fails closed: error, no ideas, no verdicts", async () => {

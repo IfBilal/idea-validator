@@ -374,3 +374,27 @@ export function hoursGap(card: {
   }
   return undefined;
 }
+
+
+/**
+ * One plain sentence on where a verdict came from, built only from fields the card carries (gates, which
+ * dimensions have a score, why one has none). It explains; it never decides or recomputes anything.
+ */
+export function takeaway(card: SettledCard): string {
+  const scored = DIMENSIONS.filter((d) => card.scores.find((s) => s.dimension === d)?.score != null).length;
+  const causes = Object.values(card.abstention_causes ?? {});
+  const gap = card.gates.feasibility === "fail" ? hoursGap(card) : undefined;
+  if (gap) {
+    return `This verdict comes from the hours check, not from scoring: the idea is estimated at about ${gap.needed} h and you have ${gap.available} h. ${scored} of ${DIMENSIONS.length} dimensions were scored, so it says the idea is too big for your time, not that it is a bad idea.`;
+  }
+  if (card.gates.evidence === "fail") return "Too few different sources were found, so nothing was scored and no verdict about the idea itself is given.";
+  if (card.gates.risk === "fail" || card.gates.duplicate === "fail") return "A must-pass check failed, and a failed check decides the verdict before any score is used.";
+  if (card.verdict === "INSUFFICIENT_EVIDENCE") {
+    if (causes.length > 0 && causes.every((c) => c.cause === "scoring_failed")) {
+      return "The scoring model was rate limited or unavailable, so nothing was scored. This says nothing about your idea; run it again later.";
+    }
+    return `Only ${scored} of ${DIMENSIONS.length} dimensions could be scored, which is too few for a verdict. The list below says what is missing and what to do about each.`;
+  }
+  const weakest = card.weakest_dimension ? DIMENSION_LABEL[card.weakest_dimension as Dimension] : undefined;
+  return `Based on ${scored} of ${DIMENSIONS.length} scored dimensions${weakest ? `; the weakest is ${weakest.toLowerCase()}` : ""}. Dimensions without a score are listed with the reason.`;
+}

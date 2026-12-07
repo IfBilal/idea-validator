@@ -1,8 +1,11 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check, Save } from "lucide-react";
 import { useMemo, useState, type FormEvent, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, Select, TagInput } from "@/components/ui/form";
+import { IconSwap } from "@/components/ui/icon-swap";
+import { ICON_STROKE } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
 import { focusFirstInvalid } from "@/lib/focus";
 import { getProfile, putProfile } from "@/lib/endpoints";
@@ -223,8 +226,16 @@ function ProfileForm({ saved_profile }: { saved_profile: Profile | undefined }) 
         </Field>
         {save.isError && <Alert>{errorMessage(save.error)}</Alert>}
         {saved && save.data && <Alert tone="info">Saved as version {save.data.version}.</Alert>}
-        <Button type="submit" disabled={save.isPending} onMouseDown={(e) => e.preventDefault()} onClick={commitThenSubmit}>
-          {save.isPending ? "Saving…" : "Save profile"}
+        <Button
+          type="submit"
+          disabled={save.isPending}
+          className="save-morph"
+          data-saved={saved && !dirty}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={commitThenSubmit}
+        >
+          <IconSwap on={saved && !dirty} a={<Check size={16} strokeWidth={ICON_STROKE} />} b={<Save size={16} strokeWidth={ICON_STROKE} />} />
+          {save.isPending ? "Saving…" : saved && !dirty ? "Saved" : "Save profile"}
         </Button>
       </form>
     </section>

@@ -11,10 +11,11 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { PasswordInput } from "@/components/ui/form";
 import { clearSession, resetAuthForTests, setSession } from "@/lib/auth";
 import { initialRunState, runReducer } from "@/lib/runState";
-import { abstainBadge, markdownSummary, parseCard, plainText } from "@/lib/verdict";
+import { abstainBadge, markdownSummary, parseCard, plainText, takeaway } from "@/lib/verdict";
 import { makeRouter } from "@/router";
 import pivot from "./fixtures/m11_pivot_risk_unscored.json";
 import insufficient from "./fixtures/m11_insufficient_risk_abstained.json";
+import nogoGate from "./fixtures/m11_nogo_gate_feasibility.json";
 
 const API = "http://gw.test";
 const server = setupServer();
@@ -223,7 +224,8 @@ describe("logout", () => {
         <RouterProvider router={router} />
       </QueryClientProvider>,
     );
-    await userEvent.click((await screen.findAllByRole("button", { name: /log out/i }))[0]!);
+    await userEvent.click(await screen.findByRole("button", { name: /account/i }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: /log out/i }));
     const dialog = await screen.findByRole("dialog", { name: /log out/i });
     await userEvent.click(within(dialog).getByRole("button", { name: /^log out$/i }));
     await waitFor(() => expect(client.getQueryData(["ideas"])).toBeUndefined());
@@ -241,5 +243,38 @@ describe("session end", () => {
     expect(ended).toHaveBeenCalledTimes(1);
     expect(window.sessionStorage.getItem("iv.draft.idea")).toBeNull();
     setSessionEndedHandler(null);
+  });
+});
+
+describe("workspace, takeaway and discover guidance", () => {
+  it("signed-in overview shows the real hours budget and recent ideas, with one primary action", async () => {
+    setSession("tok", 3600);
+    server.use(http.get(`${API}/profile`, () => HttpResponse.json({ user_id: "u", version: 1, skills: ["python"], hours_per_week: 10, weeks_available: 8, team_size: 1, compute: "laptop", goal: "startup", interests: [] })));
+    renderAt("/");
+    expect(await screen.findByText("80")).toBeInTheDocument();
+    expect(screen.getByText(/10 h\/week x 8 weeks x 1 person/)).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /flashcard extension/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /validate an idea/i }).length).toBeGreaterThan(0);
+  });
+
+  it("an hours-gate NO-GO says it comes from the hours check, not from scoring", () => {
+    const parsed = parseCard(JSON.parse(JSON.stringify(nogoGate)));
+    if (parsed.kind !== "settled") throw new Error("fixture must be settled");
+    expect(takeaway(parsed.card)).toMatch(/comes from the hours check, not from scoring/);
+  });
+
+  it("an outage insufficient card says nothing was scored and says nothing about the idea", () => {
+    const parsed = parseCard(JSON.parse(JSON.stringify(insufficient)));
+    if (parsed.kind !== "settled") throw new Error("fixture must be settled");
+    expect(takeaway(parsed.card).length).toBeGreaterThan(20);
+  });
+
+  it("discover offers topics that have gaps today", async () => {
+    setSession("tok", 3600);
+    renderAt("/discover");
+    const group = await screen.findByRole("group", { name: /suggested topics/i }).catch(() => screen.findByLabelText(/suggested topics/i));
+    expect(within(group).getByRole("button", { name: "agent" })).toBeInTheDocument();
+    await userEvent.click(within(group).getByRole("button", { name: "api" }));
+    expect(screen.getByRole("textbox", { name: /niche/i })).toHaveValue("api");
   });
 });

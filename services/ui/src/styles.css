@@ -26,7 +26,7 @@
   --panel-2: #eef0f4;
   --fg: #0b0d12;
   --muted: #475066;
-  --border: #d5d9e2;
+  --border: rgba(11, 13, 18, 0.12);
   --border-input: #6b7385;
   --accent: #1d4ed8;
   --accent-fg: #ffffff;
@@ -193,3 +193,192 @@
     break-inside: avoid;
   }
 }
+
+
+/* ---- motion: transform and opacity only, short, weighted; frequent surfaces animate least ---- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1); /* one small overshoot: exaggerated feedback, never a loop */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  interpolate-size: allow-keywords; /* lets height animate to auto (accordions) */
+}
+
+/* a fresh theme must not fire every transition at once */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+}
+
+/* bento: modular tiles on one grid, one radius, alpha hairlines, depth from a lighter surface (not shadow) */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+:root[data-theme="light"] .tile {
+  box-shadow: none;
+}
+.tile-quiet {
+  background: var(--panel-2);
+}
+a.tile:hover,
+.tile.interactive:hover {
+  border-color: var(--border-input);
+  transform: translateY(-1px);
+}
+.span-12 { grid-column: span 12; }
+.span-8 { grid-column: span 12; }
+.span-7 { grid-column: span 12; }
+.span-6 { grid-column: span 12; }
+.span-5 { grid-column: span 12; }
+.span-4 { grid-column: span 12; }
+.span-3 { grid-column: span 6; }
+@media (min-width: 1024px) {
+  .span-8 { grid-column: span 8; }
+  .span-7 { grid-column: span 7; }
+  .span-6 { grid-column: span 6; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-3 { grid-column: span 3; }
+}
+.tile-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* entrance: tiles rise in order (stage the focus: first things first) */
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stagger > * {
+  animation: tile-in var(--dur-3) var(--ease-out) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 45ms; }
+.stagger > *:nth-child(3) { animation-delay: 90ms; }
+.stagger > *:nth-child(4) { animation-delay: 135ms; }
+.stagger > *:nth-child(5) { animation-delay: 180ms; }
+.stagger > *:nth-child(6) { animation-delay: 225ms; }
+.stagger > *:nth-child(7) { animation-delay: 270ms; }
+.stagger > *:nth-child(8) { animation-delay: 315ms; }
+.stagger > *:nth-child(n + 9) { animation-delay: 360ms; }
+
+/* the verdict is revealed with a wipe, then settles with one small overshoot */
+@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes settle {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.verdict-reveal {
+  animation: wipe 420ms var(--ease-out) both, settle 520ms var(--ease-spring) 120ms both;
+  transform-origin: left center;
+}
+
+/* bars grow from the left on transform, never on width */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow 620ms var(--ease-out) 200ms both;
+}
+
+/* press: every button and chip gives under the finger (Fitts: the hit area is the whole control) */
+button:not(:disabled),
+a.press,
+[role="button"] {
+  transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+button:not(:disabled):active,
+a.press:active,
+[role="button"]:active {
+  transform: scale(0.97);
+}
+
+/* a wrong password shakes: it is obvious without relying on colour */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.shake {
+  animation: shake 360ms var(--ease-out);
+}
+
+/* save grows from the same button: width and colour change, the element is never swapped */
+.save-morph {
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), min-width var(--dur-3) var(--ease-spring), transform var(--dur-1) var(--ease-out);
+  min-width: 7.5rem;
+}
+.save-morph[data-saved="true"] {
+  background: var(--go);
+  color: var(--accent-fg);
+  min-width: 9.5rem;
+}
+
+/* icon swap: crossfade with a blur so it reads as a morph, not a glitch */
+.icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-2) var(--ease-out), filter var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-spring);
+}
+.icon-swap > [data-on="false"] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(0.6) rotate(-30deg);
+}
+
+/* accordions animate to auto height (details::details-content, Chrome 131+; elsewhere they just open) */
+details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size var(--dur-3) var(--ease-out), content-visibility var(--dur-3) allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* drawers and dialogs slide on transform from where they live */
+@keyframes slide-from-right { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slide-from-left { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop-in { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.enter-right { animation: slide-from-right var(--dur-3) var(--ease-out) both; }
+.enter-left { animation: slide-from-left var(--dur-3) var(--ease-out) both; }
+.enter-pop { animation: pop-in var(--dur-2) var(--ease-out) both; }
+
+.h-dvh-full { height: 100dvh; }

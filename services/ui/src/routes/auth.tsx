@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, PasswordInput } from "@/components/ui/form";
 import { safeRedirect, setSession } from "@/lib/auth";
@@ -32,8 +32,17 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const formRef = useRef<HTMLFormElement>(null);
   const mutation = useMutation({
     mutationFn: () => login(email.trim(), password),
+    onError: () => {
+      // restart the shake even when the previous one has not been cleared (remove, force a reflow, add)
+      const el = formRef.current;
+      if (!el) return;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    },
     onSuccess: (reply) => {
       setSession(reply.access_token, reply.expires_in);
       router.history.push(safeRedirect(redirectTo));
@@ -51,7 +60,7 @@ export function LoginPage({ redirectTo }: { redirectTo?: string }) {
   return (
     <section className="panel mx-auto max-w-sm space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Log in</h1>
-      <form onSubmit={submit} noValidate className="space-y-4">
+      <form ref={formRef} onSubmit={submit} noValidate className="space-y-4">
         <Field label="Email" error={errors.email}>
           {({ id, describedBy, invalid }) => (
             <Input

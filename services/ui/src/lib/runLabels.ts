@@ -13,6 +13,15 @@ const TOOLS: Record<string, string> = {
   "m8.suggest_changes": "Suggesting changes",
   "m8.skeptic": "Challenging the idea",
   "m2.get_idea_version": "Loading the saved idea",
+  "m7.match_niches": "Matching niches to your profile",
+  "m7.gaps": "Reading gaps in the evidence",
+  "m8.ideate": "Proposing ideas from the gaps",
+  "m8.gap_analyst": "Analysing complaints and missing features",
+  "m8.rewrite": "Rewriting the idea with your change",
+  "m12.objections_filter": "Keeping only objections backed by evidence",
+  "m12.approval_evaluate": "Checking the cost against your budget",
+  "m4.scout": "Searching more sources",
+  "m2.put_idea_version": "Saving the new version",
 };
 
 const AGENTS: Record<string, string> = {

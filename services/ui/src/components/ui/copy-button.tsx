@@ -1,4 +1,6 @@
 import { Check, Copy } from "lucide-react";
+import { IconSwap } from "@/components/ui/icon-swap";
+import { ICON_STROKE } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -19,7 +21,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
   }
   return (
     <Button variant="outline" className={`min-h-8 px-2 py-1 text-xs ${className ?? ""}`} onClick={copy} aria-label={label}>
-      {state === "done" ? <Check size={14} strokeWidth={1.5} aria-hidden /> : <Copy size={14} strokeWidth={1.5} aria-hidden />}
+      <IconSwap on={state === "done"} a={<Check size={14} strokeWidth={ICON_STROKE} />} b={<Copy size={14} strokeWidth={ICON_STROKE} />} />
       <span aria-live="polite">{state === "done" ? "Copied" : state === "failed" ? "Copy failed" : label}</span>
     </Button>
   );

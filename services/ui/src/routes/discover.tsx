@@ -8,11 +8,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DROP_REASON, parseDiscoverResult, type DiscoverIdea, type DiscoverResult } from "@/lib/discover";
 import { getRunResult, startDiscover } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
+import { failureText } from "@/lib/runLabels";
 import { fmtConfidence } from "@/lib/utils";
 import { isTerminal, type RunState } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
 
 const DEFAULT_COUNT = 5;
+// Niches that have at least one gap in the current evidence base (read from the analyst on 2026-12-06: 34 gaps in 14 niches,
+// all developer topics). A niche with no gap returns no ideas, which is why education finds nothing.
+const SUGGESTED_NICHES = ["agent", "android", "api", "flutter", "database", "node", "react"];
 const TONE: Record<string, string> = {
   GO: "border-[var(--go)] text-[var(--go)]",
   PIVOT: "border-[var(--pivot)] text-[var(--pivot)]",
@@ -66,6 +70,20 @@ export function DiscoverPage() {
             <Input id={id} aria-describedby={describedBy} value={niche} maxLength={200} onChange={(e) => setNiche(e.target.value)} />
           )}
         </Field>
+        <div className="flex flex-wrap items-center gap-2 text-xs" aria-label="Suggested topics">
+          <span className="text-[var(--muted)]">Topics with gaps today:</span>
+          {SUGGESTED_NICHES.map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={niche === n}
+              className={`mono rounded-md border px-2 py-1 ${niche === n ? "border-[var(--accent)] bg-[var(--panel-2)]" : "border-[var(--border)]"}`}
+              onClick={() => setNiche(n)}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
         <Field label="How many ideas (1 to 10)" error={countError}>
           {({ id, describedBy, invalid }) => (
             <Input
@@ -146,7 +164,11 @@ function FinalResult({ runId, state }: { runId: string; state: RunState }) {
   }
   const result = parseDiscoverResult(query.data);
   if (result === null) return <Alert>The result could not be displayed. Please run the discovery again.</Alert>;
-  return <ResultView result={result} stopped={state.phase !== "done"} />;
+  const raw = query.data as { error?: unknown; stop_reason?: unknown };
+  const reason = typeof raw.error === "string" ? raw.error : typeof raw.stop_reason === "string" ? raw.stop_reason : undefined;
+  // the run's own stored error says why it stopped (a 429 from the model tier reads as quota, not as "try again")
+  const cause = reason !== undefined && state.phase !== "done" ? failureText(reason, state.phase === "stopped" ? "stopped" : "failed") : undefined;
+  return <ResultView result={result} stopped={state.phase !== "done"} cause={cause} />;
 }
 
 const FILTERS = [
@@ -163,7 +185,7 @@ function decidedFirst(ideas: DiscoverIdea[]): DiscoverIdea[] {
   return ideas.map((idea, index) => ({ idea, index })).sort((a, b) => group(a.idea) - group(b.idea) || a.index - b.index).map((x) => x.idea);
 }
 
-function ResultView({ result, stopped }: { result: DiscoverResult; stopped: boolean }) {
+function ResultView({ result, stopped, cause }: { result: DiscoverResult; stopped: boolean; cause?: string }) {
   const unvalidated = result.ideas.some((i) => i.verdict == null);
   const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>("all");
   const ordered = decidedFirst(result.ideas);
@@ -177,7 +199,7 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
       {result.ideas.length === 0 ? (
         <div className="space-y-1">
           {/* niche advice only when the run succeeded: a failed or stopped run says nothing about the niche */}
-          <p>{stopped || result.partial === true ? "No ideas were produced." : "No ideas this time. Try another niche or a different count."}</p>
+          <p>{cause ?? (stopped || result.partial === true ? "No ideas were produced." : "No ideas this time. Try one of the suggested niches: the evidence base has gaps only for developer topics.")}</p>
           {result.notes.length > 0 && (
             <ul aria-label="Why there are no ideas" className="list-disc pl-5 text-sm text-[var(--muted)]">
               {result.notes.map((n, i) => (
@@ -203,7 +225,7 @@ function ResultView({ result, stopped }: { result: DiscoverResult; stopped: bool
               ))}
             </div>
           )}
-          <ol aria-label="Ranked ideas" className="space-y-3">
+          <ol aria-label="Ranked ideas" className="stagger space-y-3">
             {shown.map((idea) => (
               <IdeaItem key={`${idea.idea_id}-${idea.version}`} idea={idea} />
             ))}

@@ -254,7 +254,8 @@ describe("profile", () => {
   it("log out clears the session", async () => {
     server.use(http.get(`${API}/profile`, () => HttpResponse.json(PROFILE)));
     renderAt("/profile");
-    await userEvent.click((await screen.findAllByRole("button", { name: /log out/i }))[0]!);
+    await userEvent.click(await screen.findByRole("button", { name: /account/i }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: /log out/i }));
     // a confirmation guards the action: Cancel is the focused, safe choice
     const dialog = await screen.findByRole("dialog", { name: /log out/i });
     await userEvent.click(within(dialog).getByRole("button", { name: /^log out$/i }));

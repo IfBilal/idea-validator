@@ -29,7 +29,7 @@ describe("app shell", () => {
     renderAt("/");
     const nav = await screen.findByRole("navigation", { name: /main/i });
     await userEvent.click(nav.querySelector('a[href="/ideas"]') as HTMLElement);
-    expect(await screen.findByRole("heading", { name: /my ideas/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /your ideas/i })).toBeInTheDocument();
   });
 
   it("shows a friendly page for unknown routes", async () => {

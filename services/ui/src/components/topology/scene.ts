@@ -142,7 +142,7 @@ export function createScene(THREE_: typeof T, canvas: HTMLCanvasElement, onPick:
     setStage(s, snap = false) {
       stage = s;
       const view = [
-        { cam: new THREE_.Vector3(-3.2, 0, 11), look: new THREE_.Vector3(-3, 0, 0) },
+        { cam: new THREE_.Vector3(-0.6, 0, 14.5), look: new THREE_.Vector3(-0.6, 0, 0) },
         { cam: new THREE_.Vector3(2.2, 0, 13), look: new THREE_.Vector3(2.2, 0, 0) },
         { cam: new THREE_.Vector3(4.6, 0, 9.5), look: new THREE_.Vector3(4.6, 0, 0) },
       ][s] ?? { cam: new THREE_.Vector3(0, 0, 14), look: new THREE_.Vector3() };
