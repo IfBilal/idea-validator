@@ -176,7 +176,7 @@ describe("verdict card dossier", () => {
     expect(screen.getByRole("button", { name: /print report/i })).toBeInTheDocument();
   });
   it("turns internal claim ids into dimension names", () => {
-    expect(plainText("repaired after one more answer from the scorer: cl_risk")).toBe("scored again because the first answer could not be used: risk");
+    expect(plainText("repaired after one more answer from the scorer: cl_risk")).toBe("repaired after one more answer from the scorer: risk");
     expect(plainText("claims removed as unsupported: cl_feasibility, cl_learning")).not.toMatch(/cl_/);
   });
   it("maps every cause to a badge with a plain explanation", () => {

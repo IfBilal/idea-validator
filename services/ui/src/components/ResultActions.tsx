@@ -11,7 +11,6 @@ import { getRunResult, startChallenge, startWhatIf } from "@/lib/endpoints";
 import { errorMessage } from "@/lib/errors";
 import { isTerminal } from "@/lib/runState";
 import { useRun } from "@/lib/useRun";
-import { clearActiveRun, loadActiveRun, saveActiveRun } from "@/lib/activeRun";
 import { bringIntoView } from "@/lib/focus";
 import { DIMENSION_LABEL, parseCard, type Claim, type Dimension, type SuggestedChange } from "@/lib/verdict";
 
@@ -37,21 +36,8 @@ function FocusedStatus({ children }: { children: ReactNode }) {
   );
 }
 
-/** A challenge or what-if keeps running on the server when the user leaves the card; remember it for the tab session. */
-function restoreAction(slot: string): Active | null {
-  const meta = loadActiveRun(slot)?.meta as Partial<Active> | undefined;
-  if (meta && typeof meta.runId === "string" && (meta.kind === "challenge" || meta.kind === "whatif")) return meta as Active;
-  return null;
-}
-
 export function ResultActions({ ideaId, version, raw }: { ideaId: string; version: number; raw: unknown }) {
-  const slot = `action:${ideaId}:${version}`;
-  const [active, setActiveState] = useState<Active | null>(() => restoreAction(slot));
-  const setActive = (next: Active | null) => {
-    if (next) saveActiveRun(slot, { runId: next.runId, meta: next });
-    else clearActiveRun(slot);
-    setActiveState(next);
-  };
+  const [active, setActive] = useState<Active | null>(null);
   const [custom, setCustom] = useState("");
   const [customError, setCustomError] = useState<string>();
   const key = useRef<string>(crypto.randomUUID());
