@@ -1,4 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
 import { ArrowLeftRight, BookOpen, ChevronDown, ClipboardCheck, Command, Compass, Lightbulb, LogOut, Menu, Moon, Sun, UserRound, type LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -8,6 +8,8 @@ import { IconSwap } from "@/components/ui/icon-swap";
 import { Modal } from "@/components/ui/modal";
 import { clearSession, useIsAuthenticated } from "@/lib/auth";
 import { loadConfig } from "@/lib/config";
+import { useActiveRun, type RunKind } from "@/lib/activeRun";
+import { getRunState } from "@/lib/endpoints";
 import { useTheme } from "@/lib/theme";
 import { ICON_STROKE } from "@/lib/utils";
 import { CommandPalette, type PaletteAction } from "./CommandPalette";
@@ -33,6 +35,26 @@ const GROUPS: NavItem[][] = [
   ],
 ];
 const NAV = GROUPS.flat();
+
+/** A pulsing dot on a menu item while that page's run is still going, so leaving the page never feels like losing it. */
+function RunningDot({ kind }: { kind: RunKind }) {
+  const active = useActiveRun(kind);
+  const state = useQuery({
+    queryKey: ["run-state", active?.runId],
+    queryFn: () => getRunState(active!.runId),
+    enabled: !!active,
+    retry: false,
+    refetchInterval: (q) => (q.state.data && TERMINAL_STATES.has(q.state.data) ? false : 10_000),
+  });
+  if (!active || !state.data || TERMINAL_STATES.has(state.data)) return null;
+  return (
+    <span className="ml-0.5 inline-flex items-center" role="status">
+      <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
+      <span className="sr-only">in progress</span>
+    </span>
+  );
+}
+const TERMINAL_STATES = new Set(["succeeded", "failed", "budget_stopped", "cancelled", "completed", "stopped"]);
 
 /** Reads the gateway's /health once a minute: a plain dot and word, never a promise about the models. */
 function useEngineStatus(): "checking" | "online" | "offline" {
@@ -183,6 +205,7 @@ export function Shell() {
     >
       {Icon && <Icon size={15} strokeWidth={ICON_STROKE} aria-hidden />}
       {label}
+      {(to === "/validate" || to === "/discover") && <RunningDot kind={to === "/validate" ? "validate" : "discover"} />}
     </Link>
   );
 
